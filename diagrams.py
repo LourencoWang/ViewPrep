@@ -74,7 +74,7 @@ def hbars(rows, title=None, unit='', h=None, mx=None):
     for i, (lab, v, col, note) in enumerate(rows):
         y = top + i * 30
         out += f'  <text x="0" y="{y+13}" class="lbl-strong" style="font-size:10px">{e(lab)}</text>\n'
-        w = 220 * abs(v) / mx
+        w = (150 if any(r[3] for r in rows) else 220) * abs(v) / mx   # leave room for the notes
         out += f'  <rect x="140" y="{y}" width="{w:.0f}" height="18" rx="4" fill="{_c(col)}"/>\n'
         out += f'  <text x="{140+w+6:.0f}" y="{y+13}" class="val">{e(str(v)+unit)}</text>\n'
         if note: out += f'  <text x="440" y="{y+13}" text-anchor="end" class="cap">{e(note)}</text>\n'
@@ -178,7 +178,9 @@ def line(series, xlabels, title=None, h=180, ylab=None):
     n = len(xlabels)
     for i, xl in enumerate(xlabels):
         x = left + (right - left) * i / max(1, n - 1)
-        out += f'  <text x="{x:.0f}" y="{base+14}" text-anchor="middle" class="lbl">{e(xl)}</text>\n'
+        anchor = 'end' if i == n - 1 and n > 1 else 'middle'   # the last label ends at the frame edge
+        if anchor == 'end': x = min(440, x + 8)
+        out += f'  <text x="{x:.0f}" y="{base+14}" text-anchor="{anchor}" class="lbl">{e(xl)}</text>\n'
     for k, (name, vs, col) in enumerate(series):
         pts = ' '.join(f'{left + (right-left)*i/max(1,n-1):.0f},{base - (v-mn)*sc:.0f}' for i, v in enumerate(vs))
         out += f'  <polyline points="{pts}" fill="none" stroke="{_c(col)}" stroke-width="2.5" stroke-linejoin="round"/>\n'

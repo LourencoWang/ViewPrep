@@ -141,8 +141,8 @@ def terms_body():
     o.append(_p("By using ViewPrep you agree to these terms. They are deliberately short."))
 
     o.append(_h("What ViewPrep is, and what it is not"))
-    o.append(_p("ViewPrep is a free educational flashcard site covering investment banking and "
-                "consulting interview fundamentals. It is an independent project. It is not "
+    o.append(_p("ViewPrep is a free educational flashcard site covering finance interview "
+                "fundamentals. It is an independent project. It is not "
                 "affiliated with, endorsed by, or sourced from any university, employer, bank, "
                 "consultancy or commercial prep provider."))
     o.append(_p("<b>The content is educational and is not professional advice.</b> Nothing on this "
@@ -202,7 +202,7 @@ def terms_body():
 # ------------------------------------------------------------------------------- faq
 FAQ = [
     ("Is ViewPrep really free?",
-     "Yes, completely. All 618 cards across all 38 decks are free, there is no paid tier, no "
+     "Yes, completely. All 1,214 cards across all 60 topics are free, there is no paid tier, no "
      "trial, and no card is held back behind an account."),
     ("Do I need an account?",
      "No. You can study every card signed out, and your progress is saved in your browser. An "
@@ -218,18 +218,21 @@ FAQ = [
      "cards you know get out of your way. The intervals are fixed and predictable rather than "
      "adaptive, because you are preparing over weeks, not years."),
     ("What is on the cards?",
-     "Accounting, financial statements, valuation, M&amp;A, LBOs, capital markets, debt and "
-     "credit, and Excel modelling on the investment banking side. Case structuring, market "
-     "sizing, microeconomics, profitability, pricing, marketing, strategy frameworks and "
-     "operations on the consulting side, plus a deck on each interview process itself."),
+     "Six finance careers, ten topics each. Investment banking: accounting, the three "
+     "statements, valuation, LBOs, M&amp;A and the deal process. Private equity: paper LBOs, "
+     "returns, due diligence, value creation and exits. Private credit: credit analysis, "
+     "covenants, loan terms and recovery. Hedge funds: strategies, stock pitches, shorting, "
+     "macro and risk. Equity research: forecasting, earnings, multiples and report writing. "
+     "Asset and wealth management: asset allocation, fixed income, funds, financial planning, "
+     "clients and UK regulation."),
     ("Is this for UK spring weeks and internships?",
-     "It suits any early finance or consulting interview. It was built during a UK spring week "
+     "It suits any early finance interview. It was built during a UK spring week "
      "cycle, so the coverage leans towards the technical questions asked at first-year insight "
      "programmes, summer internships and graduate interviews."),
     ("Can I use it on my phone?",
      "Yes. The site is built to work on a phone, which is where most people actually revise."),
     ("How is this different from Anki?",
-     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 618 cards already "
+     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,214 cards already "
      "written and ordered, so there is nothing to build before you can start. If you already have "
      "a deck you like, Anki is excellent."),
     ("Will you add more cards?",
@@ -290,13 +293,13 @@ def notfound_body():
                 "moved. Nothing is broken; this address just has nothing behind it."))
     o.append(_h("Try one of these instead"))
     o.append(_ul([
-        '<a href="/">Start studying</a> &ndash; 618 free cards, no account needed',
-        '<a href="/decks/">Every deck</a> &ndash; browse all 38 and read the cards as text',
+        '<a href="/">Start studying</a> &ndash; 1,214 free cards, no account needed',
+        '<a href="/decks/">Every topic</a> &ndash; browse all 60 and read the cards as text',
         '<a href="/faq.html">FAQ</a> &ndash; what this is and how the review scheduling works',
     ]))
     o.append('  <div class="cta-block">')
     o.append("    <h2>Or just pick a card</h2>")
-    o.append(_p("Investment banking and consulting interview fundamentals, one card at a time."))
+    o.append(_p("Finance interview fundamentals, one card at a time."))
     o.append('    <a class="btn" href="/">Study the cards</a>')
     o.append("  </div>")
     return "\n".join(o)
@@ -310,7 +313,7 @@ def commercial_body():
     o = []
     o.append('  <p class="crumb"><a href="/">ViewPrep</a> / Commercial awareness</p>')
     o.append("  <h1>Commercial awareness, without the panic</h1>")
-    o.append(_p("Every investment banking and consulting interview contains a version of the same "
+    o.append(_p("Every finance interview contains a version of the same "
                 "question: what is going on out there, and why do you care. It is the part most "
                 "candidates prepare last and lose points on first. This is a guide rather than a "
                 "deck, because commercial awareness is a habit and a way of talking. A flashcard "
@@ -365,15 +368,14 @@ def commercial_body():
     o.append(_p("You do not need the exact rate to the decimal, though knowing roughly where it is "
                 "and which way it last moved is the minimum. What you need is the chain, because "
                 "the follow-up is almost always “and what does that mean for us?”"))
-    o.append(_h("The consulting version"))
-    o.append(_p("Consulting interviews rarely ask about deals. They ask what industry interests "
-                "you, or what you would worry about if you ran a business in it. The structure is "
-                "the same but the lens is the client’s: what is happening to demand, what is "
-                "happening to costs, what technology or regulation is changing the economics, and "
-                "what the firms in that industry are doing about it. Bring one industry you "
-                "genuinely find interesting and be able to name two or three forces reshaping it, "
-                "with a consequence attached to each. That is indistinguishable from the opening "
-                "of a good case."))
+    o.append(_h("The investor's version"))
+    o.append(_p("Private equity, hedge fund, research and asset management interviews ask the same "
+                "question with money attached: what would you buy, what would you avoid, and why "
+                "now. The chain is the same but it has to end in a position. Higher rates hurt a "
+                "highly indebted company and a long-dated growth stock, and help a lender whose "
+                "loans float. Know one idea well enough to say what the market is missing, what "
+                "would prove you wrong, and what you would do if it did. A view you can defend "
+                "under one follow-up question beats three you cannot."))
     o.append(_h("Before the interview"))
     o.append(_p("Read the firm’s own recent announcements and the sectors its office is known "
                 "for, so that when you are asked why this firm you are not guessing. Re-read your "
@@ -399,10 +401,10 @@ PAGES = [
      "What ViewPrep stores, where it goes, which third parties see anything, and how to have "
      "your data deleted.", privacy_body, None, "0.3"),
     ("404.html", "Page not found | ViewPrep",
-     "That page does not exist. Browse the decks or start studying 618 free investment "
-     "banking and consulting interview flashcards.", notfound_body, None, None),
-    ("commercial-awareness.html", "Commercial awareness for banking and consulting interviews | ViewPrep",
-     "How to build commercial awareness for an investment banking or consulting interview: the "
+     "That page does not exist. Browse the topics or start studying 1,214 free finance "
+     "interview flashcards.", notfound_body, None, None),
+    ("commercial-awareness.html", "Commercial awareness for finance interviews | ViewPrep",
+     "How to build commercial awareness for a banking, private equity or investment interview: the "
      "weekly habit, how to talk about a deal, and how rates feed through to valuations.",
      commercial_body, None, "0.7"),
     ("terms.html", "Terms of use | ViewPrep",

@@ -24,7 +24,10 @@ import datetime
 SITE = "https://viewprep.net"
 OUT_DIR = "decks"
 
-TRACK_NAME = {"ib": "Investment banking", "consulting": "Consulting"}
+TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private credit",
+              "hf": "Hedge funds", "er": "Equity research", "awm": "Asset & wealth management",
+              "consulting": "Consulting"}
+TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm"]
 
 
 def esc(s):
@@ -154,6 +157,11 @@ STYLE = """
   .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
 
   /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
   .cta-band,.cta-block{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
     margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
@@ -252,8 +260,7 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
   <header class="site-header">
     <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item{' is-active' if section == 'cards' else ''}" href="{SITE}/#track-ib">Investment Banking</a>
-      <a class="nav-item" href="{SITE}/#track-consulting">Consulting</a>
+      <a class="nav-item{' is-active' if section == 'cards' else ''}" href="{SITE}/{OUT_DIR}/">Tracks</a>
       <a class="nav-item{' is-active' if section == 'glossary' else ''}" href="{SITE}/glossary.html">Glossary</a>
       <a class="nav-item" href="{SITE}/#test">Test yourself</a>
     </nav>
@@ -311,13 +318,19 @@ def footer(deck_id=None):
 """
 
 
-def deck_page(deck, all_decks):
+def deck_page(deck, all_decks, archived=False):
     cards = deck["cards"]
     title = f"{deck['name']} flashcards | ViewPrep"
     desc = f"{deck['description']} {len(cards)} free flashcards with answers, written for people with no finance background."
     canonical = f"{SITE}/{OUT_DIR}/{deck['id']}.html"
 
-    out = [head(title, desc, canonical, deck["id"])]
+    out = [head(title, desc, canonical, None if archived else deck["id"])]
+    if archived:
+        out[0] = out[0].replace(f'href="{SITE}/">Study these cards</a>', f'href="{SITE}/#catalog">Explore the tracks</a>')
+        out.append('  <a class="archive-banner" href="' + SITE + '/#catalog">'
+                   '<span>ViewPrep now focuses on finance careers: investment banking, private equity, '
+                   'private credit, hedge funds, equity research and asset &amp; wealth management.</span>'
+                   '<span class="archive-banner-go">Explore the tracks &#8594;</span></a>')
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / '
                f'<a href="{SITE}/{OUT_DIR}/">Decks</a> / {esc(TRACK_NAME[deck["track"]])}</p>')
     out.append(f"  <h1>{esc(deck['name'])}</h1>")
@@ -350,9 +363,14 @@ def deck_page(deck, all_decks):
         out.append('  </article>')
 
     out.append('  <div class="cta-band">')
-    out.append('    <p>Reading is not the same as remembering. Study this deck with '
-               'scheduled review so the cards come back before you forget them.</p>')
-    out.append(f'    <a class="btn" href="{SITE}/?deck={deck["id"]}">Study {esc(deck["name"])}</a>')
+    if archived:
+        out.append('    <p>This deck is no longer updated. The current decks cover six finance careers, '
+                   'with scheduled review so the cards come back before you forget them.</p>')
+        out.append(f'    <a class="btn" href="{SITE}/#catalog">Explore the tracks</a>')
+    else:
+        out.append('    <p>Reading is not the same as remembering. Study this deck with '
+                   'scheduled review so the cards come back before you forget them.</p>')
+        out.append(f'    <a class="btn" href="{SITE}/?deck={deck["id"]}">Study {esc(deck["name"])}</a>')
     out.append('  </div>')
 
     # Sibling decks in the same track give crawlers a path between pages.
@@ -389,8 +407,9 @@ def deck_page(deck, all_decks):
 def hub_page(decks):
     total = sum(len(d["cards"]) for d in decks)
     title = "All flashcard decks | ViewPrep"
-    desc = (f"All {total} ViewPrep flashcards across {len(decks)} decks covering investment "
-            "banking and consulting interviews. Free, with full answers.")
+    desc = (f"All {total} ViewPrep flashcards across {len(decks)} topics covering investment banking, "
+            "private equity, private credit, hedge fund, equity research and wealth management interviews. "
+            "Free, with full answers.")
     canonical = f"{SITE}/{OUT_DIR}/"
 
     out = [head(title, desc, canonical)]
@@ -401,12 +420,12 @@ def hub_page(decks):
                'questions interviewers use to separate candidates. Every card below shows its '
                'full answer.</p>')
     out.append('  <div class="meta-row">'
-               f'<span>{total} cards</span><span>{len(decks)} decks</span>'
+               f'<span>{total} cards</span><span>{len(decks)} topics</span><span>6 tracks</span>'
                '<span>Free, no signup</span></div>')
 
-    for track in ("ib", "consulting"):
+    for track in TRACK_ORDER:
         ds = [d for d in decks if d["track"] == track]
-        out.append(f'  <h2 class="track">{esc(TRACK_NAME[track])} &middot; {len(ds)} decks</h2>')
+        out.append(f'  <h2 class="track" id="{track}">{esc(TRACK_NAME[track])} &middot; {len(ds)} topics</h2>')
         out.append('  <div class="deck-list">')
         for d in ds:
             out.append(
@@ -538,8 +557,8 @@ def glossary_page(decks):
     letters = sorted({terms[k]["term"][0].upper() for k in keys})
 
     title = "Finance glossary | ViewPrep"
-    desc = (f"{len(terms)} finance and consulting terms explained in one line each, "
-            "from accounting basics to case structuring. Free, no account.")
+    desc = (f"{len(terms)} finance terms explained in one line each, "
+            "from accounting basics to portfolio risk. Free, no account.")
     canonical = f"{SITE}/glossary.html"
 
     out = [head(title, desc, canonical, section="glossary")]
@@ -610,6 +629,8 @@ def glossary_page(decks):
 
 def main():
     decks = json.load(open("decks.json", encoding="utf-8"))
+    archive = json.load(open("archive.json", encoding="utf-8")) if os.path.exists("archive.json") else []
+    assert not ({d["id"] for d in decks} & {d["id"] for d in archive})
     os.makedirs(OUT_DIR, exist_ok=True)
 
     written = []
@@ -617,6 +638,14 @@ def main():
         path = os.path.join(OUT_DIR, f"{d['id']}.html")
         open(path, "w", encoding="utf-8").write(deck_page(d, decks))
         written.append(path)
+    # Pre-v2 decks stay online at their old addresses (people arrive from search),
+    # hidden from the app and the hub, with a banner pointing to the six tracks.
+    for d in archive:
+        page = deck_page(d, archive, archived=True)
+        for path in (os.path.join(OUT_DIR, f"{d['id']}.html"), f"{d['id']}.html"):
+            if path.startswith(OUT_DIR) or os.path.exists(path):
+                open(path, "w", encoding="utf-8").write(page)
+                written.append(path)
 
     open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(hub_page(decks))
     written.append(os.path.join(OUT_DIR, "index.html"))
@@ -629,7 +658,7 @@ def main():
     open("glossary.html", "w", encoding="utf-8").write(glossary_page(decks))
     written.append("glossary.html")
 
-    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))
+    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks + archive))
     written.append("sitemap.xml")
     open("robots.txt", "w", encoding="utf-8").write(ROBOTS)
     written.append("robots.txt")
