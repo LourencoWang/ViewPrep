@@ -896,6 +896,7 @@ a{color:inherit;}
   .nav-cat-arrow{flex:0 0 auto;color:var(--ink-faint);font-size:.8rem;}
   .nav-cat-n,.nav-deck-n{flex:0 0 auto;color:var(--ink-faint);font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;}
   .nav-deck{color:var(--ink-soft);}
+  .nav-deck-quiz{border-top:var(--rule);margin-top:var(--s-1);}
   .nav-deck:hover{color:var(--ink);}
   .nav-sub-head{padding:var(--s-2) var(--s-3);}
   @media (max-width:860px){
@@ -1166,7 +1167,7 @@ a{color:inherit;}
         <span class="guide-kicker">Questions</span>
         <span class="guide-copy">
           <span class="guide-title">Quick maths</span>
-          <span class="guide-sub">Sixteen multiple-choice drills on the arithmetic every finance interview asks for out loud. Pick an answer and the working appears either way.</span>
+          <span class="guide-sub" id="quiz-cta-sub">Multiple-choice drills on the arithmetic a banking interview asks for out loud. Pick an answer and the working appears either way.</span>
         </span>
         <span class="guide-arrow" aria-hidden="true">&#8594;</span>
       </button>
@@ -1356,7 +1357,7 @@ a{color:inherit;}
 
   <footer class="site-footer">
     <p class="footer-disclaimer">ViewPrep is an independent study resource. It is not affiliated with, endorsed by, or sourced from any university, employer, or prep platform.</p>
-    <p class="footer-browse"><a href="/decks/">Browse every deck and read all 618 cards &#8594;</a></p>
+    <p class="footer-browse"><a href="/decks/">Browse every deck and read all 1,214 cards &#8594;</a></p>
     <p class="footer-links">
       <a href="/commercial-awareness.html">Commercial awareness</a> &middot;
       <a href="/faq.html">FAQ</a> &middot;
@@ -1817,6 +1818,11 @@ a{color:inherit;}
   function setTrack(track, scroll){
     if (!DECK_GROUPS[track] || track === 'all') { track = 'ib'; }
     state.track = track;
+    var qs = document.getElementById('quiz-cta-sub');
+    if (qs) {
+      qs.textContent = 'Multiple-choice drills on the arithmetic ' + trackById(track).job +
+        ' interview asks for out loud. Pick an answer and the working appears either way.';
+    }
     Array.prototype.forEach.call(document.querySelectorAll('#track-toggle .track-btn'), function(b){
       var on = b.dataset.track === track;
       b.classList.toggle('is-active', on);
@@ -2222,14 +2228,24 @@ a{color:inherit;}
   // The six tracks, in menu order. Each track's topics are split into a few
   // categories for the rail; '_quiz' and '_guides' are links rather than decks.
   var TRACKS = [
-    { id: 'ib',  name: 'Investment Banking' },
-    { id: 'pe',  name: 'Private Equity' },
-    { id: 'pc',  name: 'Private Credit' },
-    { id: 'hf',  name: 'Hedge Funds' },
-    { id: 'er',  name: 'Equity Research' },
-    { id: 'awm', name: 'Asset & Wealth Management', short: 'Asset & Wealth' }
+    { id: 'ib',  name: 'Investment Banking', job: 'a banking' },
+    { id: 'pe',  name: 'Private Equity', job: 'a private equity' },
+    { id: 'pc',  name: 'Private Credit', job: 'a private credit' },
+    { id: 'hf',  name: 'Hedge Funds', job: 'a hedge fund' },
+    { id: 'er',  name: 'Equity Research', job: 'an equity research' },
+    { id: 'awm', name: 'Asset & Wealth Management', short: 'Asset & Wealth', job: 'an asset and wealth management' }
   ];
   var GUIDES = { id: '_guides', name: 'Guides', decks: [] };
+  function trackById(id){
+    for (var i = 0; i < TRACKS.length; i++){ if (TRACKS[i].id === id) { return TRACKS[i]; } }
+    return TRACKS[0];
+  }
+  // Each track's Quick maths set is the quiz named in its '_quiz' group.
+  function quizIdFor(track){
+    var gs = DECK_GROUPS[track] || [];
+    for (var i = 0; i < gs.length; i++){ if (gs[i].quiz) { return gs[i].quiz; } }
+    return 'quickmaths';
+  }
   var DECK_GROUPS = {
     ib: [
       { id: 'foundations', name: 'Foundations', decks: ['ibaccounting', 'ibthreestatement', 'ibevbridge'] },
@@ -2243,6 +2259,7 @@ a{color:inherit;}
       { id: 'buyout', name: 'The buyout', decks: ['pelbo', 'peirr', 'pevaluation', 'pedebt'] },
       { id: 'deal', name: 'Doing the deal', decks: ['pesourcing', 'pediligence', 'pethesis'] },
       { id: 'owning', name: 'Owning and selling', decks: ['pevalue', 'pemonitoring', 'peexits'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'pequickmaths', decks: [] },
       GUIDES
     ],
     pc: [
@@ -2250,24 +2267,28 @@ a{color:inherit;}
       { id: 'docs', name: 'Documentation', decks: ['pccovenants', 'pcterms'] },
       { id: 'market', name: 'The market and the downside', decks: ['pcdirect', 'pcrecovery'] },
       { id: 'case', name: 'Making the case', decks: ['pcdiligence', 'pcmemos'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'pcquickmaths', decks: [] },
       GUIDES
     ],
     hf: [
       { id: 'business', name: 'The business', decks: ['hfstrategies', 'hfperformance'] },
       { id: 'ideas', name: 'Finding ideas', decks: ['hfmodelling', 'hfvaluation', 'hfpitch', 'hfcatalysts', 'hfshort'] },
       { id: 'risk', name: 'Markets and risk', decks: ['hfmacro', 'hfrisk', 'hfsizing'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'hfquickmaths', decks: [] },
       GUIDES
     ],
     er: [
       { id: 'model', name: 'The sector and the model', decks: ['erindustry', 'ermodelling', 'erforecast'] },
       { id: 'results', name: 'Results and valuation', decks: ['erearnings', 'ermultiples', 'erquality'] },
       { id: 'job', name: 'The job', decks: ['ercalls', 'erwriting', 'erratings', 'erpitch'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'erquickmaths', decks: [] },
       GUIDES
     ],
     awm: [
       { id: 'markets', name: 'Markets', decks: ['awmassets', 'awmfixedincome'] },
       { id: 'portfolios', name: 'Portfolios', decks: ['awmallocation', 'awmportfolio', 'awmperformance', 'awmfunds'] },
       { id: 'clients', name: 'Clients and advice', decks: ['awmplanning', 'awmretirement', 'awmclients', 'awmregulation'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'awmquickmaths', decks: [] },
       GUIDES
     ]
   };
@@ -2359,6 +2380,19 @@ a{color:inherit;}
       });
       sub.appendChild(b);
     });
+    var qid = DECK_GROUPS[group.id] ? quizIdFor(group.id) : null;
+    if (qid){
+      var qb = document.createElement('button');
+      qb.type = 'button';
+      qb.className = 'nav-deck nav-deck-quiz';
+      qb.innerHTML = '<span class="nav-deck-name">Quick maths</span><span class="nav-deck-n" aria-hidden="true">\u2192</span>';
+      qb.addEventListener('click', function(){
+        closeAllMenus();
+        if (group.id !== state.track) { setTrack(group.id); }
+        openQuiz(qid);
+      });
+      sub.appendChild(qb);
+    }
     sub.hidden = false;
   }
 
@@ -2866,27 +2900,31 @@ a{color:inherit;}
       wrap.innerHTML = '<p style="color:var(--ink-soft);">Loading questions&hellip;</p>';
       return;
     }
-    (QUIZZES || []).forEach(function(q){
-      var lbl = document.createElement('p');
-      lbl.className = 'test-group-lbl';
-      lbl.textContent = q.name;
-      wrap.appendChild(lbl);
-      var grid = document.createElement('div');
-      grid.className = 'test-deck-grid';
+    if ((QUIZZES || []).length){
+      var qlbl = document.createElement('p');
+      qlbl.className = 'test-group-lbl';
+      qlbl.textContent = 'Quick maths';
+      wrap.appendChild(qlbl);
+      var qgrid = document.createElement('div');
+      qgrid.className = 'test-deck-grid';
+      wrap.appendChild(qgrid);
+    }
+    TRACKS.forEach(function(trk){
+      var q = quizById(quizIdFor(trk.id));
+      if (!q) { return; }
       var total = q.questions.length;
       var done = Math.min(answeredCount(q.id), total);
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'test-deck' + (done === total ? ' is-done' : '');
       btn.innerHTML =
-        '<span class="test-deck-nm">' + escHtml(q.name) + '</span>' +
+        '<span class="test-deck-nm">' + escHtml(trk.name) + '</span>' +
         '<span class="test-deck-meta"><span>Answered</span>' +
         '<span>' + done + ' / ' + total + '</span></span>' +
         '<span class="test-bar"><span class="test-bar-fill" style="width:' +
         Math.round(done / total * 100) + '%"></span></span>';
       btn.addEventListener('click', function(){ showTestQuestions(q.id); });
-      grid.appendChild(btn);
-      wrap.appendChild(grid);
+      qgrid.appendChild(btn);
     });
 
     TRACKS.forEach(function(trk){
@@ -3470,7 +3508,7 @@ a{color:inherit;}
   }
   (function(){
     var qc = document.getElementById('quiz-cta');
-    if (qc) { qc.addEventListener('click', function(){ openQuiz('quickmaths'); }); }
+    if (qc) { qc.addEventListener('click', function(){ openQuiz(quizIdFor(state.track || 'ib')); }); }
   })();
   (function(){
     var bar = document.getElementById('track-toggle');
