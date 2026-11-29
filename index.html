@@ -2,31 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>All flashcard decks | ViewPrep</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="All 1214 ViewPrep flashcards across 60 topics covering investment banking, private equity, private credit, hedge fund, equity research and wealth management interviews. Free, with full answers.">
-<link rel="canonical" href="https://viewprep.net/decks/">
-<meta name="theme-color" content="#F2F1EC">
-<script>(function(){try{var s=localStorage.getItem('vp-theme');
-var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/appletouchicon.png">
-<meta property="og:type" content="article">
+
+<title>ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free flashcards for finance interviews: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management. 1,214 cards across 60 topics, written so anyone can follow them.">
+<link rel="canonical" href="https://viewprep.net/">
+<meta name="theme-color" content="#F4F6FA">
+<script>
+  // Theme is resolved before the first paint, otherwise a dark-mode visitor
+  // sees a white flash on every page load. Saved choice wins; with no saved
+  // choice the system setting decides.
+  (function(){
+    try{
+      var saved = localStorage.getItem('vp-theme');
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) { document.documentElement.setAttribute('data-theme','dark'); }
+    }catch(e){}
+  })();
+</script>
+
+
+<!-- Social preview (LinkedIn, WhatsApp, Slack, iMessage, X). og:image must be an absolute URL. -->
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="ViewPrep">
-<meta property="og:url" content="https://viewprep.net/decks/">
-<meta property="og:title" content="All flashcard decks | ViewPrep">
-<meta property="og:description" content="All 1214 ViewPrep flashcards across 60 topics covering investment banking, private equity, private credit, hedge fund, equity research and wealth management interviews. Free, with full answers.">
+<meta property="og:url" content="https://viewprep.net/">
+<meta property="og:title" content="ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth">
+<meta property="og:description" content="1,214 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ViewPrep: flip the card, know the numbers. Free finance interview flashcards.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="All flashcard decks | ViewPrep">
-<meta name="twitter:description" content="All 1214 ViewPrep flashcards across 60 topics covering investment banking, private equity, private credit, hedge fund, equity research and wealth management interviews. Free, with full answers.">
+<meta name="twitter:title" content="ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth">
+<meta name="twitter:description" content="1,214 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
-<style>/* ViewPrep design system
+<style>/* vp.css:begin - copied from assets/vp.css by build_pages.py; edit that file and rebuild */
+/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
    file into every page it builds and into index.html, between the vp.css
@@ -327,158 +346,754 @@ a{color:inherit;}
   .header-actions,.header-nav{gap:var(--s-1);}
   .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
 }
+/* vp.css:end */</style>
+<style>
+  /* App styles. Tokens, labels, header, buttons and footer come from
+     /assets/vp.css, shared with the generated pages. */
 
-  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
-     /assets/vp.css, shared with the app. The frame matches the app's width so
-     the header does not jump when you move between them; the reading column
-     inside it stays narrow and left-aligned, like the app's own text. */
-  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
-  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter);}
 
-  .crumb{margin:var(--s-7) 0 var(--s-4);}
-  .crumb a{color:inherit;text-decoration:none;}
-  .crumb a:hover{color:var(--ink);}
-  h1{
-    font-family:var(--display);font-weight:800;text-transform:uppercase;
-    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
-    margin:0 0 var(--s-5);text-wrap:balance;
+  /* ---------- hero ----------
+     Headline left, the library in figures right. The numbers are the claim, so
+     they get the space a decorative image would usually take. */
+  .hero{position:relative;padding:var(--s-8) 0 var(--s-7);}
+  .hero-blob{display:none;}
+  .hero-inner{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,19rem);
+    grid-template-areas:"content stats" "actions stats";
+    column-gap:var(--s-8);row-gap:var(--s-6);align-items:end;
   }
-  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
-  .meta-row{
-    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+  .hero-content{grid-area:content;max-width:none;padding:0;}
+  .hero-eyebrow{margin-bottom:var(--s-5);color:var(--ink-soft);}
+  .hero-title{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2.5rem,6.5vw,4.2rem);line-height:.99;letter-spacing:var(--tr-display);  /* the original size */
+    margin-left:-.04em;   /* optical: the heavy caps sit right of the text edge */
+    text-wrap:balance;
+  }
+  .hero-sub{
+    margin-top:var(--s-6);max-width:44ch;
+    font-size:var(--fs-lg);line-height:1.6;color:var(--ink-soft);
+  }
+  .hero-actions{grid-area:actions;display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3) var(--s-5);}
+  .hero-actions .btn-primary{min-height:3.25rem;padding:0 var(--s-6);font-size:.8125rem;}
+  .hero-note{font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);}
+  .hero-stats{grid-area:stats;margin:0;border-top:var(--rule-strong);}
+  .hero-stat{
+    display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);
+    padding:var(--s-4) 0;border-bottom:var(--rule);
+  }
+  .hero-stat dt{font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);}
+  .hero-stat dd{
+    margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2.25rem,1.5rem + 1.6vw,3rem);line-height:.95;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .hero-caption-row{display:none;}   /* superseded by .hero-stats */
+
+  /* ---------- catalog ---------- */
+  .catalog{padding:var(--s-7) 0 var(--s-8);border-top:var(--rule-strong);}
+  .section-title{font-size:var(--fs-2xl);line-height:1;margin-bottom:var(--s-3);}
+  .section-sub{font-size:var(--fs-sm);color:var(--ink-soft);max-width:56ch;margin-bottom:var(--s-6);}
+
+  /* The "test yourself" prompt is a ruled band, not another floating box. */
+  .test-cta{
+    display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap;
+    padding:var(--s-5) 0;margin:0 0 var(--s-6);
     border-top:var(--rule);border-bottom:var(--rule);
   }
-  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+  .test-cta-copy{flex:1 1 280px;}
+  .test-cta-title{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin-bottom:var(--s-1);}
+  .test-cta-sub{font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);max-width:62ch;}
 
-  /* ---------- a deck, read as a list of index cards ---------- */
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
-    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
-  }
-  .card-n{
-    display:flex;align-items:center;gap:var(--s-2);
-    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
-    color:var(--ink-soft);
-  }
-  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
-  .card h2{
-    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
-    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
-  }
-  .takeaway{
-    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
-    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
-  }
-  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
-  .diagram{margin:0 0 var(--s-5);}
-  .diagram svg{display:block;width:100%;height:auto;}
-  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
-  .opt{
-    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
-    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
-  }
-  .opt-k{
-    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
-    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
-  }
-  .opt.is-right{border-color:var(--green);color:var(--ink);}
-  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
-
-  /* ---------- deck lists: the same table of contents as the app ---------- */
-  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
-  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
-  .deck-item{
-    position:relative;counter-increment:deck;
-    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
-    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
-  }
-  .deck-item:first-child{border-top:var(--rule-strong);}
-  .deck-item::before{
-    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
-    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
-  }
-  .deck-item .deck-tag{display:none;}
-  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
-  .deck-name{
-    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
-    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
-  }
-  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
-  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
-  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
-  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-
-  /* ---------- glossary ---------- */
-  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
-  .gl-search{
-    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
-    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
-  }
-  .gl-search::placeholder{color:var(--ink-faint);}
-  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
-  /* The A-Z index as one strip of cells rather than a scatter of chips. */
-  .page > .gl-az{max-width:none;}
-  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
-  .gl-az a{
-    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
-    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
-    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
-  }
-  .gl-az a:hover{color:var(--ink);background:var(--surface);}
-  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
-  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
-  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
-  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
-  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
-  .gl-src a{color:var(--link);text-decoration:none;}
-  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
-  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
-
-  /* ---------- prose pages ---------- */
-  .prose{font-size:var(--fs-md);}
-  .prose h2{
-    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
-    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
-  }
-  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
-  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
-  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
-  .prose a{color:var(--link);text-underline-offset:3px;}
-  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
-
-  /* calls to action are ruled bands, not boxes */
-  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
-    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
-    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
-  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
-  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
-  .cta-band,.cta-block{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
-    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
-  }
-  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
-
+  /* Track switch: six tabs on a rule, same language as the header nav. They wrap
+     on a wide screen and become a sideways strip on a phone. */
+  .track-toggle-wrap{margin:0 0 var(--s-5);scroll-margin-top:var(--s-9);}
+  .track-toggle{display:flex;flex-wrap:wrap;column-gap:var(--s-6);row-gap:0;border-bottom:var(--rule-strong);}
   @media (max-width:640px){
-    .lede{font-size:var(--fs-md);}
-    .card{padding:0 var(--s-5) var(--s-5);}
-    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
-    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
-    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
-    .cta-band .btn,.cta-block .btn{width:100%;}
+    .track-toggle{flex-wrap:nowrap;column-gap:var(--s-5);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;}
+    .track-toggle::-webkit-scrollbar{display:none;}
+    .track-toggle .track-btn{flex:0 0 auto;white-space:nowrap;font-size:var(--fs-md);}
+    .track-toggle .track-btn::after{bottom:0;}
+  }
+  .track-btn{
+    all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+    display:inline-flex;align-items:center;min-height:3.25rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);
+    text-transform:uppercase;letter-spacing:var(--tr-heading);color:var(--ink-faint);
+    transition:color var(--t-fast);
+  }
+  .track-btn::after{
+    content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);
+    transform:scaleX(0);transform-origin:left center;transition:transform var(--t-med);
+  }
+  .track-btn:hover{color:var(--ink);}
+  .track-btn.is-active{color:var(--ink);}
+  .track-btn.is-active::after{transform:scaleX(1);}
+  .track-btn:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--r-1);}
+
+  /* Category heading: label, count, then a rule running to the edge. */
+  .catalog-body{display:block;counter-reset:deck;}
+  .cat-head{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .cat-head:first-child{margin-top:var(--s-4);}
+  .cat-head-name{color:var(--ink);white-space:nowrap;}
+  .cat-head-n{color:var(--ink-faint);}
+  .cat-head::after{content:'';flex:1;height:1px;background:var(--line-soft);}
+
+  /* ---------- deck rows ----------
+     A table of contents rather than a grid of tiles: index, deck, progress.
+     The whole row is the link. The button inside stretches over the row with a
+     pseudo-element, so the old dead strip at the bottom of each tile is gone,
+     and the restart control sits above it so it stays clickable. */
+  .deck-grid{display:block;}
+  .deck-card{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(10rem,13rem) 1.5rem;
+    column-gap:var(--s-5);align-items:start;
+    padding:var(--s-4) 0;
+    border-top:var(--rule);
+  }
+  .deck-grid .deck-card:first-child{border-top:0;}   /* the category rule above already draws it */
+  .deck-grid .deck-card:last-child{border-bottom:var(--rule);}
+  .deck-card::before{
+    content:counter(deck,decimal-leading-zero);
+    grid-column:1;grid-row:1;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);
+    font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  /* Hover points at the deck name, the thing you are choosing, rather than
+     washing the whole row. */
+  /* hover only where there is a pointer: on touch screens a tap leaves :hover
+     stuck on, which would leave a row looking selected */
+  @media (hover:hover){
+    .deck-card:hover .deck-name{color:var(--link);}
+    .deck-card:hover::before{color:var(--ink);}
+  }
+  .deck-open{
+    all:unset;box-sizing:border-box;cursor:pointer;grid-column:2;grid-row:1;
+    display:flex;flex-direction:column;gap:var(--s-2);min-width:0;
+  }
+  .deck-open::after{content:'';position:absolute;inset:0;z-index:1;}
+  .deck-open:focus-visible{outline:none;}
+  .deck-card:has(.deck-open:focus-visible){outline:2px solid var(--focus);outline-offset:-2px;}
+  .deck-open-top{display:block;}
+  .deck-tag{color:var(--accent);}
+  /* In a row the tag only repeats the name under a category that already says
+     the same thing; the intro screen still shows it. */
+  .deck-card .deck-tag{display:none;}
+  .deck-open-arrow{
+    position:absolute;right:0;top:var(--s-4);z-index:0;
+    font-size:var(--fs-md);line-height:1.5;color:var(--ink-faint);
+    transition:color var(--t-fast),transform var(--t-med);
+  }
+  @media (hover:hover){ .deck-card:hover .deck-open-arrow{color:var(--ink);transform:translateX(3px);} }
+  .deck-info{display:flex;flex-direction:column;gap:var(--s-1);}
+  .deck-info .deck-name{
+    display:block;font-family:var(--display);font-weight:700;font-size:1.1875rem;
+    line-height:1.3;letter-spacing:-.01em;color:var(--ink);
+    transition:color var(--t-fast);
+  }
+  .deck-info .deck-desc{display:block;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);max-width:60ch;}
+  .deck-progress{
+    grid-column:3;grid-row:1;position:relative;z-index:2;pointer-events:none;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;
+    column-gap:var(--s-3);row-gap:var(--s-2);padding-top:.3rem;
+  }
+  /* Read top to bottom: what needs doing, how far through, then the rest. The
+     row wrapper is flattened so its pieces can sit on the grid around the bar. */
+  .deck-progress-row{display:contents;}
+  .deck-progress-row > .deck-progress-label:first-child{grid-column:1 / -1;grid-row:1;}
+  .deck-progress-track{grid-column:1 / -1;grid-row:2;}
+  .deck-progress-row > .deck-progress-label + .deck-progress-label{grid-column:1;grid-row:3;}
+  .deck-restart-mini{grid-column:2;grid-row:3;justify-self:end;}
+  /* a started deck's status is the actionable line, so it is set in ink */
+  .deck-progress-row > .deck-progress-label:first-child:not(:last-child):not(.is-complete){color:var(--ink);}
+  /* a finished deck says so in green, bar included */
+  .deck-progress-row > .deck-progress-label.is-complete{color:var(--green);}
+  .deck-progress-track:has(+ .deck-progress-row .is-complete) .deck-progress-fill{background:var(--green);}
+  .deck-progress-track{height:2px;background:var(--line-soft);overflow:hidden;}
+  /* An empty bar on a deck nobody has opened is just a stray line. */
+  .deck-progress-track:has(> .deck-progress-fill[style*="width: 0%"]){display:none;}
+  .deck-progress-fill{height:100%;width:0%;background:var(--accent);transition:width .4s cubic-bezier(.2,.8,.2,1);}
+  .deck-progress-label.is-complete{color:var(--green);}
+  .deck-restart-mini{
+    pointer-events:auto;appearance:none;background:none;border:0;padding:0;cursor:pointer;
+    font-family:var(--body);font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);
+    text-transform:uppercase;color:var(--ink-faint);
+    text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+  }
+  .deck-restart-mini:hover{color:var(--ink);text-decoration-color:var(--ink);}
+  .deck-restart-mini:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* Quick maths and the commercial awareness guide: same row, a kicker in the
+     index column instead of a number. */
+  .guide-cta{
+    all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) 1.5rem;column-gap:var(--s-5);row-gap:var(--s-2);align-items:start;
+    padding:var(--s-4) 0;
+    border-bottom:var(--rule);text-decoration:none;
+  }
+  /* Same structure as a deck row: the kicker sits above the title where a deck's
+     difficulty sits, and the title lines up with the deck names. The index
+     column stays empty; a word like QUESTIONS is far wider than a number. */
+  .guide-cta:first-of-type{margin-top:var(--s-7);border-top:var(--rule-strong);}
+  @media (hover:hover){ .guide-cta:hover .guide-title{color:var(--link);} }
+  .guide-cta:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  .guide-kicker{grid-column:2;grid-row:1;color:var(--accent);}
+  .guide-copy{grid-column:2;grid-row:2;display:block;min-width:0;}
+  .guide-title{display:block;font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);color:var(--ink);margin-bottom:var(--s-1);transition:color var(--t-fast);}
+  .guide-sub{display:block;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);max-width:64ch;}
+  .guide-arrow{grid-column:3;grid-row:1;color:var(--ink-faint);font-size:var(--fs-md);line-height:1.6;transition:color var(--t-fast),transform var(--t-med);}
+  @media (hover:hover){ .guide-cta:hover .guide-arrow{color:var(--ink);transform:translateX(3px);} }
+
+  /* ---------- deck intro ---------- */
+  .deck-intro{padding:var(--s-7) 0 var(--s-8);}
+  .intro-inner{max-width:44rem;}
+  .intro-inner h2:focus{outline:none;}
+  .test-q:focus,.test-h:focus{outline:none;}
+  .intro-inner .deck-tag{display:block;margin-top:var(--s-6);}
+  .intro-title{
+    margin-top:var(--s-3);font-family:var(--display);font-weight:800;font-size:var(--fs-2xl);
+    line-height:1.02;letter-spacing:var(--tr-display);text-transform:uppercase;text-wrap:balance;
+  }
+  .intro-text{margin-top:var(--s-5);font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;}
+  .intro-meta{margin-top:var(--s-5);padding:var(--s-3) 0;border-top:var(--rule);border-bottom:var(--rule);}
+  .intro-meta[data-level]:not([data-level=""])::before{
+    content:attr(data-level) "\00a0\00a0\00b7\00a0\00a0";display:inline-block;padding-left:22px;color:var(--ink-soft);
+    background:
+      linear-gradient(var(--l1),var(--l1)) 0 calc(100% - 3px) / 3px 4px no-repeat,
+      linear-gradient(var(--l2),var(--l2)) 5.5px calc(100% - 3px) / 3px 7px no-repeat,
+      linear-gradient(var(--l3),var(--l3)) 11px calc(100% - 3px) / 3px 10px no-repeat;
+  }
+  .intro-inner .btn-primary{margin-top:var(--s-6);}
+
+  /* ---------- study ---------- */
+  .study{padding:var(--s-6) 0 var(--s-8);}
+  .study-bar{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s-4);
+    margin-bottom:var(--s-3);
+  }
+  .study-bar .link-back{justify-self:start;}
+  .study-deck-name{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);
+    letter-spacing:.02em;text-transform:uppercase;text-align:center;
+  }
+  .study-progress{justify-self:end;}
+  .progress-track{height:2px;background:var(--line-soft);overflow:hidden;margin-bottom:var(--s-7);}
+  .progress-fill{height:100%;background:var(--ink);transition:width .25s ease;}
+
+  .study-desk{display:flex;flex-direction:column;align-items:center;gap:var(--s-5);}
+  .card-stage{perspective:1800px;width:100%;max-width:42rem;}
+
+  /* ---------- the flashcard ----------
+     An index card: a ruled header strip says what side you are looking at, the
+     content gets real room, and the question is set large enough to be read
+     from arm's length. Height is measured in JS (sizeCard) because the faces
+     are stacked absolutely for the flip, so padding here has to stay on .face. */
+  .flashcard{
+    all:unset;display:block;width:100%;min-height:15rem;height:var(--card-h,auto);cursor:pointer;
+    border-radius:var(--r-2);
+    transition:height .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .flashcard:focus-visible{outline:2px solid var(--focus);outline-offset:4px;}
+  .flashcard-inner{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;transform:rotateY(0deg);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .flashcard-inner.flipped{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;overflow:hidden;
+    display:flex;flex-direction:column;min-height:0;
+    padding:0 var(--s-6) var(--s-5);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    box-shadow:var(--shadow-card);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    transform:rotateY(0deg) translateZ(0);
+  }
+  .face-back{transform:rotateY(180deg) translateZ(0);}
+  .face-label{
+    position:relative;align-self:stretch;flex-shrink:0;
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);
+    border-bottom:var(--rule);color:var(--ink-soft);
+  }
+  .face-label::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .face-back .face-label::before{background:var(--green);}
+  .face-text{
+    position:relative;flex:1 1 auto;min-height:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    color:var(--ink);
+  }
+  .face-front .face-text{
+    display:flex;align-items:center;
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);
+    line-height:1.3;letter-spacing:var(--tr-heading);text-wrap:pretty;
+  }
+  .face-back .face-text{font-family:var(--body);font-weight:400;font-size:var(--fs-md);line-height:1.65;}
+  /* A long answer scrolls inside the card (sizeCard caps it at 84% of the
+     screen). These shades appear only while text is hidden above or below and
+     fade out at either end, so the card never looks finished when it is not.
+     The 'local' layers travel with the content and cover the 'scroll' layers,
+     which stay pinned to the edges. */
+  .face-back .face-text{
+    background:
+      linear-gradient(var(--surface) 30%,transparent) center top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent,var(--surface) 70%) center bottom / 100% 2.5rem no-repeat local,
+      linear-gradient(var(--scroll-shade),transparent) center top / 100% .9rem no-repeat scroll,
+      linear-gradient(transparent,var(--scroll-shade)) center bottom / 100% .9rem no-repeat scroll;
+    background-color:var(--surface);
+  }
+  .face-takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;
+    letter-spacing:-.005em;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin-bottom:var(--s-4);
+  }
+  .face-detail{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);}
+  .face-diagram{margin:0 0 var(--s-5);}
+  .face-diagram svg{display:block;width:100%;height:auto;}
+  .tap-hint{flex-shrink:0;margin-top:var(--s-4);}
+  @media (hover:hover) and (pointer:fine){ .tap-hint{visibility:hidden;} }
+
+  .card-nav{display:flex;align-items:center;justify-content:center;gap:var(--s-3);flex-wrap:wrap;}
+
+  /* ---------- rating ----------
+     One instrument with three positions rather than three separate badges. The
+     colour is carried by a rule on top of each cell, not by filling the cell. */
+  .rating-row{
+    display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:42rem;
+    border:1px solid var(--line);border-radius:var(--r-1);overflow:hidden;background:var(--surface);
+  }
+  .stamp{
+    all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
+    min-height:4rem;padding:var(--s-3) var(--s-2);text-align:center;
+    font-family:var(--body);font-weight:700;font-size:.75rem;letter-spacing:var(--tr-label);text-transform:uppercase;
+    transition:background-color var(--t-fast);
+  }
+  .stamp + .stamp{border-left:1px solid var(--line-soft);}
+  .stamp::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:currentColor;opacity:.9;}
+  .stamp:hover{background:var(--hover);}
+  .stamp:active{background:var(--line-soft);}
+  .stamp:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;}
+  .stamp-again{color:var(--red);}
+  .stamp-good{color:var(--accent);}
+  .stamp-easy{color:var(--green);}
+  .stamp-interval{
+    font-size:var(--fs-xs);font-weight:600;letter-spacing:0;text-transform:none;
+    color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  }
+  .stamp-key{
+    display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-top:.15rem;
+    border:1px solid var(--line);border-radius:var(--r-1);
+    font-size:.625rem;font-weight:700;letter-spacing:0;color:var(--ink-faint);
+  }
+  @media (hover:none){ .stamp-key{display:none;} }
+
+  .due-pill{
+    display:inline-flex;align-items:center;gap:var(--s-1);
+    font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;
+    padding:.2rem .45rem;border-radius:var(--r-1);border:1px solid var(--line-soft);color:var(--ink-soft);
+  }
+  .due-pill.has-due{color:var(--blue);border-color:currentColor;}
+  .due-pill.all-clear{color:var(--green);border-color:currentColor;}
+
+  /* ---------- deck complete ---------- */
+  .study-complete{text-align:center;width:100%;max-width:30rem;padding:var(--s-4) 0;}
+  .study-complete h3:focus{outline:none;}
+  .study-complete h3{
+    font-family:var(--display);font-weight:800;font-size:var(--fs-2xl);line-height:1;
+    letter-spacing:var(--tr-display);text-transform:uppercase;margin-bottom:var(--s-5);
+  }
+  .complete-tally{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s-2) var(--s-5);
+    padding:var(--s-3) 0;margin-bottom:var(--s-5);border-top:var(--rule);border-bottom:var(--rule);
+    font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  }
+  .complete-tally b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;}
+  .complete-next{font-size:var(--fs-sm);color:var(--ink-soft);margin:0 0 var(--s-5);line-height:1.55;}
+  .save-prompt{
+    margin:0 0 var(--s-5);padding:var(--s-5);border:var(--rule);border-radius:var(--r-2);background:var(--surface);
+    display:flex;flex-direction:column;align-items:center;gap:var(--s-4);
+  }
+  .save-prompt-text{margin:0;font-size:var(--fs-sm);line-height:1.55;color:var(--ink-soft);max-width:38ch;}
+  .save-prompt-text b{color:var(--ink);font-weight:700;}
+  .complete-actions{display:flex;gap:var(--s-3);justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- multiple choice ---------- */
+  .choices{display:flex;flex-direction:column;gap:var(--s-2);margin-top:var(--s-4);}
+  .choice{
+    display:flex;align-items:flex-start;gap:var(--s-3);text-align:left;cursor:pointer;
+    min-height:var(--control-h);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line);border-radius:var(--r-1);background:var(--surface);
+    font-family:var(--body);font-size:var(--fs-md);line-height:1.45;color:var(--ink);
+    transition:border-color var(--t-fast),background-color var(--t-fast);
+  }
+  .choice:hover:not(:disabled){border-color:var(--ink);}
+  .choice:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .choice:disabled{cursor:default;}
+  .choice-key{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;margin-top:-.05rem;
+    border:1px solid var(--line);border-radius:var(--r-1);
+    font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .choice.is-right{border-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--surface));}
+  .choice.is-right .choice-key{border-color:var(--green);background:var(--green);color:var(--contrast);}
+  .choice.is-wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--surface));}
+  .choice.is-wrong .choice-key{border-color:var(--red);background:var(--red);color:var(--contrast);}
+  .choice.is-dim{opacity:.5;}
+  .verdict{
+    font-size:var(--fs-md);line-height:1.5;color:var(--ink-soft);
+    padding:var(--s-3) var(--s-4);margin-bottom:var(--s-4);
+    border-left:3px solid var(--ink-faint);background:var(--hover);
+  }
+  .verdict.is-right{border-left-color:var(--green);}
+  .verdict.is-wrong{border-left-color:var(--red);}
+  .verdict b{color:var(--ink);}
+  .test-choices{margin:var(--s-5) 0 0;}
+  .test-diagram{margin:0 0 var(--s-5);max-width:34rem;}
+  .test-diagram svg{display:block;width:100%;height:auto;}
+  .quiz-lede-n{color:var(--ink-faint);}
+
+  /* ---------- test yourself ---------- */
+  .test{padding:var(--s-6) 0 var(--s-8);}
+  .test-inner{max-width:none;margin:0 auto;}
+  #test-questions,#test-one{max-width:44rem;margin:0 auto;}
+  .test-h{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:var(--fs-2xl);line-height:1;letter-spacing:var(--tr-display);margin:var(--s-5) 0 var(--s-4);
+  }
+  .test-lede{font-size:var(--fs-md);line-height:1.6;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .test-group-lbl{font-size:var(--fs-md);margin:var(--s-7) 0 var(--s-4);}
+  /* A calm two-column list rather than a wall of tiles. Each row is the deck
+     name, a quiet count and an arrow. Progress lives in the row's own underline:
+     an untouched deck is just a line, a started one fills in navy, a finished
+     one turns green and gets a tick. */
+  .test-deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7);}
+  .test-deck{
+    all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+    display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;align-items:baseline;column-gap:var(--s-4);
+    padding:var(--s-4) 0;border-bottom:var(--rule);
+  }
+  .test-deck:nth-child(-n+2){border-top:var(--rule);}
+  .test-deck::after{
+    content:'\2192';justify-self:end;color:var(--ink-faint);font-size:var(--fs-md);
+    transition:color var(--t-fast),transform var(--t-med);
+  }
+  @media (hover:hover){
+    .test-deck:hover .test-deck-nm{color:var(--link);}
+    .test-deck:hover::after{color:var(--ink);transform:translateX(3px);}
+  }
+  .test-deck:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .test-deck-nm{
+    font-family:var(--display);font-weight:600;font-size:1.0625rem;line-height:1.35;
+    letter-spacing:-.005em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .test-deck-meta{white-space:nowrap;}
+  /* "Answered" said 39 times is noise; it stays for screen readers only */
+  .test-deck-meta > span:first-child{
+    position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  .test-deck:has(.test-bar-fill:not([style*="width:0%"])) .test-deck-meta{color:var(--ink);}
+  .test-deck.is-done .test-deck-meta{color:var(--green);}
+  .test-deck.is-done .test-deck-meta::before{content:'\2713\00a0';}
+  .test-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none;}
+  .test-bar-fill{display:block;height:100%;background:var(--accent);transition:width .3s ease;}
+  .test-deck.is-done .test-bar-fill{background:var(--green);}
+
+  .test-q-list{list-style:none;margin:0;padding:0;border-top:var(--rule);}
+  .test-q-item{
+    all:unset;box-sizing:border-box;cursor:pointer;
+    display:flex;align-items:flex-start;gap:var(--s-4);width:100%;
+    padding:var(--s-4) var(--s-3);border-bottom:var(--rule);transition:background-color var(--t-fast);
+  }
+  .test-q-item:hover{background:var(--hover);}
+  .test-q-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  .test-q-n{
+    flex:0 0 auto;display:grid;place-items:center;width:1.75rem;height:1.75rem;
+    border:1px solid var(--line);border-radius:var(--r-1);
+    font-family:var(--display);font-weight:700;font-size:.8125rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  }
+  .test-q-item.is-answered .test-q-n{background:var(--green);border-color:var(--green);color:var(--contrast);}
+  .test-q-body{flex:1 1 auto;min-width:0;}
+  .test-q-text{font-size:var(--fs-md);line-height:1.5;color:var(--ink);font-weight:600;}
+  .test-q-state{display:block;margin-top:var(--s-1);}
+  .test-q-item.is-answered .test-q-state{color:var(--green);}
+
+  .test-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;
+    padding-bottom:var(--s-3);border-bottom:var(--rule);margin-bottom:var(--s-6);
+  }
+  .test-tag{color:var(--accent);margin-bottom:var(--s-3);}
+  .test-q{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);text-wrap:pretty;
+  }
+  .test-write{margin:var(--s-5) 0 var(--s-1);}
+  .test-write-lbl{display:block;margin-bottom:var(--s-2);}
+  .test-input{
+    width:100%;min-height:8rem;resize:vertical;
+    font-family:var(--body);font-size:var(--fs-md);line-height:1.6;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);padding:var(--s-3) var(--s-4);
+    transition:border-color var(--t-fast);
+  }
+  .test-input::placeholder{color:var(--ink-faint);}
+  .test-input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  .test-write-hint{font-size:var(--fs-xs);color:var(--ink-faint);margin:var(--s-2) 0 0;}
+  .test-answer{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:var(--s-5) var(--s-6) var(--s-6);margin:0 0 var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .test-a-label{margin:0 0 var(--s-2);}
+  .test-a-text{font-size:var(--fs-md);line-height:1.65;color:var(--ink);margin:0;}
+  .test-yours{margin-bottom:var(--s-5);padding-bottom:var(--s-5);border-bottom:var(--rule);}
+  .test-yours-text{font-size:var(--fs-md);line-height:1.7;color:var(--ink);white-space:pre-wrap;margin:0;}
+  .test-yours-text mark{background:none;color:inherit;font-weight:600;border-bottom:2px solid var(--green);padding-bottom:1px;}
+  .test-terms{margin-top:var(--s-5);padding-top:var(--s-5);border-top:var(--rule);}
+  .test-terms-lbl{margin:0 0 var(--s-3);}
+  .test-term-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2);}
+  .test-term-list li{
+    display:inline-flex;align-items:center;gap:var(--s-2);
+    font-size:var(--fs-sm);font-weight:600;padding:var(--s-1) var(--s-3);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);
+  }
+  .test-term-list li.hit{color:var(--green);border-color:var(--green);}
+  .test-term-list li.miss{color:var(--red);border-color:var(--red);}
+  .test-term-list .tick{font-weight:700;}
+  .test-terms-note{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-faint);margin:var(--s-3) 0 0;}
+  .test-actions{display:flex;flex-direction:column;gap:var(--s-4);align-items:flex-start;}
+  .test-onenav{display:flex;gap:var(--s-5);flex-wrap:wrap;align-items:center;}
+  .test-retry{
+    appearance:none;background:none;border:0;padding:0;cursor:pointer;
+    font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;
+    color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  }
+  .test-retry:hover{color:var(--ink);text-decoration-color:var(--ink);}
+  .test-retry:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+  /* ---------- header menus: track, category, deck ---------- */
+  .nav-drop{position:relative;}
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{
+    width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);
+  }
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;top:calc(100% + var(--s-1));left:0;z-index:60;display:flex;align-items:flex-start;gap:var(--s-2);}
+  .nav-cats,.nav-sub{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    box-shadow:var(--shadow-pop);padding:var(--s-2);min-width:15rem;
+  }
+  .nav-sub{max-height:min(70vh,560px);overflow-y:auto;}
+  .nav-cat,.nav-deck{
+    all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:var(--s-3);width:100%;
+    min-height:2.5rem;padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-sm);color:var(--ink);white-space:nowrap;
+  }
+  .nav-cat:hover,.nav-cat.is-active,.nav-deck:hover{background:var(--hover);}
+  .nav-cat:focus-visible,.nav-deck:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  .nav-cat-name,.nav-deck-name{flex:1 1 auto;}
+  .nav-cat-arrow{flex:0 0 auto;color:var(--ink-faint);font-size:.8rem;}
+  .nav-cat-n,.nav-deck-n{flex:0 0 auto;color:var(--ink-faint);font-size:var(--fs-xs);font-weight:600;font-variant-numeric:tabular-nums;}
+  .nav-deck{color:var(--ink-soft);}
+  .nav-deck:hover{color:var(--ink);}
+  .nav-sub-head{padding:var(--s-2) var(--s-3);}
+  @media (max-width:860px){
+    /* No room for a flyout: the panel drops the full width of the header. */
+    .nav-drop{position:static;}
+    .nav-panel{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:var(--s-2);
+               background:var(--bg);padding-bottom:var(--s-2);}  /* nothing shows through the gap */
+    .nav-deck{white-space:normal;line-height:1.3;padding-block:var(--s-2);}
+    .nav-cats,.nav-sub{min-width:0;width:100%;}
+    .nav-sub{max-height:44vh;}
+    .nav-cat,.nav-deck{min-height:var(--control-h);font-size:var(--fs-md);}
+  }
+
+  /* ---------- account ---------- */
+  .header-link{
+    font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;
+    color:var(--ink-soft);text-decoration:none;white-space:nowrap;
+  }
+  .header-link:hover{color:var(--ink);}
+  .account-btn{max-width:12rem;overflow:hidden;text-overflow:ellipsis;}
+  .account-btn.is-signed-in{text-transform:none;letter-spacing:0;font-weight:600;font-size:var(--fs-xs);}
+  .account-menu{
+    position:absolute;top:calc(100% + var(--s-2));right:0;z-index:60;width:min(18.5rem,calc(100vw - 2rem));
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);
+    padding:var(--s-4);text-align:left;
+  }
+  .am-label{margin:0 0 var(--s-1);}
+  .am-email{font-size:var(--fs-sm);font-weight:600;color:var(--ink);margin:0 0 var(--s-4);overflow-wrap:anywhere;}
+  .am-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:var(--rule);border-bottom:var(--rule);margin-bottom:var(--s-4);
+  }
+  .am-stats > div{padding:var(--s-3) 0;}
+  .am-stats > div + div{border-left:var(--rule);padding-left:var(--s-3);}
+  .am-n{font-family:var(--display);font-weight:700;font-size:1.375rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .am-l{margin-top:var(--s-1);}
+  .am-note{font-size:var(--fs-xs);color:var(--ink-soft);margin:0 0 var(--s-4);line-height:1.5;}
+  .am-out{width:100%;}
+
+  /* ---------- sign in ---------- */
+  .auth-overlay{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    background:rgba(12,12,13,.45);padding:var(--s-5);
+  }
+  :root[data-theme="dark"] .auth-overlay{background:rgba(0,0,0,.6);}
+  .auth-modal{
+    position:relative;width:100%;max-width:24rem;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:var(--s-6);box-shadow:var(--shadow-pop);
+  }
+  .auth-modal h2:focus{outline:none;}
+  .auth-close{
+    position:absolute;top:var(--s-2);right:var(--s-2);display:grid;place-items:center;
+    width:var(--control-h);height:var(--control-h);background:none;border:0;border-radius:var(--r-1);cursor:pointer;
+    color:var(--ink-faint);font-size:1.4rem;line-height:1;
+  }
+  .auth-close:hover{color:var(--ink);background:var(--hover);}
+  .auth-title{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;text-transform:uppercase;letter-spacing:var(--tr-heading);}
+  .auth-sub{margin-top:var(--s-2);font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .auth-label{display:block;margin:var(--s-4) 0 var(--s-2);}
+  .auth-input{
+    width:100%;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);
+    font-family:var(--body);font-size:var(--fs-md);
+  }
+  .auth-input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  .auth-google{
+    all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:var(--s-5);
+    display:flex;align-items:center;justify-content:center;gap:var(--s-3);
+    min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
+    background:var(--surface);font-family:var(--body);font-size:var(--fs-sm);font-weight:600;color:var(--ink);
+    transition:border-color var(--t-fast),background-color var(--t-fast);
+  }
+  .auth-google:hover{border-color:var(--ink);background:var(--hover);}
+  .auth-google:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .auth-google[disabled]{opacity:.6;cursor:default;}
+  .auth-google-mark{flex:0 0 auto;}
+  .auth-or{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-4) 0 var(--s-1);}
+  .auth-or::before,.auth-or::after{content:'';flex:1 1 auto;height:1px;background:var(--line-soft);}
+  .auth-forgot{
+    appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-3);
+    font-family:var(--body);font-size:var(--fs-xs);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;
+  }
+  .auth-forgot:hover{color:var(--ink);}
+  .auth-forgot:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+  .auth-ok{margin-top:var(--s-3);font-size:var(--fs-xs);color:var(--green);line-height:1.5;}
+  .auth-error{margin-top:var(--s-3);font-size:var(--fs-xs);color:var(--red);line-height:1.5;}
+  .auth-submit{width:100%;margin-top:var(--s-5);}
+  .auth-toggle{
+    display:block;width:100%;text-align:center;margin-top:var(--s-4);background:none;border:0;cursor:pointer;
+    font-family:var(--body);font-size:var(--fs-xs);color:var(--ink-soft);
+    text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+  }
+  .auth-toggle:hover{color:var(--ink);text-decoration-color:var(--ink);}
+
+  /* ---------- report card ----------
+     Sits on the page grid now; it used to be indented by its own padding. */
+  .rc{margin:var(--s-8) 0 0;padding:0;}
+  #main-view[hidden] ~ .rc{display:none;}
+  .rc-box{max-width:30rem;padding:var(--s-5);border:var(--rule);border-radius:var(--r-2);background:var(--surface);}
+  .rc-title{font-family:var(--display);font-weight:700;font-size:var(--fs-md);letter-spacing:var(--tr-heading);margin:0;}
+  .rc-sub{font-size:var(--fs-xs);color:var(--ink-faint);margin:var(--s-1) 0 var(--s-4);line-height:1.5;display:block;}
+  .rc-scale{display:flex;gap:0;}
+  .rc-n{
+    all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;
+    width:var(--control-h);height:var(--control-h);
+    border:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:var(--fs-sm);color:var(--ink-soft);
+    transition:background-color var(--t-fast),color var(--t-fast);
+  }
+  .rc-n + .rc-n{margin-left:-1px;}
+  .rc-n:first-child{border-radius:var(--r-1) 0 0 var(--r-1);}
+  .rc-n:last-child{border-radius:0 var(--r-1) var(--r-1) 0;}
+  .rc-n:hover{background:var(--hover);color:var(--ink);position:relative;}
+  .rc-n.is-on{background:var(--ink);color:var(--contrast);border-color:var(--ink);position:relative;}
+  .rc-n:focus-visible{outline:2px solid var(--focus);outline-offset:2px;position:relative;z-index:1;}
+  .rc-ends{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--ink-faint);margin:var(--s-2) 0 0;max-width:calc(var(--control-h) * 5 - 4px);}
+  .rc-more{margin-top:var(--s-4);}
+  .rc-text{
+    width:100%;min-height:5rem;resize:vertical;font-family:var(--body);font-size:var(--fs-sm);line-height:1.5;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:var(--r-1);padding:var(--s-3);
+  }
+  .rc-text:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .rc-row{display:flex;align-items:center;gap:var(--s-4);margin-top:var(--s-3);flex-wrap:wrap;}
+  .rc-send{
+    all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:2.5rem;padding:0 var(--s-4);
+    border-radius:var(--r-1);background:var(--ink);color:var(--contrast);
+    font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;
+  }
+  .rc-send:disabled{opacity:.5;cursor:default;}
+  .rc-send:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .rc-skip{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .rc-done{font-size:var(--fs-sm);color:var(--green);font-weight:600;margin:0;}
+
+  /* ---------- footer (layout only; type and colour are shared) ---------- */
+  .site-footer{display:grid;grid-auto-flow:row dense;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-3) var(--s-7);align-items:start;}
+  .footer-disclaimer{grid-column:1;}
+  .footer-browse,.footer-links{grid-column:2;margin:0 !important;text-align:right;}
+  .footer-browse a{color:var(--ink);font-weight:600;}
+  .footer-reset{grid-column:1;justify-self:start;margin-top:var(--s-2);}
+
+  /* Leftovers from earlier layouts that the markup still names. */
+  .loop,.trust-strip,.hero-demo,.hero-demo-link,.hero-secondary{display:none;}
+  .btn-primary.is-alt{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-primary.is-alt:hover{border-color:var(--ink);background:var(--hover);}
+
+  /* ---------- tablet ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"content" "actions" "stats";}
+    .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);column-gap:var(--s-6);}
+    .deck-card{grid-template-columns:2.5rem minmax(0,1fr) 1.5rem;row-gap:var(--s-3);}
+    .deck-progress{grid-column:2;grid-row:2;max-width:20rem;}
+  }
+
+  /* ---------- phone ---------- */
+  @media (max-width:640px){
+    .hero{padding:var(--s-6) 0 var(--s-6);}
+    .hero-stats{column-gap:var(--s-4);}
+    .hero-stat{flex-direction:column;align-items:flex-start;gap:var(--s-1);}
+    .hero-stat dd{font-size:2.25rem;}
+    .hero-actions .btn-primary{width:100%;}
+    .catalog{padding-top:var(--s-6);}
+    .track-toggle{gap:var(--s-5);}
+    .track-btn{font-size:var(--fs-md);}
+    .deck-card{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);padding:var(--s-4) 0;}
+    .deck-card::before{font-size:var(--fs-xs);}
+    .deck-open-arrow{display:none;}
+    .deck-progress{max-width:none;}
+    .guide-cta{grid-template-columns:2rem minmax(0,1fr) 1.25rem;column-gap:var(--s-3);}
+    .face{padding:0 var(--s-5) var(--s-4);}
+    .face-label{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .study-bar{grid-template-columns:auto 1fr;}
+    .study-deck-name{display:none;}
+    .card-nav{width:100%;}
+    .card-nav > *{flex:1 1 0;}
+    .test-deck-grid{grid-template-columns:minmax(0,1fr);}
+    .test-deck:nth-child(2){border-top:0;}
+    .site-footer{grid-template-columns:1fr;}
+    .footer-browse,.footer-links{grid-column:1;text-align:left;}
+    .auth-modal{padding:var(--s-5);}
   }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
-      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    <div class="wordmark"><svg class="wordmark-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></div>
+    <nav class="main-nav" id="main-nav" aria-label="Sections">
+      <div class="nav-drop" data-menu="all">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Tracks<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" hidden>
+          <div class="nav-cats"></div>
+          <div class="nav-sub" hidden></div>
+        </div>
+      </div>
+      <a class="nav-item" id="nav-glossary" href="/glossary.html" data-nav="glossary">Glossary</a>
+      <button class="nav-item" id="nav-test" type="button" data-nav="test">Test yourself</button>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
         <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -488,127 +1103,2521 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="header-cta" href="https://viewprep.net/">Study these cards</a>
-    </nav>
+      <button class="account-btn" id="account-btn" type="button" aria-haspopup="true" aria-expanded="false">Sign in</button>
+      <div class="account-menu" id="account-menu" hidden>
+        <p class="am-label">Signed in as</p>
+        <p class="am-email" id="am-email"></p>
+        <div class="am-stats">
+          <div><div class="am-n" id="am-started">0</div><div class="am-l">Started</div></div>
+          <div><div class="am-n" id="am-learned">0</div><div class="am-l">Learned</div></div>
+          <div><div class="am-n" id="am-due">0</div><div class="am-l">Due now</div></div>
+        </div>
+        <p class="am-note">Progress is saved to your account and follows you across devices.</p>
+        <button class="am-out" id="am-signout" type="button">Sign out</button>
+      </div>
+      <a class="header-arrow" href="#catalog" aria-label="Open the catalog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 18L18 6M18 6H9M18 6V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
   </header>
 
-  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / Decks</p>
-  <h1>Every deck</h1>
-  <p class="lede">All 1214 cards, ordered so each deck starts with the plainest concepts and builds toward the harder, multi-step questions interviewers use to separate candidates. Every card below shows its full answer.</p>
-  <div class="meta-row"><span>1214 cards</span><span>60 topics</span><span>6 tracks</span><span>Free, no signup</span></div>
-  <h2 class="track" id="ib">Investment banking &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/ibaccounting.html"><span class="deck-tag">Accounting</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Accounting</span><span class="deck-desc">Double entry, accruals, revenue recognition, depreciation, working capital and goodwill from first principles.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibthreestatement.html"><span class="deck-tag">Three statements</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Three Statements</span><span class="deck-desc">How the statements link, walking changes through all three, and building and balancing a model.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibevbridge.html"><span class="deck-tag">EV bridge</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Enterprise &amp; Equity Value</span><span class="deck-desc">Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibcomps.html"><span class="deck-tag">Trading comps</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Comparable Companies</span><span class="deck-desc">Choosing peers, spreading comps, LTM and calendarisation, the main multiples and why multiples differ.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibprecedents.html"><span class="deck-tag">Precedents</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Precedent Transactions</span><span class="deck-desc">Choosing past deals, control premiums, synergies in the price, and the limits of old and patchy deal data.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibdcf.html"><span class="deck-tag">DCF</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">DCF</span><span class="deck-desc">Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/iblbo.html"><span class="deck-tag">LBO</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO</span><span class="deck-desc">Why leveraged buyouts work, how they are financed, and the paper LBO maths behind sponsor returns.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibmna.html"><span class="deck-tag">M&amp;A</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">M&amp;A &amp; Accretion/Dilution</span><span class="deck-desc">Why companies buy, how buyers value synergies, and the maths of accretion, dilution and goodwill.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibdealprocess.html"><span class="deck-tag">Deal process</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Process &amp; Capital Markets</span><span class="deck-desc">How M&amp;A sales run from teaser to completion, plus IPOs, follow-ons, bonds and how bank teams work.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibexcel.html"><span class="deck-tag">Pitch books/Excel</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Pitch Books, Excel &amp; PowerPoint</span><span class="deck-desc">What goes in a pitch book, how banking models are built and checked, and how to make every number tie.</span><span class="deck-count">21 cards</span></a>
-  </div>
-  <h2 class="track" id="pe">Private equity &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/pelbo.html"><span class="deck-tag">LBO modelling</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO Modelling &amp; Paper LBOs</span><span class="deck-desc">How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/peirr.html"><span class="deck-tag">IRR and MOIC</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">IRR &amp; MOIC</span><span class="deck-desc">How private equity measures returns, why time and multiple pull apart, and what fees do to the result.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pevaluation.html"><span class="deck-tag">Buyout valuation</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Valuation for Buyouts</span><span class="deck-desc">How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pedebt.html"><span class="deck-tag">Debt financing</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt Financing</span><span class="deck-desc">The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pediligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">How a buyer checks the thesis and the numbers before signing, and how findings change the price.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pethesis.html"><span class="deck-tag">Thesis &amp; memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Memos</span><span class="deck-desc">Building a thesis, writing the investment committee memo, risks and mitigants, and answering case studies.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pesourcing.html"><span class="deck-tag">Sourcing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Sourcing &amp; Screening</span><span class="deck-desc">Where private equity deals come from, how auctions work, screening targets, sector theses and buy-and-build.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pevalue.html"><span class="deck-tag">Value creation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Value Creation</span><span class="deck-desc">How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pemonitoring.html"><span class="deck-tag">Monitoring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Portfolio Monitoring</span><span class="deck-desc">Tracking portfolio companies: KPIs, board packs, covenant headroom, problem deals and quarterly valuation marks.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/peexits.html"><span class="deck-tag">Exits</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Exits</span><span class="deck-desc">How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms.</span><span class="deck-count">20 cards</span></a>
-  </div>
-  <h2 class="track" id="pc">Private credit &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/pcanalysis.html"><span class="deck-tag">Credit analysis</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Credit Analysis</span><span class="deck-desc">How lenders think, the five Cs, business versus financial risk and what makes a good credit.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pccashflow.html"><span class="deck-tag">Debt capacity</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Cash Flow &amp; Debt Capacity</span><span class="deck-desc">From EBITDA to cash for lenders, cash conversion, sizing debt, repayment profiles and stress cases.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcratios.html"><span class="deck-tag">Credit ratios</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Leverage &amp; Coverage Ratios</span><span class="deck-desc">Total and net leverage, interest and fixed charge cover, DSCR and LTV: how to calculate and read them.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcstructure.html"><span class="deck-tag">Seniority</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Capital Structure &amp; Seniority</span><span class="deck-desc">Secured and unsecured, senior and subordinated, holdco and opco, and how value flows down the stack.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pccovenants.html"><span class="deck-tag">Covenants</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Covenants</span><span class="deck-desc">Maintenance and incurrence tests, headroom, add-backs, cov-lite, breaches, cures, waivers and amendments.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcterms.html"><span class="deck-tag">Loan terms</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Loan Terms &amp; Documentation</span><span class="deck-desc">How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcdirect.html"><span class="deck-tag">Direct lending</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Direct Lending &amp; Unitranche</span><span class="deck-desc">What private credit is, why it grew, how direct lending and unitranche work, and how returns compare.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcrecovery.html"><span class="deck-tag">Recovery</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Downside &amp; Recovery Analysis</span><span class="deck-desc">How lenders stress a business, value it in distress and work out what each tranche gets back.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcdiligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">What lenders check before lending: earnings quality, cash, customers, management, sponsor, legal and security.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcmemos.html"><span class="deck-tag">Credit memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit Memos</span><span class="deck-desc">How a credit memo is built and defended, and how to answer a credit case study in an interview.</span><span class="deck-count">20 cards</span></a>
-  </div>
-  <h2 class="track" id="hf">Hedge funds &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/hfstrategies.html"><span class="deck-tag">Fund strategies</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fund Strategies</span><span class="deck-desc">How the main hedge fund strategies make money, what makes each lose it, and how funds charge.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfvaluation.html"><span class="deck-tag">Valuation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation</span><span class="deck-desc">How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Stock Pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfcatalysts.html"><span class="deck-tag">Catalysts</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Catalysts</span><span class="deck-desc">Hard and soft catalysts, results, corporate actions, takeovers, regulation, timing a thesis and event-driven setups.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfshort.html"><span class="deck-tag">Short selling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Short Selling</span><span class="deck-desc">How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro &amp; Rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk Management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfsizing.html"><span class="deck-tag">Position sizing</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Position Sizing</span><span class="deck-desc">How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance Metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
-  </div>
-  <h2 class="track" id="er">Equity research &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/erindustry.html"><span class="deck-tag">Industry analysis</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Industry Analysis</span><span class="deck-desc">How industries make money: structure, competitive forces, unit economics, cycles and earnings drivers.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ermodelling.html"><span class="deck-tag">Coverage models</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">Building and maintaining a research coverage model: drivers, segments, updates and consistency.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erforecast.html"><span class="deck-tag">Forecasting</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Forecasting</span><span class="deck-desc">How analysts forecast revenue and margins: price, volume and mix, operating leverage, guidance and scenarios.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erearnings.html"><span class="deck-tag">Earnings analysis</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Earnings Analysis</span><span class="deck-desc">Reading results like an analyst: beats and misses, quality of the beat, guidance and the share price reaction.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ermultiples.html"><span class="deck-tag">Multiples</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation Multiples</span><span class="deck-desc">P/E, EV/EBITDA, PEG and yields: what each measures, which suits which sector, and what multiples imply.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ercalls.html"><span class="deck-tag">Calls &amp; checks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Management Calls &amp; Channel Checks</span><span class="deck-desc">Questioning management, reading between the lines, channel checks and the inside information rules.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erquality.html"><span class="deck-tag">Earnings quality</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Quality of Earnings</span><span class="deck-desc">Accounting red flags: revenue recognition, capitalised costs, adjusted profit, working capital and cash.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erwriting.html"><span class="deck-tag">Report writing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Report Writing</span><span class="deck-desc">How research notes are built: initiations, results notes, headline-first writing, charts and what clients want.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erratings.html"><span class="deck-tag">Ratings &amp; targets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Ratings &amp; Price Targets</span><span class="deck-desc">How Buy, Hold and Sell ratings and price targets are set, changed and kept independent.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/erpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">The Stock Pitch</span><span class="deck-desc">Pitching a stock like an equity analyst: rating, target, forecast gap, valuation, catalysts and pushback.</span><span class="deck-count">20 cards</span></a>
-  </div>
-  <h2 class="track" id="awm">Asset &amp; wealth management &middot; 10 topics</h2>
-  <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/awmassets.html"><span class="deck-tag">Asset classes</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Asset Classes</span><span class="deck-desc">Equities, bonds, cash, property and alternatives: how each earns a return and what it does in a portfolio.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmallocation.html"><span class="deck-tag">Asset allocation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio Theory &amp; Asset Allocation</span><span class="deck-desc">Diversification, the efficient frontier, strategic and tactical allocation, risk profiles and the 60/40 mix.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmportfolio.html"><span class="deck-tag">Portfolio mgmt</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio Management</span><span class="deck-desc">Active and passive, benchmarks, investment styles, portfolio construction, rebalancing and turnover.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmperformance.html"><span class="deck-tag">Performance &amp; risk</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance &amp; Risk</span><span class="deck-desc">Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmfixedincome.html"><span class="deck-tag">Fixed income</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Fixed Income</span><span class="deck-desc">Bond prices and yields, duration and convexity, credit spreads, gilts and index-linked bonds.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmfunds.html"><span class="deck-tag">Funds</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Funds &amp; Products</span><span class="deck-desc">Unit trusts, OEICs, investment trusts and ETFs: how they work, how they are priced and what they cost.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmplanning.html"><span class="deck-tag">Planning &amp; tax</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Planning &amp; Tax</span><span class="deck-desc">Cash flow and goals-based planning, emergency funds, protection, and how ISAs, pensions and GIAs work.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmretirement.html"><span class="deck-tag">Retirement</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Retirement &amp; Estate Planning</span><span class="deck-desc">DB and DC pensions, annuities and drawdown, sequence risk, inheritance tax and trusts.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmclients.html"><span class="deck-tag">Clients</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Clients &amp; Suitability</span><span class="deck-desc">Know your client, risk profiling, suitability, vulnerable clients and building client relationships.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmregulation.html"><span class="deck-tag">UK regulation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Regulation &amp; Qualifications (UK)</span><span class="deck-desc">The FCA and PRA, Consumer Duty, MiFID concepts, fiduciary duty and UK industry qualifications.</span><span class="deck-count">21 cards</span></a>
-  </div>
-  <div class="cta-band">
-    <p>Pick a deck and study it with scheduled review, so cards come back just before you would have forgotten them.</p>
-    <a class="btn" href="https://viewprep.net/">Start studying</a>
-  </div>
+  <main id="main-view">
+    <section class="hero" id="top">
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Field notes for finance interviews</p>
+          <h1 class="hero-title">Flip the card.<br>Know the numbers.</h1>
+          <p class="hero-sub">ViewPrep drills the technical questions behind investment banking, private equity, private credit, hedge fund, equity research and asset &amp; wealth management interviews, one card, one concept, at a time.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Open the catalog &#8599;</a>
+          <span class="hero-note">Free &middot; No account needed</span>
+        </div>
+        <dl class="hero-stats">
+          <div class="hero-stat"><dt>Flashcards</dt><dd>1,214</dd></div>
+          <div class="hero-stat"><dt>Finance careers</dt><dd>6</dd></div>
+          <div class="hero-stat"><dt>Topics</dt><dd>60</dd></div>
+          <div class="hero-stat"><dt>Written questions</dt><dd>300</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <h2 class="section-title">The catalog</h2>
+      <p class="section-sub">No affiliation with any course, employer or prep provider. Pick your track to see decks built for it.</p>
+      <div class="test-cta" id="test-cta">
+        <div class="test-cta-copy">
+          <p class="test-cta-title">Think you know it?</p>
+          <p class="test-cta-sub">Five written questions for every deck. Type your answer out, then compare it against the model answer word by word.</p>
+        </div>
+        <button class="btn-solid" id="test-start-btn" type="button">Test yourself</button>
+      </div>
+      <div class="track-toggle-wrap">
+        <div class="track-toggle" id="track-toggle" role="group" aria-label="Choose your track"></div>
+      </div>
+      <!-- The chosen track, laid out by category, in the same order as the header menu. -->
+      <div class="catalog-body" id="deck-grid"></div>
+      <!-- Quick maths is questions rather than cards, so it sits with the other
+           questions under Test yourself rather than in the deck list. -->
+      <button class="guide-cta" id="quiz-cta" type="button">
+        <span class="guide-kicker">Questions</span>
+        <span class="guide-copy">
+          <span class="guide-title">Quick maths</span>
+          <span class="guide-sub">Sixteen multiple-choice drills on the arithmetic every finance interview asks for out loud. Pick an answer and the working appears either way.</span>
+        </span>
+        <span class="guide-arrow" aria-hidden="true">&#8594;</span>
+      </button>
+      <!-- Commercial awareness is a habit, not a set of facts, so it is a written
+           guide rather than a deck. It applies to both tracks. -->
+      <a class="guide-cta" id="guide-cta" href="/commercial-awareness.html">
+        <span class="guide-kicker">Guide</span>
+        <span class="guide-copy">
+          <span class="guide-title">Commercial awareness, without the panic</span>
+          <span class="guide-sub">Not a deck, because it cannot be memorised. How to build the habit, how to talk about a deal, and how rates feed through to valuations.</span>
+        </span>
+        <span class="guide-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </section>
+  </main>
+
+  <section class="deck-intro" id="deck-intro" hidden>
+    <div class="intro-inner">
+      <button class="link-back" id="intro-back-btn">&larr; Back to catalog</button>
+      <p class="deck-tag" id="intro-tag"></p>
+      <h2 class="intro-title" id="intro-title" tabindex="-1"></h2>
+      <p class="intro-text" id="intro-text"></p>
+      <div class="intro-meta" id="intro-card-count"></div>
+      <button class="btn-primary" id="intro-start-btn">Start studying &#8599;</button>
+    </div>
+  </section>
+
+  <section class="test" id="test" hidden>
+    <div class="test-inner">
+
+      <!-- A. every deck, with how much of its question set you have answered -->
+      <div id="test-decks">
+        <button class="link-back" id="test-exit-btn" type="button">&larr; Back to catalog</button>
+        <h2 class="test-h" id="test-h" tabindex="-1">Test yourself</h2>
+        <p class="test-lede">Quick maths is multiple choice: pick one and the working appears
+          either way. Every deck also has five written questions &mdash; type your answer out, then
+          compare it with the model answer. Your answers are kept so you can read them back, and
+          nothing here changes your review schedule.</p>
+        <div id="test-deck-groups"></div>
+      </div>
+
+      <!-- B. the five questions in one deck -->
+      <div id="test-questions" hidden>
+        <button class="link-back" id="test-back-decks" type="button">&larr; All decks</button>
+        <h2 class="test-h" id="test-deck-name" tabindex="-1"></h2>
+        <p class="test-lede" id="test-deck-sub"></p>
+        <ol class="test-q-list" id="test-q-list"></ol>
+      </div>
+
+      <!-- C. one question, written and marked -->
+      <div id="test-one" hidden>
+        <div class="test-topbar">
+          <button class="link-back" id="test-back-list" type="button">&larr; <span id="test-back-label">Back</span></button>
+          <span class="test-progress" id="test-progress"></span>
+        </div>
+        <h2 class="test-q" id="test-q" tabindex="-1"></h2>
+
+        <!-- Quick maths asks the same way the interviewer does: pick one, and the
+             reasoning appears whichever one you pick. -->
+        <div class="test-choices" id="test-choices" hidden>
+          <div class="choices" id="quiz-choices" role="group" aria-label="Choose an answer"></div>
+        </div>
+
+        <div class="test-write" id="test-write">
+          <label class="test-write-lbl" for="test-input">Write your answer</label>
+          <textarea id="test-input" class="test-input" rows="5" spellcheck="false"
+            placeholder="Type it out as you would say it out loud."></textarea>
+          <p class="test-write-hint">Cmd or Ctrl + Enter to check</p>
+        </div>
+
+        <div class="test-answer" id="test-answer" hidden>
+          <div class="verdict" id="test-verdict" hidden></div>
+          <div class="test-diagram" id="test-diagram" hidden></div>
+          <div class="test-yours" id="test-yours" hidden>
+            <p class="test-a-label">What you wrote</p>
+            <p class="test-yours-text" id="test-yours-text"></p>
+          </div>
+          <p class="test-a-label">Model answer</p>
+          <p class="test-a-text" id="test-a-text"></p>
+          <div class="test-terms" id="test-terms" hidden>
+            <p class="test-terms-lbl" id="test-terms-lbl"></p>
+            <ul class="test-term-list" id="test-term-list"></ul>
+            <p class="test-terms-note">Word matching only &mdash; it cannot tell that you said
+              the same thing in your own words, so a red mark means &ldquo;not found&rdquo;,
+              not &ldquo;wrong&rdquo;. You are the judge.</p>
+          </div>
+        </div>
+
+        <div class="test-actions">
+          <button class="btn-primary" id="test-reveal-btn" type="button">Check my answer</button>
+          <div class="test-onenav" id="test-onenav" hidden>
+            <button class="test-retry" id="test-retry-btn" type="button">Try again</button>
+            <button class="btn-primary" id="test-next-btn" type="button">Next question &#8594;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="study" id="study" hidden>
+    <div class="study-bar">
+      <button class="link-back" id="back-btn">&larr; Back to catalog</button>
+      <div class="study-deck-name" id="study-deck-name"></div>
+      <div class="study-progress" id="study-progress" aria-live="polite"></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="study-desk">
+      <div class="card-stage" id="card-stage">
+        <button class="flashcard" id="flashcard" aria-pressed="false">
+          <div class="flashcard-inner" id="flashcard-inner">
+            <div class="face face-front">
+              <span class="face-label">Question</span>
+              <p class="face-text" id="card-front-text"></p>
+              <span class="tap-hint">Tap to flip</span>
+            </div>
+            <div class="face face-back">
+              <span class="face-label">Answer</span>
+              <div class="face-text" id="card-back-text"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="rating-row" id="rating-row" hidden>
+        <button class="stamp stamp-again" id="again-btn" type="button">
+          <span>Again</span><span class="stamp-interval" id="again-interval"></span><span class="stamp-key">1</span>
+        </button>
+        <button class="stamp stamp-good" id="good-btn" type="button">
+          <span>Good</span><span class="stamp-interval" id="good-interval"></span><span class="stamp-key">2</span>
+        </button>
+        <button class="stamp stamp-easy" id="easy-btn" type="button">
+          <span>Easy</span><span class="stamp-interval" id="easy-interval"></span><span class="stamp-key">3</span>
+        </button>
+      </div>
+      <div class="card-nav">
+        <button class="prev-btn" id="prev-btn" type="button" disabled>&larr; Previous</button>
+        <button class="flip-btn" id="flip-btn">Flip card</button>
+      </div>
+
+      <div class="study-complete" id="study-complete" hidden>
+        <h3 id="complete-heading" tabindex="-1">Deck complete.</h3>
+        <div class="complete-tally">
+          <span>Reviewed: <b id="tally-total">0</b></span>
+          <span>Again: <b id="tally-again">0</b></span>
+          <span>Good or better: <b id="tally-good">0</b></span>
+        </div>
+        <p class="complete-next" id="complete-next"></p>
+        <div class="save-prompt" id="save-prompt" hidden>
+          <p class="save-prompt-text" id="save-prompt-text"></p>
+          <button class="btn-solid" id="save-prompt-btn" type="button">Make a free account</button>
+        </div>
+        <div class="complete-actions">
+          <button class="btn-ghost" id="restart-btn">Restart deck</button>
+          <button class="btn-solid" id="catalog-btn">Back to catalog</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Report card. A score is one tap and sends immediately; the text box only
+       appears after a score, so the ask is tiny. Rows land in the "feedback" table. -->
+  <section class="rc" aria-label="Rate ViewPrep">
+    <div class="rc-box" id="rc-box">
+      <p class="rc-title">How's ViewPrep so far?</p>
+      <p class="rc-sub">One tap. Anonymous. It goes straight to the person who built it.</p>
+      <div class="rc-scale" id="rc-scale" role="group" aria-label="Score out of 5">
+        <button class="rc-n" type="button" data-score="1">1</button>
+        <button class="rc-n" type="button" data-score="2">2</button>
+        <button class="rc-n" type="button" data-score="3">3</button>
+        <button class="rc-n" type="button" data-score="4">4</button>
+        <button class="rc-n" type="button" data-score="5">5</button>
+      </div>
+      <p class="rc-ends"><span>Not useful</span><span>Very useful</span></p>
+      <div class="rc-more" id="rc-more" hidden>
+        <label class="rc-sub" for="rc-text">Anything confusing, missing, or wrong? One line is plenty.</label>
+        <textarea class="rc-text" id="rc-text" maxlength="600" placeholder="e.g. the LBO deck lost me at step 3"></textarea>
+        <div class="rc-row">
+          <button class="rc-send" id="rc-send" type="button">Send</button>
+          <span class="rc-skip">Score already sent. This bit's optional.</span>
+        </div>
+      </div>
+      <p class="rc-done" id="rc-done" hidden>Thanks. Read by a human, promise.</p>
+    </div>
+  </section>
 
   <footer class="site-footer">
-    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
-    by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
+    <p class="footer-disclaimer">ViewPrep is an independent study resource. It is not affiliated with, endorsed by, or sourced from any university, employer, or prep platform.</p>
+    <p class="footer-browse"><a href="/decks/">Browse every deck and read all 618 cards &#8594;</a></p>
+    <p class="footer-links">
+      <a href="/commercial-awareness.html">Commercial awareness</a> &middot;
+      <a href="/faq.html">FAQ</a> &middot;
+      <a href="/privacy.html">Privacy</a> &middot;
+      <a href="/terms.html">Terms</a>
+    </p>
+    <button class="footer-reset" id="reset-progress-btn">Reset study progress</button>
   </footer>
+
+  <div class="auth-overlay" id="auth-overlay" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" id="auth-close-btn" type="button" aria-label="Close">&times;</button>
+      <h2 class="auth-title" id="auth-title" tabindex="-1">Sign in</h2>
+      <p class="auth-sub" id="auth-sub">Sign in to sync your study progress across devices.</p>
+
+      <div id="auth-oauth">
+        <button class="auth-google" id="auth-google-btn" type="button">
+          <svg class="auth-google-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/>
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/>
+            <path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/>
+            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.9 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="auth-or"><span>or</span></div>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div id="auth-email-row">
+          <label class="auth-label" for="auth-email">Email</label>
+          <input class="auth-input" type="email" id="auth-email" autocomplete="email">
+        </div>
+        <div id="auth-password-row">
+          <label class="auth-label" for="auth-password">Password</label>
+          <input class="auth-input" type="password" id="auth-password" minlength="6" autocomplete="current-password">
+        </div>
+        <button class="auth-forgot" id="auth-forgot-btn" type="button">Forgot your password?</button>
+        <p class="auth-error" id="auth-error" hidden></p>
+        <p class="auth-ok" id="auth-ok" hidden></p>
+        <button class="btn-primary auth-submit" id="auth-submit-btn" type="submit">Sign in</button>
+      </form>
+      <button class="auth-toggle" id="auth-toggle-btn" type="button">Don&rsquo;t have an account? Sign up</button>
+    </div>
+  </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-  var btn=document.getElementById('theme-btn');
-  var meta=document.querySelector('meta[name="theme-color"]');
-  function paint(){
-    var d=document.documentElement.getAttribute('data-theme')==='dark';
-    if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  // --- Supabase setup ---
+  // The anon/public key below is safe to expose client-side: access to real data
+  // is enforced by the Row Level Security policies on the database, not by keeping
+  // this key secret. See the "progress" table policies in the Supabase project.
+  var SUPABASE_URL = 'https://lnbbwfzjerkjmijteuxt.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_YiNeuRdKATfVncjRIxGs0g_-e3h04mP';
+  var sb = (window.supabase && window.supabase.createClient)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+  var currentUser = null;
+  var decks = []; // populated at runtime from decks.json, see init() below
+
+  var state = {
+    deckIndex:0, cardIndex:0, flipped:false, track:null,
+    queue:[], queuePos:0,
+    tally:{again:0, good:0, easy:0}
+  };
+
+  // --- private, owner-only visit counter ---
+  // Logs one row per page load into a "visits" table (see setup SQL kept alongside this
+  // project's notes). No UI reads this back; it's purely for checking traffic yourself
+  // via the Supabase dashboard. visitor_id is a random id stored in this browser only,
+  // not tied to any account, and only used to tell total loads apart from unique browsers.
+  var VISITOR_ID_KEY = 'flashprep_visitor_id_v1';
+  function getVisitorId(){
+    try{
+      var id = localStorage.getItem(VISITOR_ID_KEY);
+      if (!id){
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        localStorage.setItem(VISITOR_ID_KEY, id);
+      }
+      return id;
+    }catch(e){
+      return null; // storage unavailable (e.g. private browsing); skip tracking
+    }
   }
-  paint();
-  if(btn){btn.addEventListener('click',function(){
-    var d=document.documentElement.getAttribute('data-theme')==='dark';
-    if(d){document.documentElement.removeAttribute('data-theme');}
-    else{document.documentElement.setAttribute('data-theme','dark');}
-    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+  function logVisit(){
+    if (!sb) return;
+    var visitorId = getVisitorId();
+    if (!visitorId) return;
+    sb.from('visits').insert({ visitor_id: visitorId })
+      .then(function(res){ if (res.error) console.error('logVisit:', res.error); })
+      .catch(function(err){ console.error('logVisit:', err); });
+  }
+
+  // --- Funnel events ---
+  //
+  // "Visitors but no signups" is unanswerable without knowing where people stop.
+  // These record the handful of steps between landing and creating an account:
+  //
+  //   catalog_view -> deck_open -> first_review -> session_end
+  //                                     -> prompt_shown -> prompt_click -> auth_success
+  //
+  // Deliberately coarse. One row per deck opened and one per session, not one per
+  // card, so a heavy user doesn't write fifty rows and the table stays readable.
+  // Tracking is fire-and-forget: a failure here must never interrupt studying, so
+  // errors are swallowed rather than surfaced.
+  var trackedOnce = {};
+
+  function track(name, props){
+    try{
+      if (!sb) return;
+      var visitorId = getVisitorId();
+      if (!visitorId) return; // storage unavailable, same opt-out as logVisit
+      var row = {
+        visitor_id: visitorId,
+        name: name,
+        props: props || {}
+      };
+      if (currentUser) { row.user_id = currentUser.id; }
+      sb.from('events').insert(row).then(function(){}, function(){});
+    }catch(e){ /* never let analytics break the page */ }
+  }
+
+  // For events that should fire at most once per visit.
+  function trackOnce(name, props){
+    if (trackedOnce[name]) return;
+    trackedOnce[name] = true;
+    track(name, props);
+  }
+
+  // --- Report card ---
+  // The score sends on tap; the free-text, if any, updates that same row. The row
+  // is addressed by a client-made id so nothing ever needs to be read back (the
+  // table has no read access from the site, on purpose). Always shown; send as often as you like.
+  (function(){
+    var box = document.getElementById('rc-box'); if (!box) return;
+    var clientId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : 'fb-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    var score = null;
+    var scale = document.getElementById('rc-scale'), more = document.getElementById('rc-more'),
+        text = document.getElementById('rc-text'), send = document.getElementById('rc-send'),
+        done = document.getElementById('rc-done');
+    function payload(extra){
+      var row = { client_id: clientId, score: score, page: location.pathname + location.hash,
+                  visitor_id: getVisitorId(), ua: navigator.userAgent.slice(0, 160) };
+      if (currentUser) row.user_id = currentUser.id;
+      for (var k in (extra || {})) row[k] = extra[k];
+      return row;
+    }
+    // Insert only, never update: a second row with the same client_id carries the
+    // text, and the feedback_recent view keeps the latest row per client_id.
+    function write(extra){
+      if (!sb) return;
+      sb.from('feedback').insert(payload(extra))
+        .then(function(res){ if (res && res.error) console.error('feedback:', res.error); }, function(){});
+    }
+    scale.addEventListener('click', function(e){
+      var b = e.target.closest('.rc-n'); if (!b) return;
+      score = Number(b.getAttribute('data-score'));
+      Array.prototype.forEach.call(scale.querySelectorAll('.rc-n'), function(x){ x.classList.toggle('is-on', x === b); });
+      more.hidden = false; done.hidden = true; text.focus();
+      write();
+      track('feedback_score', { score: score });
+    });
+    // Send thanks them and clears the card, so the next thought can go straight in.
+    // Each send is a fresh client_id, so every submission lands as its own row.
+    var sent = 0;
+    send.addEventListener('click', function(){
+      var t = text.value.trim();
+      if (t) { write({ text: t }); track('feedback_text', { len: t.length }); }
+      sent++;
+      done.textContent = sent === 1 ? 'Thanks. Read by a human, promise. Anything else, same box.'
+                                    : 'Got that one too. Thank you.';
+      done.hidden = false;
+      text.value = '';
+      more.hidden = true;
+      score = null;
+      Array.prototype.forEach.call(scale.querySelectorAll('.rc-n'), function(x){ x.classList.remove('is-on'); });
+      clientId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'fb-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    });
+  })();
+
+  // v2: card progress is spaced-repetition state (SM-2), not a mastered/review flag.
+  // Bumping the storage key means any old v1 data is left behind rather than misread
+  // as the new shape.
+  var PROGRESS_KEY = 'flashprep_progress_v2';
+
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  // A card counts as "learned" once it has reached the longest box, i.e. the user
+  // answered Easy and it is now on the weekly rotation.
+  var MATURE_DAYS = 7;
+
+  // --- Review scheduling ---
+  //
+  // A fixed three-step schedule (a Leitner-style system): every card sits in one of
+  // three boxes and each answer moves it to that box outright, rather than the
+  // interval compounding from its own history. Chosen over an adaptive algorithm
+  // deliberately: this site is used over an 8-12 week interview run-up, where a card
+  // scheduled months out would simply never be seen again before the interview, and
+  // where a schedule the user can predict is easier to trust.
+  //
+  //   Again -> same day (also requeued later in the current session)
+  //   Good  -> 3 days
+  //   Easy  -> 1 week
+  //
+  // No licensed algorithm is involved; Leitner boxes long predate modern SRS software.
+  var QUALITY_AGAIN = 1;
+  var QUALITY_GOOD = 3;
+  var QUALITY_EASY = 5;
+
+  var SCHEDULE = {};
+  SCHEDULE[QUALITY_AGAIN] = 0;
+  SCHEDULE[QUALITY_GOOD]  = 3;
+  SCHEDULE[QUALITY_EASY]  = 7;
+
+  function schedule(card, quality){
+    var interval = SCHEDULE[quality];
+    if (interval === undefined) { interval = 0; }
+    // reps counts successful answers in a row, and resets on Again. Nothing in the
+    // schedule depends on it; it is kept as a signal for the "learned" count and so
+    // the stored shape stays stable if the scheduling is ever revisited.
+    var reps = quality === QUALITY_AGAIN ? 0 : card.reps + 1;
+    return { reps: reps, ef: card.ef, interval: interval };
+  }
+
+  function newCardState(){
+    return { reps: 0, ef: 2.5, interval: 0, due: new Date().toISOString(), last: null };
+  }
+
+  function getCardState(deckId, cardIndex){
+    return (progress[deckId] && progress[deckId][cardIndex]) || null;
+  }
+
+  function isCardDue(cardState, nowMs){
+    if (!cardState) { return true; } // never studied = due now
+    return new Date(cardState.due).getTime() <= nowMs;
+  }
+
+  // Due dates land at the START of their day, not at the clock time you happened to
+  // answer. Otherwise a card answered at 9pm Monday with a 3-day interval isn't ready
+  // until 9pm Thursday, and someone sitting down on Thursday afternoon is told there
+  // is nothing to study. Whole days are what people actually mean by "in 3 days".
+  function dueDateAfter(days){
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    d.setHours(0, 0, 0, 0);
+    return d.toISOString();
+  }
+
+  function deckStats(deck){
+    var now = Date.now();
+    var total = deck.cards.length;
+    // "due" = previously studied and ready for review. "brandNew" = never seen.
+    // Both are studiable now, but they're counted separately so "3 due" doesn't
+    // misleadingly include cards you've simply never opened.
+    var due = 0, brandNew = 0, mature = 0, started = 0, nextDueMs = null;
+    for (var i = 0; i < total; i++){
+      var cs = getCardState(deck.id, i);
+      if (!cs) {
+        brandNew++;
+      } else if (isCardDue(cs, now)) {
+        due++;
+      } else {
+        var dueMs = new Date(cs.due).getTime();
+        if (nextDueMs === null || dueMs < nextDueMs) { nextDueMs = dueMs; }
+      }
+      if (cs) {
+        started++;
+        if (cs.interval >= MATURE_DAYS) { mature++; }
+      }
+    }
+    return { total: total, due: due, brandNew: brandNew, mature: mature,
+             started: started, nextDueMs: nextDueMs };
+  }
+
+  function formatInterval(days){
+    if (days <= 0) { return 'today'; }
+    if (days === 1) { return '1 day'; }
+    if (days === 7) { return '1 week'; }
+    if (days === 14) { return '2 weeks'; }
+    if (days < 21) { return Math.round(days) + ' days'; }
+    if (days < 365) { return Math.round(days / 30) + ' mo'; }
+    return (Math.round(days / 36.5) / 10) + ' yr';
+  }
+
+  function formatWhenDue(ms){
+    // Counted in whole calendar days, so a card due at the start of Thursday reads
+    // as "in 3 days" all through Monday rather than flipping to "in 4 days" at noon.
+    var due = new Date(ms); due.setHours(0, 0, 0, 0);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var days = Math.round((due.getTime() - today.getTime()) / DAY_MS);
+    if (days <= 0) { return 'now'; }
+    if (days === 1) { return 'tomorrow'; }
+    if (days === 7) { return 'in a week'; }
+    if (days < 30) { return 'in ' + days + ' days'; }
+    if (days < 365) { return 'in ' + Math.round(days / 30) + ' months'; }
+    return 'in ' + (Math.round(days / 36.5) / 10) + ' years';
+  }
+
+  // Anyone who studied before the v2 change has binary mastered/review flags with no
+  // scheduling data. Rather than silently discard that, convert it once: a "mastered"
+  // card starts as if answered Good twice, a "review" card as if answered once. Both
+  // come due immediately, so the schedule rebuilds from the user's next real answer.
+  function migrateV1(){
+    try{
+      var oldRaw = localStorage.getItem('flashprep_progress_v1');
+      if (!oldRaw) { return null; }
+      var old = JSON.parse(oldRaw);
+      var now = new Date().toISOString();
+      var out = {};
+      Object.keys(old).forEach(function(deckId){
+        out[deckId] = {};
+        Object.keys(old[deckId]).forEach(function(idx){
+          var wasMastered = old[deckId][idx] === 'mastered';
+          out[deckId][idx] = {
+            reps: wasMastered ? 2 : 1,
+            ef: 2.5,
+            interval: wasMastered ? 6 : 1,
+            due: now,
+            last: null
+          };
+        });
+      });
+      return out;
+    }catch(e){
+      return null;
+    }
+  }
+
+  function loadProgress(){
+    try{
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      if (raw) { return JSON.parse(raw); }
+      var migrated = migrateV1();
+      if (migrated) {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+      return {};
+    }catch(e){
+      return {};
+    }
+  }
+
+  function saveProgress(progress){
+    try{
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    }catch(e){
+      /* storage unavailable, e.g. private browsing; progress just won't persist */
+    }
+  }
+
+  var progress = loadProgress();
+
+  // --- remote (Supabase) progress sync, active only while signed in ---
+  function loadRemoteProgress(userId){
+    if (!sb) return Promise.resolve(null);
+    return sb.from('progress')
+      .select('deck_id, card_index, reps, ef, interval_days, due_at, last_reviewed_at')
+      .eq('user_id', userId)
+      .then(function(res){
+        if (res.error) { console.error('loadRemoteProgress:', res.error); return null; }
+        var p = {};
+        res.data.forEach(function(row){
+          // Skip rows written by the old v1 schema, which have no scheduling data.
+          if (row.due_at === null || row.due_at === undefined) { return; }
+          p[row.deck_id] = p[row.deck_id] || {};
+          p[row.deck_id][row.card_index] = {
+            reps: row.reps || 0,
+            ef: row.ef || 2.5,
+            interval: row.interval_days || 0,
+            due: row.due_at,
+            last: row.last_reviewed_at || null
+          };
+        });
+        return p;
+      })
+      .catch(function(err){ console.error('loadRemoteProgress:', err); return null; });
+  }
+  // Right after sign-in the first read can go out before the fresh token is
+  // attached and come back 401. One retry a second later covers it.
+  var _loadRemoteProgress = loadRemoteProgress;
+  loadRemoteProgress = function(userId){
+    return _loadRemoteProgress(userId).then(function(p){
+      if (p !== null) { return p; }
+      return new Promise(function(r){ setTimeout(r, 1000); }).then(function(){ return _loadRemoteProgress(userId); });
+    });
+  };
+
+  function upsertRemoteProgress(userId, deckId, cardIndex, cardState){
+    if (!sb) return Promise.resolve();
+    return sb.from('progress').upsert({
+      user_id: userId, deck_id: deckId, card_index: cardIndex,
+      reps: cardState.reps, ef: cardState.ef, interval_days: cardState.interval,
+      due_at: cardState.due, last_reviewed_at: cardState.last,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,deck_id,card_index' })
+      .then(function(res){ if (res.error) console.error('upsertRemoteProgress:', res.error); })
+      .catch(function(err){ console.error('upsertRemoteProgress:', err); });
+  }
+
+  function deleteRemoteDeckProgress(userId, deckId){
+    if (!sb) return Promise.resolve();
+    return sb.from('progress').delete().eq('user_id', userId).eq('deck_id', deckId)
+      .then(function(res){ if (res.error) console.error('deleteRemoteDeckProgress:', res.error); })
+      .catch(function(err){ console.error('deleteRemoteDeckProgress:', err); });
+  }
+
+  function deleteAllRemoteProgress(userId){
+    if (!sb) return Promise.resolve();
+    return sb.from('progress').delete().eq('user_id', userId)
+      .then(function(res){ if (res.error) console.error('deleteAllRemoteProgress:', res.error); })
+      .catch(function(err){ console.error('deleteAllRemoteProgress:', err); });
+  }
+
+  function deckStudiedCount(deck){
+    return Object.keys(progress[deck.id] || {}).length;
+  }
+
+  // Totals across every deck, grouped by which box each card currently sits in.
+  // Derived from the schedule itself rather than a separate log, so it can never
+  // drift out of step with what the site will actually show you.
+  function overallStats(){
+    var now = Date.now();
+    var out = { started:0, again:0, good:0, easy:0, due:0, total:0 };
+    decks.forEach(function(deck){
+      out.total += deck.cards.length;
+      var dp = progress[deck.id] || {};
+      Object.keys(dp).forEach(function(k){
+        var cs = dp[k];
+        if (!cs || typeof cs.interval !== 'number') { return; }
+        out.started++;
+        if (isCardDue(cs, now)) { out.due++; }
+        if (cs.interval >= SCHEDULE[QUALITY_EASY]) { out.easy++; }
+        else if (cs.interval >= SCHEDULE[QUALITY_GOOD]) { out.good++; }
+        else { out.again++; }
+      });
+    });
+    return out;
+  }
+
+  // Review is deck-scoped, so the button sends you to whichever deck has the most
+  // waiting. Falls back to the deck with the most unseen cards when nothing is due.
+  function resetDeckProgress(deck){
+    delete progress[deck.id];
+    saveProgress(progress);
+    if (currentUser) { deleteRemoteDeckProgress(currentUser.id, deck.id); }
+    renderCatalog();
+    var card = els.deckGrid.querySelector('[data-deck-id="' + deck.id + '"]');
+    var focusTarget = card ? (card.querySelector('.deck-restart-mini') || card.querySelector('.deck-open')) : null;
+    if (focusTarget) focusTarget.focus();
+  }
+
+  function setTrack(track, scroll){
+    if (!DECK_GROUPS[track] || track === 'all') { track = 'ib'; }
+    state.track = track;
+    Array.prototype.forEach.call(document.querySelectorAll('#track-toggle .track-btn'), function(b){
+      var on = b.dataset.track === track;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+      if (on && b.scrollIntoView && b.parentNode.scrollWidth > b.parentNode.clientWidth) {
+        b.parentNode.scrollLeft = b.offsetLeft - 16;
+      }
+    });
+    renderCatalog();
+    if (scroll){
+      var w = document.querySelector('.track-toggle-wrap');
+      if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }
+
+  var els = {
+    deckGrid: document.getElementById('deck-grid'),
+    heroIbBtn: document.getElementById('hero-ib-btn'),
+    heroDemo: document.getElementById('hero-demo'),
+    heroFlashcard: document.getElementById('hero-flashcard'),
+    heroInner: document.getElementById('hero-flashcard-inner'),
+    heroFaceLabel: document.getElementById('hero-face-label'),
+    heroFrontText: document.getElementById('hero-front-text'),
+    heroBackText: document.getElementById('hero-back-text'),
+    heroDemoLink: document.getElementById('hero-demo-link'),
+    savePrompt: document.getElementById('save-prompt'),
+    savePromptText: document.getElementById('save-prompt-text'),
+    savePromptBtn: document.getElementById('save-prompt-btn'),
+    mainView: document.getElementById('main-view'),
+    testDecks: document.getElementById('test-decks'),
+    testExitBtn: document.getElementById('test-exit-btn'),
+    testDeckGroups: document.getElementById('test-deck-groups'),
+    testH: document.getElementById('test-h'),
+    testQuestions: document.getElementById('test-questions'),
+    testQList: document.getElementById('test-q-list'),
+    testDeckName: document.getElementById('test-deck-name'),
+    testDeckSub: document.getElementById('test-deck-sub'),
+    testBackDecks: document.getElementById('test-back-decks'),
+    testBackList: document.getElementById('test-back-list'),
+    testBackLabel: document.getElementById('test-back-label'),
+    testOne: document.getElementById('test-one'),
+    testOnenav: document.getElementById('test-onenav'),
+    testRetryBtn: document.getElementById('test-retry-btn'),
+    testNextBtn: document.getElementById('test-next-btn'),
+    testView: document.getElementById('test'),
+    testInput: document.getElementById('test-input'),
+    testWrite: document.getElementById('test-write'),
+    testChoices: document.getElementById('test-choices'),
+    quizChoices: document.getElementById('quiz-choices'),
+    testVerdict: document.getElementById('test-verdict'),
+    testDiagram: document.getElementById('test-diagram'),
+    testYours: document.getElementById('test-yours'),
+    testYoursText: document.getElementById('test-yours-text'),
+    testTerms: document.getElementById('test-terms'),
+    testTermsLbl: document.getElementById('test-terms-lbl'),
+    testTermList: document.getElementById('test-term-list'),
+    navTest: document.getElementById('nav-test'),
+    testCta: document.getElementById('test-cta'),
+    testStartBtn: document.getElementById('test-start-btn'),
+    testExitBtn: document.getElementById('test-exit-btn'),
+    testProgress: document.getElementById('test-progress'),
+    testQ: document.getElementById('test-q'),
+    testAnswer: document.getElementById('test-answer'),
+    testAText: document.getElementById('test-a-text'),
+    testRevealBtn: document.getElementById('test-reveal-btn'),
+    study: document.getElementById('study'),
+    backBtn: document.getElementById('back-btn'),
+    deckName: document.getElementById('study-deck-name'),
+    progressText: document.getElementById('study-progress'),
+    progressFill: document.getElementById('progress-fill'),
+    cardStage: document.getElementById('card-stage'),
+    flashcard: document.getElementById('flashcard'),
+    prevBtn: document.getElementById('prev-btn'),
+    inner: document.getElementById('flashcard-inner'),
+    front: document.getElementById('card-front-text'),
+    back: document.getElementById('card-back-text'),
+    ratingRow: document.getElementById('rating-row'),
+    againBtn: document.getElementById('again-btn'),
+    goodBtn: document.getElementById('good-btn'),
+    easyBtn: document.getElementById('easy-btn'),
+    againInterval: document.getElementById('again-interval'),
+    goodInterval: document.getElementById('good-interval'),
+    easyInterval: document.getElementById('easy-interval'),
+    completeNext: document.getElementById('complete-next'),
+    flipBtn: document.getElementById('flip-btn'),
+    complete: document.getElementById('study-complete'),
+    tallyTotal: document.getElementById('tally-total'),
+    tallyAgain: document.getElementById('tally-again'),
+    tallyGood: document.getElementById('tally-good'),
+    restartBtn: document.getElementById('restart-btn'),
+    completeHeading: document.getElementById('complete-heading'),
+    catalogBtn: document.getElementById('catalog-btn'),
+    resetBtn: document.getElementById('reset-progress-btn'),
+    introSection: document.getElementById('deck-intro'),
+    introBackBtn: document.getElementById('intro-back-btn'),
+    introTag: document.getElementById('intro-tag'),
+    introTitle: document.getElementById('intro-title'),
+    introText: document.getElementById('intro-text'),
+    introCardCount: document.getElementById('intro-card-count'),
+    introStartBtn: document.getElementById('intro-start-btn'),
+    accountBtn: document.getElementById('account-btn'),
+    authOverlay: document.getElementById('auth-overlay'),
+    authForm: document.getElementById('auth-form'),
+    authEmail: document.getElementById('auth-email'),
+    authPassword: document.getElementById('auth-password'),
+    authError: document.getElementById('auth-error'),
+    authTitle: document.getElementById('auth-title'),
+    authSub: document.getElementById('auth-sub'),
+    authSubmitBtn: document.getElementById('auth-submit-btn'),
+    authToggleBtn: document.getElementById('auth-toggle-btn'),
+    authGoogleBtn: document.getElementById('auth-google-btn'),
+    authOauth: document.getElementById('auth-oauth'),
+    authEmailRow: document.getElementById('auth-email-row'),
+    authPasswordRow: document.getElementById('auth-password-row'),
+    authForgotBtn: document.getElementById('auth-forgot-btn'),
+    authOk: document.getElementById('auth-ok'),
+    authCloseBtn: document.getElementById('auth-close-btn')
+  };
+
+  // --- auth UI ---
+  var authMode = 'signin';
+  var authLastFocused = null;
+
+  // Four states in one modal: sign in, sign up, ask for a reset link, and set a new
+  // password after following that link. Kept in one dialog rather than separate pages
+  // so the recovery link can land on the homepage and be handled in place.
+  function updateAuthModalMode(){
+    var showOauth = (authMode === 'signin' || authMode === 'signup');
+    els.authOauth.hidden = !showOauth;
+    els.authEmailRow.hidden = (authMode === 'recover');
+    els.authPasswordRow.hidden = (authMode === 'reset');
+    els.authForgotBtn.hidden = (authMode !== 'signin');
+    els.authToggleBtn.hidden = (authMode === 'recover');
+    els.authOk.hidden = true;
+
+    if (authMode === 'signin') {
+      els.authTitle.textContent = 'Sign in';
+      els.authSub.textContent = 'Pick your study progress back up on any device.';
+      els.authSubmitBtn.textContent = 'Sign in';
+      els.authToggleBtn.textContent = 'No account yet? Create one, it’s free';
+      els.authPassword.setAttribute('autocomplete', 'current-password');
+    } else if (authMode === 'signup') {
+      els.authTitle.textContent = 'Create account';
+      els.authSub.textContent = 'Free, and it takes a few seconds. Without one, your progress lives in this browser only and disappears if you clear your history or switch device.';
+      els.authSubmitBtn.textContent = 'Create account';
+      els.authToggleBtn.textContent = 'Already have an account? Sign in';
+      els.authPassword.setAttribute('autocomplete', 'new-password');
+    } else if (authMode === 'reset') {
+      els.authTitle.textContent = 'Reset your password';
+      els.authSub.textContent = 'Enter the email you signed up with and we’ll send you a link to set a new password.';
+      els.authSubmitBtn.textContent = 'Send reset link';
+      els.authToggleBtn.textContent = 'Back to sign in';
+    } else { // recover
+      els.authTitle.textContent = 'Set a new password';
+      els.authSub.textContent = 'Choose a new password for your account. At least six characters.';
+      els.authSubmitBtn.textContent = 'Save new password';
+      els.authPassword.setAttribute('autocomplete', 'new-password');
+    }
+  }
+
+  function onAuthKeydown(e){
+    if (e.key === 'Escape') { closeAuthModal(); }
+  }
+
+  // mode: 'signin' (default) or 'signup'. The prompts that offer to save progress open
+  // straight into signup, since anyone arriving from them has no account yet.
+  function openAuthModal(mode){
+    authMode = (mode === 'signup') ? 'signup' : 'signin';
+    updateAuthModalMode();
+    els.authError.hidden = true;
+    els.authForm.reset();
+    authLastFocused = document.activeElement;
+    els.authOverlay.hidden = false;
+    els.authTitle.focus();
+    document.addEventListener('keydown', onAuthKeydown);
+  }
+
+  function closeAuthModal(){
+    els.authOverlay.hidden = true;
+    document.removeEventListener('keydown', onAuthKeydown);
+    if (authLastFocused && typeof authLastFocused.focus === 'function') { authLastFocused.focus(); }
+  }
+
+  function updateAuthUI(){
+    if (currentUser) {
+      els.accountBtn.textContent = currentUser.email;
+      els.accountBtn.title = 'Signed in as ' + currentUser.email;
+      els.accountBtn.setAttribute('aria-label', 'Account menu, signed in as ' + currentUser.email);
+      els.accountBtn.classList.add('is-signed-in');
+    } else {
+      els.accountBtn.textContent = 'Sign in';
+      els.accountBtn.removeAttribute('title');
+      els.accountBtn.setAttribute('aria-label', 'Sign in to sync progress across devices');
+      els.accountBtn.classList.remove('is-signed-in');
+    }
+  }
+
+  function handleLogin(user){
+    currentUser = user;
+    updateAuthUI();
+    // Show local progress straight away. The remote load below may
+    // refine the numbers or fail outright; either way the panel is already there.
+    // If they signed up from either prompt, both have done their job.
+    els.savePrompt.hidden = true;
+    pendingSavePrompt = false;
+    // A session can also arrive without the form being submitted (e.g. a restored
+    // session on load), so make sure the modal isn't left sitting open.
+    if (!els.authOverlay.hidden) { closeAuthModal(); }
+    loadRemoteProgress(user.id).then(function(remote){
+      if (remote === null) { return; } // load failed; keep local progress as-is rather than risk wiping it
+      var remoteHasData = Object.keys(remote).length > 0;
+      var localHasData = Object.keys(progress).length > 0;
+      if (!remoteHasData && localHasData) {
+        // first sign-in on this browser with existing guest progress: upload it once
+        var migrations = [];
+        Object.keys(progress).forEach(function(deckId){
+          Object.keys(progress[deckId]).forEach(function(cardIdx){
+            migrations.push(upsertRemoteProgress(user.id, deckId, parseInt(cardIdx, 10), progress[deckId][cardIdx]));
+          });
+        });
+        Promise.all(migrations);
+      } else {
+        progress = remote;
+        saveProgress(progress);
+      }
+      if (decks.length) { renderCatalog(); }
+    });
+  }
+
+  function handleLogout(){
+    currentUser = null;
+    updateAuthUI();
+    var am = document.getElementById('account-menu'); if (am) { am.hidden = true; }
+    progress = loadProgress();
+    if (decks.length) { renderCatalog(); }
+  }
+
+  // Signed out: the button opens the sign-in form. Signed in: it opens the account
+  // menu, and signing out is a deliberate second click inside it.
+  var accountMenu = document.getElementById('account-menu');
+  function fillAccountMenu(){
+    if (!currentUser) { return; }
+    document.getElementById('am-email').textContent = currentUser.email || '';
+    var started = 0, learned = 0, due = 0;
+    decks.forEach(function(d){ var st = deckStats(d); started += st.started; learned += st.mature; due += st.due; });
+    document.getElementById('am-started').textContent = started;
+    document.getElementById('am-learned').textContent = learned;
+    document.getElementById('am-due').textContent = due;
+  }
+  function closeAccountMenu(){
+    if (!accountMenu || accountMenu.hidden) { return; }
+    accountMenu.hidden = true;
+    els.accountBtn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleAccountMenu(){
+    if (accountMenu.hidden) { fillAccountMenu(); accountMenu.hidden = false; els.accountBtn.setAttribute('aria-expanded', 'true'); }
+    else { closeAccountMenu(); }
+  }
+  els.accountBtn.addEventListener('click', function(){
+    if (currentUser) { toggleAccountMenu(); } else { openAuthModal('signin'); }
+  });
+  document.getElementById('am-signout').addEventListener('click', function(){
+    closeAccountMenu();
+    if (sb) { sb.auth.signOut(); }
+  });
+  document.addEventListener('click', function(e){
+    if (accountMenu.hidden) { return; }
+    if (accountMenu.contains(e.target) || els.accountBtn.contains(e.target)) { return; }
+    closeAccountMenu();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeAccountMenu(); } });
+  els.savePromptBtn.addEventListener('click', function(){
+    track('prompt_click', { where: 'complete' });
+    openAuthModal('signup');
+  });
+  els.authCloseBtn.addEventListener('click', closeAuthModal);
+  els.authOverlay.addEventListener('click', function(e){ if (e.target === els.authOverlay) { closeAuthModal(); } });
+  els.authGoogleBtn.addEventListener('click', function(){
+    if (!sb) {
+      els.authError.textContent = 'Accounts aren’t available right now. Please try again shortly.';
+      els.authError.hidden = false;
+      return;
+    }
+    els.authError.hidden = true;
+    els.authGoogleBtn.disabled = true;
+    track('auth_google_click', {});
+    sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + '/' }
+    }).then(function(res){
+      // On success the browser is redirected to Google, so nothing after this runs.
+      if (res && res.error) { throw res.error; }
+    }).catch(function(err){
+      els.authGoogleBtn.disabled = false;
+      track('auth_error', { mode: 'google', message: (err && err.message) ? String(err.message).slice(0, 120) : 'unknown' });
+      els.authError.textContent = (err && err.message) ? err.message : 'Couldn’t start Google sign-in. Please try again.';
+      els.authError.hidden = false;
+    });
+  });
+  els.authForgotBtn.addEventListener('click', function(){
+    authMode = 'reset';
+    updateAuthModalMode();
+    els.authError.hidden = true;
+    els.authEmail.focus();
+  });
+  els.authToggleBtn.addEventListener('click', function(){
+    authMode = (authMode === 'signin') ? 'signup' : 'signin';  // reset falls back here too
+    els.authError.hidden = true;
+    updateAuthModalMode();
+    els.authEmail.focus();
+  });
+  els.authForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!sb) {
+      els.authError.textContent = 'Accounts aren’t available right now. Please try again shortly.';
+      els.authError.hidden = false;
+      return;
+    }
+    els.authError.hidden = true;
+    els.authOk.hidden = true;
+    els.authSubmitBtn.disabled = true;
+    var email = els.authEmail.value.trim();
+    var password = els.authPassword.value;
+    var mode = authMode;
+    var authCall;
+    if (mode === 'signin') {
+      authCall = sb.auth.signInWithPassword({ email: email, password: password });
+    } else if (mode === 'signup') {
+      authCall = sb.auth.signUp({ email: email, password: password });
+    } else if (mode === 'reset') {
+      // redirectTo must be on the allow-list in Supabase -> Authentication -> URL
+      // Configuration, otherwise the link in the email silently drops the token.
+      authCall = sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/#recover'
+      });
+    } else {
+      authCall = sb.auth.updateUser({ password: password });
+    }
+    authCall.then(function(result){
+      if (result.error) { throw result.error; }
+      track('auth_success', { mode: mode });
+      if (mode === 'reset') {
+        // Deliberately the same message whether or not that email has an account.
+        // Saying "no account found" would let anyone test which emails are registered.
+        els.authOk.textContent = 'If that email has an account, a reset link is on its way. Check your inbox, and your spam folder.';
+        els.authOk.hidden = false;
+        return;
+      }
+      if (mode === 'recover') {
+        els.authOk.textContent = 'Password updated. You’re signed in.';
+        els.authOk.hidden = false;
+        setTimeout(closeAuthModal, 1200);
+        return;
+      }
+      if (mode === 'signup' && result.data && result.data.user && !result.data.session) {
+        authMode = 'signin';
+        updateAuthModalMode();
+        els.authSub.textContent = 'Almost there, check your email to confirm your account, then sign in here.';
+        return;
+      }
+      closeAuthModal();
+    }).catch(function(err){
+      track('auth_error', { mode: mode, message: (err && err.message) ? String(err.message).slice(0, 120) : 'unknown' });
+      els.authError.textContent = (err && err.message) ? err.message : 'Something went wrong. Please try again.';
+      els.authError.hidden = false;
+    }).finally(function(){
+      els.authSubmitBtn.disabled = false;
+    });
+  });
+
+  if (sb) {
+    sb.auth.onAuthStateChange(function(event, session){
+      if (event === 'PASSWORD_RECOVERY') {
+        // Arriving from a reset email. Supabase has already put the browser in a
+        // temporary signed-in state, which is what allows updateUser to set the
+        // new password; the modal is the only thing that should be on screen.
+        if (session && session.user) { handleLogin(session.user); }
+        authMode = 'recover';
+        updateAuthModalMode();
+        els.authError.hidden = true;
+        els.authForm.reset();
+        authLastFocused = document.activeElement;
+        els.authOverlay.hidden = false;
+        els.authTitle.focus();
+        document.addEventListener('keydown', onAuthKeydown);
+        return;
+      }
+      if (session && session.user) { handleLogin(session.user); }
+      else { handleLogout(); }
+    });
+  }
+
+  // --- Recommended study paths -----------------------------------------------
+  //
+  // 38 decks is a choice problem, and "pick a track" does not solve it. These are
+  // two opinionated routes per track: one for someone starting from nothing, one
+  // for someone with a date in the diary. A step turns green once that deck has
+  // been started, so the path doubles as a progress line.
+
+  // The second level of the catalog. Every deck belongs to exactly one group,
+  // and the order here is the order on the rail. '_guides' holds the written
+  // guides rather than decks, which is why it has no deck list.
+  // The six tracks, in menu order. Each track's topics are split into a few
+  // categories for the rail; '_quiz' and '_guides' are links rather than decks.
+  var TRACKS = [
+    { id: 'ib',  name: 'Investment Banking' },
+    { id: 'pe',  name: 'Private Equity' },
+    { id: 'pc',  name: 'Private Credit' },
+    { id: 'hf',  name: 'Hedge Funds' },
+    { id: 'er',  name: 'Equity Research' },
+    { id: 'awm', name: 'Asset & Wealth Management', short: 'Asset & Wealth' }
+  ];
+  var GUIDES = { id: '_guides', name: 'Guides', decks: [] };
+  var DECK_GROUPS = {
+    ib: [
+      { id: 'foundations', name: 'Foundations', decks: ['ibaccounting', 'ibthreestatement', 'ibevbridge'] },
+      { id: 'valuation', name: 'Valuation', decks: ['ibcomps', 'ibprecedents', 'ibdcf'] },
+      { id: 'deals', name: 'Deals', decks: ['iblbo', 'ibmna', 'ibdealprocess'] },
+      { id: 'craft', name: 'Craft', decks: ['ibexcel'] },
+      { id: '_quiz', name: 'Quick maths', quiz: 'quickmaths', decks: [] },
+      GUIDES
+    ],
+    pe: [
+      { id: 'buyout', name: 'The buyout', decks: ['pelbo', 'peirr', 'pevaluation', 'pedebt'] },
+      { id: 'deal', name: 'Doing the deal', decks: ['pesourcing', 'pediligence', 'pethesis'] },
+      { id: 'owning', name: 'Owning and selling', decks: ['pevalue', 'pemonitoring', 'peexits'] },
+      GUIDES
+    ],
+    pc: [
+      { id: 'fundamentals', name: 'Credit fundamentals', decks: ['pcanalysis', 'pccashflow', 'pcratios', 'pcstructure'] },
+      { id: 'docs', name: 'Documentation', decks: ['pccovenants', 'pcterms'] },
+      { id: 'market', name: 'The market and the downside', decks: ['pcdirect', 'pcrecovery'] },
+      { id: 'case', name: 'Making the case', decks: ['pcdiligence', 'pcmemos'] },
+      GUIDES
+    ],
+    hf: [
+      { id: 'business', name: 'The business', decks: ['hfstrategies', 'hfperformance'] },
+      { id: 'ideas', name: 'Finding ideas', decks: ['hfmodelling', 'hfvaluation', 'hfpitch', 'hfcatalysts', 'hfshort'] },
+      { id: 'risk', name: 'Markets and risk', decks: ['hfmacro', 'hfrisk', 'hfsizing'] },
+      GUIDES
+    ],
+    er: [
+      { id: 'model', name: 'The sector and the model', decks: ['erindustry', 'ermodelling', 'erforecast'] },
+      { id: 'results', name: 'Results and valuation', decks: ['erearnings', 'ermultiples', 'erquality'] },
+      { id: 'job', name: 'The job', decks: ['ercalls', 'erwriting', 'erratings', 'erpitch'] },
+      GUIDES
+    ],
+    awm: [
+      { id: 'markets', name: 'Markets', decks: ['awmassets', 'awmfixedincome'] },
+      { id: 'portfolios', name: 'Portfolios', decks: ['awmallocation', 'awmportfolio', 'awmperformance', 'awmfunds'] },
+      { id: 'clients', name: 'Clients and advice', decks: ['awmplanning', 'awmretirement', 'awmclients', 'awmregulation'] },
+      GUIDES
+    ]
+  };
+  // The header's one menu: a track per row, and its topics in the flyout.
+  DECK_GROUPS.all = TRACKS.map(function(t){
+    var ids = [];
+    DECK_GROUPS[t.id].forEach(function(g){ ids = ids.concat(g.decks); });
+    return { id: t.id, name: t.name, decks: ids };
+  });
+
+  // ---- header menus -------------------------------------------------------
+  // Track in the bar, categories in the panel, decks in the flyout. Built from
+  // DECK_GROUPS so a new deck appears here the moment it is added to a group.
+  function buildHeaderMenus(){
+    var drops = document.querySelectorAll('.nav-drop');
+    Array.prototype.forEach.call(drops, function(drop){
+      var track = drop.dataset.menu;
+      var groups = DECK_GROUPS[track] || [];
+      var cats = drop.querySelector('.nav-cats');
+      var sub = drop.querySelector('.nav-sub');
+      cats.innerHTML = '';
+      groups.forEach(function(g){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nav-cat';
+        var nm = document.createElement('span');
+        nm.className = 'nav-cat-name';
+        nm.textContent = g.name;
+        b.appendChild(nm);
+        if (g.id === '_guides' || g.quiz){
+          var arrow = document.createElement('span');
+          arrow.className = 'nav-cat-arrow';
+          arrow.textContent = '\u2192';
+          b.appendChild(arrow);
+          b.addEventListener('click', function(){
+            closeAllMenus();
+            if (g.quiz) { openQuiz(g.quiz); }
+            else { window.location.href = '/commercial-awareness.html'; }
+          });
+        } else {
+          var n = document.createElement('span');
+          n.className = 'nav-cat-n';
+          n.textContent = g.decks.length;
+          var arrow2 = document.createElement('span');
+          arrow2.className = 'nav-cat-arrow';
+          arrow2.textContent = '\u203A';
+          b.appendChild(n); b.appendChild(arrow2);
+          var show = function(){ showSubmenu(drop, g); };
+          b.addEventListener('mouseenter', show);
+          b.addEventListener('focus', show);
+          b.addEventListener('click', show);
+        }
+        cats.appendChild(b);
+      });
+      sub.hidden = true;
+    });
+  }
+
+  function showSubmenu(drop, group){
+    var cats = drop.querySelector('.nav-cats');
+    var sub = drop.querySelector('.nav-sub');
+    Array.prototype.forEach.call(cats.querySelectorAll('.nav-cat'), function(b){
+      b.classList.toggle('is-active', b.firstChild.textContent === group.name);
+    });
+    sub.innerHTML = '';
+    var head = document.createElement('p');
+    head.className = 'nav-sub-head';
+    head.textContent = group.name;
+    sub.appendChild(head);
+    group.decks.forEach(function(id){
+      var idx = -1;
+      for (var i = 0; i < decks.length; i++){ if (decks[i].id === id) { idx = i; } }
+      if (idx === -1) { return; }
+      var d = decks[idx];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nav-deck';
+      var nm = document.createElement('span');
+      nm.className = 'nav-deck-name';
+      nm.textContent = d.name;
+      var n = document.createElement('span');
+      n.className = 'nav-deck-n';
+      n.textContent = d.cards.length;
+      b.appendChild(nm); b.appendChild(n);
+      b.addEventListener('click', function(){
+        closeAllMenus();
+        if (d.track !== state.track) { setTrack(d.track); }
+        showDeckIntro(idx);
+      });
+      sub.appendChild(b);
+    });
+    sub.hidden = false;
+  }
+
+  // Leave whatever view is open and land on the catalog with this track
+  // selected. Study sessions go out through backToCatalog so the session is
+  // ended and counted rather than just hidden.
+  function goToCatalogTrack(track){
+    if (!els.testView.hidden) {
+      exitTest();
+    } else if (!els.study.hidden) {
+      backToCatalog();
+    } else if (!els.introSection.hidden) {
+      els.introSection.hidden = true;
+      els.mainView.hidden = false;
+      setNav('decks');
+    }
+    setTrack(track, false);
+  }
+
+
+  // ---- theme toggle -------------------------------------------------------
+  // The whole page is painted from tokens, so flipping one attribute restyles
+  // everything at once. The browser chrome colour follows, and the choice is
+  // remembered; until someone chooses, the system setting keeps winning.
+  (function(){
+    var btn = document.getElementById('theme-btn');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function paint(){
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (btn) { btn.setAttribute('aria-pressed', String(dark)); }
+      if (meta) { meta.setAttribute('content', dark ? '#0E1117' : '#F4F6FA'); }
+    }
     paint();
-  });}
+    if (btn){
+      btn.addEventListener('click', function(){
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) { document.documentElement.removeAttribute('data-theme'); }
+        else { document.documentElement.setAttribute('data-theme','dark'); }
+        try { localStorage.setItem('vp-theme', dark ? 'light' : 'dark'); } catch(e){}
+        paint();
+      });
+    }
+    if (window.matchMedia){
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function(e){
+        var saved = null;
+        try { saved = localStorage.getItem('vp-theme'); } catch(err){}
+        if (saved) { return; }
+        if (e.matches) { document.documentElement.setAttribute('data-theme','dark'); }
+        else { document.documentElement.removeAttribute('data-theme'); }
+        paint();
+      };
+      if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+      else if (mq.addListener) { mq.addListener(onChange); }
+    }
+  })();
+
+  function closeAllMenus(){
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-drop'), function(d){
+      d.classList.remove('is-open');
+      d.querySelector('.nav-panel').hidden = true;
+      d.querySelector('.nav-sub').hidden = true;
+      d.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function openMenu(drop){
+    var wasOpen = drop.classList.contains('is-open');
+    closeAllMenus();
+    if (wasOpen) { return; }
+    drop.classList.add('is-open');
+    drop.querySelector('.nav-panel').hidden = false;
+    drop.querySelector('.nav-trigger').setAttribute('aria-expanded', 'true');
+    // Open on the first category so the panel is never half empty.
+    var groups = DECK_GROUPS[drop.dataset.menu] || [];
+    // A tablet has room for the category list and the deck flyout side by side
+    // (about 480px of the two panels), so open the first category there too and
+    // not just on a laptop. Phones still expand on tap.
+    if (groups.length && window.innerWidth > 720) { showSubmenu(drop, groups[0]); }
+  }
+
+  (function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-drop'), function(drop){
+      drop.querySelector('.nav-trigger').addEventListener('click', function(e){
+        e.stopPropagation();
+        // The track button is navigation first and a menu second. From Test
+        // yourself, a deck or an intro it goes back to the catalog on that
+        // track, so the header is always a way out; otherwise the dropdown
+        // opens over whatever you were on and there is no way back.
+        if (!drop.classList.contains('is-open')) { goToCatalogTrack(drop.dataset.menu === 'all' ? (state.track || 'ib') : drop.dataset.menu); }
+        openMenu(drop);
+      });
+      // Picking a deck from the menu while studying or testing should leave
+      // whatever is open first, which showDeckIntro alone does not do.
+      drop.querySelector('.nav-sub').addEventListener('click', function(){
+        if (!els.testView.hidden) { exitTest(); }
+        setNav('decks');
+      }, true);
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest || !e.target.closest('.nav-drop')) { closeAllMenus(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { closeAllMenus(); }
+    });
+  })();
+
+  // One track at a time, chosen by the toggle, laid out by category in the same
+  // order as the header menu so the page and the menu never disagree.
+  function renderCatalog(){
+    els.deckGrid.innerHTML = '';
+    if (!decks.length) { return; }
+    var groups = DECK_GROUPS[state.track] || [];
+
+    groups.forEach(function(g){
+      if (!g.decks.length) { return; }
+      var ch = document.createElement('div');
+      ch.className = 'cat-head';
+      ch.innerHTML = '<span class="cat-head-name"></span><span class="cat-head-n"></span>';
+      ch.firstChild.textContent = g.name;
+      ch.lastChild.textContent = g.decks.length;
+      els.deckGrid.appendChild(ch);
+
+      var row = document.createElement('div');
+      row.className = 'deck-grid';
+      els.deckGrid.appendChild(row);
+
+      g.decks.forEach(function(id){
+        var i = -1;
+        for (var k = 0; k < decks.length; k++){ if (decks[k].id === id) { i = k; } }
+        if (i === -1) { return; }
+        renderDeckCard(decks[i], i, row);
+      });
+    });
+  }
+
+  function renderDeckCard(deck, i, grid){
+    {
+      var st = deckStats(deck);
+      var total = st.total;
+      var studied = st.started;
+      // The bar tracks how much of the deck is genuinely learned (mature), not how
+      // much has been clicked through once.
+      var pct = total ? Math.round((st.mature / total) * 100) : 0;
+      var studiable = st.due + st.brandNew;
+      var complete = total > 0 && studiable === 0;
+
+      var label;
+      if (studied === 0) {
+        label = total + ' cards';
+      } else if (studiable > 0) {
+        var bits = [];
+        if (st.due > 0) { bits.push(st.due + ' due'); }
+        if (st.brandNew > 0) { bits.push(st.brandNew + ' new'); }
+        label = bits.join(' · ');
+      } else {
+        label = st.nextDueMs ? 'Next review ' + formatWhenDue(st.nextDueMs) : 'All caught up';
+      }
+
+      var card = document.createElement('div');
+      card.className = 'deck-card';
+      card.dataset.deckId = deck.id;
+
+      var open = document.createElement('button');
+      open.className = 'deck-open';
+      open.type = 'button';
+      open.innerHTML =
+        '<span class="deck-open-top"><span class="deck-tag">' + deck.tag + '</span>' +
+        (deck.level ? '<span class="deck-level" data-level="' + deck.level + '">' + deck.level + '</span>' : '') +
+        '<span class="deck-open-arrow">&#8594;</span></span>' +
+        '<span class="deck-info"><span class="deck-name">' + deck.name + '</span>' +
+        '<span class="deck-desc">' + deck.description + '</span></span>';
+      open.addEventListener('click', function(){ showDeckIntro(i); });
+      card.appendChild(open);
+
+      var progressWrap = document.createElement('div');
+      progressWrap.className = 'deck-progress';
+
+      var ptrack = document.createElement('div');
+      ptrack.className = 'deck-progress-track';
+      var fill = document.createElement('div');
+      fill.className = 'deck-progress-fill';
+      fill.style.width = pct + '%';
+      ptrack.appendChild(fill);
+      progressWrap.appendChild(ptrack);
+
+      var prow = document.createElement('div');
+      prow.className = 'deck-progress-row';
+      var labelEl = document.createElement('span');
+      labelEl.className = 'deck-progress-label' + (complete ? ' is-complete' : '');
+      labelEl.textContent = label;
+      prow.appendChild(labelEl);
+
+      if (studied > 0 && st.mature > 0){
+        var matureEl = document.createElement('span');
+        matureEl.className = 'deck-progress-label';
+        matureEl.textContent = st.mature + ' learned';
+        prow.appendChild(matureEl);
+      }
+
+      if(studied > 0){
+        var restartBtn = document.createElement('button');
+        restartBtn.className = 'deck-restart-mini';
+        restartBtn.type = 'button';
+        restartBtn.textContent = 'Restart deck';
+        restartBtn.addEventListener('click', function(){ resetDeckProgress(deck); });
+        prow.appendChild(restartBtn);
+      }
+
+      progressWrap.appendChild(prow);
+      card.appendChild(progressWrap);
+
+      grid.appendChild(card);
+    }
+  }
+
+  function showDeckIntro(i){
+    state.deckIndex = i;
+    var deck = decks[i];
+    els.introTag.textContent = deck.tag;
+    els.introTitle.textContent = deck.name;
+    els.introCardCount.dataset.level = deck.level || '';
+    els.introText.textContent = deck.intro;
+    var ist = deckStats(deck);
+    var studiable = ist.due + ist.brandNew;
+    if (ist.started === 0) {
+      els.introCardCount.textContent = ist.total + ' cards in this deck';
+    } else if (studiable > 0) {
+      els.introCardCount.textContent =
+        studiable + ' of ' + ist.total + ' ready to study' +
+        (ist.due > 0 ? ' (' + ist.due + ' due for review)' : '');
+    } else {
+      els.introCardCount.textContent = ist.nextDueMs
+        ? 'Caught up. Next review ' + formatWhenDue(ist.nextDueMs)
+        : 'Caught up on this deck';
+    }
+    els.introStartBtn.textContent = studiable > 0 || ist.started === 0
+      ? 'Start studying ↗' : 'Review anyway ↗';
+    els.mainView.hidden = true;
+    els.study.hidden = true;
+    els.introSection.hidden = false;
+    window.scrollTo({top:0, behavior:'auto'});
+    els.introBackBtn.focus();
+  }
+
+  // A session is the cards that are actually due, in deck order, with never-seen
+  // cards after the reviews. Cards scheduled for the future are skipped entirely,
+  // which is the whole point of spaced repetition.
+  // includeAll ignores the schedule and queues the whole deck. Used when a deck is
+  // caught up but the user wants to run through it anyway, e.g. the night before an
+  // interview. Ratings still apply normally, so an early review just reschedules.
+  function buildSession(deck, includeAll){
+    var now = Date.now();
+    var reviews = [], fresh = [];
+    for (var i = 0; i < deck.cards.length; i++){
+      var cs = getCardState(deck.id, i);
+      if (!cs) { fresh.push(i); }
+      else if (includeAll || isCardDue(cs, now)) { reviews.push(i); }
+    }
+    return reviews.concat(fresh);
+  }
+
+  function openDeck(i, includeAll){
+    state.deckIndex = i;
+    state.queue = buildSession(decks[i], includeAll);
+    state.queuePos = 0;
+    sessionEnded = false;
+    track('deck_open', {
+      deck: decks[i].id,
+      track: decks[i].track,
+      due: state.queue.length,
+      all: !!includeAll
+    });
+    state.cardIndex = state.queue.length ? state.queue[0] : 0;
+    state.tally = {again:0, good:0, easy:0};
+    els.introSection.hidden = true;
+    els.mainView.hidden = true;
+    els.study.hidden = false;
+    setNav('decks');
+    els.complete.hidden = true;
+    els.cardStage.hidden = false;
+    els.flipBtn.hidden = false;
+    window.scrollTo({top:0, behavior:'auto'});
+    // Nothing due means nothing to study; go straight to the summary rather than
+    // showing a card the scheduler deliberately deferred.
+    if (!state.queue.length) { showComplete(); }
+    else { renderCard(); }
+    els.backBtn.focus();
+  }
+
+  // Set when a signed-out visitor leaves a session part-way having done real work.
+  // Cleared once shown, so the offer appears at most once per visit rather than every
+  // time they come back to the catalog.
+  var SAVE_PROMPT_MIN_CARDS = 5;
+  var pendingSavePrompt = false;
+  var savePromptSeenThisVisit = false;
+  // A session ends either by finishing the queue or by walking away from it. Both
+  // are worth recording, but only once, so the two paths share this flag.
+  var sessionEnded = false;
+
+  function endSession(how){
+    if (sessionEnded) return;
+    sessionEnded = true;
+    var deck = decks[state.deckIndex];
+    var reviewed = state.tally.again + state.tally.good + state.tally.easy;
+    track('session_end', {
+      how: how,
+      deck: deck ? deck.id : null,
+      reviewed: reviewed,
+      again: state.tally.again,
+      good: state.tally.good,
+      easy: state.tally.easy,
+      signed_in: !!currentUser
+    });
+  }
+
+  // ---------- test mode ----------
+  //
+  // Deliberately separate from the study loop. Studying is spaced repetition and
+  // writes to the schedule; a test is an assessment and writes nothing. Mixing the
+  // two would mean a bad guess under exam conditions quietly wrecks a review
+  // schedule the person spent weeks building.
+
+  var TEST_BANK = null;          // deckId -> [{q, a, key}] , loaded from testbank.json
+  var ANSWER_KEY = 'flashprep_testanswers_v1';
+  var testView = { deckId: null, qIndex: 0 };
+
+  // --- Typed answers, and what the site can honestly say about them ---------------
+  //
+  // Every question in the bank carries its own hand-written key terms, so nothing
+  // here is guessed from the text. The marking still only compares words:
+  //
+  //   green  a key term appears in what they wrote        - evidence of presence
+  //   red    a key term does not appear anywhere          - MISSING, not wrong
+  //
+  // It never marks any part of their answer as incorrect. Word matching cannot tell
+  // that "money left after the bills" means free cash flow, and painting a correct
+  // paraphrase red on a site aimed at people with no finance background would be
+  // worse than saying nothing. The model answer is always on screen beside it and
+  // the person is the one who decides.
+
+  var TERM_SYNONYMS = {
+    'income statement': ['p&l','profit and loss','pnl'],
+    'cash flow statement': ['cfs','statement of cash flows'],
+    'free cash flow': ['fcf'],
+    'working capital': ['nwc'],
+    'net present value': ['npv'],
+    'enterprise value': ['ev'],
+    'cost of capital': ['wacc'],
+    'depreciation': ['d&a'],
+    'comparable companies': ['comps','trading comps'],
+    'precedent transactions': ['precedents','transaction comps'],
+    'earnings per share': ['eps'],
+    'mutually exclusive': ['mece'],
+    'collectively exhaustive': ['mece'],
+    'revenue': ['sales','turnover','top line'],
+    'net income': ['bottom line','profit after tax'],
+    'customers': ['clients','users'],
+    'break-even': ['breakeven','break even'],
+    'just-in-time': ['jit','just in time']
+  };
+
+  function normText(t){
+    return (' ' + String(t || '').toLowerCase() + ' ')
+      .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+      .replace(/[–—]/g, ' ').replace(/\s+/g, ' ');
+  }
+
+  function escHtml(t){
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function termVariants(term){
+    // The haystack is lowercased, so the term must be too, or EBITDA never matches.
+    term = String(term).toLowerCase();
+    var v = [term];
+    if (term.slice(-1) === 'y') { v.push(term.slice(0, -1) + 'ies'); }
+    if (term.slice(-1) === 's' && term.slice(-2) !== 'ss') { v.push(term.slice(0, -1)); }
+    else { v.push(term + 's'); }
+    if (term.slice(-1) === 'e') { v.push(term.slice(0, -1) + 'ing'); v.push(term + 'd'); }
+    else { v.push(term + 'ing'); v.push(term + 'ed'); }
+    var syn = TERM_SYNONYMS[term];
+    if (!syn) { for (var k in TERM_SYNONYMS) { if (k.toLowerCase() === term) { syn = TERM_SYNONYMS[k]; break; } } }
+    if (syn) { v = v.concat(syn); }
+    return v;
+  }
+
+  function termHit(haystack, term){
+    var v = termVariants(term);
+    for (var i = 0; i < v.length; i++){
+      if (haystack.indexOf(v[i]) !== -1) { return v[i]; }
+    }
+    return null;
+  }
+
+  function markUserAnswer(raw, terms){
+    var hay = normText(raw), spans = [];
+    for (var i = 0; i < terms.length; i++){
+      var found = termHit(hay, terms[i]);
+      if (!found) { continue; }
+      var re = new RegExp(found.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m;
+      while ((m = re.exec(raw)) !== null){
+        spans.push([m.index, m.index + m[0].length]);
+        if (m.index === re.lastIndex) { re.lastIndex++; }
+      }
+    }
+    spans.sort(function(a, b){ return a[0] - b[0]; });
+    var merged = [];
+    for (var s2 = 0; s2 < spans.length; s2++){
+      if (merged.length && spans[s2][0] <= merged[merged.length - 1][1]){
+        merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], spans[s2][1]);
+      } else { merged.push(spans[s2].slice()); }
+    }
+    var html = '', pos = 0;
+    for (var k = 0; k < merged.length; k++){
+      html += escHtml(raw.slice(pos, merged[k][0])) + '<mark>' +
+              escHtml(raw.slice(merged[k][0], merged[k][1])) + '</mark>';
+      pos = merged[k][1];
+    }
+    return html + escHtml(raw.slice(pos));
+  }
+
+  // --- Saved answers -------------------------------------------------------------
+  // Kept separate from the SM-2 schedule on purpose. A test is an assessment; it
+  // must not be able to disturb a review schedule someone spent weeks building.
+
+  function loadAnswers(){
+    try {
+      var raw = localStorage.getItem(ANSWER_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch(e){ return {}; }
+  }
+
+  function saveAnswers(obj){
+    try { localStorage.setItem(ANSWER_KEY, JSON.stringify(obj)); }
+    catch(e){ /* private mode, or full. Answering still works for this session. */ }
+  }
+
+  var answers = loadAnswers();
+
+  function getAnswer(deckId, qi){
+    return (answers[deckId] && answers[deckId][qi]) || null;
+  }
+
+  function putAnswer(deckId, qi, rec){
+    if (!answers[deckId]) { answers[deckId] = {}; }
+    answers[deckId][qi] = rec;
+    saveAnswers(answers);
+  }
+
+  function clearAnswer(deckId, qi){
+    if (answers[deckId]) { delete answers[deckId][qi]; saveAnswers(answers); }
+  }
+
+  function answeredCount(deckId){
+    var d = answers[deckId], n = 0;
+    if (!d) { return 0; }
+    for (var k in d){ if (Object.prototype.hasOwnProperty.call(d, k)) { n++; } }
+    return n;
+  }
+
+  function bankFor(deckId){
+    var q = quizById(deckId);
+    if (q) { return q.questions; }
+    return (TEST_BANK && TEST_BANK[deckId]) || [];
+  }
+
+  // Quick maths is questions, not cards: multiple choice, no review schedule, and
+  // it lives here with the other questions rather than in the deck catalog.
+  var QUIZZES = null;
+  function quizById(id){
+    if (!QUIZZES) { return null; }
+    for (var i = 0; i < QUIZZES.length; i++){ if (QUIZZES[i].id === id) { return QUIZZES[i]; } }
+    return null;
+  }
+  function loadQuizzes(){
+    if (QUIZZES) { return Promise.resolve(QUIZZES); }
+    return fetch('quizzes.json')
+      .then(function(r){ if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+      .then(function(data){ QUIZZES = data; return QUIZZES; })
+      .catch(function(err){ console.error('Failed to load quizzes.json:', err); QUIZZES = []; return QUIZZES; });
+  }
+  function openQuiz(id){
+    startTest();
+    loadQuizzes().then(function(){
+      renderTestDecks();
+      if (quizById(id)) { showTestQuestions(id); }
+    });
+  }
+
+  // --- A. the deck grid ----------------------------------------------------------
+
+  function showTestDecks(){
+    els.testDecks.hidden = false;
+    els.testQuestions.hidden = true;
+    els.testOne.hidden = true;
+    renderTestDecks();
+    els.testH.focus();
+  }
+
+  function renderTestDecks(){
+    var wrap = els.testDeckGroups;
+    wrap.innerHTML = '';
+    if (!TEST_BANK){
+      wrap.innerHTML = '<p style="color:var(--ink-soft);">Loading questions&hellip;</p>';
+      return;
+    }
+    (QUIZZES || []).forEach(function(q){
+      var lbl = document.createElement('p');
+      lbl.className = 'test-group-lbl';
+      lbl.textContent = q.name;
+      wrap.appendChild(lbl);
+      var grid = document.createElement('div');
+      grid.className = 'test-deck-grid';
+      var total = q.questions.length;
+      var done = Math.min(answeredCount(q.id), total);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'test-deck' + (done === total ? ' is-done' : '');
+      btn.innerHTML =
+        '<span class="test-deck-nm">' + escHtml(q.name) + '</span>' +
+        '<span class="test-deck-meta"><span>Answered</span>' +
+        '<span>' + done + ' / ' + total + '</span></span>' +
+        '<span class="test-bar"><span class="test-bar-fill" style="width:' +
+        Math.round(done / total * 100) + '%"></span></span>';
+      btn.addEventListener('click', function(){ showTestQuestions(q.id); });
+      grid.appendChild(btn);
+      wrap.appendChild(grid);
+    });
+
+    TRACKS.forEach(function(trk){
+      var tr = trk.id;
+      var group = decks.filter(function(d){ return d.track === tr && bankFor(d.id).length; });
+      if (!group.length) { return; }
+      var lbl = document.createElement('p');
+      lbl.className = 'test-group-lbl';
+      lbl.textContent = trk.name;
+      wrap.appendChild(lbl);
+
+      var grid = document.createElement('div');
+      grid.className = 'test-deck-grid';
+      group.forEach(function(deck){
+        var total = bankFor(deck.id).length;
+        var done = Math.min(answeredCount(deck.id), total);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'test-deck' + (done === total ? ' is-done' : '');
+        btn.innerHTML =
+          '<span class="test-deck-nm">' + escHtml(deck.name) + '</span>' +
+          '<span class="test-deck-meta"><span>Answered</span>' +
+          '<span>' + done + ' / ' + total + '</span></span>' +
+          '<span class="test-bar"><span class="test-bar-fill" style="width:' +
+          Math.round(done / total * 100) + '%"></span></span>';
+        btn.addEventListener('click', function(){ showTestQuestions(deck.id); });
+        grid.appendChild(btn);
+      });
+      wrap.appendChild(grid);
+    });
+  }
+
+  // --- B. the questions in one deck ----------------------------------------------
+
+  function deckById(id){
+    for (var i = 0; i < decks.length; i++){ if (decks[i].id === id) { return decks[i]; } }
+    return null;
+  }
+
+  function showTestQuestions(deckId){
+    testView.deckId = deckId;
+    var quiz = quizById(deckId);
+    var deck = quiz || deckById(deckId), items = bankFor(deckId);
+    var done = Math.min(answeredCount(deckId), items.length);
+    els.testDecks.hidden = true;
+    els.testOne.hidden = true;
+    els.testQuestions.hidden = false;
+    els.testDeckName.textContent = deck ? deck.name : '';
+    els.testDeckSub.textContent = done + ' of ' + items.length + ' answered';
+    track('test_deck_open', { deck: deckId, answered: done });
+
+    els.testQList.innerHTML = '';
+    items.forEach(function(item, qi){
+      var saved = getAnswer(deckId, qi);
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'test-q-item' + (saved ? ' is-answered' : '');
+      btn.innerHTML =
+        '<span class="test-q-n">' + (saved ? '&#10003;' : (qi + 1)) + '</span>' +
+        '<span class="test-q-body"><span class="test-q-text">' + escHtml(item.q) + '</span>' +
+        '<span class="test-q-state">' +
+        (saved
+          ? (quiz ? (saved.correct ? 'Answered &middot; correct' : 'Answered &middot; read the working again')
+                  : 'Answered &middot; ' + saved.hits + ' of ' + saved.of + ' key terms &middot; read it back')
+          : 'Not answered yet') +
+        '</span></span>';
+      btn.addEventListener('click', function(){ showTestOne(deckId, qi); });
+      li.appendChild(btn);
+      els.testQList.appendChild(li);
+    });
+    els.testDeckName.focus();
+  }
+
+  // --- C. one question -----------------------------------------------------------
+
+  function showTestOne(deckId, qi){
+    var items = bankFor(deckId);
+    if (!items[qi]) { return; }
+    testView.deckId = deckId; testView.qIndex = qi;
+    var quiz = quizById(deckId);
+    var deck = quiz || deckById(deckId), item = items[qi], saved = getAnswer(deckId, qi);
+
+    els.testDecks.hidden = true;
+    els.testQuestions.hidden = true;
+    els.testOne.hidden = false;
+    els.testBackLabel.textContent = deck ? deck.name : 'Back';
+    els.testProgress.textContent = (qi + 1) + ' of ' + items.length;
+    els.testQ.textContent = item.q;
+    els.testVerdict.hidden = true;
+    els.testDiagram.hidden = true;
+    els.testDiagram.innerHTML = '';
+
+    if (item.choices){
+      els.testWrite.hidden = true;
+      els.testChoices.hidden = false;
+      els.testRevealBtn.hidden = true;
+      renderQuizChoices(item, saved ? saved.picked : -1);
+      if (saved){
+        showQuizAnswer(item, saved.picked);
+        els.testOnenav.hidden = false;
+      } else {
+        els.testAnswer.hidden = true;
+        els.testOnenav.hidden = true;
+      }
+    } else {
+      els.testChoices.hidden = true;
+      els.testInput.value = saved ? saved.text : '';
+      if (saved) {
+        // Coming back to something already answered should show the marking again
+        // rather than make them retype it.
+        renderAnswerFeedback(item, saved.text, false);
+        els.testWrite.hidden = true;
+        els.testAnswer.hidden = false;
+        els.testRevealBtn.hidden = true;
+        els.testOnenav.hidden = false;
+      } else {
+        els.testWrite.hidden = false;
+        els.testAnswer.hidden = true;
+        els.testYours.hidden = true;
+        els.testTerms.hidden = true;
+        els.testRevealBtn.hidden = false;
+        els.testOnenav.hidden = true;
+      }
+    }
+    els.testNextBtn.hidden = (qi + 1 >= items.length);
+    els.testQ.focus();
+  }
+
+  function renderQuizChoices(item, picked){
+    var wrap = els.quizChoices;
+    wrap.innerHTML = '';
+    item.choices.forEach(function(text, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      var k = document.createElement('span');
+      k.className = 'choice-key';
+      k.textContent = 'ABCD'.charAt(i);
+      var t = document.createElement('span');
+      t.className = 'choice-text';
+      t.textContent = text;
+      b.appendChild(k); b.appendChild(t);
+      if (picked === -1){
+        b.addEventListener('click', function(){ pickQuizChoice(i); });
+      } else {
+        b.disabled = true;
+        if (i === item.answer) { b.classList.add('is-right'); }
+        else if (i === picked) { b.classList.add('is-wrong'); }
+        else { b.classList.add('is-dim'); }
+      }
+      wrap.appendChild(b);
+    });
+  }
+
+  // Right or wrong, the working appears. Being wrong is when it is worth most.
+  function pickQuizChoice(i){
+    var item = bankFor(testView.deckId)[testView.qIndex];
+    if (!item) { return; }
+    renderQuizChoices(item, i);
+    showQuizAnswer(item, i);
+    putAnswer(testView.deckId, testView.qIndex,
+              { picked: i, correct: i === item.answer, ts: Date.now() });
+    track('quiz_answered', { quiz: testView.deckId, q: testView.qIndex, correct: i === item.answer });
+    els.testOnenav.hidden = false;
+  }
+
+  function showQuizAnswer(item, picked){
+    var right = item.choices[item.answer], got = picked === item.answer;
+    els.testVerdict.className = 'verdict ' + (got ? 'is-right' : 'is-wrong');
+    els.testVerdict.innerHTML = '<b>' + (got ? 'Correct.' : 'Not quite.') + '</b> The answer is '
+      + escHtml(right) + '.';
+    els.testVerdict.hidden = false;
+    if (item.image){
+      // Deck-authored inline SVG, not user input.
+      els.testDiagram.innerHTML = item.image;
+      els.testDiagram.hidden = false;
+    }
+    els.testYours.hidden = true;
+    els.testTerms.hidden = true;
+    els.testAText.textContent = item.a;
+    els.testAnswer.hidden = false;
+  }
+
+  function renderAnswerFeedback(item, raw, persist){
+    raw = (raw || '').trim();
+    els.testAText.textContent = item.a;
+    if (!raw){
+      els.testYours.hidden = true;
+      els.testTerms.hidden = true;
+      return;
+    }
+    var terms = item.key || [], hay = normText(raw), hits = 0, li = '';
+    for (var i = 0; i < terms.length; i++){
+      var got = !!termHit(hay, terms[i]);
+      if (got) { hits++; }
+      li += '<li class="' + (got ? 'hit' : 'miss') + '"><span class="tick">' +
+            (got ? '&#10003;' : '&#10007;') + '</span>' + escHtml(terms[i]) + '</li>';
+    }
+    els.testYours.hidden = false;
+    els.testYoursText.innerHTML = markUserAnswer(raw, terms);
+    if (terms.length){
+      els.testTermList.innerHTML = li;
+      els.testTermsLbl.textContent = hits === terms.length
+        ? (terms.length === 1 ? 'You used the key term' : 'You used every key term')
+        : 'You used ' + hits + ' of ' + terms.length +
+          (terms.length === 1 ? ' key term' : ' key terms');
+      els.testTerms.hidden = false;
+    } else {
+      els.testTerms.hidden = true;
+    }
+    if (persist){
+      putAnswer(testView.deckId, testView.qIndex,
+                { text: raw, hits: hits, of: terms.length, ts: Date.now() });
+      track('test_answered', { deck: testView.deckId, q: testView.qIndex,
+                               hits: hits, of: terms.length, chars: raw.length });
+    }
+  }
+
+  function revealTest(){
+    var item = bankFor(testView.deckId)[testView.qIndex];
+    if (!item) { return; }
+    renderAnswerFeedback(item, els.testInput.value, true);
+    els.testWrite.hidden = true;
+    els.testAnswer.hidden = false;
+    els.testRevealBtn.hidden = true;
+    els.testOnenav.hidden = false;
+  }
+
+  function retryTest(){
+    var item = bankFor(testView.deckId)[testView.qIndex];
+    if (item && item.choices){
+      // Re-answering a multiple-choice question means clearing the pick, not
+      // retyping, so it goes back to a clean set of options.
+      clearAnswer(testView.deckId, testView.qIndex);
+      showTestOne(testView.deckId, testView.qIndex);
+      return;
+    }
+    els.testWrite.hidden = false;
+    els.testAnswer.hidden = true;
+    els.testRevealBtn.hidden = false;
+    els.testOnenav.hidden = true;
+    els.testInput.focus();
+  }
+
+  function nextTestQuestion(){
+    var items = bankFor(testView.deckId);
+    if (testView.qIndex + 1 < items.length) { showTestOne(testView.deckId, testView.qIndex + 1); }
+    else { showTestQuestions(testView.deckId); }
+  }
+
+  function startTest(){
+    els.mainView.hidden = true;
+    els.introSection.hidden = true;
+    els.study.hidden = true;
+    els.testView.hidden = false;
+    setNav('test');
+    if (!TEST_BANK) { loadTestBank(); }
+    showTestDecks();
+    track('test_open', {});
+  }
+
+  function exitTest(){
+    els.testView.hidden = true;
+    els.mainView.hidden = false;
+    setNav('decks');
+    renderCatalog();
+  }
+
+  function loadTestBank(){
+    fetch('testbank.json')
+      .then(function(r){ if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+      .then(function(data){ TEST_BANK = data; return loadQuizzes(); })
+      .then(function(){ renderTestDecks(); })
+      .catch(function(err){
+        els.testDeckGroups.innerHTML =
+          '<p style="color:var(--ink-soft);">Couldn&rsquo;t load the questions right now. ' +
+          'Please refresh the page.</p>';
+        console.error('Failed to load testbank.json:', err);
+      });
+  }
+
+  // Single source of truth for the nav highlight. Every view change calls this
+  // rather than each one toggling classes itself, which is how these drift.
+  function setNav(which){
+    var items = document.querySelectorAll('.nav-item');
+    for (var i = 0; i < items.length; i++){
+      items[i].classList.toggle('is-active', items[i].getAttribute('data-nav') === which);
+    }
+  }
+
+  function backToCatalog(){
+    var openedDeck = decks[state.deckIndex];
+    // Leaving mid-session still counts as having invested effort. Rather than block
+    // the click, note it and let the catalog they land on make the offer.
+    var reviewed = state.tally.again + state.tally.good + state.tally.easy;
+    if (!currentUser && !savePromptSeenThisVisit && reviewed >= SAVE_PROMPT_MIN_CARDS) {
+      pendingSavePrompt = true;
+    }
+    endSession('left');
+    els.study.hidden = true;
+    els.introSection.hidden = true;
+    els.mainView.hidden = false;
+    setNav('decks');
+    renderCatalog();
+    var openedCard = openedDeck ? els.deckGrid.querySelector('[data-deck-id="' + openedDeck.id + '"]') : null;
+    var openedBtn = openedCard ? openedCard.querySelector('.deck-open') : null;
+    if (openedBtn) openedBtn.focus();
+  }
+
+  function currentDeck(){ return decks[state.deckIndex]; }
+
+  function escapeHtml(str){
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // Cards can either be plain {q, a} (rendered as before) or enriched with an
+  // optional {takeaway, image} on top of {q, a}: takeaway is a short bolded
+  // summary shown first, a becomes the supporting detail text, and image is
+  // trusted inline SVG markup authored as part of the deck content (never
+  // user-submitted), so it's safe to insert directly.
+  function renderBackFace(card){
+    if (!card.takeaway && !card.image){
+      els.back.textContent = card.a;
+      return;
+    }
+    var html = '';
+    if (card.image){ html += '<div class="face-diagram">' + card.image + '</div>'; }
+    if (card.takeaway){ html += '<div class="face-takeaway">' + escapeHtml(card.takeaway) + '</div>'; }
+    html += '<div class="face-detail">' + escapeHtml(card.a) + '</div>';
+    els.back.innerHTML = html;
+  }
+
+  // Shows what each button would schedule, so the choice is informed rather than blind.
+  function updateIntervalPreviews(){
+    var deck = currentDeck();
+    var current = getCardState(deck.id, state.cardIndex) || newCardState();
+    els.goodInterval.textContent = formatInterval(schedule(current, QUALITY_GOOD).interval);
+    els.easyInterval.textContent = formatInterval(schedule(current, QUALITY_EASY).interval);
+    els.againInterval.textContent = 'today';
+  }
+
+  // Natural height of a face: its padding plus each child's full content height.
+  function faceNeed(face){
+    var cs = getComputedStyle(face);
+    var h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    Array.prototype.forEach.call(face.children, function(ch){
+      var m = getComputedStyle(ch);
+      h += ch.scrollHeight + (parseFloat(m.marginTop) || 0) + (parseFloat(m.marginBottom) || 0);
+    });
+    return Math.ceil(h) + 2;
+  }
+  function sizeCard(){
+    if (!els.flashcard || !els.inner) { return; }
+    var front = els.inner.querySelector('.face-front'), back = els.inner.querySelector('.face-back');
+    if (!front || !back) { return; }
+    var fh = Math.max(200, faceNeed(front));
+    var cap = Math.max(fh, Math.round(window.innerHeight * 0.84));
+    var bh = Math.min(cap, Math.max(fh, faceNeed(back)));
+    els.flashcard.style.setProperty('--card-h', (state.flipped ? bh : fh) + 'px');
+  }
+  window.addEventListener('resize', function(){ sizeCard(); });
+
+  function renderCard(){
+    var deck = currentDeck();
+    state.cardIndex = state.queue[state.queuePos];
+    var card = deck.cards[state.cardIndex];
+    els.deckName.textContent = deck.name;
+    els.progressText.textContent = (state.queuePos + 1) + ' of ' + state.queue.length + ' due';
+    els.progressFill.style.width =
+      (state.queue.length ? (state.queuePos / state.queue.length * 100) : 0) + '%';
+    els.front.textContent = card.q;
+    renderBackFace(card);
+    els.flashcard.classList.toggle('has-diagram', !!card.image);
+    state.flipped = false;
+    els.inner.classList.remove('flipped');
+    els.flashcard.setAttribute('aria-pressed', 'false');
+    els.ratingRow.hidden = true;
+    els.flipBtn.textContent = 'Flip card';
+    if (els.prevBtn) { els.prevBtn.disabled = state.queuePos <= 0; }
+    updateIntervalPreviews();
+    sizeCard();
+  }
+
+  // Step back through the session so a card can be re-read. The earlier rating
+  // stays as it was unless the card is rated again, which simply overwrites it.
+  function goPrevious(){
+    if (state.queuePos <= 0) { return; }
+    state.queuePos--;
+    renderCard();
+  }
+
+  function flip(){
+    state.flipped = !state.flipped;
+    els.inner.classList.toggle('flipped', state.flipped);
+    sizeCard();
+    els.flashcard.setAttribute('aria-pressed', String(state.flipped));
+    els.ratingRow.hidden = !state.flipped;
+    els.flipBtn.textContent = state.flipped ? 'Flip back' : 'Flip card';
+  }
+
+  function rate(quality){
+    if (!state.flipped) { return; } // can't rate a card you haven't looked at
+    var deck = currentDeck();
+    var cardIdx = state.cardIndex;
+    var current = getCardState(deck.id, cardIdx) || newCardState();
+    var result = schedule(current, quality);
+    var now = new Date();
+    var newState = {
+      reps: result.reps,
+      ef: result.ef,
+      interval: result.interval,
+      due: dueDateAfter(result.interval),
+      last: now.toISOString()
+    };
+    progress[deck.id] = progress[deck.id] || {};
+    progress[deck.id][cardIdx] = newState;
+    saveProgress(progress);
+    if (currentUser) { upsertRemoteProgress(currentUser.id, deck.id, cardIdx, newState); }
+    // The single most important step in the funnel: did they actually study
+    // anything, or just look at the catalog and leave?
+    trackOnce('first_review', { deck: deck.id, track: deck.track });
+
+    if (quality === QUALITY_AGAIN) {
+      state.tally.again++;
+      // Requeue a few cards later in this same session rather than immediately next,
+      // so it gets another attempt before the session ends but isn't just repeated.
+      var insertAt = Math.min(state.queue.length, state.queuePos + 4);
+      state.queue.splice(insertAt, 0, cardIdx);
+    } else if (quality === QUALITY_GOOD) { state.tally.good++; }
+    else { state.tally.easy++; }
+
+    if (state.queuePos + 1 < state.queue.length) {
+      state.queuePos++;
+      renderCard();
+    } else {
+      showComplete();
+    }
+  }
+
+  var resetArmed = false;
+  var resetArmTimer = null;
+
+  function resetProgress(){
+    if(!resetArmed){
+      resetArmed = true;
+      els.resetBtn.textContent = 'Click again to confirm';
+      resetArmTimer = setTimeout(function(){
+        resetArmed = false;
+        els.resetBtn.textContent = 'Reset study progress';
+      }, 3000);
+      return;
+    }
+    clearTimeout(resetArmTimer);
+    resetArmed = false;
+    els.resetBtn.textContent = 'Reset study progress';
+    progress = {};
+    saveProgress(progress);
+    if (currentUser) { deleteAllRemoteProgress(currentUser.id); }
+    renderCatalog();
+  }
+
+  function showComplete(){
+    var deck = currentDeck();
+    var st = deckStats(deck);
+    endSession('finished');
+    els.progressFill.style.width = '100%';
+    els.progressText.textContent = 'Session complete';
+    els.cardStage.hidden = true;
+    els.flipBtn.hidden = true;
+    els.ratingRow.hidden = true;
+
+    var reviewed = state.tally.again + state.tally.good + state.tally.easy;
+    els.tallyTotal.textContent = reviewed;
+    els.tallyAgain.textContent = state.tally.again;
+    els.tallyGood.textContent = state.tally.good + state.tally.easy;
+
+    // Ask about an account only once a session has actually been done, and only for
+    // signed-out users. Below the threshold they haven't invested enough for the
+    // offer to mean anything, and asking anyway is just another site demanding a
+    // signup before it has been useful.
+    if (!currentUser && reviewed >= SAVE_PROMPT_MIN_CARDS) {
+      savePromptSeenThisVisit = true;
+      trackOnce('prompt_shown', { where: 'complete', reviewed: reviewed });
+      els.savePromptText.innerHTML = 'You&rsquo;ve reviewed <b>' + reviewed +
+        ' cards</b>. Right now that&rsquo;s saved in this browser only. A free account keeps it if you close the tab or switch device.';
+      els.savePrompt.hidden = false;
+    } else {
+      els.savePrompt.hidden = true;
+    }
+
+    if (reviewed === 0) {
+      els.completeHeading.textContent = 'Nothing due right now.';
+      els.completeNext.textContent = st.nextDueMs
+        ? 'You are caught up on this deck. The next card is scheduled ' + formatWhenDue(st.nextDueMs) + '.'
+        : 'You are caught up on this deck.';
+    } else {
+      els.completeHeading.textContent = 'Session complete.';
+      els.completeNext.textContent = st.nextDueMs
+        ? 'Next review ' + formatWhenDue(st.nextDueMs) + '. Cards you found hard will come back sooner.'
+        : 'Cards you found hard will come back sooner than the ones you knew.';
+    }
+    els.complete.hidden = false;
+    els.completeHeading.focus();
+  }
+
+  els.flashcard.addEventListener('click', flip);
+  els.flipBtn.addEventListener('click', flip);
+  els.againBtn.addEventListener('click', function(){ rate(QUALITY_AGAIN); });
+  els.goodBtn.addEventListener('click', function(){ rate(QUALITY_GOOD); });
+  els.easyBtn.addEventListener('click', function(){ rate(QUALITY_EASY); });
+
+  // Keyboard shortcuts, the way people expect a spaced-repetition tool to work:
+  // space or enter flips, 1-4 rate. Ignored while a dialog or text field has focus.
+  document.addEventListener('keydown', function(e){
+    if (els.study.hidden || !els.authOverlay.hidden) { return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') { return; }
+    if (!els.complete.hidden) { return; }
+
+    if (e.key === ' ' || e.key === 'Enter') {
+      // If focus is on a control that already responds to Space/Enter (the card
+      // itself, the flip button, a rating button), let the browser activate it
+      // rather than handling the key twice. Anywhere else, Space flips.
+      var t = e.target;
+      var onOwnControl = t === els.flashcard || t === els.flipBtn ||
+        (t && t.closest && t.closest('.rating-row'));
+      if (onOwnControl) { return; }
+      e.preventDefault();
+      flip();
+      return;
+    }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goPrevious(); return; }
+    if (!state.flipped) { return; }
+    var map = { '1': QUALITY_AGAIN, '2': QUALITY_GOOD, '3': QUALITY_EASY };
+    if (Object.prototype.hasOwnProperty.call(map, e.key)) {
+      e.preventDefault();
+      rate(map[e.key]);
+    }
+  });
+  els.navTest.addEventListener('click', function(){
+    if (els.testView.hidden) { startTest(); }
+  });
+  els.testStartBtn.addEventListener('click', startTest);
+  els.testExitBtn.addEventListener('click', exitTest);
+  els.testBackDecks.addEventListener('click', showTestDecks);
+  els.testBackList.addEventListener('click', function(){ showTestQuestions(testView.deckId); });
+  els.testRevealBtn.addEventListener('click', revealTest);
+  els.testRetryBtn.addEventListener('click', retryTest);
+  els.testNextBtn.addEventListener('click', nextTestQuestion);
+  els.testInput.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); revealTest(); }
+  });
+  els.prevBtn.addEventListener('click', goPrevious);
+  els.backBtn.addEventListener('click', backToCatalog);
+  els.catalogBtn.addEventListener('click', backToCatalog);
+
+  els.introBackBtn.addEventListener('click', backToCatalog);
+  els.introStartBtn.addEventListener('click', function(){
+    // If the deck is caught up, the button reads "Review anyway" and should honour that.
+    var st = deckStats(decks[state.deckIndex]);
+    var caughtUp = st.started > 0 && (st.due + st.brandNew) === 0;
+    openDeck(state.deckIndex, caughtUp);
+  });
+  els.restartBtn.addEventListener('click', function(){
+    var deck = currentDeck();
+    delete progress[deck.id];
+    saveProgress(progress);
+    if (currentUser) { deleteRemoteDeckProgress(currentUser.id, deck.id); }
+    openDeck(state.deckIndex);
+  });
+  els.resetBtn.addEventListener('click', resetProgress);
+  function startTrack(t){
+    setTrack(t);
+    track('hero_start', { track: t });
+    var c = document.getElementById('catalog');
+    if (c) { c.scrollIntoView({ behavior: 'smooth' }); }
+  }
+  (function(){
+    var qc = document.getElementById('quiz-cta');
+    if (qc) { qc.addEventListener('click', function(){ openQuiz('quickmaths'); }); }
+  })();
+  (function(){
+    var bar = document.getElementById('track-toggle');
+    if (!bar) { return; }
+    TRACKS.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'track-btn';
+      b.dataset.track = t.id;
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = t.short || t.name;
+      if (t.short) { b.title = t.name; }
+      b.addEventListener('click', function(){ setTrack(t.id); });
+      bar.appendChild(b);
+    });
+  })();
+  if (els.heroIbBtn) { els.heroIbBtn.addEventListener('click', function(){ startTrack('ib'); }); }
+
+  // Deep link. viewprep.net/?deck=ibdcf opens that deck straight away, so a
+  // link from a social post or from one of the static deck pages lands on the cards
+  // the person came for instead of the homepage, which they then have to scroll and
+  // click through twice. ?track=pe is the looser version of the same idea.
+  // An unknown deck id falls through to the normal catalog rather than erroring.
+  function openFromQuery(){
+    var params;
+    try { params = new URLSearchParams(window.location.search); }
+    catch(e){ return false; }
+
+    var wanted = params.get('deck');
+    if (!wanted) {
+      var t = params.get('track');
+      if (t && DECK_GROUPS[t] && t !== 'all') {
+        setTrack(t);
+        track('deep_link', { track: t });
+        return true;
+      }
+      return false;
+    }
+
+    var idx = -1;
+    for (var i = 0; i < decks.length; i++) {
+      if (decks[i].id === wanted) { idx = i; break; }
+    }
+    if (idx === -1) { return false; }
+
+    setTrack(decks[idx].track);
+    track('deep_link', { deck: decks[idx].id, track: decks[idx].track });
+    openDeck(idx);
+    return true;
+  }
+
+  // The static deck pages have the same four-section nav, but they are separate HTML
+  // files, so "Test yourself" and "My progress" there can only be links back here.
+  // They arrive as /#test, which this turns into the actual section.
+  function openFromHash(){
+    var h = (window.location.hash || '').toLowerCase();
+    if (h === '#test') { startTest(); return true; }
+    // The static deck pages link back to a track heading, which only exists once
+    // the catalog has rendered, so the scroll happens here rather than natively.
+    if (h.indexOf('#track-') === 0 && DECK_GROUPS[h.slice(7)] && h.slice(7) !== 'all'){
+      setTrack(h.slice(7), true);
+      return true;
+    }
+    return false;
+  }
+
+  // --- Hero demo card ---
+  //
+  // Which card? Not a hand-picked favourite: a pool chosen by the constraints the
+  // hero actually imposes. No diagram (the hero card is shorter than a study card),
+  // a question and takeaway short enough to read at a glance, and no fictional-company
+  // setup that needs context a first-time visitor has not got. One is drawn at random
+  // per load, so a repeat visitor sees a different card.
+  //
+  // It renders through the same .flashcard markup and CSS as the study view, so the
+  // flip, the type and the surface are identical rather than a lookalike.
+  var HERO_MAX_Q = 110, HERO_MAX_A = 110;
+  var HERO_FICTIONAL = /\b(Ferrow|Corvale|Dunmoor|Aldmere|Velmara|Bramwell|Calder|Northbay|Vantor|Kestrel|Marrow|Alder|Brightwater)\b/i;
+  var heroPick = null, heroFlipped = false;
+
+  function heroEligible(){
+    var out = [];
+    decks.forEach(function(deck){
+      deck.cards.forEach(function(card, i){
+        if (card.image || !card.takeaway) { return; }
+        if (card.q.length > HERO_MAX_Q || card.takeaway.length > HERO_MAX_A) { return; }
+        if (HERO_FICTIONAL.test(card.q) || HERO_FICTIONAL.test(card.takeaway)) { return; }
+        out.push({ deck: deck, index: i, card: card });
+      });
+    });
+    return out;
+  }
+
+  function initHeroCard(){
+    if (!els.heroFlashcard) { return; }
+    var pool = heroEligible();
+    if (!pool.length) { return; }
+    heroPick = pool[Math.floor(Math.random() * pool.length)];
+    heroFlipped = false;
+    els.heroInner.classList.remove('flipped');
+    els.heroFlashcard.setAttribute('aria-pressed', 'false');
+    els.heroFaceLabel.textContent = heroPick.deck.name;
+    els.heroFrontText.textContent = heroPick.card.q;
+    els.heroBackText.textContent = heroPick.card.takeaway;
+    els.heroDemoLink.href = '?deck=' + encodeURIComponent(heroPick.deck.id);
+    els.heroDemo.hidden = false;
+  }
+
+  if (els.heroFlashcard) {
+    els.heroFlashcard.addEventListener('click', function(){
+      heroFlipped = !heroFlipped;
+      els.heroInner.classList.toggle('flipped', heroFlipped);
+      els.heroFlashcard.setAttribute('aria-pressed', String(heroFlipped));
+      if (heroFlipped) { trackOnce('hero_flip', { deck: heroPick.deck.id }); }
+    });
+  }
+  if (els.heroDemoLink) {
+    els.heroDemoLink.addEventListener('click', function(){
+      track('hero_cta', { deck: heroPick ? heroPick.deck.id : null });
+    });
+  }
+
+  function init(){
+    els.deckGrid.innerHTML = '<p style="color:var(--ink-soft);padding:.5rem 0;">Loading catalog&hellip;</p>';
+    fetch('decks.json')
+      .then(function(res){
+        if(!res.ok){ throw new Error('HTTP ' + res.status); }
+        return res.json();
+      })
+      .then(function(data){
+        decks = data;
+        buildHeaderMenus();
+        setTrack('ib');
+        track('catalog_view', { decks: decks.length });
+        initHeroCard();
+        if (!openFromQuery()) { openFromHash(); }
+      })
+      .catch(function(err){
+        els.deckGrid.innerHTML = '<p style="color:var(--ink-soft);padding:.5rem 0;">Couldn&rsquo;t load the deck catalog right now. Please refresh the page, or try again in a moment.</p>';
+        console.error('Failed to load decks.json:', err);
+      });
+  }
+
+  init();
+  logVisit();
 })();
 </script>
+
 </body>
 </html>
