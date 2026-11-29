@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valuation for Buyouts flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk. 19 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/pevaluation.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/pevaluation.html">
+<meta property="og:title" content="Valuation for Buyouts flashcards | ViewPrep">
+<meta property="og:description" content="How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk. 19 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Valuation for Buyouts flashcards | ViewPrep">
+<meta name="twitter:description" content="How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk. 19 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=pevaluation">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private equity</p>
+  <h1>Valuation for Buyouts</h1>
+  <p class="lede">A private equity firm values a company differently from a stock market investor or a trade buyer. Its question is how much it can pay and still earn its target return, given the debt available and a cautious view of the exit. Interviewers test whether you can run that logic backwards, explain why one extra turn of price matters so much, and recognise when a return depends on the market rather than the business. This deck covers EV/EBITDA and its limits, LTM versus forward multiples, entry discipline, backsolving a maximum price, the effect of leverage and interest rates, multiple expansion risk, growth versus mature businesses, and special cases such as cyclical businesses, carve-outs and take-privates.</p>
+  <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>19 cards</span><span>Private equity</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 19</div>
+    <h2>How does a private equity buyer decide what it can pay for a company?</h2>
+    <p class="takeaway">A sponsor works backwards from its target return: the price is whatever lets its equity hit, say, a 20% IRR given the debt available and a sensible exit.</p>
+    <p class="answer">A trade buyer, a company in the same industry, can ask what the target is worth to it, including savings from combining the two. A private equity buyer has no existing business to combine with, so its question is narrower: what is the most it can pay and still earn its target return? It answers with the LBO model run in reverse. Start from a realistic exit value, usually exit-year EBITDA, earnings before interest, tax, depreciation and amortisation, at a multiple no higher than today’s. Subtract the debt still owed at exit to get exit equity. Discount that at the target IRR, the required annual return, often 20% to 25%, to find the most equity worth investing today, then add the debt lenders will provide at entry. The total is the maximum enterprise value, the price for the whole business. Comparable company multiples and a discounted cash flow valuation are cross-checks, but the returns test decides the bid.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 19</div>
+    <h2>Why do private equity buyers price deals off EV/EBITDA, and what are the limits of that?</h2>
+    <p class="takeaway">EBITDA approximates the cash the business earns before financing, and lenders size debt on it, so price and debt share one yardstick.</p>
+    <p class="answer">Enterprise value, or EV, is the value of the whole business to all its funders, lenders and shareholders together. EBITDA is earnings before interest, so it also belongs to all funders, which makes the ratio consistent. It ignores the capital structure and depreciation policy, both of which a new owner will change, and lenders size debt as a multiple of EBITDA, so price and borrowing capacity are measured in the same unit: pay 10x with 5x of debt and half the price is equity. The limits are real. EBITDA ignores capex, so a business that must reinvest heavily looks cheaper than it is. It ignores working capital swings and tax. Leases are a trap, because the IFRS 16 accounting rule moves most lease costs below EBITDA, flattering it for companies with many sites. And the EBITDA in a sale process is usually adjusted by the seller. So sponsors judge cash conversion and capex alongside the multiple.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 19</div>
+    <h2>Should a sponsor price a deal on last year’s EBITDA or next year’s, and why does the choice matter?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-2" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-2 .on{fill:var(--contrast);}#dg-pevaluation-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">LTM: last twelve months</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">EBITDA £50m, already earned</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Checked in diligence</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Basis for debt and covenants</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">£500m price = 10.0x</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Forward: next twelve months</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">EBITDA £55m, forecast</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Usually the seller’s plan</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Growth still to be delivered</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">£500m price = 9.1x</text>
+</svg></div>
+    <p class="takeaway">Sponsors anchor on LTM EBITDA they can verify; quoting a forward multiple makes the same price look about a turn cheaper.</p>
+    <p class="answer">LTM EBITDA, for the last twelve months, is earnings that have actually happened and can be checked in diligence. Forward EBITDA, for the next twelve months, is a forecast, usually the seller’s. The same price therefore produces two different multiples. Say a business earned £50m over the last twelve months and the seller forecasts £55m next year. A £500m price is 10.0x LTM but only 9.1x forward, so a seller’s adviser will often quote the forward figure to make the price look cheaper. Sponsors and their lenders usually anchor on LTM, adjusted for genuine one-offs, because debt is sized on it and covenants are tested on it. Paying a forward multiple means paying today for growth the buyer must still deliver, and if the forecast slips, the effective price rises. The exception is growth that is already contracted, where part of next year’s earnings is effectively secured. Whatever the basis, compare like with like: 10.0x LTM and 9.1x forward can describe exactly the same deal.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 19</div>
+    <h2>What does entry multiple discipline mean, and why is it hard to keep in an auction?</h2>
+    <p class="takeaway">Every extra turn paid is funded with equity and must be earned back; in a competitive auction the winner is often the bidder who overpaid.</p>
+    <p class="answer">Entry multiple discipline means refusing to pay more than the returns case supports, however good the business. Take a target with £50m of EBITDA and £250m of debt. At 10.0x the equity cheque is £250m. If EBITDA reaches £75m in five years, £100m of debt is repaid and the exit is at 10.0x, exit equity is 750 − 150 = £600m: 2.4x, about a 19% IRR. Bid 11.0x to win and the cheque rises to £300m for the same £600m exit: 2.0x, about 15%. One extra turn cost four points of IRR. Auctions make discipline hard because sellers run them to extract exactly that extra turn, and the winner tends to be the bidder with the most optimistic plan, often the one most likely to be wrong, a pattern known as the winner’s curse. Funds counter it with fixed return hurdles, a sceptical investment committee and a genuine willingness to walk away.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 19</div>
+    <h2>Why is relying on multiple expansion risky in a buyout?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-4" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-4 .on{fill:var(--contrast);}#dg-pevaluation-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">MOIC on £300m of equity</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="110" y="39" text-anchor="middle" class="val">2.1x</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Exit at 12.0x</text>
+  <rect x="302" y="78" width="56" height="68" rx="4" fill="var(--amber)"/>
+  <text x="330" y="73" text-anchor="middle" class="val">1.4x</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Exit at 9.0x</text>
+</svg></div>
+    <p class="takeaway">The exit multiple is set by the market years from now; a deal that only works if it rises is a bet, and any fall hits leveraged equity hard.</p>
+    <p class="answer">Multiple expansion means selling at a higher multiple of EBITDA than you paid. The sponsor cannot control it: it depends on interest rates, sentiment and what buyers will pay in five years’ time. Contraction is a real risk, especially after buying in a strong market. Say a sponsor pays 12.0x for £50m of EBITDA, £600m, using £300m of debt and £300m of equity. Over five years EBITDA grows to £70m and debt falls to £200m. Exit at 12.0x and equity is 840 − 200 = £640m, 2.1x. Exit at 9.0x and equity is 630 − 200 = £430m, 1.4x. A three-turn fall erased almost two thirds of the profit despite 40% EBITDA growth, because leverage loads every change in enterprise value onto the equity. That is why committees usually underwrite an exit at or below the entry multiple and treat any expansion as upside rather than the plan.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 19</div>
+    <h2>A sponsor pays 12.0x EBITDA and expects to exit at 10.0x. By how much must EBITDA grow over the hold just to keep enterprise value flat?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>About 17% over the hold</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>About 83% over the hold</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>20% over the hold</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>20% a year</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevaluation-5" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-5 .on{fill:var(--contrast);}#dg-pevaluation-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Growth needed just to stand still</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Entry multiple</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">12.0x</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Exit multiple</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">10.0x</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">EBITDA needs</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">+20%</text>
+</svg></div>
+    <p class="takeaway">Divide the entry multiple by the exit multiple: 12 ÷ 10 = 1.2, so EBITDA must rise 20% before any value is created.</p>
+    <p class="answer">Enterprise value is EBITDA times the multiple, so for it to stay flat, EBITDA × 12.0 must equal new EBITDA × 10.0. New EBITDA must therefore be 12 ÷ 10 = 1.2 times the old, a 20% increase over the whole hold. On £50m of EBITDA bought for £600m, the business must reach £60m just to be sold for £600m again at 10.0x. Only growth beyond that, plus debt paydown, builds equity value. The tempting wrong answers are 17%, which divides the two-turn fall by the entry multiple and so measures the drop in value rather than the growth needed to make it up; 83%, which is the share of value kept, 10 ÷ 12; and 20% a year, which confuses a total with an annual rate. The general lesson is that buying at a peak multiple uses up part of the growth plan before it has begun.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 19</div>
+    <h2>EBITDA is £40m, lenders give 5.0x, and £100m is repaid over five years. Exit EBITDA is £60m at 9.0x. What is the most a sponsor can pay for a 20% IRR?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>About £177m, 4.4x</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>About £377m, 9.4x</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>About £420m, 10.5x</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>About £277m, 6.9x</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevaluation-6" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-6 .on{fill:var(--contrast);}#dg-pevaluation-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Backsolving at a 20% target IRR</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Exit EV</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">£540m</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Exit equity</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">£440m</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Equity today</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">£177m</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Max price</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">£377m</text>
+</svg></div>
+    <p class="takeaway">Exit equity of £440m discounted at 20% for five years is £177m today; add £200m of entry debt and the ceiling is about £377m, or 9.4x.</p>
+    <p class="answer">Work backwards. Exit enterprise value is 9.0 × £60m = £540m. Entry debt is 5.0 × £40m = £200m, of which £100m is repaid, so £100m remains and exit equity is 540 − 100 = £440m. A 20% IRR over five years multiplies money by 1.2^5 = 2.49, so the most equity worth investing today is 440 ÷ 2.49 = £177m. Add the £200m of entry debt and the maximum enterprise value is about £377m, or 9.4x EBITDA. The wrong answers are common slips: £177m forgets to add the debt back; £420m uses simple interest, treating 20% for five years as 2.0x; and £277m adds the debt left at exit rather than the debt raised at entry. A buyer would bid somewhat below this ceiling to leave room for fees and diligence surprises, but it is the number that shows whether the seller’s asking price is even in range.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 19</div>
+    <h2>How does the amount of debt available change what a sponsor can pay?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-7" viewBox="0 0 440 130" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-7 .on{fill:var(--contrast);}#dg-pevaluation-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Maximum entry multiple at a 20% IRR</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">4.0x of debt</text>
+  <rect x="140" y="26" width="132" height="18" rx="4" fill="var(--ink-faint)"/>
+  <text x="278" y="39" class="val">8.8x</text>
+  <text x="440" y="39" text-anchor="end" class="cap">£353m</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">5.0x of debt</text>
+  <rect x="140" y="56" width="141" height="18" rx="4" fill="var(--blue)"/>
+  <text x="287" y="69" class="val">9.4x</text>
+  <text x="440" y="69" text-anchor="end" class="cap">£377m</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">6.0x of debt</text>
+  <rect x="140" y="86" width="150" height="18" rx="4" fill="var(--amber)"/>
+  <text x="296" y="99" class="val">10.0x</text>
+  <text x="440" y="99" text-anchor="end" class="cap">£401m</text>
+</svg></div>
+    <p class="takeaway">More cheap debt shrinks the equity needed for each pound of price, so plentiful credit pushes buyout prices up.</p>
+    <p class="answer">Use the same backsolve: £40m of EBITDA, an exit at 9.0x on £60m, £100m of debt repaid over five years and a 20% target IRR. With 4.0x of debt, £160m, the maximum price is about £353m, 8.8x. With 5.0x, £200m, it is £377m, 9.4x. With 6.0x, £240m, it is £401m, 10.0x. Each extra turn of leverage lets the sponsor pay roughly 0.6 turns more, because debt costs far less than the 20% the equity demands. That is the mechanism behind buyout prices rising when credit is plentiful and falling when it is scarce. The example flatters high leverage, since it holds repayment flat when in reality more debt means more interest and less cash to repay it. It also ignores risk: the sponsor paying 10.0x on 6.0x of debt has far less room for error, so discipline means bidding on the leverage you are comfortable with, not the most lenders will offer.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 19</div>
+    <h2>Why do higher interest rates reduce what a private equity buyer can pay?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-8" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-8 .on{fill:var(--contrast);}#dg-pevaluation-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Debt capacity at 2.5x interest cover</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Interest rate 6%</text>
+  <rect x="140" y="26" width="150" height="18" rx="4" fill="var(--blue)"/>
+  <text x="296" y="39" class="val">6.7x</text>
+  <text x="440" y="39" text-anchor="end" class="cap">£667m of debt</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Interest rate 9%</text>
+  <rect x="140" y="56" width="99" height="18" rx="4" fill="var(--amber)"/>
+  <text x="245" y="69" class="val">4.4x</text>
+  <text x="440" y="69" text-anchor="end" class="cap">£444m of debt</text>
+</svg></div>
+    <p class="takeaway">Dearer debt means less of it, slower repayment and a higher return demanded by equity, and all three push the affordable price down.</p>
+    <p class="answer">Three effects stack up. The first is debt capacity. Lenders want interest cover, EBITDA divided by interest, above a minimum. Say they require 2.5x on £100m of EBITDA, so interest can be at most £40m. At an illustrative all-in rate of 6% that supports about £667m of debt, 6.7x EBITDA; at 9% it supports only £444m, 4.4x. Second, whatever debt is raised costs more, so less cash is left to repay it and less equity value builds up during the hold. Third, investors tend to demand higher returns from equity when safe assets pay more, so the target IRR itself can rise. With less debt, slower paydown and a higher hurdle, the backsolved maximum price falls, unless sellers accept lower prices or sponsors accept lower returns. This is why buyout activity slows after rates rise sharply: buyers’ and sellers’ price expectations drift apart until one side adjusts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 19</div>
+    <h2>Why might a sponsor’s minimum money multiple, rather than its target IRR, set the most it can pay?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-9" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-9 .on{fill:var(--contrast);}#dg-pevaluation-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Most equity to invest for £600m at exit, £m</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="28" y="44" width="55" height="102" rx="4" fill="var(--ink-faint)"/>
+  <text x="55" y="39" text-anchor="middle" class="val">347</text>
+  <text x="55" y="160" text-anchor="middle" class="lbl">20% IRR, 3 yrs</text>
+  <rect x="138" y="75" width="55" height="71" rx="4" fill="var(--blue)"/>
+  <text x="165" y="70" text-anchor="middle" class="val">240</text>
+  <text x="165" y="160" text-anchor="middle" class="lbl">2.5x floor</text>
+  <rect x="248" y="75" width="55" height="71" rx="4" fill="var(--blue)"/>
+  <text x="275" y="70" text-anchor="middle" class="val">241</text>
+  <text x="275" y="160" text-anchor="middle" class="lbl">20% IRR, 5 yrs</text>
+  <rect x="358" y="97" width="55" height="49" rx="4" fill="var(--amber)"/>
+  <text x="385" y="92" text-anchor="middle" class="val">167</text>
+  <text x="385" y="160" text-anchor="middle" class="lbl">20% IRR, 7 yrs</text>
+</svg></div>
+    <p class="takeaway">On a short hold a 20% IRR needs only a small multiple, so a 2.5x floor caps the price; around five years the two tests roughly coincide.</p>
+    <p class="answer">Most funds test a deal against two hurdles: a target IRR, say 20%, and a minimum MOIC, the multiple of money invested, say 2.5x. Which one binds depends on the hold period. Say exit equity is forecast at £600m. If the exit comes after three years, a 20% IRR needs only 1.2^3 = 1.73x, so the sponsor could invest up to 600 ÷ 1.73 = £347m. The 2.5x floor allows only 600 ÷ 2.5 = £240m, so the multiple test sets the price. Over five years a 20% IRR needs 1.2^5 = 2.49x, allowing £241m, and the two tests almost coincide, which is why 20% and 2.5x are so often quoted together. Over seven years 20% needs 3.58x, so the IRR test binds instead and allows only £167m. The floor exists because a high IRR on a quick deal can mean little profit in pounds, and because plans promising an early exit are often wrong: if the sale slips, a price justified by a three-year IRR looks expensive.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 19</div>
+    <h2>Why does free cash flow conversion matter when two targets trade on the same EBITDA multiple?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-10" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-10 .on{fill:var(--contrast);}#dg-pevaluation-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Free cash flow from £50m of EBITDA, £m</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="110" y="39" text-anchor="middle" class="val">40</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Software business</text>
+  <rect x="302" y="95" width="56" height="51" rx="4" fill="var(--amber)"/>
+  <text x="330" y="90" text-anchor="middle" class="val">20</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Manufacturer</text>
+</svg></div>
+    <p class="takeaway">The same EBITDA can produce very different cash once capex, working capital and tax are paid, and cash is what repays debt.</p>
+    <p class="answer">Cash conversion is free cash flow, after capex, working capital and tax but before financing costs, divided by EBITDA. Take two companies, each with £50m of EBITDA and priced at 10.0x. The software business needs little equipment and customers pay upfront, so it converts 80%, £40m a year. The manufacturer spends heavily on machinery and carries large stocks, so it converts 40%, £20m. At the same price, the first generates twice as much cash to repay debt or reinvest, building roughly £100m more equity value over five years before any growth. Lenders see this too, and will usually lend more against high-conversion businesses. A sponsor should therefore pay a higher EBITDA multiple for the better converter, or compare the two on a multiple of free cash flow instead: at the same £500m price, the software business costs 12.5x its free cash flow and the manufacturer 25x.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 19</div>
+    <h2>How does valuing a high-growth buyout differ from valuing a mature, cash-generative one?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-11" viewBox="0 0 440 188" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-11 .on{fill:var(--contrast);}#dg-pevaluation-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Two routes to a return, five-year hold</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">£m</text>
+  <text x="245" y="37" text-anchor="middle" class="lbl">Mature</text>
+  <text x="375" y="37" text-anchor="middle" class="lbl">Growth</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Entry multiple</text>
+  <text x="245" y="59" text-anchor="middle" class="val" style="font-size:10.5px">8.0x</text>
+  <text x="375" y="59" text-anchor="middle" class="val" style="font-size:10.5px">12.0x</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Debt / equity in</text>
+  <text x="245" y="81" text-anchor="middle" class="val" style="font-size:10.5px">500 / 300</text>
+  <text x="375" y="81" text-anchor="middle" class="val" style="font-size:10.5px">400 / 800</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Exit EBITDA</text>
+  <text x="245" y="103" text-anchor="middle" class="val" style="font-size:10.5px">100</text>
+  <text x="375" y="103" text-anchor="middle" class="val" style="font-size:10.5px">200</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Exit multiple</text>
+  <text x="245" y="125" text-anchor="middle" class="val" style="font-size:10.5px">8.0x</text>
+  <text x="375" y="125" text-anchor="middle" class="val" style="font-size:10.5px">10.0x</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Debt / equity out</text>
+  <text x="245" y="147" text-anchor="middle" class="val" style="font-size:10.5px">250 / 550</text>
+  <text x="375" y="147" text-anchor="middle" class="val" style="font-size:10.5px">200 / 1,800</text>
+  <line x1="0" y1="176" x2="440" y2="176" class="axis"/>
+  <text x="6" y="169" text-anchor="start" class="lbl-strong" style="font-size:10.5px">MOIC</text>
+  <text x="245" y="169" text-anchor="middle" class="val" style="font-size:10.5px">1.8x</text>
+  <text x="375" y="169" text-anchor="middle" class="val" style="font-size:10.5px">2.25x</text>
+</svg></div>
+    <p class="takeaway">Mature deals make money from debt paydown at a modest multiple; growth deals pay a higher multiple, use less debt and rely on EBITDA growth.</p>
+    <p class="answer">Compare two businesses with £100m of EBITDA over five years. The mature one is bought at 8.0x, £800m, with 5.0x of debt, so £300m of equity. EBITDA stays at £100m, but steady cash repays £250m of debt, and an exit at 8.0x leaves 800 − 250 = £550m, 1.8x. The growth business is bought at 12.0x, £1,200m, with only 4.0x of debt, so £800m of equity. EBITDA doubles to £200m and £200m of debt is repaid, so even with the multiple slipping to 10.0x, exit equity is 2,000 − 200 = £1,800m, 2.25x. The mature deal depends on price discipline and leverage; the growth deal depends on delivering the plan and on the exit multiple, because the equity cheque is large and the multiple high. Sponsors stress-test accordingly: cash conversion and downside leverage for the mature business, growth assumptions and multiple risk for the growth one.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 19</div>
+    <h2>Why should a sponsor value a cyclical business on mid-cycle EBITDA rather than the latest year?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-12" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-12 .on{fill:var(--contrast);}#dg-pevaluation-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EBITDA over a cycle, £m</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Y1</text>
+  <text x="87" y="164" text-anchor="middle" class="lbl">Y2</text>
+  <text x="144" y="164" text-anchor="middle" class="lbl">Y3</text>
+  <text x="201" y="164" text-anchor="middle" class="lbl">Y4</text>
+  <text x="259" y="164" text-anchor="middle" class="lbl">Y5</text>
+  <text x="316" y="164" text-anchor="middle" class="lbl">Y6</text>
+  <text x="373" y="164" text-anchor="middle" class="lbl">Y7</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Y8</text>
+  <polyline points="30,62 87,45 144,51 201,73 259,84 316,78 373,62 430,40" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">EBITDA</text>
+  <polyline points="30,62 87,62 144,62 201,62 259,62 316,62 373,62 430,62" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="54" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Mid-cycle £80m</text>
+</svg></div>
+    <p class="takeaway">Pay for the earnings of an average year, not a peak: a modest-looking multiple of peak EBITDA can be a full multiple of normal earnings.</p>
+    <p class="answer">A cyclical business, such as a building materials or chemicals company, sees earnings rise and fall with the economy, and owners naturally prefer to sell near the top, when the latest year looks best. Say EBITDA has moved between £60m and £100m over the last cycle, averaging £80m, and the latest year is the £100m peak. A price of 8.0x the latest year, £800m, looks modest, but it is 10.0x the mid-cycle £80m, a much fuller price. The danger compounds at exit. If the sale falls in a weaker year, the sponsor may be selling £70m of EBITDA, and at a lower multiple, because buyers pay less for cyclical earnings in a downturn. So sponsors normalise: they estimate mid-cycle EBITDA from a full cycle of history, price on that, and size the debt to survive the trough, not the average year. The key test is whether the deal still works if entry comes at the peak and exit in a downturn, because for a cyclical business that sequence is realistic, not extreme.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 19</div>
+    <h2>Which EBITDA should a sponsor apply its multiple to, and why do add-backs matter so much?</h2>
+    <p class="takeaway">Price is applied to adjusted, run-rate EBITDA, so every pound of add-back the buyer accepts is worth the multiple in price.</p>
+    <p class="answer">Sale documents usually present adjusted EBITDA: reported profit with one-off costs, such as a restructuring, added back, and sometimes run-rate adjustments for savings already made or for acquisitions completed part way through the year. The buyer must decide how much of that to accept, because the multiple is applied to it. At 10.0x, a £5m add-back is worth £50m of price. If it turns out to be a recurring cost dressed up as a one-off, the sponsor has paid £50m for nothing, and its lenders have lent against earnings that do not exist. Pro forma claims need the same care: paying the full multiple on a saving not yet achieved means paying the seller for work the buyer will have to do itself. The usual stance is to pay for adjustments that diligence supports and treat the rest as upside, or to pay for it later through an earn-out.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 19</div>
+    <h2>Why does an LBO valuation usually come out below a DCF or a trade buyer’s price?</h2>
+    <div class="diagram"><svg id="dg-pevaluation-14" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevaluation-14 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevaluation-14 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevaluation-14 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevaluation-14 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevaluation-14 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevaluation-14 .on{fill:var(--contrast);}#dg-pevaluation-14 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Illustrative valuation ranges, EV/EBITDA</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">LBO at 20% IRR</text>
+  <line x1="130" y1="35" x2="430" y2="35" class="axis"/>
+  <rect x="157" y="26" width="109" height="18" rx="4" fill="var(--amber)"/>
+  <text x="153" y="39" text-anchor="end" class="cap">7.5x</text>
+  <text x="270" y="39" class="cap">9.5x</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Trading comps</text>
+  <line x1="130" y1="65" x2="430" y2="65" class="axis"/>
+  <rect x="185" y="56" width="109" height="18" rx="4" fill="var(--blue)"/>
+  <text x="181" y="69" text-anchor="end" class="cap">8.0x</text>
+  <text x="298" y="69" class="cap">10.0x</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Precedent deals</text>
+  <line x1="130" y1="95" x2="430" y2="95" class="axis"/>
+  <rect x="239" y="86" width="136" height="18" rx="4" fill="var(--blue)"/>
+  <text x="235" y="99" text-anchor="end" class="cap">9.0x</text>
+  <text x="379" y="99" class="cap">11.5x</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">DCF</text>
+  <line x1="130" y1="125" x2="430" y2="125" class="axis"/>
+  <rect x="266" y="116" width="136" height="18" rx="4" fill="var(--green)"/>
+  <text x="262" y="129" text-anchor="end" class="cap">9.5x</text>
+  <text x="407" y="129" class="cap">12.0x</text>
+</svg></div>
+    <p class="takeaway">Sponsors discount at a high target equity return and usually cannot count on synergies, so the LBO value often marks a floor rather than a ceiling.</p>
+    <p class="answer">A DCF, or discounted cash flow, values the business by discounting forecast cash flows at the weighted average cost of capital, perhaps 8% to 10%, a blend of what lenders and shareholders require. An LBO analysis instead asks what a buyer can pay while earning 20% or more on its equity, a much higher hurdle, so it supports a lower price for the same cash flows. A trade buyer can also pay for synergies, the savings or extra revenue from combining with its own business, which a stand-alone fund cannot. So on a banker’s football field, the chart comparing valuation ranges, the LBO bar usually sits lowest: in the illustration 7.5x to 9.5x EBITDA, against 8.0x to 10.0x for comparable companies, 9.0x to 11.5x for precedent deals and 9.5x to 12.0x for the DCF. Sponsors still win when they can borrow cheaply, see a plan others miss, or face no trade bidder.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 19</div>
+    <h2>How would a sponsor value a fast-growing software company with little or no EBITDA?</h2>
+    <p class="takeaway">It values recurring revenue rather than EBITDA, judges growth and retention, and uses less debt, sometimes lent against that revenue.</p>
+    <p class="answer">With little EBITDA, an EBITDA multiple is meaningless, so the anchor becomes recurring revenue, often annual recurring revenue or ARR, the yearly value of subscription contracts in force. Buyers then judge the quality of that revenue: growth, gross margin, and net revenue retention, the revenue existing customers produce this year relative to last year after cancellations, downgrades and upgrades. A business retaining 115% of its existing customers’ revenue grows even if it wins no one new. A popular shorthand is the rule of 40: revenue growth plus EBITDA margin should total at least 40%. The returns case rests on growth and margin improvement, since a sponsor often plans to cut spending that was buying growth at any price. Leverage is lower, and where lenders do provide it they may lend against recurring revenue rather than EBITDA, with covenants switching to normal EBITDA tests once the business becomes profitable.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 19</div>
+    <h2>How can a buyer and seller bridge a gap in valuation?</h2>
+    <p class="takeaway">Defer or condition part of the price: earn-outs, vendor loan notes, rolled-over equity and deferred payments let each side keep its view.</p>
+    <p class="answer">Gaps usually arise because the seller believes a forecast the buyer doubts. Say the seller wants 11.0x on £50m of EBITDA, £550m, and the sponsor will pay 10.0x, £500m. Several structures can close the £50m gap. An earn-out pays more later if targets are met, for example £50m if EBITDA reaches £60m within two years, so the buyer pays for the forecast only if it arrives. A vendor loan note has the seller lend part of the price back to the company, repaid later with interest, which cuts the cash the sponsor must find today. Rolled-over equity keeps the seller as a minority shareholder, sharing in the upside it believes in. Deferred consideration simply pays part of the price at a later date. Each has trade-offs: earn-outs breed disputes about how the business was run, and loan notes and rollovers leave the seller exposed to the risk of the sponsor’s leverage.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 19</div>
+    <h2>What is different about valuing a corporate carve-out?</h2>
+    <p class="takeaway">A carved-out unit has never stood alone, so the buyer must build its true stand-alone cost base and price in the cost and risk of separation.</p>
+    <p class="answer">A carve-out is the purchase of a division from a larger group. Its reported earnings usually benefit from shared services, such as finance, IT, HR, purchasing and property, provided by the parent at a low internal charge or for nothing. The buyer must estimate what the business will cost to run alone. Say the division shows £60m of EBITDA but needs £8m a year of extra stand-alone costs: the true figure is £52m, and at 9.0x that is £72m less value. On top come one-off separation costs, such as new IT systems and recruitment, and a transitional services agreement, or TSA, under which the parent keeps providing some services for a fee for a period. Carve-outs can still be attractive, because the seller is often motivated, the unit may have been neglected inside the group, and an energetic owner can fix it, but they demand heavy diligence and a detailed separation plan.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 19</div>
+    <h2>How do you value a take-private, and roughly what premium does a sponsor pay?</h2>
+    <p class="takeaway">Start from the undisturbed share price, add a control premium, convert the offer to enterprise value, and check it still clears the return hurdle.</p>
+    <p class="answer">In a take-private a sponsor buys all the shares of a listed company. The starting point is the undisturbed share price, the price before any rumour of a bid. The sponsor must offer a premium to persuade the board and shareholders to sell; as an illustrative range, premiums of roughly 25% to 50% are common, though they vary with the market and the target. Say the shares stood at £4.00 with 100m in issue, and the sponsor offers £5.40, a 35% premium. Equity value is £540m; add £160m of net debt and enterprise value is £700m. If EBITDA is £70m, that is 10.0x, which then faces the usual returns test. Take-privates bring extra issues: information is limited to public disclosures and a restricted data room, financing must be certain before a firm offer is announced, the board needs independent advice, and some shareholders hold out for more. A share price depressed by a temporary setback is where sponsors find value.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=pevaluation">Study Valuation for Buyouts</a>
+  </div>
+  <h2 class="track">More private equity decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pelbo.html"><span class="deck-tag">LBO modelling</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO Modelling &amp; Paper LBOs</span><span class="deck-desc">How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peirr.html"><span class="deck-tag">IRR and MOIC</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">IRR &amp; MOIC</span><span class="deck-desc">How private equity measures returns, why time and multiple pull apart, and what fees do to the result.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pedebt.html"><span class="deck-tag">Debt financing</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt Financing</span><span class="deck-desc">The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pediligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">How a buyer checks the thesis and the numbers before signing, and how findings change the price.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pethesis.html"><span class="deck-tag">Thesis &amp; memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Memos</span><span class="deck-desc">Building a thesis, writing the investment committee memo, risks and mitigants, and answering case studies.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pesourcing.html"><span class="deck-tag">Sourcing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Sourcing &amp; Screening</span><span class="deck-desc">Where private equity deals come from, how auctions work, screening targets, sector theses and buy-and-build.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevalue.html"><span class="deck-tag">Value creation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Value Creation</span><span class="deck-desc">How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pemonitoring.html"><span class="deck-tag">Monitoring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Portfolio Monitoring</span><span class="deck-desc">Tracking portfolio companies: KPIs, board packs, covenant headroom, problem deals and quarterly valuation marks.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peexits.html"><span class="deck-tag">Exits</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Exits</span><span class="deck-desc">How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does a private equity buyer decide what it can pay for a company?", "acceptedAnswer": {"@type": "Answer", "text": "A sponsor works backwards from its target return: the price is whatever lets its equity hit, say, a 20% IRR given the debt available and a sensible exit. A trade buyer, a company in the same industry, can ask what the target is worth to it, including savings from combining the two. A private equity buyer has no existing business to combine with, so its question is narrower: what is the most it can pay and still earn its target return? It answers with the LBO model run in reverse. Start from a realistic exit value, usually exit-year EBITDA, earnings before interest, tax, depreciation and amortisation, at a multiple no higher than today’s. Subtract the debt still owed at exit to get exit equity. Discount that at the target IRR, the required annual return, often 20% to 25%, to find the most equity worth investing today, then add the debt lenders will provide at entry. The total is the maximum enterprise value, the price for the whole business. Comparable company multiples and a discounted cash flow valuation are cross-checks, but the returns test decides the bid."}}, {"@type": "Question", "name": "Why do private equity buyers price deals off EV/EBITDA, and what are the limits of that?", "acceptedAnswer": {"@type": "Answer", "text": "EBITDA approximates the cash the business earns before financing, and lenders size debt on it, so price and debt share one yardstick. Enterprise value, or EV, is the value of the whole business to all its funders, lenders and shareholders together. EBITDA is earnings before interest, so it also belongs to all funders, which makes the ratio consistent. It ignores the capital structure and depreciation policy, both of which a new owner will change, and lenders size debt as a multiple of EBITDA, so price and borrowing capacity are measured in the same unit: pay 10x with 5x of debt and half the price is equity. The limits are real. EBITDA ignores capex, so a business that must reinvest heavily looks cheaper than it is. It ignores working capital swings and tax. Leases are a trap, because the IFRS 16 accounting rule moves most lease costs below EBITDA, flattering it for companies with many sites. And the EBITDA in a sale process is usually adjusted by the seller. So sponsors judge cash conversion and capex alongside the multiple."}}, {"@type": "Question", "name": "Should a sponsor price a deal on last year’s EBITDA or next year’s, and why does the choice matter?", "acceptedAnswer": {"@type": "Answer", "text": "Sponsors anchor on LTM EBITDA they can verify; quoting a forward multiple makes the same price look about a turn cheaper. LTM EBITDA, for the last twelve months, is earnings that have actually happened and can be checked in diligence. Forward EBITDA, for the next twelve months, is a forecast, usually the seller’s. The same price therefore produces two different multiples. Say a business earned £50m over the last twelve months and the seller forecasts £55m next year. A £500m price is 10.0x LTM but only 9.1x forward, so a seller’s adviser will often quote the forward figure to make the price look cheaper. Sponsors and their lenders usually anchor on LTM, adjusted for genuine one-offs, because debt is sized on it and covenants are tested on it. Paying a forward multiple means paying today for growth the buyer must still deliver, and if the forecast slips, the effective price rises. The exception is growth that is already contracted, where part of next year’s earnings is effectively secured. Whatever the basis, compare like with like: 10.0x LTM and 9.1x forward can describe exactly the same deal."}}, {"@type": "Question", "name": "What does entry multiple discipline mean, and why is it hard to keep in an auction?", "acceptedAnswer": {"@type": "Answer", "text": "Every extra turn paid is funded with equity and must be earned back; in a competitive auction the winner is often the bidder who overpaid. Entry multiple discipline means refusing to pay more than the returns case supports, however good the business. Take a target with £50m of EBITDA and £250m of debt. At 10.0x the equity cheque is £250m. If EBITDA reaches £75m in five years, £100m of debt is repaid and the exit is at 10.0x, exit equity is 750 − 150 = £600m: 2.4x, about a 19% IRR. Bid 11.0x to win and the cheque rises to £300m for the same £600m exit: 2.0x, about 15%. One extra turn cost four points of IRR. Auctions make discipline hard because sellers run them to extract exactly that extra turn, and the winner tends to be the bidder with the most optimistic plan, often the one most likely to be wrong, a pattern known as the winner’s curse. Funds counter it with fixed return hurdles, a sceptical investment committee and a genuine willingness to walk away."}}, {"@type": "Question", "name": "Why is relying on multiple expansion risky in a buyout?", "acceptedAnswer": {"@type": "Answer", "text": "The exit multiple is set by the market years from now; a deal that only works if it rises is a bet, and any fall hits leveraged equity hard. Multiple expansion means selling at a higher multiple of EBITDA than you paid. The sponsor cannot control it: it depends on interest rates, sentiment and what buyers will pay in five years’ time. Contraction is a real risk, especially after buying in a strong market. Say a sponsor pays 12.0x for £50m of EBITDA, £600m, using £300m of debt and £300m of equity. Over five years EBITDA grows to £70m and debt falls to £200m. Exit at 12.0x and equity is 840 − 200 = £640m, 2.1x. Exit at 9.0x and equity is 630 − 200 = £430m, 1.4x. A three-turn fall erased almost two thirds of the profit despite 40% EBITDA growth, because leverage loads every change in enterprise value onto the equity. That is why committees usually underwrite an exit at or below the entry multiple and treat any expansion as upside rather than the plan."}}, {"@type": "Question", "name": "A sponsor pays 12.0x EBITDA and expects to exit at 10.0x. By how much must EBITDA grow over the hold just to keep enterprise value flat?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the entry multiple by the exit multiple: 12 ÷ 10 = 1.2, so EBITDA must rise 20% before any value is created. Enterprise value is EBITDA times the multiple, so for it to stay flat, EBITDA × 12.0 must equal new EBITDA × 10.0. New EBITDA must therefore be 12 ÷ 10 = 1.2 times the old, a 20% increase over the whole hold. On £50m of EBITDA bought for £600m, the business must reach £60m just to be sold for £600m again at 10.0x. Only growth beyond that, plus debt paydown, builds equity value. The tempting wrong answers are 17%, which divides the two-turn fall by the entry multiple and so measures the drop in value rather than the growth needed to make it up; 83%, which is the share of value kept, 10 ÷ 12; and 20% a year, which confuses a total with an annual rate. The general lesson is that buying at a peak multiple uses up part of the growth plan before it has begun."}}, {"@type": "Question", "name": "EBITDA is £40m, lenders give 5.0x, and £100m is repaid over five years. Exit EBITDA is £60m at 9.0x. What is the most a sponsor can pay for a 20% IRR?", "acceptedAnswer": {"@type": "Answer", "text": "Exit equity of £440m discounted at 20% for five years is £177m today; add £200m of entry debt and the ceiling is about £377m, or 9.4x. Work backwards. Exit enterprise value is 9.0 × £60m = £540m. Entry debt is 5.0 × £40m = £200m, of which £100m is repaid, so £100m remains and exit equity is 540 − 100 = £440m. A 20% IRR over five years multiplies money by 1.2^5 = 2.49, so the most equity worth investing today is 440 ÷ 2.49 = £177m. Add the £200m of entry debt and the maximum enterprise value is about £377m, or 9.4x EBITDA. The wrong answers are common slips: £177m forgets to add the debt back; £420m uses simple interest, treating 20% for five years as 2.0x; and £277m adds the debt left at exit rather than the debt raised at entry. A buyer would bid somewhat below this ceiling to leave room for fees and diligence surprises, but it is the number that shows whether the seller’s asking price is even in range."}}, {"@type": "Question", "name": "How does the amount of debt available change what a sponsor can pay?", "acceptedAnswer": {"@type": "Answer", "text": "More cheap debt shrinks the equity needed for each pound of price, so plentiful credit pushes buyout prices up. Use the same backsolve: £40m of EBITDA, an exit at 9.0x on £60m, £100m of debt repaid over five years and a 20% target IRR. With 4.0x of debt, £160m, the maximum price is about £353m, 8.8x. With 5.0x, £200m, it is £377m, 9.4x. With 6.0x, £240m, it is £401m, 10.0x. Each extra turn of leverage lets the sponsor pay roughly 0.6 turns more, because debt costs far less than the 20% the equity demands. That is the mechanism behind buyout prices rising when credit is plentiful and falling when it is scarce. The example flatters high leverage, since it holds repayment flat when in reality more debt means more interest and less cash to repay it. It also ignores risk: the sponsor paying 10.0x on 6.0x of debt has far less room for error, so discipline means bidding on the leverage you are comfortable with, not the most lenders will offer."}}, {"@type": "Question", "name": "Why do higher interest rates reduce what a private equity buyer can pay?", "acceptedAnswer": {"@type": "Answer", "text": "Dearer debt means less of it, slower repayment and a higher return demanded by equity, and all three push the affordable price down. Three effects stack up. The first is debt capacity. Lenders want interest cover, EBITDA divided by interest, above a minimum. Say they require 2.5x on £100m of EBITDA, so interest can be at most £40m. At an illustrative all-in rate of 6% that supports about £667m of debt, 6.7x EBITDA; at 9% it supports only £444m, 4.4x. Second, whatever debt is raised costs more, so less cash is left to repay it and less equity value builds up during the hold. Third, investors tend to demand higher returns from equity when safe assets pay more, so the target IRR itself can rise. With less debt, slower paydown and a higher hurdle, the backsolved maximum price falls, unless sellers accept lower prices or sponsors accept lower returns. This is why buyout activity slows after rates rise sharply: buyers’ and sellers’ price expectations drift apart until one side adjusts."}}, {"@type": "Question", "name": "Why might a sponsor’s minimum money multiple, rather than its target IRR, set the most it can pay?", "acceptedAnswer": {"@type": "Answer", "text": "On a short hold a 20% IRR needs only a small multiple, so a 2.5x floor caps the price; around five years the two tests roughly coincide. Most funds test a deal against two hurdles: a target IRR, say 20%, and a minimum MOIC, the multiple of money invested, say 2.5x. Which one binds depends on the hold period. Say exit equity is forecast at £600m. If the exit comes after three years, a 20% IRR needs only 1.2^3 = 1.73x, so the sponsor could invest up to 600 ÷ 1.73 = £347m. The 2.5x floor allows only 600 ÷ 2.5 = £240m, so the multiple test sets the price. Over five years a 20% IRR needs 1.2^5 = 2.49x, allowing £241m, and the two tests almost coincide, which is why 20% and 2.5x are so often quoted together. Over seven years 20% needs 3.58x, so the IRR test binds instead and allows only £167m. The floor exists because a high IRR on a quick deal can mean little profit in pounds, and because plans promising an early exit are often wrong: if the sale slips, a price justified by a three-year IRR looks expensive."}}, {"@type": "Question", "name": "Why does free cash flow conversion matter when two targets trade on the same EBITDA multiple?", "acceptedAnswer": {"@type": "Answer", "text": "The same EBITDA can produce very different cash once capex, working capital and tax are paid, and cash is what repays debt. Cash conversion is free cash flow, after capex, working capital and tax but before financing costs, divided by EBITDA. Take two companies, each with £50m of EBITDA and priced at 10.0x. The software business needs little equipment and customers pay upfront, so it converts 80%, £40m a year. The manufacturer spends heavily on machinery and carries large stocks, so it converts 40%, £20m. At the same price, the first generates twice as much cash to repay debt or reinvest, building roughly £100m more equity value over five years before any growth. Lenders see this too, and will usually lend more against high-conversion businesses. A sponsor should therefore pay a higher EBITDA multiple for the better converter, or compare the two on a multiple of free cash flow instead: at the same £500m price, the software business costs 12.5x its free cash flow and the manufacturer 25x."}}, {"@type": "Question", "name": "How does valuing a high-growth buyout differ from valuing a mature, cash-generative one?", "acceptedAnswer": {"@type": "Answer", "text": "Mature deals make money from debt paydown at a modest multiple; growth deals pay a higher multiple, use less debt and rely on EBITDA growth. Compare two businesses with £100m of EBITDA over five years. The mature one is bought at 8.0x, £800m, with 5.0x of debt, so £300m of equity. EBITDA stays at £100m, but steady cash repays £250m of debt, and an exit at 8.0x leaves 800 − 250 = £550m, 1.8x. The growth business is bought at 12.0x, £1,200m, with only 4.0x of debt, so £800m of equity. EBITDA doubles to £200m and £200m of debt is repaid, so even with the multiple slipping to 10.0x, exit equity is 2,000 − 200 = £1,800m, 2.25x. The mature deal depends on price discipline and leverage; the growth deal depends on delivering the plan and on the exit multiple, because the equity cheque is large and the multiple high. Sponsors stress-test accordingly: cash conversion and downside leverage for the mature business, growth assumptions and multiple risk for the growth one."}}, {"@type": "Question", "name": "Why should a sponsor value a cyclical business on mid-cycle EBITDA rather than the latest year?", "acceptedAnswer": {"@type": "Answer", "text": "Pay for the earnings of an average year, not a peak: a modest-looking multiple of peak EBITDA can be a full multiple of normal earnings. A cyclical business, such as a building materials or chemicals company, sees earnings rise and fall with the economy, and owners naturally prefer to sell near the top, when the latest year looks best. Say EBITDA has moved between £60m and £100m over the last cycle, averaging £80m, and the latest year is the £100m peak. A price of 8.0x the latest year, £800m, looks modest, but it is 10.0x the mid-cycle £80m, a much fuller price. The danger compounds at exit. If the sale falls in a weaker year, the sponsor may be selling £70m of EBITDA, and at a lower multiple, because buyers pay less for cyclical earnings in a downturn. So sponsors normalise: they estimate mid-cycle EBITDA from a full cycle of history, price on that, and size the debt to survive the trough, not the average year. The key test is whether the deal still works if entry comes at the peak and exit in a downturn, because for a cyclical business that sequence is realistic, not extreme."}}, {"@type": "Question", "name": "Which EBITDA should a sponsor apply its multiple to, and why do add-backs matter so much?", "acceptedAnswer": {"@type": "Answer", "text": "Price is applied to adjusted, run-rate EBITDA, so every pound of add-back the buyer accepts is worth the multiple in price. Sale documents usually present adjusted EBITDA: reported profit with one-off costs, such as a restructuring, added back, and sometimes run-rate adjustments for savings already made or for acquisitions completed part way through the year. The buyer must decide how much of that to accept, because the multiple is applied to it. At 10.0x, a £5m add-back is worth £50m of price. If it turns out to be a recurring cost dressed up as a one-off, the sponsor has paid £50m for nothing, and its lenders have lent against earnings that do not exist. Pro forma claims need the same care: paying the full multiple on a saving not yet achieved means paying the seller for work the buyer will have to do itself. The usual stance is to pay for adjustments that diligence supports and treat the rest as upside, or to pay for it later through an earn-out."}}, {"@type": "Question", "name": "Why does an LBO valuation usually come out below a DCF or a trade buyer’s price?", "acceptedAnswer": {"@type": "Answer", "text": "Sponsors discount at a high target equity return and usually cannot count on synergies, so the LBO value often marks a floor rather than a ceiling. A DCF, or discounted cash flow, values the business by discounting forecast cash flows at the weighted average cost of capital, perhaps 8% to 10%, a blend of what lenders and shareholders require. An LBO analysis instead asks what a buyer can pay while earning 20% or more on its equity, a much higher hurdle, so it supports a lower price for the same cash flows. A trade buyer can also pay for synergies, the savings or extra revenue from combining with its own business, which a stand-alone fund cannot. So on a banker’s football field, the chart comparing valuation ranges, the LBO bar usually sits lowest: in the illustration 7.5x to 9.5x EBITDA, against 8.0x to 10.0x for comparable companies, 9.0x to 11.5x for precedent deals and 9.5x to 12.0x for the DCF. Sponsors still win when they can borrow cheaply, see a plan others miss, or face no trade bidder."}}, {"@type": "Question", "name": "How would a sponsor value a fast-growing software company with little or no EBITDA?", "acceptedAnswer": {"@type": "Answer", "text": "It values recurring revenue rather than EBITDA, judges growth and retention, and uses less debt, sometimes lent against that revenue. With little EBITDA, an EBITDA multiple is meaningless, so the anchor becomes recurring revenue, often annual recurring revenue or ARR, the yearly value of subscription contracts in force. Buyers then judge the quality of that revenue: growth, gross margin, and net revenue retention, the revenue existing customers produce this year relative to last year after cancellations, downgrades and upgrades. A business retaining 115% of its existing customers’ revenue grows even if it wins no one new. A popular shorthand is the rule of 40: revenue growth plus EBITDA margin should total at least 40%. The returns case rests on growth and margin improvement, since a sponsor often plans to cut spending that was buying growth at any price. Leverage is lower, and where lenders do provide it they may lend against recurring revenue rather than EBITDA, with covenants switching to normal EBITDA tests once the business becomes profitable."}}, {"@type": "Question", "name": "How can a buyer and seller bridge a gap in valuation?", "acceptedAnswer": {"@type": "Answer", "text": "Defer or condition part of the price: earn-outs, vendor loan notes, rolled-over equity and deferred payments let each side keep its view. Gaps usually arise because the seller believes a forecast the buyer doubts. Say the seller wants 11.0x on £50m of EBITDA, £550m, and the sponsor will pay 10.0x, £500m. Several structures can close the £50m gap. An earn-out pays more later if targets are met, for example £50m if EBITDA reaches £60m within two years, so the buyer pays for the forecast only if it arrives. A vendor loan note has the seller lend part of the price back to the company, repaid later with interest, which cuts the cash the sponsor must find today. Rolled-over equity keeps the seller as a minority shareholder, sharing in the upside it believes in. Deferred consideration simply pays part of the price at a later date. Each has trade-offs: earn-outs breed disputes about how the business was run, and loan notes and rollovers leave the seller exposed to the risk of the sponsor’s leverage."}}, {"@type": "Question", "name": "What is different about valuing a corporate carve-out?", "acceptedAnswer": {"@type": "Answer", "text": "A carved-out unit has never stood alone, so the buyer must build its true stand-alone cost base and price in the cost and risk of separation. A carve-out is the purchase of a division from a larger group. Its reported earnings usually benefit from shared services, such as finance, IT, HR, purchasing and property, provided by the parent at a low internal charge or for nothing. The buyer must estimate what the business will cost to run alone. Say the division shows £60m of EBITDA but needs £8m a year of extra stand-alone costs: the true figure is £52m, and at 9.0x that is £72m less value. On top come one-off separation costs, such as new IT systems and recruitment, and a transitional services agreement, or TSA, under which the parent keeps providing some services for a fee for a period. Carve-outs can still be attractive, because the seller is often motivated, the unit may have been neglected inside the group, and an energetic owner can fix it, but they demand heavy diligence and a detailed separation plan."}}, {"@type": "Question", "name": "How do you value a take-private, and roughly what premium does a sponsor pay?", "acceptedAnswer": {"@type": "Answer", "text": "Start from the undisturbed share price, add a control premium, convert the offer to enterprise value, and check it still clears the return hurdle. In a take-private a sponsor buys all the shares of a listed company. The starting point is the undisturbed share price, the price before any rumour of a bid. The sponsor must offer a premium to persuade the board and shareholders to sell; as an illustrative range, premiums of roughly 25% to 50% are common, though they vary with the market and the target. Say the shares stood at £4.00 with 100m in issue, and the sponsor offers £5.40, a 35% premium. Equity value is £540m; add £160m of net debt and enterprise value is £700m. If EBITDA is £70m, that is 10.0x, which then faces the usual returns test. Take-privates bring extra issues: information is limited to public disclosures and a restricted data room, financing must be certain before a firm offer is announced, the board needs independent advice, and some shareholders hold out for more. A share price depressed by a temporary setback is where sponsors find value."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=pevaluation">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

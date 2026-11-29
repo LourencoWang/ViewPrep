@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Position Sizing flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/hfsizing.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/hfsizing.html">
+<meta property="og:title" content="Position Sizing flashcards | ViewPrep">
+<meta property="og:description" content="How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Position Sizing flashcards | ViewPrep">
+<meta name="twitter:description" content="How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=hfsizing">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Hedge funds</p>
+  <h1>Position Sizing</h1>
+  <p class="lede">Two funds can own the same stocks and produce very different results because of how much they put in each one. Position sizing is where analysis turns into a portfolio, and interviewers use it to see whether you think like a portfolio manager. This deck covers why conviction alone is not enough, sizing by volatility and by the bear-case downside, expected return per unit of downside and the intuition behind the Kelly criterion, including why practitioners bet a fraction of it. It then moves to the portfolio: diversification and breadth, liquidity caps, correlations and risk contribution, starter positions, binary events, volatility targeting and trimming winners, ending with how a whole book is built.</p>
+  <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>20 cards</span><span>Hedge funds</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What is position sizing, and why can it matter as much as picking the right stocks?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-0" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-0 .on{fill:var(--contrast);}#dg-hfsizing-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Same ideas, different sizes</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="190" y="37" text-anchor="middle" class="lbl">Idea A +30%</text>
+  <text x="290" y="37" text-anchor="middle" class="lbl">Idea B −10%</text>
+  <text x="390" y="37" text-anchor="middle" class="lbl">Fund return</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Equal sizing</text>
+  <text x="190" y="59" text-anchor="middle" class="val" style="font-size:10.5px">5%</text>
+  <text x="290" y="59" text-anchor="middle" class="val" style="font-size:10.5px">5%</text>
+  <text x="390" y="59" text-anchor="middle" class="val" style="font-size:10.5px">+1.0%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Sized by conviction</text>
+  <text x="190" y="81" text-anchor="middle" class="val" style="font-size:10.5px">8%</text>
+  <text x="290" y="81" text-anchor="middle" class="val" style="font-size:10.5px">2%</text>
+  <text x="390" y="81" text-anchor="middle" class="val" style="font-size:10.5px">+2.2%</text>
+</svg></div>
+    <p class="takeaway">Returns are weights times outcomes: the same ideas sized differently produce very different results.</p>
+    <p class="answer">Position sizing is deciding how much of the fund to put into each idea, usually expressed as a percentage of NAV, the fund&#x27;s net asset value or capital. It matters because a portfolio&#x27;s return is the sum of each position&#x27;s weight times its return, so being right on a tiny position adds little and being wrong on a huge one can wipe out a year. Take two managers with the same two ideas, one that rises 30% and one that falls 10%. The first puts 5% of the fund in each and makes 1.5% minus 0.5%, a 1.0% return. The second, more confident in the first idea, puts 8% in it and 2% in the other, making 2.4% minus 0.2%, or 2.2%. Same picks, more than double the return. The reverse is also true: sizing up the wrong idea is how good stock pickers produce bad results. Interviewers ask about sizing to see whether you think like a portfolio manager, not only an analyst.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>Why is sizing purely by conviction a mistake?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-1" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-1 .on{fill:var(--contrast);}#dg-hfsizing-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Conviction asks</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">How likely is the thesis?</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">How large is the upside?</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Is there a catalyst?</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">What is the expected return?</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Risk asks</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">How volatile is the stock?</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">How bad is the bear case?</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">How liquid is it?</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">How does it fit the book?</text>
+</svg></div>
+    <p class="takeaway">Conviction tells you how attractive an idea is; size must also reflect how much it can lose, how volatile it is and what else you own.</p>
+    <p class="answer">Conviction, your confidence that an idea will work and how much it might make, is half the input. The other half is risk. A 5% position in a stable consumer goods company that moves 20% a year carries far less risk than a 5% position in a biotech company that can halve on a single trial result. If both get the same size because they feel equally good, the biotech will dominate the fund&#x27;s results. Risk also depends on the rest of the portfolio: two high-conviction ideas in the same sector, driven by the same factor, are closer to one large bet than two separate ones. And liquidity caps size regardless of conviction, because a position you cannot exit in a reasonable time is riskier than its volatility suggests. Good sizing therefore asks two questions for each idea: what is the expected return relative to the downside, and how much risk does it add to this particular book. Conviction alone answers only the first.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>A fund wants each position to contribute 2% of NAV in annual volatility. How large should a position be in a stock with 40% annual volatility?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>0.8% of NAV</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>20% of NAV</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>5% of NAV</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>80% of NAV</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfsizing-2" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-2 .on{fill:var(--contrast);}#dg-hfsizing-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Sizing to a volatility budget</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Risk budget</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">2% of NAV</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Stock vol</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">40%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Position</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">5% of NAV</text>
+</svg></div>
+    <p class="takeaway">Volatility sizing sets position size equal to the risk budget divided by the stock&#x27;s volatility, so riskier stocks get smaller weights.</p>
+    <p class="answer">The position should be 5% of NAV. Volatility-based sizing gives each position a risk budget, here 2% of NAV in annualised volatility, and sets the weight so that weight times the stock&#x27;s volatility equals that budget. So the weight is 2% divided by 40%, which is 5%. A calmer stock with 20% volatility would get 10%, and a very volatile one at 80% would get only 2.5%. Each then has a similar standalone risk, so no single name dominates the swings in the fund&#x27;s value. The approach removes a common bias, in which exciting and volatile stocks quietly take over a portfolio, and it can be updated automatically as volatility changes. Its limits are that volatility is backward-looking and can understate event risk, and it ignores correlation, so funds layer conviction on top, for instance scaling the risk budget between 1% and 3% for low and high conviction ideas, and then check how positions combine.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>How can you size a position using the downside in your bear case?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-3" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-3 .on{fill:var(--contrast);}#dg-hfsizing-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Sizing from the downside</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Loss budget</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1% of NAV</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Bear case</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">−25%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Position</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">4% of NAV</text>
+</svg></div>
+    <p class="takeaway">Decide how much of the fund you are willing to lose if you are wrong, then divide by how far the stock falls in your bear case.</p>
+    <p class="answer">An intuitive alternative to volatility sizing is to start from the loss you can accept. The analyst estimates a bear case, a plausible bad outcome rather than the worst imaginable one, for example the stock falling 25% if margins disappoint. The portfolio manager sets the maximum loss acceptable on that idea, say 1% of NAV. The position size is then the loss budget divided by the bear-case fall: 1% divided by 25% is 4% of NAV. If the bear case is a 50% fall, the position shrinks to 2%. A stop-loss works the same way: a position stopped out 20% below entry and risking 1% of NAV can be 5%. The appeal is that it ties size directly to the investment case and makes the cost of being wrong explicit before the trade is placed. The risks are that analysts are often too optimistic about their bear cases, and that a stop may not execute at its level if the stock gaps down on news.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>Idea A has an expected return of 20% and a bear case of −40%; idea B, 12% and −15%. If each may lose at most 1% of NAV in its bear case, which adds more expected return to the fund?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>B, about 0.8% of NAV against 0.5%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>A, because 20% beats 12%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>A, about 1.0% of NAV against 0.6%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>They are equal: both risk 1% of NAV</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfsizing-4" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-4 .on{fill:var(--contrast);}#dg-hfsizing-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Same loss budget, different payoffs</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">Idea A</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Idea B</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Expected return</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">+20%</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">+12%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Bear case</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">−40%</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">−15%</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Size for 1% loss</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">2.5% of NAV</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">6.7% of NAV</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Expected gain</text>
+  <text x="230" y="125" text-anchor="middle" class="val" style="font-size:10.5px">0.5% of NAV</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">0.8% of NAV</text>
+</svg></div>
+    <p class="takeaway">Rank ideas by expected return per unit of downside: a modest idea with a shallow bear case can earn the fund more than an exciting one with a deep one.</p>
+    <p class="answer">B adds more, about 0.8% of NAV against 0.5%. The loss budget sets each size: the position is the 1% budget divided by the bear-case fall. A can be 1% divided by 40%, or 2.5% of NAV; B can be 1% divided by 15%, about 6.7%. The expected return is the probability-weighted average of the analyst&#x27;s scenarios, and the fund&#x27;s expected gain from each idea is size times that return: 2.5% times 20% is 0.5% of NAV for A, and 6.7% times 12% is 0.8% for B. Both lose the same 1% if the bear case arrives, but B earns more for that risk because its return is large relative to its downside, 12 against 15, while A offers 20 against 40. The common mistake is giving both the same weight, say 5%, which makes A look better at 1.0% against 0.6% but quietly risks 2% of NAV on A&#x27;s bear case. Ranking ideas by expected return per unit of downside, rather than by expected return alone, is how a portfolio manager decides where a limited risk budget should go.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>A bet wins 60% of the time and pays even money. What fraction of capital does the Kelly criterion say to stake?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>60%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>100%, the odds are favourable</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>20%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>40%</span></li>
+    </ul>
+    <p class="takeaway">Kelly stakes the edge over the odds: for an even-money bet, the win probability minus the loss probability.</p>
+    <p class="answer">Kelly says to stake 20% of capital each time. The Kelly criterion is a formula for the bet size that maximises the long-run growth rate of capital when the same favourable bet is repeated. For a bet that pays b for every 1 staked and wins with probability p, the Kelly fraction is p minus the probability of losing divided by b. With even money, b is 1, so the fraction is 0.6 minus 0.4, or 20%; a common slip is to plug in decimal odds of 2, which gives 40%. Betting everything, though the odds favour you, is ruinous, because a single loss ends the game. Betting the win probability of 60% is far too much: the swings are so large that long-run growth turns negative. Betting less than 20% is safer but grows capital more slowly. The point for an investor is not the formula itself but the idea behind it: there is an optimal size, and overbetting costs more than underbetting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>What does the Kelly criterion imply for a stock with an expected excess return of 8% and volatility of 40%, and why is that answer not used directly?</h2>
+    <p class="takeaway">For investments, Kelly is roughly expected excess return over variance; it often suggests huge sizes because the inputs are uncertain.</p>
+    <p class="answer">For a continuously traded investment, the Kelly fraction is approximately the expected return above the risk-free rate divided by the variance, the square of volatility. Here that is 8% divided by 40% squared, 0.08 divided by 0.16, or 50% of capital in a single stock. No sensible fund would do that, for several reasons. The expected return is an estimate, and analysts tend to overestimate their edge; if the true excess return is 4%, the Kelly fraction halves, and if it is zero, any position is a cost. The formula treats the bet in isolation, while a real portfolio has many correlated positions that must share the risk. It also assumes returns follow a well-behaved distribution, ignoring fat tails, gaps and liquidity. Finally, full Kelly produces drawdowns that most investors would not tolerate. The useful lessons are directional: size should rise with edge, fall with the square of volatility, and be cut sharply when estimates are uncertain.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>Why do investors who use Kelly usually bet half of it or less?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-7" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-7 .on{fill:var(--contrast);}#dg-hfsizing-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Long-run growth by fraction of Kelly</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">0</text>
+  <text x="130" y="164" text-anchor="middle" class="lbl">0.5x</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">1x</text>
+  <text x="330" y="164" text-anchor="middle" class="lbl">1.5x</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">2x</text>
+  <polyline points="30,150 130,68 230,40 330,68 430,150" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="142" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Growth, % of maximum</text>
+</svg></div>
+    <p class="takeaway">Half-Kelly keeps about three-quarters of the growth with half the volatility, and protects against overestimating your edge.</p>
+    <p class="answer">Under the standard approximation, long-run growth plotted against bet size is an upside-down curve with its peak at the Kelly fraction. Betting half of Kelly gives about 75% of the maximum growth rate with half the volatility and much smaller drawdowns. On the other side the curve falls quickly: betting 1.5 times Kelly also gives only 75% of the growth but with more volatility, and betting twice Kelly gives zero long-run growth despite a positive edge. Because the true edge is never known, an investor who thinks they are at full Kelly may already be overbetting, which is costly, whereas underbetting is cheap. That asymmetry is why practitioners use fractional Kelly, often a quarter to a half, and treat the formula as a ceiling on aggression rather than a target. In interviews, showing you know that overbetting can destroy growth even with a real edge is more valuable than reciting the formula.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>How quickly does adding positions reduce stock-specific risk?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-8" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-8 .on{fill:var(--contrast);}#dg-hfsizing-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Stock-specific vol of an equal-weight book</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="22" y="44" width="44" height="102" rx="4" fill="var(--amber)"/>
+  <text x="44" y="39" text-anchor="middle" class="val">30%</text>
+  <text x="44" y="160" text-anchor="middle" class="lbl">1 stock</text>
+  <rect x="110" y="95" width="44" height="51" rx="4" fill="var(--blue)"/>
+  <text x="132" y="90" text-anchor="middle" class="val">15%</text>
+  <text x="132" y="160" text-anchor="middle" class="lbl">4</text>
+  <rect x="198" y="112" width="44" height="34" rx="4" fill="var(--blue)"/>
+  <text x="220" y="107" text-anchor="middle" class="val">10%</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">9</text>
+  <rect x="286" y="126" width="44" height="20" rx="4" fill="var(--blue)"/>
+  <text x="308" y="121" text-anchor="middle" class="val">6%</text>
+  <text x="308" y="160" text-anchor="middle" class="lbl">25</text>
+  <rect x="374" y="136" width="44" height="10" rx="4" fill="var(--green)"/>
+  <text x="396" y="131" text-anchor="middle" class="val">3%</text>
+  <text x="396" y="160" text-anchor="middle" class="lbl">100</text>
+</svg></div>
+    <p class="takeaway">Stock-specific risk falls with the square root of the number of positions, so the first few names diversify most and benefits fade after that.</p>
+    <p class="answer">Stock-specific, or idiosyncratic, risk is the part of a stock&#x27;s movement driven by its own news rather than the market. If positions are equally sized and their specific risks are unrelated, that risk in the portfolio falls in proportion to one over the square root of the number of positions. With each stock carrying 30% specific volatility, one stock gives 30%, four give 15%, nine give 10%, 25 give 6% and 100 give 3%. The first few additions do most of the work; going from 25 to 100 names removes only another three points while making each idea far less important. Market risk is not diversified away at all, which is why hedge funds hedge it separately. This trade-off shapes portfolio construction. Concentrated funds holding 15 to 30 names accept more specific risk because they believe each idea carries real edge; diversified funds hold hundreds of smaller positions so that results depend on being right slightly more often than wrong, across many bets.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>How does the number of independent bets affect a manager&#x27;s risk-adjusted return?</h2>
+    <p class="takeaway">Skill per bet times the square root of the number of independent bets: a small edge on many bets can beat a big edge on a few.</p>
+    <p class="answer">A useful rule, often called the fundamental law of active management, says a manager&#x27;s information ratio, excess return per unit of risk taken against a benchmark, is roughly their information coefficient times the square root of breadth. The information coefficient measures skill, the correlation between forecasts and outcomes, and breadth is the number of independent bets made each year. A manager with a modest skill score of 0.05 making 400 independent bets has an information ratio of about 0.05 times 20, or 1.0. One with three times the skill, 0.15, making only 16 bets gets 0.15 times 4, or 0.6. This explains why systematic and multi-manager funds pursue breadth, many small, uncorrelated positions, while concentrated funds must have unusually high skill per idea to compete. The catch is independence: 400 positions that are all really one bet on interest rates or momentum provide a breadth of one, so a large book is only broad if its bets are genuinely different.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>A £2bn fund can trade 20% of a stock&#x27;s £10m daily value and wants to be able to exit any position within ten days. What is the largest position it should hold?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-10" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-10 .on{fill:var(--contrast);}#dg-hfsizing-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Liquidity cap on a £2bn fund</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£2m a day</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">20% of volume</text>
+  <text x="139" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">10 days</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">to exit</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Max size £20m</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">1% of NAV</text>
+</svg></div>
+    <p class="takeaway">Liquidity caps size: the largest position is daily tradeable value times the days you allow for exit, whatever your conviction.</p>
+    <p class="answer">The cap is £20m, or 1% of the fund. The stock trades £10m a day; at 20% of that volume the fund can sell £2m a day without moving the price too much, and over ten days that is £20m. On a £2bn fund that is 1% of NAV, however attractive the idea. This shows why fund size and sizing interact. A £200m fund could hold the same £20m as a 10% position, while for the £2bn fund the stock can never be meaningful, so large funds focus on larger, more liquid companies and smaller funds have an advantage in less liquid ones. Funds also cap their ownership of a company&#x27;s shares, because large holdings must be disclosed publicly above set thresholds and an exit would take longer still. In practice the liquidity cap is often the binding constraint in small and mid-sized companies, and analysts should check it before spending weeks on an idea the fund cannot own in size.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>Why should correlations between positions change how you size them?</h2>
+    <p class="takeaway">Correlated positions add up to one larger bet, so size clusters together and watch the total risk of each theme, not just each name.</p>
+    <p class="answer">The risk a position adds depends on how it moves with the rest of the book. Two 5% positions in banks that both benefit from higher interest rates are, in practice, close to a single 10% bet on rates; if rates fall, both lose together. A third bank would make the theme 15% without any single position looking large. Risk managers therefore group positions into clusters by sector, theme or factor and set limits on each cluster. When a new idea is highly correlated with existing holdings, the portfolio manager has three choices: size it smaller, trim the others to make room, or hedge the shared exposure, for example by shorting a sector basket so that only the stock-specific view remains. The reverse also holds: an idea with low or negative correlation to the book can be sized larger for the same total risk, because it diversifies. This is why the best addition to a portfolio is not always the best standalone idea.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>You go long one stock with a beta of 1.5 and short a competitor with a beta of 1.0. How do you size the two legs?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-12" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-12 .on{fill:var(--contrast);}#dg-hfsizing-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Sizing a beta-neutral pair</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Long £10m</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">beta 1.5</text>
+  <text x="139" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Beta ratio</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1.5 ÷ 1.0</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Short £15m</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">beta-neutral</text>
+</svg></div>
+    <p class="takeaway">Match the legs on the risk you want to cancel: equal pounds removes little if betas differ, so size the short by the ratio of betas.</p>
+    <p class="answer">A pair trade aims to profit from one company beating another while cancelling the exposure both share to the market. The simplest approach is dollar-neutral, equal amounts in each leg, say £10m long and £10m short. But if the long has a beta of 1.5 and the short a beta of 1.0, a 10% market rise adds about £1.5m to the long and costs about £1m on the short, so the pair is still net long the market by the equivalent of £5m. To be beta-neutral, the short must be 1.5 times the long: £10m long against £15m short, so each leg carries £15m of market exposure. Some funds go further and size to equal volatility, so that each leg&#x27;s stock-specific swings are similar. Each method cancels a different risk, and the choice matters most when the two companies differ in leverage, size or business mix. The cost of beta-neutral sizing is a larger gross position, and the beta estimates themselves can drift, so the hedge ratio needs regular review.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>A book holds A at 10% of capital with 60% volatility, and B and C at 20% each with 20% volatility, all uncorrelated. What share of the risk does A contribute?</h2>
+    <div class="diagram"><svg id="dg-hfsizing-13" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-13 .on{fill:var(--contrast);}#dg-hfsizing-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Capital weight against risk contribution</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Position</text>
+  <text x="165" y="37" text-anchor="middle" class="lbl">Weight</text>
+  <text x="275" y="37" text-anchor="middle" class="lbl">Volatility</text>
+  <text x="385" y="37" text-anchor="middle" class="lbl">Share of risk</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">A</text>
+  <text x="165" y="59" text-anchor="middle" class="val" style="font-size:10.5px">10%</text>
+  <text x="275" y="59" text-anchor="middle" class="val" style="font-size:10.5px">60%</text>
+  <text x="385" y="59" text-anchor="middle" class="val" style="font-size:10.5px">53%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">B</text>
+  <text x="165" y="81" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <text x="275" y="81" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <text x="385" y="81" text-anchor="middle" class="val" style="font-size:10.5px">23.5%</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">C</text>
+  <text x="165" y="103" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <text x="275" y="103" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <text x="385" y="103" text-anchor="middle" class="val" style="font-size:10.5px">23.5%</text>
+</svg></div>
+    <p class="takeaway">A position&#x27;s share of risk can be far larger than its share of capital when it is more volatile than the rest.</p>
+    <p class="answer">A contributes about 53% of the portfolio&#x27;s risk, measured by variance, while making up only 20% of the capital invested. With uncorrelated positions, each one&#x27;s contribution to portfolio variance is its weight squared times its volatility squared. For A that is 0.10 squared times 0.60 squared, or 0.0036. For B and C it is 0.20 squared times 0.20 squared, or 0.0016 each. Total variance is 0.0068, so portfolio volatility is about 8.2%, and A&#x27;s share is 0.0036 divided by 0.0068, about 53%, with B and C about 23.5% each. Looking only at capital weights, the book seems dominated by B and C; looking at risk, it is mostly a bet on A. Risk contribution, the share of portfolio risk attributable to each position once correlations are included, is how portfolio managers check whether their real bets match their intended ones. Here, halving A to 5% would cut its share of the risk to about 22%.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>What is a starter position, and why do portfolio managers often build positions in stages?</h2>
+    <p class="takeaway">A starter position buys a seat while the work finishes; adding as evidence arrives ties size to confidence rather than to first enthusiasm.</p>
+    <p class="answer">A starter position is a deliberately small initial holding, often a quarter to a third of the intended full size. Portfolio managers use it for several reasons. It lets the fund begin owning a stock before the research is complete, when a price or event makes waiting costly. It forces the analyst to watch the position closely, which often sharpens the thesis. And it leaves room to add as evidence arrives: a results update that confirms the thesis, a meeting with management, or a better price. Building in stages also helps in less liquid stocks, where buying the full size at once would move the price. The discipline matters: each addition should rest on new information or a better risk-reward, not on the wish to feel more involved. Conversely, if the evidence goes against the thesis, the starter is small enough to exit at a modest cost. Many funds codify this with sizing tiers, such as starter, core and high-conviction positions, each with a target range of NAV.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>Should you add to a position that has fallen since you bought it?</h2>
+    <p class="takeaway">Only if a fresh look still supports the thesis and the risk-reward has improved; averaging down to recover a loss is anchoring, not analysis.</p>
+    <p class="answer">There is no single answer, which is why interviewers ask. The case for adding is that if the thesis is unchanged and the price is lower, the expected return is higher and the downside to the bear case smaller, so a rational sizing process would say the position deserves more capital. The case against is that a falling price is often information: the market may know something you do not, and investors are prone to anchoring, fixating on their purchase price and adding to get back to even rather than because the idea is better. The discipline is to re-underwrite the position as if seeing it fresh. Has anything in the thesis broken? Is the fall explained by the market or the sector rather than the company? Where does the stock now sit against the bull and bear cases? If the work still holds, adding within the position&#x27;s limits can be right. If you would not buy it today at this size, you should probably be selling, not adding.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>How should you size a position going into a binary event, such as a court ruling or a clinical trial result?</h2>
+    <p class="takeaway">Size binary events by the loss in the bad outcome, not by volatility, because the move will be a jump, not a drift.</p>
+    <p class="answer">Volatility sizing assumes prices move continuously, but a binary event produces a jump in one direction or the other overnight, and no stop-loss can protect against it. So the right starting point is the loss in the bad outcome. Suppose a drug company&#x27;s shares would rise 80% if a trial succeeds and fall 60% if it fails, and the fund will accept losing at most 1.5% of NAV on the event. The position can then be no more than 1.5% divided by 60%, or 2.5% of NAV, however confident the analyst is in the trial. If the probability of success is high enough, expected return can be very attractive, but the size stays capped by the downside. Funds also consider options, which can express the view with a known maximum loss, though option prices are usually high just before such events because everyone knows the move is coming. An alternative is to cut the position before the event and rebuild afterwards, giving up some upside for certainty.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>A fund targets 8% annual volatility. Its forecast volatility rises from 8% to 12% while the positions stay the same. How should it adjust its exposure?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>Cut to 50% of current exposure</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>Raise it to 150% of current exposure</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>Leave it unchanged</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>Cut to about 67% of current exposure</span></li>
+    </ul>
+    <p class="takeaway">Volatility targeting scales exposure by target over forecast volatility, cutting risk when markets become more turbulent.</p>
+    <p class="answer">It should cut exposure to about two-thirds of its current level, because 8% divided by 12% is 0.67. Volatility targeting means sizing the whole book so that its expected volatility stays close to a target. When forecast volatility rises, the fund reduces gross exposure in proportion; when it falls, it can add. A fund running £300m of gross exposure would cut to about £200m. The appeal is that risk, rather than the amount invested, stays steady, which keeps drawdowns more predictable and stops the fund taking its biggest risks in the most turbulent markets. Many systematic funds and multi-manager platforms work this way. The drawbacks are that volatility forecasts lag reality, so cuts often come after the worst day, and that if many funds follow the same rule they all sell together into falling markets, adding to the move. Some funds therefore cap the speed of de-risking or blend in judgement about whether the rise in volatility is likely to persist.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>Should a portfolio manager trim a position that has risen sharply, or let the winner run?</h2>
+    <p class="takeaway">Trim when the risk-reward has worsened or the position has outgrown its limits, not simply because it has gone up.</p>
+    <p class="answer">A winning position grows as a share of the fund, so a 5% position that doubles while the rest of the book is flat becomes about 9.5% of NAV, and its risk grows with it. Two things should drive the decision. First, the risk-reward: if the price is now close to the analyst&#x27;s target, the remaining upside is small relative to the downside and the position deserves less capital, however well it has done. If the thesis has strengthened and the target has risen with good evidence, the position may still merit its size. Second, the limits: a position that has grown past its maximum weight, its share of risk or its liquidity cap should be trimmed back regardless of conviction. Many funds trim gradually, taking some profit while keeping exposure to further upside. The mistake on one side is selling winners too early to lock in gains, which caps the big successes that drive long-run returns; on the other, letting one name quietly dominate the fund&#x27;s risk.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Walk through how a hedge fund turns a set of ideas into a portfolio.</h2>
+    <div class="diagram"><svg id="dg-hfsizing-19" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfsizing-19 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfsizing-19 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfsizing-19 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfsizing-19 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfsizing-19 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfsizing-19 .on{fill:var(--contrast);}#dg-hfsizing-19 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">From ideas to a portfolio</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Ideas and</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">returns</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Risk-based</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">sizing</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Position</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">limits</text>
+  <rect x="0" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Correlations</text>
+  <text x="66" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">and factors</text>
+  <path d="M136 119 L148 119 M143 114 L148 119 L143 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="123" text-anchor="middle" class="lbl-strong" style="font-size:10px">Hedges</text>
+  <path d="M290 119 L302 119 M297 114 L302 119 L297 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Monitor and</text>
+  <text x="374" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">rebalance</text>
+</svg></div>
+    <p class="takeaway">Ideas become positions through expected return, risk-based sizing, limits, a check on correlations and factors, hedging and constant rebalancing.</p>
+    <p class="answer">Portfolio construction starts with ideas, each with a target price, bull and bear cases and an expected return. Each idea gets a size from a combination of conviction and risk: a risk budget scaled by volatility or by the downside in the bear case, often in tiers such as starter, core and high conviction. Those sizes are then tested against limits: maximum position size, sector and country caps, liquidity in days to exit and ownership thresholds. Next comes the portfolio view. The risk manager checks how the positions combine: correlations and clusters, factor exposures such as momentum or value, and each position&#x27;s share of total risk, adjusting sizes where the real bets differ from the intended ones. Hedges, such as index futures or sector baskets, remove market and factor exposure the fund does not want. Finally, the book is monitored and rebalanced: winners trimmed, losers re-underwritten, risk scaled with volatility. A strong interview answer moves from the single idea to the portfolio in this order.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=hfsizing">Study Position Sizing</a>
+  </div>
+  <h2 class="track">More hedge funds decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/hfstrategies.html"><span class="deck-tag">Fund strategies</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fund Strategies</span><span class="deck-desc">How the main hedge fund strategies make money, what makes each lose it, and how funds charge.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfvaluation.html"><span class="deck-tag">Valuation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation</span><span class="deck-desc">How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Stock Pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfcatalysts.html"><span class="deck-tag">Catalysts</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Catalysts</span><span class="deck-desc">Hard and soft catalysts, results, corporate actions, takeovers, regulation, timing a thesis and event-driven setups.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfshort.html"><span class="deck-tag">Short selling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Short Selling</span><span class="deck-desc">How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro &amp; Rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk Management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance Metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is position sizing, and why can it matter as much as picking the right stocks?", "acceptedAnswer": {"@type": "Answer", "text": "Returns are weights times outcomes: the same ideas sized differently produce very different results. Position sizing is deciding how much of the fund to put into each idea, usually expressed as a percentage of NAV, the fund's net asset value or capital. It matters because a portfolio's return is the sum of each position's weight times its return, so being right on a tiny position adds little and being wrong on a huge one can wipe out a year. Take two managers with the same two ideas, one that rises 30% and one that falls 10%. The first puts 5% of the fund in each and makes 1.5% minus 0.5%, a 1.0% return. The second, more confident in the first idea, puts 8% in it and 2% in the other, making 2.4% minus 0.2%, or 2.2%. Same picks, more than double the return. The reverse is also true: sizing up the wrong idea is how good stock pickers produce bad results. Interviewers ask about sizing to see whether you think like a portfolio manager, not only an analyst."}}, {"@type": "Question", "name": "Why is sizing purely by conviction a mistake?", "acceptedAnswer": {"@type": "Answer", "text": "Conviction tells you how attractive an idea is; size must also reflect how much it can lose, how volatile it is and what else you own. Conviction, your confidence that an idea will work and how much it might make, is half the input. The other half is risk. A 5% position in a stable consumer goods company that moves 20% a year carries far less risk than a 5% position in a biotech company that can halve on a single trial result. If both get the same size because they feel equally good, the biotech will dominate the fund's results. Risk also depends on the rest of the portfolio: two high-conviction ideas in the same sector, driven by the same factor, are closer to one large bet than two separate ones. And liquidity caps size regardless of conviction, because a position you cannot exit in a reasonable time is riskier than its volatility suggests. Good sizing therefore asks two questions for each idea: what is the expected return relative to the downside, and how much risk does it add to this particular book. Conviction alone answers only the first."}}, {"@type": "Question", "name": "A fund wants each position to contribute 2% of NAV in annual volatility. How large should a position be in a stock with 40% annual volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Volatility sizing sets position size equal to the risk budget divided by the stock's volatility, so riskier stocks get smaller weights. The position should be 5% of NAV. Volatility-based sizing gives each position a risk budget, here 2% of NAV in annualised volatility, and sets the weight so that weight times the stock's volatility equals that budget. So the weight is 2% divided by 40%, which is 5%. A calmer stock with 20% volatility would get 10%, and a very volatile one at 80% would get only 2.5%. Each then has a similar standalone risk, so no single name dominates the swings in the fund's value. The approach removes a common bias, in which exciting and volatile stocks quietly take over a portfolio, and it can be updated automatically as volatility changes. Its limits are that volatility is backward-looking and can understate event risk, and it ignores correlation, so funds layer conviction on top, for instance scaling the risk budget between 1% and 3% for low and high conviction ideas, and then check how positions combine."}}, {"@type": "Question", "name": "How can you size a position using the downside in your bear case?", "acceptedAnswer": {"@type": "Answer", "text": "Decide how much of the fund you are willing to lose if you are wrong, then divide by how far the stock falls in your bear case. An intuitive alternative to volatility sizing is to start from the loss you can accept. The analyst estimates a bear case, a plausible bad outcome rather than the worst imaginable one, for example the stock falling 25% if margins disappoint. The portfolio manager sets the maximum loss acceptable on that idea, say 1% of NAV. The position size is then the loss budget divided by the bear-case fall: 1% divided by 25% is 4% of NAV. If the bear case is a 50% fall, the position shrinks to 2%. A stop-loss works the same way: a position stopped out 20% below entry and risking 1% of NAV can be 5%. The appeal is that it ties size directly to the investment case and makes the cost of being wrong explicit before the trade is placed. The risks are that analysts are often too optimistic about their bear cases, and that a stop may not execute at its level if the stock gaps down on news."}}, {"@type": "Question", "name": "Idea A has an expected return of 20% and a bear case of −40%; idea B, 12% and −15%. If each may lose at most 1% of NAV in its bear case, which adds more expected return to the fund?", "acceptedAnswer": {"@type": "Answer", "text": "Rank ideas by expected return per unit of downside: a modest idea with a shallow bear case can earn the fund more than an exciting one with a deep one. B adds more, about 0.8% of NAV against 0.5%. The loss budget sets each size: the position is the 1% budget divided by the bear-case fall. A can be 1% divided by 40%, or 2.5% of NAV; B can be 1% divided by 15%, about 6.7%. The expected return is the probability-weighted average of the analyst's scenarios, and the fund's expected gain from each idea is size times that return: 2.5% times 20% is 0.5% of NAV for A, and 6.7% times 12% is 0.8% for B. Both lose the same 1% if the bear case arrives, but B earns more for that risk because its return is large relative to its downside, 12 against 15, while A offers 20 against 40. The common mistake is giving both the same weight, say 5%, which makes A look better at 1.0% against 0.6% but quietly risks 2% of NAV on A's bear case. Ranking ideas by expected return per unit of downside, rather than by expected return alone, is how a portfolio manager decides where a limited risk budget should go."}}, {"@type": "Question", "name": "A bet wins 60% of the time and pays even money. What fraction of capital does the Kelly criterion say to stake?", "acceptedAnswer": {"@type": "Answer", "text": "Kelly stakes the edge over the odds: for an even-money bet, the win probability minus the loss probability. Kelly says to stake 20% of capital each time. The Kelly criterion is a formula for the bet size that maximises the long-run growth rate of capital when the same favourable bet is repeated. For a bet that pays b for every 1 staked and wins with probability p, the Kelly fraction is p minus the probability of losing divided by b. With even money, b is 1, so the fraction is 0.6 minus 0.4, or 20%; a common slip is to plug in decimal odds of 2, which gives 40%. Betting everything, though the odds favour you, is ruinous, because a single loss ends the game. Betting the win probability of 60% is far too much: the swings are so large that long-run growth turns negative. Betting less than 20% is safer but grows capital more slowly. The point for an investor is not the formula itself but the idea behind it: there is an optimal size, and overbetting costs more than underbetting."}}, {"@type": "Question", "name": "What does the Kelly criterion imply for a stock with an expected excess return of 8% and volatility of 40%, and why is that answer not used directly?", "acceptedAnswer": {"@type": "Answer", "text": "For investments, Kelly is roughly expected excess return over variance; it often suggests huge sizes because the inputs are uncertain. For a continuously traded investment, the Kelly fraction is approximately the expected return above the risk-free rate divided by the variance, the square of volatility. Here that is 8% divided by 40% squared, 0.08 divided by 0.16, or 50% of capital in a single stock. No sensible fund would do that, for several reasons. The expected return is an estimate, and analysts tend to overestimate their edge; if the true excess return is 4%, the Kelly fraction halves, and if it is zero, any position is a cost. The formula treats the bet in isolation, while a real portfolio has many correlated positions that must share the risk. It also assumes returns follow a well-behaved distribution, ignoring fat tails, gaps and liquidity. Finally, full Kelly produces drawdowns that most investors would not tolerate. The useful lessons are directional: size should rise with edge, fall with the square of volatility, and be cut sharply when estimates are uncertain."}}, {"@type": "Question", "name": "Why do investors who use Kelly usually bet half of it or less?", "acceptedAnswer": {"@type": "Answer", "text": "Half-Kelly keeps about three-quarters of the growth with half the volatility, and protects against overestimating your edge. Under the standard approximation, long-run growth plotted against bet size is an upside-down curve with its peak at the Kelly fraction. Betting half of Kelly gives about 75% of the maximum growth rate with half the volatility and much smaller drawdowns. On the other side the curve falls quickly: betting 1.5 times Kelly also gives only 75% of the growth but with more volatility, and betting twice Kelly gives zero long-run growth despite a positive edge. Because the true edge is never known, an investor who thinks they are at full Kelly may already be overbetting, which is costly, whereas underbetting is cheap. That asymmetry is why practitioners use fractional Kelly, often a quarter to a half, and treat the formula as a ceiling on aggression rather than a target. In interviews, showing you know that overbetting can destroy growth even with a real edge is more valuable than reciting the formula."}}, {"@type": "Question", "name": "How quickly does adding positions reduce stock-specific risk?", "acceptedAnswer": {"@type": "Answer", "text": "Stock-specific risk falls with the square root of the number of positions, so the first few names diversify most and benefits fade after that. Stock-specific, or idiosyncratic, risk is the part of a stock's movement driven by its own news rather than the market. If positions are equally sized and their specific risks are unrelated, that risk in the portfolio falls in proportion to one over the square root of the number of positions. With each stock carrying 30% specific volatility, one stock gives 30%, four give 15%, nine give 10%, 25 give 6% and 100 give 3%. The first few additions do most of the work; going from 25 to 100 names removes only another three points while making each idea far less important. Market risk is not diversified away at all, which is why hedge funds hedge it separately. This trade-off shapes portfolio construction. Concentrated funds holding 15 to 30 names accept more specific risk because they believe each idea carries real edge; diversified funds hold hundreds of smaller positions so that results depend on being right slightly more often than wrong, across many bets."}}, {"@type": "Question", "name": "How does the number of independent bets affect a manager's risk-adjusted return?", "acceptedAnswer": {"@type": "Answer", "text": "Skill per bet times the square root of the number of independent bets: a small edge on many bets can beat a big edge on a few. A useful rule, often called the fundamental law of active management, says a manager's information ratio, excess return per unit of risk taken against a benchmark, is roughly their information coefficient times the square root of breadth. The information coefficient measures skill, the correlation between forecasts and outcomes, and breadth is the number of independent bets made each year. A manager with a modest skill score of 0.05 making 400 independent bets has an information ratio of about 0.05 times 20, or 1.0. One with three times the skill, 0.15, making only 16 bets gets 0.15 times 4, or 0.6. This explains why systematic and multi-manager funds pursue breadth, many small, uncorrelated positions, while concentrated funds must have unusually high skill per idea to compete. The catch is independence: 400 positions that are all really one bet on interest rates or momentum provide a breadth of one, so a large book is only broad if its bets are genuinely different."}}, {"@type": "Question", "name": "A £2bn fund can trade 20% of a stock's £10m daily value and wants to be able to exit any position within ten days. What is the largest position it should hold?", "acceptedAnswer": {"@type": "Answer", "text": "Liquidity caps size: the largest position is daily tradeable value times the days you allow for exit, whatever your conviction. The cap is £20m, or 1% of the fund. The stock trades £10m a day; at 20% of that volume the fund can sell £2m a day without moving the price too much, and over ten days that is £20m. On a £2bn fund that is 1% of NAV, however attractive the idea. This shows why fund size and sizing interact. A £200m fund could hold the same £20m as a 10% position, while for the £2bn fund the stock can never be meaningful, so large funds focus on larger, more liquid companies and smaller funds have an advantage in less liquid ones. Funds also cap their ownership of a company's shares, because large holdings must be disclosed publicly above set thresholds and an exit would take longer still. In practice the liquidity cap is often the binding constraint in small and mid-sized companies, and analysts should check it before spending weeks on an idea the fund cannot own in size."}}, {"@type": "Question", "name": "Why should correlations between positions change how you size them?", "acceptedAnswer": {"@type": "Answer", "text": "Correlated positions add up to one larger bet, so size clusters together and watch the total risk of each theme, not just each name. The risk a position adds depends on how it moves with the rest of the book. Two 5% positions in banks that both benefit from higher interest rates are, in practice, close to a single 10% bet on rates; if rates fall, both lose together. A third bank would make the theme 15% without any single position looking large. Risk managers therefore group positions into clusters by sector, theme or factor and set limits on each cluster. When a new idea is highly correlated with existing holdings, the portfolio manager has three choices: size it smaller, trim the others to make room, or hedge the shared exposure, for example by shorting a sector basket so that only the stock-specific view remains. The reverse also holds: an idea with low or negative correlation to the book can be sized larger for the same total risk, because it diversifies. This is why the best addition to a portfolio is not always the best standalone idea."}}, {"@type": "Question", "name": "You go long one stock with a beta of 1.5 and short a competitor with a beta of 1.0. How do you size the two legs?", "acceptedAnswer": {"@type": "Answer", "text": "Match the legs on the risk you want to cancel: equal pounds removes little if betas differ, so size the short by the ratio of betas. A pair trade aims to profit from one company beating another while cancelling the exposure both share to the market. The simplest approach is dollar-neutral, equal amounts in each leg, say £10m long and £10m short. But if the long has a beta of 1.5 and the short a beta of 1.0, a 10% market rise adds about £1.5m to the long and costs about £1m on the short, so the pair is still net long the market by the equivalent of £5m. To be beta-neutral, the short must be 1.5 times the long: £10m long against £15m short, so each leg carries £15m of market exposure. Some funds go further and size to equal volatility, so that each leg's stock-specific swings are similar. Each method cancels a different risk, and the choice matters most when the two companies differ in leverage, size or business mix. The cost of beta-neutral sizing is a larger gross position, and the beta estimates themselves can drift, so the hedge ratio needs regular review."}}, {"@type": "Question", "name": "A book holds A at 10% of capital with 60% volatility, and B and C at 20% each with 20% volatility, all uncorrelated. What share of the risk does A contribute?", "acceptedAnswer": {"@type": "Answer", "text": "A position's share of risk can be far larger than its share of capital when it is more volatile than the rest. A contributes about 53% of the portfolio's risk, measured by variance, while making up only 20% of the capital invested. With uncorrelated positions, each one's contribution to portfolio variance is its weight squared times its volatility squared. For A that is 0.10 squared times 0.60 squared, or 0.0036. For B and C it is 0.20 squared times 0.20 squared, or 0.0016 each. Total variance is 0.0068, so portfolio volatility is about 8.2%, and A's share is 0.0036 divided by 0.0068, about 53%, with B and C about 23.5% each. Looking only at capital weights, the book seems dominated by B and C; looking at risk, it is mostly a bet on A. Risk contribution, the share of portfolio risk attributable to each position once correlations are included, is how portfolio managers check whether their real bets match their intended ones. Here, halving A to 5% would cut its share of the risk to about 22%."}}, {"@type": "Question", "name": "What is a starter position, and why do portfolio managers often build positions in stages?", "acceptedAnswer": {"@type": "Answer", "text": "A starter position buys a seat while the work finishes; adding as evidence arrives ties size to confidence rather than to first enthusiasm. A starter position is a deliberately small initial holding, often a quarter to a third of the intended full size. Portfolio managers use it for several reasons. It lets the fund begin owning a stock before the research is complete, when a price or event makes waiting costly. It forces the analyst to watch the position closely, which often sharpens the thesis. And it leaves room to add as evidence arrives: a results update that confirms the thesis, a meeting with management, or a better price. Building in stages also helps in less liquid stocks, where buying the full size at once would move the price. The discipline matters: each addition should rest on new information or a better risk-reward, not on the wish to feel more involved. Conversely, if the evidence goes against the thesis, the starter is small enough to exit at a modest cost. Many funds codify this with sizing tiers, such as starter, core and high-conviction positions, each with a target range of NAV."}}, {"@type": "Question", "name": "Should you add to a position that has fallen since you bought it?", "acceptedAnswer": {"@type": "Answer", "text": "Only if a fresh look still supports the thesis and the risk-reward has improved; averaging down to recover a loss is anchoring, not analysis. There is no single answer, which is why interviewers ask. The case for adding is that if the thesis is unchanged and the price is lower, the expected return is higher and the downside to the bear case smaller, so a rational sizing process would say the position deserves more capital. The case against is that a falling price is often information: the market may know something you do not, and investors are prone to anchoring, fixating on their purchase price and adding to get back to even rather than because the idea is better. The discipline is to re-underwrite the position as if seeing it fresh. Has anything in the thesis broken? Is the fall explained by the market or the sector rather than the company? Where does the stock now sit against the bull and bear cases? If the work still holds, adding within the position's limits can be right. If you would not buy it today at this size, you should probably be selling, not adding."}}, {"@type": "Question", "name": "How should you size a position going into a binary event, such as a court ruling or a clinical trial result?", "acceptedAnswer": {"@type": "Answer", "text": "Size binary events by the loss in the bad outcome, not by volatility, because the move will be a jump, not a drift. Volatility sizing assumes prices move continuously, but a binary event produces a jump in one direction or the other overnight, and no stop-loss can protect against it. So the right starting point is the loss in the bad outcome. Suppose a drug company's shares would rise 80% if a trial succeeds and fall 60% if it fails, and the fund will accept losing at most 1.5% of NAV on the event. The position can then be no more than 1.5% divided by 60%, or 2.5% of NAV, however confident the analyst is in the trial. If the probability of success is high enough, expected return can be very attractive, but the size stays capped by the downside. Funds also consider options, which can express the view with a known maximum loss, though option prices are usually high just before such events because everyone knows the move is coming. An alternative is to cut the position before the event and rebuild afterwards, giving up some upside for certainty."}}, {"@type": "Question", "name": "A fund targets 8% annual volatility. Its forecast volatility rises from 8% to 12% while the positions stay the same. How should it adjust its exposure?", "acceptedAnswer": {"@type": "Answer", "text": "Volatility targeting scales exposure by target over forecast volatility, cutting risk when markets become more turbulent. It should cut exposure to about two-thirds of its current level, because 8% divided by 12% is 0.67. Volatility targeting means sizing the whole book so that its expected volatility stays close to a target. When forecast volatility rises, the fund reduces gross exposure in proportion; when it falls, it can add. A fund running £300m of gross exposure would cut to about £200m. The appeal is that risk, rather than the amount invested, stays steady, which keeps drawdowns more predictable and stops the fund taking its biggest risks in the most turbulent markets. Many systematic funds and multi-manager platforms work this way. The drawbacks are that volatility forecasts lag reality, so cuts often come after the worst day, and that if many funds follow the same rule they all sell together into falling markets, adding to the move. Some funds therefore cap the speed of de-risking or blend in judgement about whether the rise in volatility is likely to persist."}}, {"@type": "Question", "name": "Should a portfolio manager trim a position that has risen sharply, or let the winner run?", "acceptedAnswer": {"@type": "Answer", "text": "Trim when the risk-reward has worsened or the position has outgrown its limits, not simply because it has gone up. A winning position grows as a share of the fund, so a 5% position that doubles while the rest of the book is flat becomes about 9.5% of NAV, and its risk grows with it. Two things should drive the decision. First, the risk-reward: if the price is now close to the analyst's target, the remaining upside is small relative to the downside and the position deserves less capital, however well it has done. If the thesis has strengthened and the target has risen with good evidence, the position may still merit its size. Second, the limits: a position that has grown past its maximum weight, its share of risk or its liquidity cap should be trimmed back regardless of conviction. Many funds trim gradually, taking some profit while keeping exposure to further upside. The mistake on one side is selling winners too early to lock in gains, which caps the big successes that drive long-run returns; on the other, letting one name quietly dominate the fund's risk."}}, {"@type": "Question", "name": "Walk through how a hedge fund turns a set of ideas into a portfolio.", "acceptedAnswer": {"@type": "Answer", "text": "Ideas become positions through expected return, risk-based sizing, limits, a check on correlations and factors, hedging and constant rebalancing. Portfolio construction starts with ideas, each with a target price, bull and bear cases and an expected return. Each idea gets a size from a combination of conviction and risk: a risk budget scaled by volatility or by the downside in the bear case, often in tiers such as starter, core and high conviction. Those sizes are then tested against limits: maximum position size, sector and country caps, liquidity in days to exit and ownership thresholds. Next comes the portfolio view. The risk manager checks how the positions combine: correlations and clusters, factor exposures such as momentum or value, and each position's share of total risk, adjusting sizes where the real bets differ from the intended ones. Hedges, such as index futures or sector baskets, remove market and factor exposure the fund does not want. Finally, the book is monitored and rebalanced: winners trimmed, losers re-underwritten, risk scaled with volatility. A strong interview answer moves from the single idea to the portfolio in this order."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=hfsizing">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

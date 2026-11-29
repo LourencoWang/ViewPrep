@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Earnings Analysis flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reading results like an analyst: beats and misses, quality of the beat, guidance and the share price reaction. 19 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/erearnings.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/erearnings.html">
+<meta property="og:title" content="Earnings Analysis flashcards | ViewPrep">
+<meta property="og:description" content="Reading results like an analyst: beats and misses, quality of the beat, guidance and the share price reaction. 19 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earnings Analysis flashcards | ViewPrep">
+<meta name="twitter:description" content="Reading results like an analyst: beats and misses, quality of the beat, guidance and the share price reaction. 19 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=erearnings">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Equity research</p>
+  <h1>Earnings Analysis</h1>
+  <p class="lede">Results days are the busiest days in equity research: the analyst has minutes to read a release, judge it against expectations and tell clients what matters. Interviewers test earnings analysis because it shows whether a candidate understands that prices move on surprise, not on whether a company did well. This deck covers the results-day routine and what to read first, UK trading updates, previews, organic growth, margin beats and misses, the quality of a beat, tax-driven beats, guidance against consensus, what a raise smaller than the beat implies, why shares fall on good news and rise on bad, cash conversion, segments, dividends, which beats change future forecasts, sizing the share price reaction, kitchen-sink results and profit warnings.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>19 cards</span><span>Equity research</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 19</div>
+    <h2>What does an equity research analyst actually do on results day?</h2>
+    <div class="diagram"><svg id="dg-erearnings-0" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-0 .on{fill:var(--contrast);}#dg-erearnings-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A UK RESULTS DAY</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">7am</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">release</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">First take</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">to clients</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Morning</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">meeting</text>
+  <rect x="0" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Management</text>
+  <text x="66" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">call</text>
+  <path d="M136 119 L148 119 M143 114 L148 119 L143 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Model and</text>
+  <text x="220" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">estimates</text>
+  <path d="M290 119 L302 119 M297 114 L302 119 L297 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Full</text>
+  <text x="374" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">note</text>
+</svg></div>
+    <p class="takeaway">Read fast, compare with expectations, send a first take before the market opens, question management, then update the model and the view.</p>
+    <p class="answer">UK results usually come out at 7am, an hour before the market opens. By then the analyst has read the release, compared the key lines with their own forecast and consensus, and sent clients a short first take, sometimes called a flash note. It says in a few lines whether the results beat or missed, what matters most, usually guidance and the drivers behind the numbers, and how the shares are likely to react. The analyst may also speak at the bank&#x27;s morning meeting, where salespeople and traders hear the view they will pass on to fund managers. Then comes the company&#x27;s presentation and call, where analysts question management. Over the next day or two the analyst updates the model, changes estimates and publishes a fuller note. Speed matters because fund managers trade in the first minutes, but accuracy matters more: a fast first take that gets the story wrong damages an analyst&#x27;s credibility for a long time.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 19</div>
+    <h2>When a results release lands, what do you read first, and why?</h2>
+    <p class="takeaway">Outlook first, then headline numbers against consensus, then the drivers and the cash: the future moves the price more than the past.</p>
+    <p class="answer">Releases can run to dozens of pages, and the first half hour decides the first take, so analysts read in order of importance. First the outlook statement, because a change in guidance changes forecasts for future years, which matter more for value than the period just ended. Second, the headline numbers against consensus: revenue, operating profit, EPS and often the dividend. Third, the drivers: organic growth split into price and volume, segment performance and margins, to see whether a beat or miss came from the core business or from something less durable. Fourth, cash flow and net debt, since profit that does not turn into cash is a warning. Fifth, anything unusual: one-off items, accounting changes, a departing finance director, a new buyback. Many analysts prepare a comparison sheet before the release, so the actual figures drop in beside their forecast and consensus, which turns the comparison into minutes rather than an hour.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 19</div>
+    <h2>What are trading updates and pre-close statements, and why do they matter so much in the UK?</h2>
+    <p class="takeaway">Short updates between full results, often revenue-only, that reset expectations early; with half-yearly reporting they are the main interim news.</p>
+    <p class="answer">UK companies must publish full results only twice a year, for the half and the full year, but most also issue shorter trading updates in between, typically after the first and third quarters. These usually give revenue or like-for-like sales, a comment on margins and a statement on whether the company is on track, without a full income statement. Many also publish a pre-close update shortly before the period ends, signalling where results will land. As a result, the full results often hold few surprises on profit, because any problem was flagged weeks earlier, and the trading update becomes the main event. Analysts read the wording closely: phrases such as &#x27;in line with market expectations&#x27; or &#x27;ahead of expectations&#x27; carry specific meaning, and many companies publish a company-compiled consensus so it is clear which expectations they mean. An analyst who forecasts by half-year can judge each update quickly and say what it implies for the full year.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 19</div>
+    <h2>What should an analyst do before a company reports?</h2>
+    <p class="takeaway">Publish a preview setting out the key debates, where your forecasts sit against consensus and the market&#x27;s real bar, so results can be judged fast.</p>
+    <p class="answer">Good results-day analysis starts days earlier. The analyst checks their forecasts against guidance and consensus, updates for anything new, such as currency, commodity prices or results from peers, and decides what will really move the shares. That usually comes down to two or three questions: will the company hold its margin target, has order intake recovered, will the buyback be extended? A preview note sets out these debates for clients, says where the analyst&#x27;s numbers sit against consensus, and gives a view on what the market really expects, which may differ from published consensus if the shares have moved a lot. It may also say how the analyst expects the shares to react to different outcomes. Preparation includes a template comparing actuals with forecasts line by line and a list of questions for the call. When the release arrives, the analyst is answering questions already framed rather than reading it cold.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 19</div>
+    <h2>Reported revenue grew 9%. Acquisitions contributed 4 percentage points and currency reduced growth by 2 points. What was organic growth?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>3%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>7%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>5%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>11%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erearnings-4" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-4 .on{fill:var(--contrast);}#dg-erearnings-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">REVENUE GROWTH BRIDGE, %</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="55" y="41" text-anchor="middle" class="val">9</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Reported</text>
+  <rect x="139" y="46" width="52" height="49" rx="3" fill="var(--amber)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">−4</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Acquisitions</text>
+  <rect x="249" y="70" width="52" height="24" rx="3" fill="var(--blue)"/>
+  <text x="275" y="65" text-anchor="middle" class="val">+2</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Currency</text>
+  <rect x="359" y="70" width="52" height="86" rx="3" fill="var(--ink)"/>
+  <text x="385" y="65" text-anchor="middle" class="val">7</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Organic</text>
+</svg></div>
+    <p class="takeaway">Strip out what was bought and add back what currency took away: 9% − 4 points + 2 points = 7% organic growth.</p>
+    <p class="answer">Organic growth, also called underlying or like-for-like growth, is revenue growth from businesses owned in both periods at constant exchange rates. It isolates what the existing operations achieved. Start with the reported 9%. Acquisitions added 4 points that the old business did not earn, so remove them: 5%. Currency reduced reported growth by 2 points, perhaps because a stronger pound shrank overseas sales when converted, so add those back: 7%. Subtracting the currency effect as well, giving 3%, is the classic sign error. Here the underlying business is doing better than the headline suggests. Analysts then go a level further and split the 7% into price, volume and mix, since 7% from price increases with flat volumes is less robust than a mix of both. Companies publish their own bridge, but definitions vary, for example in when an acquisition joins the organic base, usually after twelve months of ownership, so it pays to read the footnotes.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 19</div>
+    <h2>Consensus expected revenue of £2,000m and operating profit of £200m. The company reports £2,040m and £198m. How would you describe the result?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>In line overall</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>Revenue beat, 1% margin miss</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>Revenue beat, 30bp margin miss</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>Revenue beat, 10bp margin miss</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erearnings-5" viewBox="0 0 440 102" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-5 .on{fill:var(--contrast);}#dg-erearnings-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="6" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="21" text-anchor="start" class="lbl"></text>
+  <text x="205" y="21" text-anchor="middle" class="lbl">Consensus</text>
+  <text x="295" y="21" text-anchor="middle" class="lbl">Actual</text>
+  <text x="390" y="21" text-anchor="middle" class="lbl">Difference</text>
+  <line x1="0" y1="50" x2="440" y2="50" class="axis"/>
+  <text x="6" y="43" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Revenue, £m</text>
+  <text x="205" y="43" text-anchor="middle" class="val" style="font-size:10.5px">2,000</text>
+  <text x="295" y="43" text-anchor="middle" class="val" style="font-size:10.5px">2,040</text>
+  <text x="390" y="43" text-anchor="middle" class="val" style="font-size:10.5px">+2.0%</text>
+  <line x1="0" y1="72" x2="440" y2="72" class="axis"/>
+  <text x="6" y="65" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Operating profit, £m</text>
+  <text x="205" y="65" text-anchor="middle" class="val" style="font-size:10.5px">200</text>
+  <text x="295" y="65" text-anchor="middle" class="val" style="font-size:10.5px">198</text>
+  <text x="390" y="65" text-anchor="middle" class="val" style="font-size:10.5px">−1.0%</text>
+  <line x1="0" y1="94" x2="440" y2="94" class="axis"/>
+  <text x="6" y="87" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Operating margin</text>
+  <text x="205" y="87" text-anchor="middle" class="val" style="font-size:10.5px">10.0%</text>
+  <text x="295" y="87" text-anchor="middle" class="val" style="font-size:10.5px">9.7%</text>
+  <text x="390" y="87" text-anchor="middle" class="val" style="font-size:10.5px">−30bp</text>
+</svg></div>
+    <p class="takeaway">Revenue beat by 2% but operating profit missed by 1%, so the margin was 9.7% against 10.0% expected: a 30 basis point miss.</p>
+    <p class="answer">Revenue of £2,040m is 2% above the £2,000m consensus. Operating profit of £198m is 1% below £200m. The operating margin, operating profit divided by revenue, is £198m ÷ £2,040m = 9.7%, against 10.0% expected, a miss of 30 basis points, where a basis point is a hundredth of a percentage point. Dividing by consensus revenue instead gives 9.9% and understates the miss. Put that way, the story is clear: the company sold more than expected but kept less of each pound. The next question is why. If the extra revenue came from lower-margin products, or from contracts priced keenly to win them, the margin pressure may persist. If it came alongside a one-off cost, such as a warehouse move, it may not. Because forecasts and valuations rest on profit rather than sales, a revenue beat with a margin miss is usually read as weaker than it looks, unless management explains the pressure convincingly and shows it fading.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 19</div>
+    <h2>What separates a high-quality earnings beat from a low-quality one?</h2>
+    <div class="diagram"><svg id="dg-erearnings-6" viewBox="0 0 440 132" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-6 .on{fill:var(--contrast);}#dg-erearnings-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">High quality</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Organic volume growth</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Better pricing or mix</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Structural cost savings</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Converts into cash</text>
+  <text x="12" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Lifts next year too</text>
+  <rect x="226" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Low quality</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Lower tax rate</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Currency tailwind</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">One-off gains</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Costs pushed into next period</text>
+  <text x="238" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Buyback-driven EPS</text>
+</svg></div>
+    <p class="takeaway">A good beat comes from volumes, pricing and margins in the core business and turns into cash; a weak one comes from tax, currency, one-offs or timing.</p>
+    <p class="answer">Beating consensus is only the start; the market asks where the beat came from and whether it will repeat. A high-quality beat comes from the operating business: stronger organic volumes, better pricing or mix, an improving gross margin, or cost savings that are structural. It shows up in cash flow too, and it usually leads analysts to raise next year&#x27;s forecasts as well. A low-quality beat comes from items that do not repeat or do not reflect the business: a lower tax rate, a currency tailwind, a gain on a property sale, lower depreciation after a review of asset lives, costs pushed into the next period, or EPS lifted by buybacks while profit stalled. Say EPS beats by 5%, but 4 points came from a lower tax rate. The operating beat is only about 1%, and next year&#x27;s forecasts should barely move. Analysts make this split in their first take, because the share price reaction tends to follow the quality of the beat, not the headline.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 19</div>
+    <h2>Consensus EPS was 100p: £400m pre-tax profit, 25% tax, 300m shares. The company reports pre-tax profit of £400m and EPS of 104p. What drove the beat?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>Lower interest costs</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>Operating profit 4% ahead</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>A 21% tax rate, not operations</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>A 22% tax rate, not operations</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erearnings-7" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-7 .on{fill:var(--contrast);}#dg-erearnings-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EPS BRIDGE, PENCE</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="47" y="50" width="52" height="106" rx="3" fill="var(--ink)"/>
+  <text x="73" y="45" text-anchor="middle" class="val">100</text>
+  <text x="73" y="170" text-anchor="middle" class="lbl">Consensus EPS</text>
+  <rect x="194" y="46" width="52" height="4" rx="3" fill="var(--amber)"/>
+  <text x="220" y="41" text-anchor="middle" class="val">+4</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Lower tax rate</text>
+  <rect x="341" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="367" y="41" text-anchor="middle" class="val">104</text>
+  <text x="367" y="170" text-anchor="middle" class="lbl">Reported EPS</text>
+</svg></div>
+    <p class="takeaway">Pre-tax profit was exactly as expected, so the whole 4p came from tax: £312m of earnings on £400m implies a 22% rate, not 25%.</p>
+    <p class="answer">Consensus earnings were £400m × 75% = £300m, or 100p on 300m shares. The company reported 104p, which on the same 300m shares is £312m of earnings. With pre-tax profit exactly in line at £400m, tax must have been £88m, a rate of 22%. So every penny of the beat came from tax, and the operating business performed precisely as expected. Confirm the share count, since 3.8% fewer shares would also produce 104p, but a fall that size would be obvious in the release. The point is that a lower tax rate is rarely something to pay a higher multiple for. If it reflects a one-off, such as settling an old dispute with the tax authority, next year&#x27;s forecasts should not change at all. If the company says the lower rate will last, because of a change in where profits are earned or a new tax incentive, raising forecasts is justified, but a beat from tax is still worth less to investors than one from sales.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 19</div>
+    <h2>Why can reaffirming guidance be bad news for the shares?</h2>
+    <div class="diagram"><svg id="dg-erearnings-8" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-8 .on{fill:var(--contrast);}#dg-erearnings-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">GUIDANCE REAFFIRMED, OPERATING PROFIT, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="45" y="54" width="56" height="92" rx="4" fill="var(--ink-faint)"/>
+  <text x="73" y="49" text-anchor="middle" class="val">480</text>
+  <text x="73" y="160" text-anchor="middle" class="lbl">Bottom of range</text>
+  <rect x="192" y="47" width="56" height="99" rx="4" fill="var(--blue)"/>
+  <text x="220" y="42" text-anchor="middle" class="val">520</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">Top of range</text>
+  <rect x="339" y="44" width="56" height="102" rx="4" fill="var(--amber)"/>
+  <text x="367" y="39" text-anchor="middle" class="val">535</text>
+  <text x="367" y="160" text-anchor="middle" class="lbl">Consensus</text>
+</svg></div>
+    <p class="takeaway">What matters is guidance against consensus: if analysts already sit above the range, holding it is in effect a cut to expectations.</p>
+    <p class="answer">Reaffirming guidance sounds reassuring, but the market compares guidance with consensus, not with what the company said last time. Say a company guides to operating profit of £480m to £520m, but after a run of strong trading consensus has risen to £535m, above the top of the range, because analysts assumed another upgrade was coming. When the company simply reaffirms £480m to £520m, the message is that £535m is too high, and consensus must fall by about 3% just to reach the top of the range. The shares fall even though the guidance has not changed. The reverse happens too: when consensus sits below the bottom of a range because investors doubted it, reaffirmation can lift the shares. So before results, analysts note where consensus sits against guidance, and afterwards they talk about the change in expectations, not the change in wording. The same logic applies to upgrades: a raise to a level still below consensus is not good news.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 19</div>
+    <h2>A company beats first-half consensus by £20m and raises full-year guidance by £10m. What does that imply for the second half?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>H2 unchanged</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>H2 up £10m on expectations</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>H2 down £10m on expectations</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>H2 up £30m on expectations</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erearnings-9" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-9 .on{fill:var(--contrast);}#dg-erearnings-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">GUIDANCE RAISED FROM £500M TO £510M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="28" y="72" width="55" height="74" rx="4" fill="var(--ink-faint)"/>
+  <text x="55" y="67" text-anchor="middle" class="val">210</text>
+  <text x="55" y="160" text-anchor="middle" class="lbl">H1 expected</text>
+  <rect x="138" y="65" width="55" height="81" rx="4" fill="var(--blue)"/>
+  <text x="165" y="60" text-anchor="middle" class="val">230</text>
+  <text x="165" y="160" text-anchor="middle" class="lbl">H1 actual</text>
+  <rect x="248" y="44" width="55" height="102" rx="4" fill="var(--ink-faint)"/>
+  <text x="275" y="39" text-anchor="middle" class="val">290</text>
+  <text x="275" y="160" text-anchor="middle" class="lbl">H2 expected</text>
+  <rect x="358" y="48" width="55" height="98" rx="4" fill="var(--amber)"/>
+  <text x="385" y="43" text-anchor="middle" class="val">280</text>
+  <text x="385" y="160" text-anchor="middle" class="lbl">H2 implied</text>
+</svg></div>
+    <p class="takeaway">Compare the raise with the beat: raising by less than the first-half beat means the implied second half has been cut, here by £10m.</p>
+    <p class="answer">Full-year guidance is the sum of two halves, so subtract what has been delivered. The first half came in £20m above consensus, but the full-year number rose only £10m, so the second half must now be expected to be £10m lower than before. In numbers: say consensus had £210m for the first half and £290m for the second, matching £500m of guidance. The company reports £230m and raises guidance to £510m, implying £280m for the second half. The headlines say beat and raise, but the more valuable part, the latest trend that feeds into next year, has weakened. There may be benign explanations, such as orders pulled into the first half or management choosing caution, and the call is where to test them, for example by asking about recent order intake. The general rule: a raise equal to the beat leaves the rest of the year unchanged, a smaller raise is a cut, and only a raise larger than the beat signals improving momentum.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 19</div>
+    <h2>Why do shares often fall on results that look good, and how can you tell which reason applies?</h2>
+    <p class="takeaway">The price reacts to news against expectations; test the bar, the quality, the outlook and the positioning in turn.</p>
+    <p class="answer">Shares move on surprise, and good results can still disappoint in four main ways. The bar was higher than consensus: if the shares rose 15% in the month before results, investors were positioned for something better, and a modest beat falls short. Check the recent share price move and what fund managers were saying. The quality was poor: the beat came from tax or one-offs while the core business slowed. Check the bridge from consensus to actual. The outlook disappointed: guidance held, or raised by less than the beat, or management sounded cautious on the call. Check what the results do to next year&#x27;s forecasts. Positioning was crowded: if most funds already own the stock, there are few new buyers and many holders ready to take profits. Check ownership data and how widely the stock is held. The best first takes name the reason, because some sell-offs, such as one driven by positioning, often reverse within days, while an outlook problem usually leads to estimate cuts and lasting weakness.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 19</div>
+    <h2>Why do shares sometimes rise on results that miss expectations?</h2>
+    <p class="takeaway">If the market feared worse, a miss with a clear plan, a credible reset or a better outlook is better news than what was priced in.</p>
+    <p class="answer">The logic that makes shares fall on good results works in reverse. If a stock has fallen sharply into results, investors may have priced in something much worse than published consensus, which can be stale. A miss smaller than feared is a relief. Second, a reset: a company that cuts guidance to a level it can beat, explains the problem clearly and sets out a credible plan can remove the uncertainty that was weighing on the shares, and uncertainty often hurts a share price more than known bad news. Third, the outlook can outweigh the period: a weak half with improving order intake or a reassuring comment on next year lifts forward estimates, and those matter more for value. Fourth, short sellers, investors who sold borrowed shares to profit from a fall, may rush to buy them back and lock in their gains, adding to the rise. Such less-bad-than-feared results are common near the bottom of a cycle.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 19</div>
+    <h2>Why do analysts check cash flow and net debt on results day, and what does weak cash conversion warn you about?</h2>
+    <p class="takeaway">Profit and net debt should tell the same story: a profit beat with net debt above forecast needs explaining before you believe it.</p>
+    <p class="answer">Consensus covers net debt, borrowings minus cash, as well as profit, and the two should agree. Cash conversion compares cash generated with profit reported, commonly operating cash flow divided by EBITDA, earnings before interest, tax, depreciation and amortisation. Say a company usually converts about 90% of EBITDA into operating cash flow, but this half reports EBITDA of £100m and operating cash flow of only £70m. If your forecast assumed normal conversion, net debt comes in about £20m above it, often the first sign in the release that something is off. Benign reasons exist: a deliberate stock build before a product launch, or a large customer payment arriving just after the period end. Less benign ones are customers paying more slowly, possibly because revenue was recognised early or extra credit was offered to win sales, and inventory piling up because demand is weaker than profit suggests. On the day, check receivables and inventory against revenue growth and ask about the gap on the call. One weak period proves little; a repeated gap calls for fuller earnings quality work, comparing profit with free cash flow over several years.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 19</div>
+    <h2>Why should you look at segment results even when the group number beats?</h2>
+    <div class="diagram"><svg id="dg-erearnings-13" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-13 .on{fill:var(--contrast);}#dg-erearnings-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">GROUP OPERATING PROFIT, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="51" width="52" height="105" rx="3" fill="var(--ink)"/>
+  <text x="55" y="46" text-anchor="middle" class="val">200</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Consensus</text>
+  <rect x="139" y="51" width="52" height="8" rx="3" fill="var(--amber)"/>
+  <text x="165" y="46" text-anchor="middle" class="val">−15</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Core division</text>
+  <rect x="249" y="46" width="52" height="13" rx="3" fill="var(--blue)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+25</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Trading arm</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">210</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Reported</text>
+</svg></div>
+    <p class="takeaway">A group beat can hide a slowing core business propped up by a smaller, lower-rated one; the market values the parts, not the total.</p>
+    <p class="answer">A group&#x27;s profit is the sum of its divisions, but the divisions rarely deserve the same valuation. Say a group has a large core division that the market values at 14 times profit because it grows steadily, and a smaller commodity trading arm valued at 7 times because its profits swing. Consensus expected group operating profit of £200m and the company reports £210m, a £10m beat. But the core division missed by £15m while trading beat by £25m on a volatile market. At those multiples, £15m of lost core profit is worth about £210m of value, against about £175m for the trading gain, which may not even repeat. The headline is a beat, yet the result arguably destroyed value. Analysts therefore compare each segment with their forecast, check segment margins and organic growth, and lead with the division that drives the valuation. Fund managers who own the stock for one business care mostly about that business.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 19</div>
+    <h2>What does a change in the dividend or a new buyback tell you on results day?</h2>
+    <p class="takeaway">Boards set dividends on their view of sustainable cash flow, so a raise, a cut or a new buyback is a signal about the future, not just a payment.</p>
+    <p class="answer">Boards are reluctant to cut dividends, because markets punish cuts heavily, so they tend to raise the dividend only when they are confident the higher level can be sustained. That makes the dividend decision a signal from people with better information than outsiders. A rise ahead of earnings growth suggests confidence in cash flow; holding it flat when the stated policy implies a rise suggests caution; a cut, or a rebasing to a lower level, says the old payout was unaffordable, though a well-explained rebase that funds investment or debt reduction can be well received. Check the payout against the company&#x27;s policy, such as paying out 40% to 50% of earnings, and against free cash flow. Buybacks are a weaker signal because they can be stopped quietly, but a large one says management thinks the shares are cheap or has no better use for the cash. A special dividend, a one-off payment, signals surplus cash rather than a higher recurring level.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 19</div>
+    <h2>How do you decide whether a beat should change your forecasts for future years?</h2>
+    <div class="diagram"><svg id="dg-erearnings-15" viewBox="0 0 440 124" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-15 .on{fill:var(--contrast);}#dg-erearnings-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="6" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="21" text-anchor="start" class="lbl">Source of beat</text>
+  <text x="330" y="21" text-anchor="middle" class="lbl">Effect on next year</text>
+  <line x1="0" y1="50" x2="440" y2="50" class="axis"/>
+  <text x="6" y="43" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Price rise that sticks</text>
+  <text x="330" y="43" text-anchor="middle" class="val" style="font-size:10.5px">Carries forward</text>
+  <line x1="0" y1="72" x2="440" y2="72" class="axis"/>
+  <text x="6" y="65" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Structural cost saving</text>
+  <text x="330" y="65" text-anchor="middle" class="val" style="font-size:10.5px">Carries forward</text>
+  <line x1="0" y1="94" x2="440" y2="94" class="axis"/>
+  <text x="6" y="87" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Gain on an asset sale</text>
+  <text x="330" y="87" text-anchor="middle" class="val" style="font-size:10.5px">None</text>
+  <line x1="0" y1="116" x2="440" y2="116" class="axis"/>
+  <text x="6" y="109" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Orders pulled forward</text>
+  <text x="330" y="109" text-anchor="middle" class="val" style="font-size:10.5px">Reverses</text>
+</svg></div>
+    <p class="takeaway">Ask whether each source of the beat persists: price and structural cost gains carry forward, one-offs do not, and timing differences reverse.</p>
+    <p class="answer">A beat in one period matters for valuation only if it changes future profits, so the analyst classifies each source. Recurring sources carry forward and often grow: a price increase that has stuck, a structural cost saving, a new multi-year contract. If a half-year beat of £10m came from a price rise in force all year, the full-year effect may be £20m, with a similar benefit next year. One-offs do not carry forward at all: a gain on an asset sale, an insurance receipt, a lower tax charge from settling an old dispute. Timing differences reverse: orders pulled forward from the next period, or marketing spending delayed into it, should lower the next period&#x27;s forecast by the same amount, leaving the year unchanged. In practice analysts build a small bridge for each beat or miss with these labels. It is how they explain estimate changes to clients, and why two beats of the same size can produce very different share price reactions.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 19</div>
+    <h2>How can you estimate how far a share price should move on results?</h2>
+    <div class="diagram"><svg id="dg-erearnings-16" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erearnings-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erearnings-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erearnings-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-erearnings-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erearnings-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erearnings-16 .on{fill:var(--contrast);}#dg-erearnings-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SHARE PRICE, PENCE</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="55" y="41" text-anchor="middle" class="val">1500</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Before</text>
+  <rect x="139" y="46" width="52" height="6" rx="3" fill="var(--amber)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">−75</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">EPS cut</text>
+  <rect x="249" y="52" width="52" height="7" rx="3" fill="var(--amber)"/>
+  <text x="275" y="46" text-anchor="middle" class="val">−95</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Lower multiple</text>
+  <rect x="359" y="58" width="52" height="98" rx="3" fill="var(--ink)"/>
+  <text x="385" y="53" text-anchor="middle" class="val">1330</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">After</text>
+</svg></div>
+    <p class="takeaway">Roughly, the change in forward earnings forecasts times the multiple, plus any change in the multiple the market is now willing to pay.</p>
+    <p class="answer">A share price can be thought of as forward earnings times a multiple, such as the price-to-earnings ratio, or P/E. So the reaction splits into two parts. The first is the change in forecasts: if results lead analysts to cut next year&#x27;s EPS by 5% and the market still pays the same P/E, the price should fall about 5%. The second is the change in the multiple: if the results also raise doubts about growth or quality, investors pay less for each pound of earnings, a de-rating. Say a stock trades at 15 times next year&#x27;s EPS of 100p, a price of 1,500p. Results cut EPS to 95p and the market lowers the multiple to 14 times. The new price is 95p × 14 = 1,330p, an 11% fall: 75p from the estimate cut and 95p from the de-rating. The framing helps on the day. If shares fall 11% on a 5% estimate cut, the market has also re-rated the stock, and the analyst&#x27;s question is whether that de-rating is justified.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 19</div>
+    <h2>What is a kitchen-sink set of results, and how should you analyse one?</h2>
+    <p class="takeaway">A deliberate clear-out of bad news, often by a new chief executive, that lowers the base so later results look better; separate cash costs from accounting.</p>
+    <p class="answer">A kitchen-sink result is one where management, often newly appointed, takes every possible charge at once: writing down goodwill and other assets, providing for restructuring, loss-making contracts and legal claims, and cutting guidance to a deliberately cautious level. The incentives are clear. The bad news can be blamed on the predecessor, the market tends to punish one big disappointment less than a series of small ones, and a low base makes future improvement look impressive. Some of it may even come back: provisions, amounts set aside for expected costs, that prove larger than needed are released into profit in later years, flattering those results. The analyst should sort the charges into those with a cash cost, such as redundancy payments and contract losses, which reduce value, and those without, such as goodwill write-downs, which only confirm past overpayment. Then focus on the reset guidance and underlying trading, and strip any later provision releases out of the assessment of underlying performance.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 19</div>
+    <h2>After a profit warning, how do you decide whether the fall in the shares has gone far enough?</h2>
+    <p class="takeaway">Rebuild forecasts from the new base, judge whether the cause is temporary or structural, check the balance sheet, then value on the reset numbers.</p>
+    <p class="answer">A profit warning is an unscheduled statement that profits will fall materially short of expectations; UK listed companies must disclose such news promptly. Shares often fall sharply, and the question is whether the market has overreacted. First, rebuild forecasts rather than trimming them: if this year&#x27;s profit is 20% lower, decide whether next year&#x27;s should fall by the same amount, more or less. Second, diagnose the cause. A temporary problem, such as a delayed contract, may leave long-term value largely intact; a structural one, such as losing share to a cheaper competitor, cuts it permanently. Third, check the balance sheet: lower profit raises leverage, net debt divided by EBITDA, and a company close to its covenants, the financial tests in its loan agreements, may need to raise equity, diluting existing shareholders. Fourth, value the shares on the reset forecasts and on a downside case. Remember that a first warning often understates the problem, so many analysts wait for evidence that management understands the cause.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=erearnings">Study Earnings Analysis</a>
+  </div>
+  <h2 class="track">More equity research decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/erindustry.html"><span class="deck-tag">Industry analysis</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Industry Analysis</span><span class="deck-desc">How industries make money: structure, competitive forces, unit economics, cycles and earnings drivers.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ermodelling.html"><span class="deck-tag">Coverage models</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">Building and maintaining a research coverage model: drivers, segments, updates and consistency.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erforecast.html"><span class="deck-tag">Forecasting</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Forecasting</span><span class="deck-desc">How analysts forecast revenue and margins: price, volume and mix, operating leverage, guidance and scenarios.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ermultiples.html"><span class="deck-tag">Multiples</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation Multiples</span><span class="deck-desc">P/E, EV/EBITDA, PEG and yields: what each measures, which suits which sector, and what multiples imply.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ercalls.html"><span class="deck-tag">Calls &amp; checks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Management Calls &amp; Channel Checks</span><span class="deck-desc">Questioning management, reading between the lines, channel checks and the inside information rules.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erquality.html"><span class="deck-tag">Earnings quality</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Quality of Earnings</span><span class="deck-desc">Accounting red flags: revenue recognition, capitalised costs, adjusted profit, working capital and cash.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erwriting.html"><span class="deck-tag">Report writing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Report Writing</span><span class="deck-desc">How research notes are built: initiations, results notes, headline-first writing, charts and what clients want.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erratings.html"><span class="deck-tag">Ratings &amp; targets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Ratings &amp; Price Targets</span><span class="deck-desc">How Buy, Hold and Sell ratings and price targets are set, changed and kept independent.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">The Stock Pitch</span><span class="deck-desc">Pitching a stock like an equity analyst: rating, target, forecast gap, valuation, catalysts and pushback.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does an equity research analyst actually do on results day?", "acceptedAnswer": {"@type": "Answer", "text": "Read fast, compare with expectations, send a first take before the market opens, question management, then update the model and the view. UK results usually come out at 7am, an hour before the market opens. By then the analyst has read the release, compared the key lines with their own forecast and consensus, and sent clients a short first take, sometimes called a flash note. It says in a few lines whether the results beat or missed, what matters most, usually guidance and the drivers behind the numbers, and how the shares are likely to react. The analyst may also speak at the bank's morning meeting, where salespeople and traders hear the view they will pass on to fund managers. Then comes the company's presentation and call, where analysts question management. Over the next day or two the analyst updates the model, changes estimates and publishes a fuller note. Speed matters because fund managers trade in the first minutes, but accuracy matters more: a fast first take that gets the story wrong damages an analyst's credibility for a long time."}}, {"@type": "Question", "name": "When a results release lands, what do you read first, and why?", "acceptedAnswer": {"@type": "Answer", "text": "Outlook first, then headline numbers against consensus, then the drivers and the cash: the future moves the price more than the past. Releases can run to dozens of pages, and the first half hour decides the first take, so analysts read in order of importance. First the outlook statement, because a change in guidance changes forecasts for future years, which matter more for value than the period just ended. Second, the headline numbers against consensus: revenue, operating profit, EPS and often the dividend. Third, the drivers: organic growth split into price and volume, segment performance and margins, to see whether a beat or miss came from the core business or from something less durable. Fourth, cash flow and net debt, since profit that does not turn into cash is a warning. Fifth, anything unusual: one-off items, accounting changes, a departing finance director, a new buyback. Many analysts prepare a comparison sheet before the release, so the actual figures drop in beside their forecast and consensus, which turns the comparison into minutes rather than an hour."}}, {"@type": "Question", "name": "What are trading updates and pre-close statements, and why do they matter so much in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Short updates between full results, often revenue-only, that reset expectations early; with half-yearly reporting they are the main interim news. UK companies must publish full results only twice a year, for the half and the full year, but most also issue shorter trading updates in between, typically after the first and third quarters. These usually give revenue or like-for-like sales, a comment on margins and a statement on whether the company is on track, without a full income statement. Many also publish a pre-close update shortly before the period ends, signalling where results will land. As a result, the full results often hold few surprises on profit, because any problem was flagged weeks earlier, and the trading update becomes the main event. Analysts read the wording closely: phrases such as 'in line with market expectations' or 'ahead of expectations' carry specific meaning, and many companies publish a company-compiled consensus so it is clear which expectations they mean. An analyst who forecasts by half-year can judge each update quickly and say what it implies for the full year."}}, {"@type": "Question", "name": "What should an analyst do before a company reports?", "acceptedAnswer": {"@type": "Answer", "text": "Publish a preview setting out the key debates, where your forecasts sit against consensus and the market's real bar, so results can be judged fast. Good results-day analysis starts days earlier. The analyst checks their forecasts against guidance and consensus, updates for anything new, such as currency, commodity prices or results from peers, and decides what will really move the shares. That usually comes down to two or three questions: will the company hold its margin target, has order intake recovered, will the buyback be extended? A preview note sets out these debates for clients, says where the analyst's numbers sit against consensus, and gives a view on what the market really expects, which may differ from published consensus if the shares have moved a lot. It may also say how the analyst expects the shares to react to different outcomes. Preparation includes a template comparing actuals with forecasts line by line and a list of questions for the call. When the release arrives, the analyst is answering questions already framed rather than reading it cold."}}, {"@type": "Question", "name": "Reported revenue grew 9%. Acquisitions contributed 4 percentage points and currency reduced growth by 2 points. What was organic growth?", "acceptedAnswer": {"@type": "Answer", "text": "Strip out what was bought and add back what currency took away: 9% − 4 points + 2 points = 7% organic growth. Organic growth, also called underlying or like-for-like growth, is revenue growth from businesses owned in both periods at constant exchange rates. It isolates what the existing operations achieved. Start with the reported 9%. Acquisitions added 4 points that the old business did not earn, so remove them: 5%. Currency reduced reported growth by 2 points, perhaps because a stronger pound shrank overseas sales when converted, so add those back: 7%. Subtracting the currency effect as well, giving 3%, is the classic sign error. Here the underlying business is doing better than the headline suggests. Analysts then go a level further and split the 7% into price, volume and mix, since 7% from price increases with flat volumes is less robust than a mix of both. Companies publish their own bridge, but definitions vary, for example in when an acquisition joins the organic base, usually after twelve months of ownership, so it pays to read the footnotes."}}, {"@type": "Question", "name": "Consensus expected revenue of £2,000m and operating profit of £200m. The company reports £2,040m and £198m. How would you describe the result?", "acceptedAnswer": {"@type": "Answer", "text": "Revenue beat by 2% but operating profit missed by 1%, so the margin was 9.7% against 10.0% expected: a 30 basis point miss. Revenue of £2,040m is 2% above the £2,000m consensus. Operating profit of £198m is 1% below £200m. The operating margin, operating profit divided by revenue, is £198m ÷ £2,040m = 9.7%, against 10.0% expected, a miss of 30 basis points, where a basis point is a hundredth of a percentage point. Dividing by consensus revenue instead gives 9.9% and understates the miss. Put that way, the story is clear: the company sold more than expected but kept less of each pound. The next question is why. If the extra revenue came from lower-margin products, or from contracts priced keenly to win them, the margin pressure may persist. If it came alongside a one-off cost, such as a warehouse move, it may not. Because forecasts and valuations rest on profit rather than sales, a revenue beat with a margin miss is usually read as weaker than it looks, unless management explains the pressure convincingly and shows it fading."}}, {"@type": "Question", "name": "What separates a high-quality earnings beat from a low-quality one?", "acceptedAnswer": {"@type": "Answer", "text": "A good beat comes from volumes, pricing and margins in the core business and turns into cash; a weak one comes from tax, currency, one-offs or timing. Beating consensus is only the start; the market asks where the beat came from and whether it will repeat. A high-quality beat comes from the operating business: stronger organic volumes, better pricing or mix, an improving gross margin, or cost savings that are structural. It shows up in cash flow too, and it usually leads analysts to raise next year's forecasts as well. A low-quality beat comes from items that do not repeat or do not reflect the business: a lower tax rate, a currency tailwind, a gain on a property sale, lower depreciation after a review of asset lives, costs pushed into the next period, or EPS lifted by buybacks while profit stalled. Say EPS beats by 5%, but 4 points came from a lower tax rate. The operating beat is only about 1%, and next year's forecasts should barely move. Analysts make this split in their first take, because the share price reaction tends to follow the quality of the beat, not the headline."}}, {"@type": "Question", "name": "Consensus EPS was 100p: £400m pre-tax profit, 25% tax, 300m shares. The company reports pre-tax profit of £400m and EPS of 104p. What drove the beat?", "acceptedAnswer": {"@type": "Answer", "text": "Pre-tax profit was exactly as expected, so the whole 4p came from tax: £312m of earnings on £400m implies a 22% rate, not 25%. Consensus earnings were £400m × 75% = £300m, or 100p on 300m shares. The company reported 104p, which on the same 300m shares is £312m of earnings. With pre-tax profit exactly in line at £400m, tax must have been £88m, a rate of 22%. So every penny of the beat came from tax, and the operating business performed precisely as expected. Confirm the share count, since 3.8% fewer shares would also produce 104p, but a fall that size would be obvious in the release. The point is that a lower tax rate is rarely something to pay a higher multiple for. If it reflects a one-off, such as settling an old dispute with the tax authority, next year's forecasts should not change at all. If the company says the lower rate will last, because of a change in where profits are earned or a new tax incentive, raising forecasts is justified, but a beat from tax is still worth less to investors than one from sales."}}, {"@type": "Question", "name": "Why can reaffirming guidance be bad news for the shares?", "acceptedAnswer": {"@type": "Answer", "text": "What matters is guidance against consensus: if analysts already sit above the range, holding it is in effect a cut to expectations. Reaffirming guidance sounds reassuring, but the market compares guidance with consensus, not with what the company said last time. Say a company guides to operating profit of £480m to £520m, but after a run of strong trading consensus has risen to £535m, above the top of the range, because analysts assumed another upgrade was coming. When the company simply reaffirms £480m to £520m, the message is that £535m is too high, and consensus must fall by about 3% just to reach the top of the range. The shares fall even though the guidance has not changed. The reverse happens too: when consensus sits below the bottom of a range because investors doubted it, reaffirmation can lift the shares. So before results, analysts note where consensus sits against guidance, and afterwards they talk about the change in expectations, not the change in wording. The same logic applies to upgrades: a raise to a level still below consensus is not good news."}}, {"@type": "Question", "name": "A company beats first-half consensus by £20m and raises full-year guidance by £10m. What does that imply for the second half?", "acceptedAnswer": {"@type": "Answer", "text": "Compare the raise with the beat: raising by less than the first-half beat means the implied second half has been cut, here by £10m. Full-year guidance is the sum of two halves, so subtract what has been delivered. The first half came in £20m above consensus, but the full-year number rose only £10m, so the second half must now be expected to be £10m lower than before. In numbers: say consensus had £210m for the first half and £290m for the second, matching £500m of guidance. The company reports £230m and raises guidance to £510m, implying £280m for the second half. The headlines say beat and raise, but the more valuable part, the latest trend that feeds into next year, has weakened. There may be benign explanations, such as orders pulled into the first half or management choosing caution, and the call is where to test them, for example by asking about recent order intake. The general rule: a raise equal to the beat leaves the rest of the year unchanged, a smaller raise is a cut, and only a raise larger than the beat signals improving momentum."}}, {"@type": "Question", "name": "Why do shares often fall on results that look good, and how can you tell which reason applies?", "acceptedAnswer": {"@type": "Answer", "text": "The price reacts to news against expectations; test the bar, the quality, the outlook and the positioning in turn. Shares move on surprise, and good results can still disappoint in four main ways. The bar was higher than consensus: if the shares rose 15% in the month before results, investors were positioned for something better, and a modest beat falls short. Check the recent share price move and what fund managers were saying. The quality was poor: the beat came from tax or one-offs while the core business slowed. Check the bridge from consensus to actual. The outlook disappointed: guidance held, or raised by less than the beat, or management sounded cautious on the call. Check what the results do to next year's forecasts. Positioning was crowded: if most funds already own the stock, there are few new buyers and many holders ready to take profits. Check ownership data and how widely the stock is held. The best first takes name the reason, because some sell-offs, such as one driven by positioning, often reverse within days, while an outlook problem usually leads to estimate cuts and lasting weakness."}}, {"@type": "Question", "name": "Why do shares sometimes rise on results that miss expectations?", "acceptedAnswer": {"@type": "Answer", "text": "If the market feared worse, a miss with a clear plan, a credible reset or a better outlook is better news than what was priced in. The logic that makes shares fall on good results works in reverse. If a stock has fallen sharply into results, investors may have priced in something much worse than published consensus, which can be stale. A miss smaller than feared is a relief. Second, a reset: a company that cuts guidance to a level it can beat, explains the problem clearly and sets out a credible plan can remove the uncertainty that was weighing on the shares, and uncertainty often hurts a share price more than known bad news. Third, the outlook can outweigh the period: a weak half with improving order intake or a reassuring comment on next year lifts forward estimates, and those matter more for value. Fourth, short sellers, investors who sold borrowed shares to profit from a fall, may rush to buy them back and lock in their gains, adding to the rise. Such less-bad-than-feared results are common near the bottom of a cycle."}}, {"@type": "Question", "name": "Why do analysts check cash flow and net debt on results day, and what does weak cash conversion warn you about?", "acceptedAnswer": {"@type": "Answer", "text": "Profit and net debt should tell the same story: a profit beat with net debt above forecast needs explaining before you believe it. Consensus covers net debt, borrowings minus cash, as well as profit, and the two should agree. Cash conversion compares cash generated with profit reported, commonly operating cash flow divided by EBITDA, earnings before interest, tax, depreciation and amortisation. Say a company usually converts about 90% of EBITDA into operating cash flow, but this half reports EBITDA of £100m and operating cash flow of only £70m. If your forecast assumed normal conversion, net debt comes in about £20m above it, often the first sign in the release that something is off. Benign reasons exist: a deliberate stock build before a product launch, or a large customer payment arriving just after the period end. Less benign ones are customers paying more slowly, possibly because revenue was recognised early or extra credit was offered to win sales, and inventory piling up because demand is weaker than profit suggests. On the day, check receivables and inventory against revenue growth and ask about the gap on the call. One weak period proves little; a repeated gap calls for fuller earnings quality work, comparing profit with free cash flow over several years."}}, {"@type": "Question", "name": "Why should you look at segment results even when the group number beats?", "acceptedAnswer": {"@type": "Answer", "text": "A group beat can hide a slowing core business propped up by a smaller, lower-rated one; the market values the parts, not the total. A group's profit is the sum of its divisions, but the divisions rarely deserve the same valuation. Say a group has a large core division that the market values at 14 times profit because it grows steadily, and a smaller commodity trading arm valued at 7 times because its profits swing. Consensus expected group operating profit of £200m and the company reports £210m, a £10m beat. But the core division missed by £15m while trading beat by £25m on a volatile market. At those multiples, £15m of lost core profit is worth about £210m of value, against about £175m for the trading gain, which may not even repeat. The headline is a beat, yet the result arguably destroyed value. Analysts therefore compare each segment with their forecast, check segment margins and organic growth, and lead with the division that drives the valuation. Fund managers who own the stock for one business care mostly about that business."}}, {"@type": "Question", "name": "What does a change in the dividend or a new buyback tell you on results day?", "acceptedAnswer": {"@type": "Answer", "text": "Boards set dividends on their view of sustainable cash flow, so a raise, a cut or a new buyback is a signal about the future, not just a payment. Boards are reluctant to cut dividends, because markets punish cuts heavily, so they tend to raise the dividend only when they are confident the higher level can be sustained. That makes the dividend decision a signal from people with better information than outsiders. A rise ahead of earnings growth suggests confidence in cash flow; holding it flat when the stated policy implies a rise suggests caution; a cut, or a rebasing to a lower level, says the old payout was unaffordable, though a well-explained rebase that funds investment or debt reduction can be well received. Check the payout against the company's policy, such as paying out 40% to 50% of earnings, and against free cash flow. Buybacks are a weaker signal because they can be stopped quietly, but a large one says management thinks the shares are cheap or has no better use for the cash. A special dividend, a one-off payment, signals surplus cash rather than a higher recurring level."}}, {"@type": "Question", "name": "How do you decide whether a beat should change your forecasts for future years?", "acceptedAnswer": {"@type": "Answer", "text": "Ask whether each source of the beat persists: price and structural cost gains carry forward, one-offs do not, and timing differences reverse. A beat in one period matters for valuation only if it changes future profits, so the analyst classifies each source. Recurring sources carry forward and often grow: a price increase that has stuck, a structural cost saving, a new multi-year contract. If a half-year beat of £10m came from a price rise in force all year, the full-year effect may be £20m, with a similar benefit next year. One-offs do not carry forward at all: a gain on an asset sale, an insurance receipt, a lower tax charge from settling an old dispute. Timing differences reverse: orders pulled forward from the next period, or marketing spending delayed into it, should lower the next period's forecast by the same amount, leaving the year unchanged. In practice analysts build a small bridge for each beat or miss with these labels. It is how they explain estimate changes to clients, and why two beats of the same size can produce very different share price reactions."}}, {"@type": "Question", "name": "How can you estimate how far a share price should move on results?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly, the change in forward earnings forecasts times the multiple, plus any change in the multiple the market is now willing to pay. A share price can be thought of as forward earnings times a multiple, such as the price-to-earnings ratio, or P/E. So the reaction splits into two parts. The first is the change in forecasts: if results lead analysts to cut next year's EPS by 5% and the market still pays the same P/E, the price should fall about 5%. The second is the change in the multiple: if the results also raise doubts about growth or quality, investors pay less for each pound of earnings, a de-rating. Say a stock trades at 15 times next year's EPS of 100p, a price of 1,500p. Results cut EPS to 95p and the market lowers the multiple to 14 times. The new price is 95p × 14 = 1,330p, an 11% fall: 75p from the estimate cut and 95p from the de-rating. The framing helps on the day. If shares fall 11% on a 5% estimate cut, the market has also re-rated the stock, and the analyst's question is whether that de-rating is justified."}}, {"@type": "Question", "name": "What is a kitchen-sink set of results, and how should you analyse one?", "acceptedAnswer": {"@type": "Answer", "text": "A deliberate clear-out of bad news, often by a new chief executive, that lowers the base so later results look better; separate cash costs from accounting. A kitchen-sink result is one where management, often newly appointed, takes every possible charge at once: writing down goodwill and other assets, providing for restructuring, loss-making contracts and legal claims, and cutting guidance to a deliberately cautious level. The incentives are clear. The bad news can be blamed on the predecessor, the market tends to punish one big disappointment less than a series of small ones, and a low base makes future improvement look impressive. Some of it may even come back: provisions, amounts set aside for expected costs, that prove larger than needed are released into profit in later years, flattering those results. The analyst should sort the charges into those with a cash cost, such as redundancy payments and contract losses, which reduce value, and those without, such as goodwill write-downs, which only confirm past overpayment. Then focus on the reset guidance and underlying trading, and strip any later provision releases out of the assessment of underlying performance."}}, {"@type": "Question", "name": "After a profit warning, how do you decide whether the fall in the shares has gone far enough?", "acceptedAnswer": {"@type": "Answer", "text": "Rebuild forecasts from the new base, judge whether the cause is temporary or structural, check the balance sheet, then value on the reset numbers. A profit warning is an unscheduled statement that profits will fall materially short of expectations; UK listed companies must disclose such news promptly. Shares often fall sharply, and the question is whether the market has overreacted. First, rebuild forecasts rather than trimming them: if this year's profit is 20% lower, decide whether next year's should fall by the same amount, more or less. Second, diagnose the cause. A temporary problem, such as a delayed contract, may leave long-term value largely intact; a structural one, such as losing share to a cheaper competitor, cuts it permanently. Third, check the balance sheet: lower profit raises leverage, net debt divided by EBITDA, and a company close to its covenants, the financial tests in its loan agreements, may need to raise equity, diluting existing shareholders. Fourth, value the shares on the reset forecasts and on a downside case. Remember that a first warning often understates the problem, so many analysts wait for evidence that management understands the cause."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=erearnings">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

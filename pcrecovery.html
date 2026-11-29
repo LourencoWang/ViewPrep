@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downside &amp; Recovery Analysis flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How lenders stress a business, value it in distress and work out what each tranche gets back. 21 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/pcrecovery.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/pcrecovery.html">
+<meta property="og:title" content="Downside &amp; Recovery Analysis flashcards | ViewPrep">
+<meta property="og:description" content="How lenders stress a business, value it in distress and work out what each tranche gets back. 21 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Downside &amp; Recovery Analysis flashcards | ViewPrep">
+<meta name="twitter:description" content="How lenders stress a business, value it in distress and work out what each tranche gets back. 21 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=pcrecovery">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private credit</p>
+  <h1>Downside &amp; Recovery Analysis</h1>
+  <p class="lede">A lender&#x27;s upside is fixed at its interest, so credit investing is mostly about the downside: what happens, and what the lender gets back, if the business fails. Interviewers at credit funds often ask candidates to walk through a recovery analysis or run a quick waterfall by hand. This deck covers building a downside case, valuing a business in distress, expected loss, recovery rates by seniority, attachment points, waterfalls and the fulcrum security, liquidation analysis, discounting recoveries, the restructuring toolkit from waivers to debt-for-equity swaps, share pledge enforcement, UK schemes and restructuring plans, deviations from absolute priority, liability management exercises and how recovery analysis shapes structure and pricing.</p>
+  <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>21 cards</span><span>Private credit</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 21</div>
+    <h2>What is recovery analysis, and why do lenders spend so much time on the downside?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-0" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-0 .on{fill:var(--contrast);}#dg-pcrecovery-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">THE STEPS OF A RECOVERY ANALYSIS</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Downside</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">case</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Stressed</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">EBITDA</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Distressed</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">value</text>
+  <rect x="0" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="123" text-anchor="middle" class="lbl-strong" style="font-size:10px">Less costs</text>
+  <path d="M136 119 L148 119 M143 114 L148 119 L143 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Waterfall</text>
+  <text x="220" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">by rank</text>
+  <path d="M290 119 L302 119 M297 114 L302 119 L297 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Recovery</text>
+  <text x="374" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">by tranche</text>
+</svg></div>
+    <p class="takeaway">A lender&#x27;s upside is capped at its interest, so its job is to know what it gets back if the business fails.</p>
+    <p class="answer">A lender&#x27;s best outcome is being repaid with interest; it does not share in the upside if the business triples in value. Its worst outcome is losing most of the loan. With a capped upside and a large possible downside, the decision to lend rests on what happens when things go wrong. Recovery analysis answers that question in steps. Build a downside case for earnings, value the business on those stressed earnings, deduct the costs of a restructuring or sale, then run the remaining value down the ranking of claims, each paid in full before the next receives anything, to see what each lender gets back. The output is a recovery rate for each tranche, the percentage of its claim it can expect to recover. Lenders use it to decide whether to lend at all, how much leverage to accept, where in the structure to sit and what margin to charge, and interviewers expect a candidate to walk through the steps without prompting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 21</div>
+    <h2>What do probability of default, loss given default and exposure at default mean, and how do they combine?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-1" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-1 .on{fill:var(--contrast);}#dg-pcrecovery-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EXPECTED LOSS, ONE YEAR</text>
+  <rect x="0" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="38" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">PD</text>
+  <text x="38" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">2%</text>
+  <text x="98" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="122" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="159" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">LGD</text>
+  <text x="159" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">30%</text>
+  <text x="220" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="243" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="281" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">EAD</text>
+  <text x="281" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£25m</text>
+  <text x="342" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="364" y="38" width="76" height="62" rx="8" fill="var(--green)"/>
+  <text x="402" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">EL</text>
+  <text x="402" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">£0.15m</text>
+</svg></div>
+    <p class="takeaway">Expected loss is the chance of default, times the share lost if it happens, times the amount owed at that moment.</p>
+    <p class="answer">Probability of default, PD, is the chance that a borrower defaults over a period, usually a year. Loss given default, LGD, is the share of the claim lost if it does, equal to one minus the recovery rate. Exposure at default, EAD, is the amount owed at the moment of default, which can differ from today&#x27;s balance because revolvers get drawn, PIK interest is added to the loan and unpaid interest accumulates. Multiplied together they give expected loss. Take a £25m exposure with a 2% PD and a 70% recovery rate, so LGD is 30%: expected loss is 2% times 30% times £25m, or £0.15m a year. The split matters because the levers differ. Credit analysis of the business mainly drives PD, while seniority, security and structure mainly drive LGD. Two loans with the same PD can carry very different expected losses, which is why senior secured lenders can accept a lower margin than junior lenders to the same company.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 21</div>
+    <h2>Which EBITDA should a recovery analysis use, and how do you get there from today&#x27;s figure?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-2" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-2 .on{fill:var(--contrast);}#dg-pcrecovery-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM BASE TO DOWNSIDE EBITDA, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="15" y="46" width="44" height="110" rx="3" fill="var(--ink)"/>
+  <text x="37" y="41" text-anchor="middle" class="val">50</text>
+  <text x="37" y="170" text-anchor="middle" class="lbl">Base</text>
+  <text x="37" y="181" text-anchor="middle" class="lbl">EBITDA</text>
+  <rect x="88" y="46" width="44" height="26" rx="3" fill="var(--amber)"/>
+  <text x="110" y="41" text-anchor="middle" class="val">−12</text>
+  <text x="110" y="170" text-anchor="middle" class="lbl">Lost</text>
+  <text x="110" y="181" text-anchor="middle" class="lbl">volume</text>
+  <rect x="161" y="72" width="44" height="11" rx="3" fill="var(--amber)"/>
+  <text x="183" y="67" text-anchor="middle" class="val">−5</text>
+  <text x="183" y="170" text-anchor="middle" class="lbl">Price</text>
+  <text x="183" y="181" text-anchor="middle" class="lbl">pressure</text>
+  <rect x="235" y="83" width="44" height="13" rx="3" fill="var(--amber)"/>
+  <text x="257" y="78" text-anchor="middle" class="val">−6</text>
+  <text x="257" y="170" text-anchor="middle" class="lbl">Cost</text>
+  <text x="257" y="181" text-anchor="middle" class="lbl">inflation</text>
+  <rect x="308" y="90" width="44" height="7" rx="3" fill="var(--green)"/>
+  <text x="330" y="85" text-anchor="middle" class="val">+3</text>
+  <text x="330" y="170" text-anchor="middle" class="lbl">Cost</text>
+  <text x="330" y="181" text-anchor="middle" class="lbl">cuts</text>
+  <rect x="381" y="90" width="44" height="66" rx="3" fill="var(--ink)"/>
+  <text x="403" y="85" text-anchor="middle" class="val">30</text>
+  <text x="403" y="170" text-anchor="middle" class="lbl">Downside</text>
+  <text x="403" y="181" text-anchor="middle" class="lbl">EBITDA</text>
+</svg></div>
+    <p class="takeaway">Use EBITDA at the point of default, not a mild stress: the business must have deteriorated enough to actually fail.</p>
+    <p class="answer">A recovery analysis asks what lenders get back if the borrower defaults, so it needs the earnings the business would have at the point of default, not those of a mild stress in which it keeps paying. A useful test is to ask what EBITDA would leave the company unable to pay its interest or refinance, then check that the story behind that figure is plausible. Build it from the drivers. Operating leverage, the effect of fixed costs, means profit falls faster than revenue: on £200m of revenue, a 15% volume fall loses £30m of sales, and at a 40% contribution margin, the share of each pound of revenue left after variable costs, that removes £12m of EBITDA. Add £5m of price pressure and £6m of cost inflation, offset by £3m of cost cuts, and EBITDA falls from £50m to £30m, a 40% fall while revenue fell by under 18%. With £250m of debt at 10%, £30m of EBITDA means leverage above 8x and interest cover of 1.2x, a credible point of default. Anchor the severity in history, such as the company&#x27;s worst year or peers in the last recession.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 21</div>
+    <h2>Why do recovery analyses use both a lower EBITDA and a lower multiple than the price paid for the business?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-3" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-3 .on{fill:var(--contrast);}#dg-pcrecovery-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">ENTERPRISE VALUE, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="45" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="73" y="39" text-anchor="middle" class="val">500</text>
+  <text x="73" y="160" text-anchor="middle" class="lbl">Entry value</text>
+  <text x="73" y="171" text-anchor="middle" class="lbl">10x £50m</text>
+  <rect x="192" y="85" width="56" height="61" rx="4" fill="var(--ink-faint)"/>
+  <text x="220" y="80" text-anchor="middle" class="val">300</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">Stressed EBITDA</text>
+  <text x="220" y="171" text-anchor="middle" class="lbl">at entry 10x</text>
+  <rect x="339" y="109" width="56" height="37" rx="4" fill="var(--amber)"/>
+  <text x="367" y="104" text-anchor="middle" class="val">180</text>
+  <text x="367" y="160" text-anchor="middle" class="lbl">Downside value</text>
+  <text x="367" y="171" text-anchor="middle" class="lbl">6x £30m</text>
+</svg></div>
+    <p class="takeaway">In distress, earnings fall and buyers pay less for each pound of them, so value takes a double hit.</p>
+    <p class="answer">A private equity buyer may pay 10 times EBITDA for a healthy, growing company. If that business defaults, two things have usually happened. Earnings have fallen, which is why it defaulted, and the multiple a buyer will pay has fallen too, because the business now looks riskier, its growth story has been damaged, it may need investment, and the sale often happens when the whole sector or market is weak. Buying at 10 times £50m is £500m. Valuing the downside at 6 times £30m gives £180m, a 64% fall in value from a 40% fall in earnings. Using the entry multiple on stressed earnings, 10 times £30m or £300m, would badly overstate recovery. Analysts cross-check the distressed multiple against prices paid for troubled companies in the sector, a discounted cash flow, the value of future cash flows in today&#x27;s money, on the downside forecast, and for asset-heavy businesses a liquidation value, then choose a figure they can defend.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 21</div>
+    <h2>How do recovery rates typically differ by seniority, and why should historical averages be used with care?</h2>
+    <p class="takeaway">Recoveries fall with rank, but published averages depend on the cushion beneath each loan and on how recovery is measured.</p>
+    <p class="answer">Because each class is paid only after the classes above it, recovery falls as you move down the capital structure. Long-run studies by rating agencies have generally found first-lien loans recovering well over half of their claim on average, senior unsecured bonds under half, and subordinated debt less still. The ordering is reliable; the exact figures are not, for three reasons. Measurement differs: some studies use the trading price shortly after default, others the ultimate recovery when the restructuring completes, which is usually higher, and some discount that back to the default date. Structure has changed: a first-lien loan with a thick layer of bonds beneath it recovers far more than one that is the only debt, as in many recent loan-only and unitranche deals, and average first-lien recoveries have fallen as such structures spread. And averages hide wide dispersion, from near full recovery to almost nothing. A lender therefore uses history only as a sense check and underwrites recovery from its own deal-specific waterfall: downside value, less costs, run down the actual claims ranking ahead of and alongside it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 21</div>
+    <h2>Why do recovery analyses usually assume the revolver is fully drawn at default?</h2>
+    <p class="takeaway">Struggling borrowers draw every available pound before default, so the claims at default are bigger than today&#x27;s balances.</p>
+    <p class="answer">A revolving credit facility, or revolver, is often undrawn when a loan is made, but a company heading for trouble draws it down to build cash and pay suppliers, usually before it breaches a covenant and while lenders still cannot refuse. By the time it defaults, the revolver is typically fully drawn and the cash has been spent. Because revolvers are often super senior, ranking first on enforcement proceeds, a £20m revolver that is undrawn today must be treated as a £20m claim ahead of the term lenders in a recovery analysis. The same logic applies to other claims that grow on the way to default: PIK interest added to the loan, unpaid interest during a restructuring, costs of closing out interest rate hedges and any letters of credit that get called. Ignoring these makes recoveries look better than they will be. The broader lesson is that a recovery analysis should use the capital structure as it will look at default, not as it looks at closing.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 21</div>
+    <h2>Downside value is £180m and costs are £10m. A £20m super senior RCF ranks ahead of £180m of senior debt and £50m of junior debt. What does the senior debt recover?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>About 83%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>About 89%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>About 94%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>About 65%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pcrecovery-6" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-6 .on{fill:var(--contrast);}#dg-pcrecovery-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">DISTRIBUTING DOWNSIDE VALUE, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="44" y="41" text-anchor="middle" class="val">180</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Downside</text>
+  <text x="44" y="181" text-anchor="middle" class="lbl">value</text>
+  <rect x="106" y="46" width="52" height="6" rx="3" fill="var(--ink-faint)"/>
+  <text x="132" y="41" text-anchor="middle" class="val">−10</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Costs</text>
+  <rect x="194" y="52" width="52" height="12" rx="3" fill="var(--blue)"/>
+  <text x="220" y="47" text-anchor="middle" class="val">−20</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Super senior</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">RCF</text>
+  <rect x="282" y="64" width="52" height="92" rx="3" fill="var(--amber)"/>
+  <text x="308" y="59" text-anchor="middle" class="val">−150</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Senior</text>
+  <text x="308" y="181" text-anchor="middle" class="lbl">debt</text>
+  <rect x="370" y="156" width="52" height="2" rx="3" fill="var(--ink)"/>
+  <text x="396" y="151" text-anchor="middle" class="val">0</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Left for</text>
+  <text x="396" y="181" text-anchor="middle" class="lbl">junior</text>
+</svg></div>
+    <p class="takeaway">Take off costs, pay each class in order of rank, and divide what reaches a class by its claim: £150m ÷ £180m is 83%.</p>
+    <p class="answer">Start with the £180m of downside value and deduct £10m of restructuring and sale costs, leaving £170m to distribute. The super senior revolver, assumed fully drawn, is paid first in full: £20m, leaving £150m. The senior debt is owed £180m and receives the whole £150m, a recovery of about 83%. Nothing is left for the £50m of junior debt, which recovers zero, and the shareholders are wiped out. The usual slips are forgetting the costs, which gives 89%, forgetting the revolver ahead, which gives 94%, or treating senior and junior debt as ranking equally, which spreads £150m over £230m and gives 65%. The answer shows why lenders negotiate over the size of anything ranking ahead of them and why the junior debt beneath the senior loan matters: it absorbed the first £50m of losses. Had it not existed and the senior loan been £230m, the senior recovery would have fallen to 65%.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 21</div>
+    <h2>What is the fulcrum security, and why does identifying it matter in a restructuring?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-7" viewBox="0 0 440 130" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-7 .on{fill:var(--contrast);}#dg-pcrecovery-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">RECOVERY BY CLASS, %</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Super senior RCF</text>
+  <rect x="140" y="26" width="150" height="18" rx="4" fill="var(--blue)"/>
+  <text x="296" y="39" class="val">100%</text>
+  <text x="440" y="39" text-anchor="end" class="cap">Paid in full</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Senior loan</text>
+  <rect x="140" y="56" width="124" height="18" rx="4" fill="var(--amber)"/>
+  <text x="270" y="69" class="val">83%</text>
+  <text x="440" y="69" text-anchor="end" class="cap">Fulcrum</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Junior loan</text>
+  <rect x="140" y="86" width="0" height="18" rx="4" fill="var(--ink-faint)"/>
+  <text x="146" y="99" class="val">0%</text>
+  <text x="440" y="99" text-anchor="end" class="cap">Out of the money</text>
+</svg></div>
+    <p class="takeaway">The fulcrum is the class where value runs out: partly repaid, it usually becomes the new owner and drives the negotiation.</p>
+    <p class="answer">Run value down the waterfall and the classes fall into three groups. Those above the point where value runs out are covered in full and largely unaffected. Those below get nothing and have little power, other than to delay. The class where value runs out, partly covered, is the fulcrum security. In the example of £170m of value after costs, a £20m revolver recovers in full, the £180m senior loan recovers 83% and the £50m junior loan recovers nothing: the senior loan is the fulcrum. It matters because in a restructuring the fulcrum class usually swaps its debt for most of the equity, so its holders become the new owners and control the terms. That is why distressed investors try to buy the fulcrum, a strategy called loan-to-own, and why valuation is fought over so hard. If the junior lenders can argue value is £250m rather than £170m, they become the fulcrum instead and the balance of power shifts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 21</div>
+    <h2>What are attachment and detachment points, and how do they show where a lender&#x27;s risk sits?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-8" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-8 .on{fill:var(--contrast);}#dg-pcrecovery-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SLICES OF VALUE IN TURNS OF BASE EBITDA</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Super senior RCF</text>
+  <line x1="130" y1="35" x2="430" y2="35" class="axis"/>
+  <rect x="130" y="26" width="11" height="18" rx="4" fill="var(--blue)"/>
+  <text x="126" y="39" text-anchor="end" class="cap">0x</text>
+  <text x="145" y="39" class="cap">0.4x</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Senior loan</text>
+  <line x1="130" y1="65" x2="430" y2="65" class="axis"/>
+  <rect x="141" y="56" width="98" height="18" rx="4" fill="var(--amber)"/>
+  <text x="137" y="69" text-anchor="end" class="cap">0.4x</text>
+  <text x="243" y="69" class="cap">4.0x</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Junior loan</text>
+  <line x1="130" y1="95" x2="430" y2="95" class="axis"/>
+  <rect x="239" y="86" width="27" height="18" rx="4" fill="var(--ink)"/>
+  <text x="235" y="99" text-anchor="end" class="cap">4.0x</text>
+  <text x="270" y="99" class="cap">5.0x</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Equity</text>
+  <line x1="130" y1="125" x2="430" y2="125" class="axis"/>
+  <rect x="266" y="116" width="136" height="18" rx="4" fill="var(--green)"/>
+  <text x="262" y="129" text-anchor="end" class="cap">5.0x</text>
+  <text x="407" y="129" class="cap">10.0x</text>
+</svg></div>
+    <p class="takeaway">A tranche attaches where its first pound sits and detaches at its last; it starts losing once value falls below the detachment point.</p>
+    <p class="answer">Lenders describe a tranche by the slice of value it occupies, in turns of EBITDA counted from the most senior claim down. With base EBITDA of £50m, a £20m super senior revolver occupies the first 0.4x. The £180m senior loan attaches at 0.4x, where its first pound sits, and detaches at 4.0x, where its last pound sits, a figure also called last-dollar leverage. The £50m junior loan runs from 4.0x to 5.0x, with equity above it, worth up to 10x at the £500m price paid. Losses hit from the top down, so a tranche is safe while value stays above its detachment point, starts losing below it and is wiped out below its attachment point. The senior lender therefore loses money if the business is worth less than 4.0x base EBITDA, or £200m. A downside value of £180m, 3.6x, less £10m of costs, leaves 3.4x, inside the senior slice, so the senior loan is the impaired, fulcrum class. The framing makes risk easy to compare across deals.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 21</div>
+    <h2>Why do recovery rates vary so much between loans, beyond simple seniority?</h2>
+    <p class="takeaway">Recovery depends on rank, but also on the cushion beneath, the type of assets, how much ranks ahead, and value lost before default.</p>
+    <p class="answer">Seniority sets the order of payment, but the recovery a lender actually achieves depends on more. The size of the cushion beneath it matters most: a senior loan with a large junior tranche and equity below recovers far better than a senior loan that is itself the whole debt stack. The type of business matters, since an asset-heavy manufacturer has machinery and property with resale value, while an asset-light software or services company is worth only what its customers and staff are worth as a going concern, and that can evaporate quickly. How much debt ranks ahead or alongside, including super senior revolvers and debt allowed by baskets in the documents, dilutes the recovery. Timing in the cycle matters too, because defaults bunch in recessions when buyers are scarce. Finally, value often leaks out before default through dividends, asset transfers or delays in acting. Lenders with maintenance covenants tend to recover more partly because they get to the table while there is still value to save.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 21</div>
+    <h2>When would a lender use a liquidation analysis rather than a going-concern valuation, and how is one built?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-10" viewBox="0 0 440 160" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-10 .on{fill:var(--contrast);}#dg-pcrecovery-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">LIQUIDATION VALUE, £M</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Receivables £40m</text>
+  <rect x="140" y="26" width="77" height="18" rx="4" fill="var(--blue)"/>
+  <text x="223" y="39" class="val">32</text>
+  <text x="440" y="39" text-anchor="end" class="cap">80% recovered</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Inventory £30m</text>
+  <rect x="140" y="56" width="36" height="18" rx="4" fill="var(--amber)"/>
+  <text x="182" y="69" class="val">15</text>
+  <text x="440" y="69" text-anchor="end" class="cap">50% recovered</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Equipment £50m</text>
+  <rect x="140" y="86" width="36" height="18" rx="4" fill="var(--amber)"/>
+  <text x="182" y="99" class="val">15</text>
+  <text x="440" y="99" text-anchor="end" class="cap">30% recovered</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Total</text>
+  <rect x="140" y="116" width="150" height="18" rx="4" fill="var(--green)"/>
+  <text x="296" y="129" class="val">62</text>
+  <text x="440" y="129" text-anchor="end" class="cap">before wind-down costs</text>
+</svg></div>
+    <p class="takeaway">If the business is worth more broken up, value each asset at what it would fetch in a sale, then deduct wind-down costs.</p>
+    <p class="answer">A going-concern valuation assumes the business keeps trading and is sold or restructured whole. A liquidation analysis assumes it stops, and values each asset at what it would fetch if sold off, which matters when the business has no viable future, as a floor value for a restructuring negotiation, and in asset-based lending, where loans are sized against a borrowing base of eligible assets. Apply a recovery rate to each asset class. Receivables, money owed by customers, might recover 80%, since most customers still pay; inventory perhaps 50%, depending on how saleable it is; plant and equipment perhaps 30%, as specialist machinery sells at a deep discount. So £40m of receivables gives £32m, £30m of inventory £15m and £50m of equipment £15m, a total of £62m before the costs of winding down, such as the insolvency practitioner&#x27;s fees and staff paid during the sale. Intangibles like brands and software usually recover little in liquidation, which is why asset-light businesses have low liquidation values.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 21</div>
+    <h2>A lender expects to recover 80p in the pound, but only after two years. At a 10% discount rate, what is that recovery worth today?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>About 73p</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>80p</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>64p</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>About 66p</span></li>
+    </ul>
+    <p class="takeaway">Recoveries arrive late, so discount them: 80p ÷ 1.1² is about 66p, well below the headline 80p.</p>
+    <p class="answer">Restructurings and insolvencies take time, often one to three years, during which the lender usually receives no interest. A recovery should therefore be discounted back to today. Here 80p divided by 1.1 squared, or 1.21, is about 66p. Discounting for one year only gives about 73p, and knocking 20% off in a single step gives 64p, which is the right idea with the wrong arithmetic. Using the headline 80p ignores the time entirely. The gap explains why defaulted loans often trade below their expected recovery, which confuses newcomers: buyers need a return for waiting and for the uncertainty, and a recovery worth 80p at emergence, when the restructuring completes, is worth far less on the day of default. For a lender deciding whether to sell a troubled loan or hold it through a workout, the comparison is between today&#x27;s sale price and the discounted value of the expected recovery, less the cost and effort of the process.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 21</div>
+    <h2>What options do a struggling borrower and its lenders have, from the mildest to the most severe?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-12" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-12 .on{fill:var(--contrast);}#dg-pcrecovery-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM MILDEST TO MOST SEVERE</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Waiver or</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">reset</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Amend and</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">extend</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Sponsor</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">new money</text>
+  <rect x="0" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Debt for</text>
+  <text x="66" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">equity</text>
+  <path d="M136 119 L148 119 M143 114 L148 119 L143 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Share pledge</text>
+  <text x="220" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">enforcement</text>
+  <path d="M290 119 L302 119 M297 114 L302 119 L297 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Court</text>
+  <text x="374" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">process</text>
+</svg></div>
+    <p class="takeaway">Match the tool to the problem: time and new money fix a liquidity problem; only cutting the debt fixes a solvency problem.</p>
+    <p class="answer">The right tool depends on whether the problem is liquidity or solvency. A liquidity problem, where the business is worth more than its debt but is short of cash or faces a maturity it cannot refinance, is usually fixed with time and money: a covenant waiver or reset, an amend and extend that pushes out maturity, new equity from the private equity owner, or some interest switched to PIK, added to the loan instead of paid in cash. A solvency problem, where the debt exceeds what the business is worth, needs the debt itself cut. A debt-for-equity swap converts part of the loan into ownership, diluting or wiping out the existing owner. If the parties cannot agree, lenders can enforce their security, in Europe often by taking the shares of the holding company, so the group changes hands without the operating companies entering insolvency. Court processes, such as a UK scheme of arrangement or restructuring plan, administration, or Chapter 11 in the US, bind dissenting creditors or protect the company while a deal is done. The classic error is treating a solvency problem with liquidity tools, which only delays the loss.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 21</div>
+    <h2>In a debt-for-equity swap, how do you work out what a lender actually recovers?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-13" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-13 .on{fill:var(--contrast);}#dg-pcrecovery-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">LENDERS OWED £200M, BUSINESS WORTH £160M</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">New debt</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£100m</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Equity value</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£60m</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Recovery</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">£160m = 80%</text>
+</svg></div>
+    <p class="takeaway">Recovery is the new debt plus the value of the equity received; the equity part is uncertain but carries the upside.</p>
+    <p class="answer">In a debt-for-equity swap, lenders exchange part of what they are owed for ownership of the business. Say lenders are owed £200m and the business is worth £160m. Leaving £200m of debt in place would keep it insolvent, so the deal reinstates £100m as new debt the business can service and converts the rest into 100% of the equity. The equity is worth the enterprise value less the new debt, £160m minus £100m, or £60m. The lenders&#x27; recovery is £100m plus £60m, £160m, or 80% of their claim. Two things make this different from a cash recovery. The equity part is uncertain, since it depends on a valuation, and illiquid, since it cannot easily be sold. But it also carries upside: if the business recovers and is later sold for £220m, the equity is worth £120m and the lenders recover £220m in total, more than they were owed. The lender also has to be allowed and equipped to own a company, including appointing a board.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 21</div>
+    <h2>How does a share pledge enforcement work in practice, and how can wiped-out junior creditors challenge it?</h2>
+    <p class="takeaway">The security agent sells the holding company&#x27;s shares, the intercreditor releases junior claims, and a fair process is the defence against challenge.</p>
+    <p class="answer">When lenders decide to enforce, the security agent, acting for all of them, takes control of the pledged shares of the holding company and either appropriates them, taking ownership at a fair valuation, or sells them. Often the buyer is a new company owned by the senior lenders themselves, which pays by releasing part of their debt, known as a credit bid. The operating companies keep trading throughout. For the buyer to receive a clean group, the junior debt and its guarantees must fall away, so the intercreditor agreement contains distressed disposal provisions that let senior lenders release junior claims on an enforcement sale, provided conditions are met, typically a sale for cash or a credit bid at fair value, supported by an independent valuation or a public sale process. Junior creditors who are wiped out can challenge a sale they think was too cheap, arguing that the proper price was not obtained or the intercreditor conditions were not met. A well-run process with a defensible valuation is the senior lenders&#x27; protection, and the threat of enforcement alone often pushes the sponsor to agree a consensual deal.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 21</div>
+    <h2>How do a UK scheme of arrangement and a restructuring plan differ, and why does cross-class cram down matter?</h2>
+    <div class="diagram"><svg id="dg-pcrecovery-15" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcrecovery-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcrecovery-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcrecovery-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcrecovery-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcrecovery-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcrecovery-15 .on{fill:var(--contrast);}#dg-pcrecovery-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">UK COURT TOOLS, AT THE TIME OF WRITING</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Feature</text>
+  <text x="240" y="37" text-anchor="middle" class="lbl">Scheme</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Restructuring plan</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Value test per class</text>
+  <text x="240" y="59" text-anchor="middle" class="val" style="font-size:10.5px">75%</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">75%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Headcount test</text>
+  <text x="240" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Majority</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">None</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Cross-class cram down</text>
+  <text x="240" y="103" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Court sanction</text>
+  <text x="240" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Required</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Required</text>
+</svg></div>
+    <p class="takeaway">A restructuring plan can bind a dissenting class of creditors if it is no worse off than the alternative; a scheme cannot.</p>
+    <p class="answer">Both are court processes under UK company law that let a company bind creditors to a restructuring even if some vote against it. Creditors vote in classes grouped by similar rights. At the time of writing, a scheme of arrangement needs, in every class, a majority in number representing at least 75% by value of those voting, and if any class rejects it the scheme fails. A restructuring plan, introduced in 2020 for companies in financial difficulty, needs 75% by value of those voting in a class, with no headcount test, and crucially allows cross-class cram down: the court can impose the plan on a dissenting class if its members would be no worse off than in the relevant alternative, usually an administration or liquidation, and at least one class with a genuine economic interest in that alternative has voted in favour. A senior class can push a deal through over a junior class that is out of the money, and hold-outs lose much of their leverage. The court still has discretion to refuse sanction, and recent cases have scrutinised whether the benefits of a plan are fairly shared.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 21</div>
+    <h2>What is the absolute priority rule, and why do junior creditors and shareholders often still receive something?</h2>
+    <p class="takeaway">Priority says seniors are paid in full first, but juniors are often paid to cooperate because delay and litigation cost everyone.</p>
+    <p class="answer">The absolute priority rule says each class must be paid in full before any class below it receives anything, so in a strict waterfall out-of-the-money junior creditors and shareholders get nothing. In practice they often receive a small amount, such as a slice of the new equity, warrants or cash. The reasons are practical. A contested process takes time and money, and value can drain away while the business is in limbo, so seniors may pay a modest sum to buy consent and speed. Valuation is uncertain, and juniors can argue the business is worth more, which creates litigation risk. The existing private equity owner may contribute new money in exchange for keeping some equity. And management often keeps an incentive plan because the new owners need them to run the business. Courts and creditors scrutinise these payments, since value given to juniors comes out of senior recoveries, but a deal that is slightly unfair and quick often beats one that is perfectly fair and slow.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 21</div>
+    <h2>What is a liability management exercise, and why does it worry lenders in loosely documented deals?</h2>
+    <p class="takeaway">Borrowers use gaps in the documents to raise new money ahead of existing lenders, cutting the recoveries of those left out.</p>
+    <p class="answer">A liability management exercise is a transaction where a struggling borrower uses flexibility in its documents to restructure its debt without everyone&#x27;s consent. In an uptier, the borrower and a majority of lenders amend the documents to create new debt ranking ahead of the existing loan, and the majority roll their own loans into it, leaving the minority behind them. In a drop-down, valuable assets such as intellectual property are moved into a subsidiary outside the lenders&#x27; security, which then raises new debt against them. Either way, the lenders left out lose value. Say the business is worth £120m and £150m of loans rank equally: each recovers 80%. If £60m of new debt is placed ahead, those loans share only £60m and recover 40%. These deals became common in covenant-lite US syndicated loans, where majority votes and generous baskets allow them. Lenders defend themselves with sacred rights protecting ranking and pro rata sharing, and with blockers on moving material assets out of the security net.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 21</div>
+    <h2>Which structural features most improve a lender&#x27;s recovery, before anything goes wrong?</h2>
+    <p class="takeaway">Low leverage, protected ranking, tight leakage controls and early-warning covenants do more for recovery than any late negotiation.</p>
+    <p class="answer">Most of a lender&#x27;s recovery is decided when the loan is made. The biggest lever is leverage relative to value: lower last-dollar leverage, the leverage through to the final pound of the loan, means a larger equity and junior cushion beneath it to absorb any fall. Next is protecting rank: a full security package, guarantees from the companies that hold most of the earnings, a cap on super senior debt and limits on new debt ranking alongside. Then leakage controls, restrictions on dividends, investments in unrestricted subsidiaries and asset transfers, which stop value leaving the group before default. Maintenance covenants, ratio tests checked every quarter, matter because they force a conversation while the business still has value, rather than after the cash has gone. Amortisation and cash sweeps reduce exposure over time. Information rights, such as monthly management accounts, give early warning. Finally, voting rights and sacred rights stop a majority stripping protections in a liability management exercise. Interviewers often ask this to see whether you link documentation to downside outcomes.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 21</div>
+    <h2>A loan trades at 60 and you expect it to recover 75 in one year. What return do you earn, and what are the main risks?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>25%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>15%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>20%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>80%</span></li>
+    </ul>
+    <p class="takeaway">Return is gain over the price paid: (75 − 60) ÷ 60 is 25%, but it depends entirely on the recovery estimate and the timing.</p>
+    <p class="answer">Distressed debt trades at a percentage of face value, so buying at 60 means paying £60 for each £100 of claim. If it recovers 75 in a year, the gain is 15 on an outlay of 60, a 25% return. Treating the 15 points as a 15% return, or dividing by the recovery of 75 to get 20%, are both wrong-base errors. The return is only as good as the inputs. If the restructuring takes two years instead of one, the annualised return falls to about 11.8%, since 1.25 spread over two years compounds to roughly 1.118 a year. If the valuation behind the 75 is too optimistic, or new money is placed ahead in a liability management exercise, the recovery can fall below the purchase price. Investors who buy the fulcrum class aiming to own the business, called loan-to-own, also take equity risk and must be able to run or sell a company. The edge comes from better valuation work and understanding the documents and the process.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 21 of 21</div>
+    <h2>How does recovery analysis feed into the decision to lend and the price charged?</h2>
+    <p class="takeaway">Downside recovery sets how much a lender will lend and at what rank; margin compensates for expected loss, not for a bad structure.</p>
+    <p class="answer">Recovery analysis turns into decisions in three ways. First, it sets the structure. If the downside case shows the senior loan recovering 83%, a lender may accept it, but if it shows 50%, the answer is usually less leverage, more security or a lower position in the structure, not a higher margin. Second, it informs pricing. Expected loss, the probability of default times the loss given default, should be comfortably covered by the margin, leaving a return for capital, illiquidity and the cost of running the fund. A loan with a higher recovery can be priced tighter for the same return after losses. Third, it sets position size and monitoring: weaker recoveries mean smaller holds and closer watching. The discipline is that price cannot fix a bad downside. A lender can earn an extra 1% a year in margin, but losing 50% of the loan in a default wipes out decades of that extra margin, which is why credit committees focus first on the downside.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=pcrecovery">Study Downside &amp; Recovery Analysis</a>
+  </div>
+  <h2 class="track">More private credit decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pcanalysis.html"><span class="deck-tag">Credit analysis</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Credit Analysis</span><span class="deck-desc">How lenders think, the five Cs, business versus financial risk and what makes a good credit.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pccashflow.html"><span class="deck-tag">Debt capacity</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Cash Flow &amp; Debt Capacity</span><span class="deck-desc">From EBITDA to cash for lenders, cash conversion, sizing debt, repayment profiles and stress cases.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcratios.html"><span class="deck-tag">Credit ratios</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Leverage &amp; Coverage Ratios</span><span class="deck-desc">Total and net leverage, interest and fixed charge cover, DSCR and LTV: how to calculate and read them.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcstructure.html"><span class="deck-tag">Seniority</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Capital Structure &amp; Seniority</span><span class="deck-desc">Secured and unsecured, senior and subordinated, holdco and opco, and how value flows down the stack.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pccovenants.html"><span class="deck-tag">Covenants</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Covenants</span><span class="deck-desc">Maintenance and incurrence tests, headroom, add-backs, cov-lite, breaches, cures, waivers and amendments.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcterms.html"><span class="deck-tag">Loan terms</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Loan Terms &amp; Documentation</span><span class="deck-desc">How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcdirect.html"><span class="deck-tag">Direct lending</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Direct Lending &amp; Unitranche</span><span class="deck-desc">What private credit is, why it grew, how direct lending and unitranche work, and how returns compare.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcdiligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">What lenders check before lending: earnings quality, cash, customers, management, sponsor, legal and security.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcmemos.html"><span class="deck-tag">Credit memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit Memos</span><span class="deck-desc">How a credit memo is built and defended, and how to answer a credit case study in an interview.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is recovery analysis, and why do lenders spend so much time on the downside?", "acceptedAnswer": {"@type": "Answer", "text": "A lender's upside is capped at its interest, so its job is to know what it gets back if the business fails. A lender's best outcome is being repaid with interest; it does not share in the upside if the business triples in value. Its worst outcome is losing most of the loan. With a capped upside and a large possible downside, the decision to lend rests on what happens when things go wrong. Recovery analysis answers that question in steps. Build a downside case for earnings, value the business on those stressed earnings, deduct the costs of a restructuring or sale, then run the remaining value down the ranking of claims, each paid in full before the next receives anything, to see what each lender gets back. The output is a recovery rate for each tranche, the percentage of its claim it can expect to recover. Lenders use it to decide whether to lend at all, how much leverage to accept, where in the structure to sit and what margin to charge, and interviewers expect a candidate to walk through the steps without prompting."}}, {"@type": "Question", "name": "What do probability of default, loss given default and exposure at default mean, and how do they combine?", "acceptedAnswer": {"@type": "Answer", "text": "Expected loss is the chance of default, times the share lost if it happens, times the amount owed at that moment. Probability of default, PD, is the chance that a borrower defaults over a period, usually a year. Loss given default, LGD, is the share of the claim lost if it does, equal to one minus the recovery rate. Exposure at default, EAD, is the amount owed at the moment of default, which can differ from today's balance because revolvers get drawn, PIK interest is added to the loan and unpaid interest accumulates. Multiplied together they give expected loss. Take a £25m exposure with a 2% PD and a 70% recovery rate, so LGD is 30%: expected loss is 2% times 30% times £25m, or £0.15m a year. The split matters because the levers differ. Credit analysis of the business mainly drives PD, while seniority, security and structure mainly drive LGD. Two loans with the same PD can carry very different expected losses, which is why senior secured lenders can accept a lower margin than junior lenders to the same company."}}, {"@type": "Question", "name": "Which EBITDA should a recovery analysis use, and how do you get there from today's figure?", "acceptedAnswer": {"@type": "Answer", "text": "Use EBITDA at the point of default, not a mild stress: the business must have deteriorated enough to actually fail. A recovery analysis asks what lenders get back if the borrower defaults, so it needs the earnings the business would have at the point of default, not those of a mild stress in which it keeps paying. A useful test is to ask what EBITDA would leave the company unable to pay its interest or refinance, then check that the story behind that figure is plausible. Build it from the drivers. Operating leverage, the effect of fixed costs, means profit falls faster than revenue: on £200m of revenue, a 15% volume fall loses £30m of sales, and at a 40% contribution margin, the share of each pound of revenue left after variable costs, that removes £12m of EBITDA. Add £5m of price pressure and £6m of cost inflation, offset by £3m of cost cuts, and EBITDA falls from £50m to £30m, a 40% fall while revenue fell by under 18%. With £250m of debt at 10%, £30m of EBITDA means leverage above 8x and interest cover of 1.2x, a credible point of default. Anchor the severity in history, such as the company's worst year or peers in the last recession."}}, {"@type": "Question", "name": "Why do recovery analyses use both a lower EBITDA and a lower multiple than the price paid for the business?", "acceptedAnswer": {"@type": "Answer", "text": "In distress, earnings fall and buyers pay less for each pound of them, so value takes a double hit. A private equity buyer may pay 10 times EBITDA for a healthy, growing company. If that business defaults, two things have usually happened. Earnings have fallen, which is why it defaulted, and the multiple a buyer will pay has fallen too, because the business now looks riskier, its growth story has been damaged, it may need investment, and the sale often happens when the whole sector or market is weak. Buying at 10 times £50m is £500m. Valuing the downside at 6 times £30m gives £180m, a 64% fall in value from a 40% fall in earnings. Using the entry multiple on stressed earnings, 10 times £30m or £300m, would badly overstate recovery. Analysts cross-check the distressed multiple against prices paid for troubled companies in the sector, a discounted cash flow, the value of future cash flows in today's money, on the downside forecast, and for asset-heavy businesses a liquidation value, then choose a figure they can defend."}}, {"@type": "Question", "name": "How do recovery rates typically differ by seniority, and why should historical averages be used with care?", "acceptedAnswer": {"@type": "Answer", "text": "Recoveries fall with rank, but published averages depend on the cushion beneath each loan and on how recovery is measured. Because each class is paid only after the classes above it, recovery falls as you move down the capital structure. Long-run studies by rating agencies have generally found first-lien loans recovering well over half of their claim on average, senior unsecured bonds under half, and subordinated debt less still. The ordering is reliable; the exact figures are not, for three reasons. Measurement differs: some studies use the trading price shortly after default, others the ultimate recovery when the restructuring completes, which is usually higher, and some discount that back to the default date. Structure has changed: a first-lien loan with a thick layer of bonds beneath it recovers far more than one that is the only debt, as in many recent loan-only and unitranche deals, and average first-lien recoveries have fallen as such structures spread. And averages hide wide dispersion, from near full recovery to almost nothing. A lender therefore uses history only as a sense check and underwrites recovery from its own deal-specific waterfall: downside value, less costs, run down the actual claims ranking ahead of and alongside it."}}, {"@type": "Question", "name": "Why do recovery analyses usually assume the revolver is fully drawn at default?", "acceptedAnswer": {"@type": "Answer", "text": "Struggling borrowers draw every available pound before default, so the claims at default are bigger than today's balances. A revolving credit facility, or revolver, is often undrawn when a loan is made, but a company heading for trouble draws it down to build cash and pay suppliers, usually before it breaches a covenant and while lenders still cannot refuse. By the time it defaults, the revolver is typically fully drawn and the cash has been spent. Because revolvers are often super senior, ranking first on enforcement proceeds, a £20m revolver that is undrawn today must be treated as a £20m claim ahead of the term lenders in a recovery analysis. The same logic applies to other claims that grow on the way to default: PIK interest added to the loan, unpaid interest during a restructuring, costs of closing out interest rate hedges and any letters of credit that get called. Ignoring these makes recoveries look better than they will be. The broader lesson is that a recovery analysis should use the capital structure as it will look at default, not as it looks at closing."}}, {"@type": "Question", "name": "Downside value is £180m and costs are £10m. A £20m super senior RCF ranks ahead of £180m of senior debt and £50m of junior debt. What does the senior debt recover?", "acceptedAnswer": {"@type": "Answer", "text": "Take off costs, pay each class in order of rank, and divide what reaches a class by its claim: £150m ÷ £180m is 83%. Start with the £180m of downside value and deduct £10m of restructuring and sale costs, leaving £170m to distribute. The super senior revolver, assumed fully drawn, is paid first in full: £20m, leaving £150m. The senior debt is owed £180m and receives the whole £150m, a recovery of about 83%. Nothing is left for the £50m of junior debt, which recovers zero, and the shareholders are wiped out. The usual slips are forgetting the costs, which gives 89%, forgetting the revolver ahead, which gives 94%, or treating senior and junior debt as ranking equally, which spreads £150m over £230m and gives 65%. The answer shows why lenders negotiate over the size of anything ranking ahead of them and why the junior debt beneath the senior loan matters: it absorbed the first £50m of losses. Had it not existed and the senior loan been £230m, the senior recovery would have fallen to 65%."}}, {"@type": "Question", "name": "What is the fulcrum security, and why does identifying it matter in a restructuring?", "acceptedAnswer": {"@type": "Answer", "text": "The fulcrum is the class where value runs out: partly repaid, it usually becomes the new owner and drives the negotiation. Run value down the waterfall and the classes fall into three groups. Those above the point where value runs out are covered in full and largely unaffected. Those below get nothing and have little power, other than to delay. The class where value runs out, partly covered, is the fulcrum security. In the example of £170m of value after costs, a £20m revolver recovers in full, the £180m senior loan recovers 83% and the £50m junior loan recovers nothing: the senior loan is the fulcrum. It matters because in a restructuring the fulcrum class usually swaps its debt for most of the equity, so its holders become the new owners and control the terms. That is why distressed investors try to buy the fulcrum, a strategy called loan-to-own, and why valuation is fought over so hard. If the junior lenders can argue value is £250m rather than £170m, they become the fulcrum instead and the balance of power shifts."}}, {"@type": "Question", "name": "What are attachment and detachment points, and how do they show where a lender's risk sits?", "acceptedAnswer": {"@type": "Answer", "text": "A tranche attaches where its first pound sits and detaches at its last; it starts losing once value falls below the detachment point. Lenders describe a tranche by the slice of value it occupies, in turns of EBITDA counted from the most senior claim down. With base EBITDA of £50m, a £20m super senior revolver occupies the first 0.4x. The £180m senior loan attaches at 0.4x, where its first pound sits, and detaches at 4.0x, where its last pound sits, a figure also called last-dollar leverage. The £50m junior loan runs from 4.0x to 5.0x, with equity above it, worth up to 10x at the £500m price paid. Losses hit from the top down, so a tranche is safe while value stays above its detachment point, starts losing below it and is wiped out below its attachment point. The senior lender therefore loses money if the business is worth less than 4.0x base EBITDA, or £200m. A downside value of £180m, 3.6x, less £10m of costs, leaves 3.4x, inside the senior slice, so the senior loan is the impaired, fulcrum class. The framing makes risk easy to compare across deals."}}, {"@type": "Question", "name": "Why do recovery rates vary so much between loans, beyond simple seniority?", "acceptedAnswer": {"@type": "Answer", "text": "Recovery depends on rank, but also on the cushion beneath, the type of assets, how much ranks ahead, and value lost before default. Seniority sets the order of payment, but the recovery a lender actually achieves depends on more. The size of the cushion beneath it matters most: a senior loan with a large junior tranche and equity below recovers far better than a senior loan that is itself the whole debt stack. The type of business matters, since an asset-heavy manufacturer has machinery and property with resale value, while an asset-light software or services company is worth only what its customers and staff are worth as a going concern, and that can evaporate quickly. How much debt ranks ahead or alongside, including super senior revolvers and debt allowed by baskets in the documents, dilutes the recovery. Timing in the cycle matters too, because defaults bunch in recessions when buyers are scarce. Finally, value often leaks out before default through dividends, asset transfers or delays in acting. Lenders with maintenance covenants tend to recover more partly because they get to the table while there is still value to save."}}, {"@type": "Question", "name": "When would a lender use a liquidation analysis rather than a going-concern valuation, and how is one built?", "acceptedAnswer": {"@type": "Answer", "text": "If the business is worth more broken up, value each asset at what it would fetch in a sale, then deduct wind-down costs. A going-concern valuation assumes the business keeps trading and is sold or restructured whole. A liquidation analysis assumes it stops, and values each asset at what it would fetch if sold off, which matters when the business has no viable future, as a floor value for a restructuring negotiation, and in asset-based lending, where loans are sized against a borrowing base of eligible assets. Apply a recovery rate to each asset class. Receivables, money owed by customers, might recover 80%, since most customers still pay; inventory perhaps 50%, depending on how saleable it is; plant and equipment perhaps 30%, as specialist machinery sells at a deep discount. So £40m of receivables gives £32m, £30m of inventory £15m and £50m of equipment £15m, a total of £62m before the costs of winding down, such as the insolvency practitioner's fees and staff paid during the sale. Intangibles like brands and software usually recover little in liquidation, which is why asset-light businesses have low liquidation values."}}, {"@type": "Question", "name": "A lender expects to recover 80p in the pound, but only after two years. At a 10% discount rate, what is that recovery worth today?", "acceptedAnswer": {"@type": "Answer", "text": "Recoveries arrive late, so discount them: 80p ÷ 1.1² is about 66p, well below the headline 80p. Restructurings and insolvencies take time, often one to three years, during which the lender usually receives no interest. A recovery should therefore be discounted back to today. Here 80p divided by 1.1 squared, or 1.21, is about 66p. Discounting for one year only gives about 73p, and knocking 20% off in a single step gives 64p, which is the right idea with the wrong arithmetic. Using the headline 80p ignores the time entirely. The gap explains why defaulted loans often trade below their expected recovery, which confuses newcomers: buyers need a return for waiting and for the uncertainty, and a recovery worth 80p at emergence, when the restructuring completes, is worth far less on the day of default. For a lender deciding whether to sell a troubled loan or hold it through a workout, the comparison is between today's sale price and the discounted value of the expected recovery, less the cost and effort of the process."}}, {"@type": "Question", "name": "What options do a struggling borrower and its lenders have, from the mildest to the most severe?", "acceptedAnswer": {"@type": "Answer", "text": "Match the tool to the problem: time and new money fix a liquidity problem; only cutting the debt fixes a solvency problem. The right tool depends on whether the problem is liquidity or solvency. A liquidity problem, where the business is worth more than its debt but is short of cash or faces a maturity it cannot refinance, is usually fixed with time and money: a covenant waiver or reset, an amend and extend that pushes out maturity, new equity from the private equity owner, or some interest switched to PIK, added to the loan instead of paid in cash. A solvency problem, where the debt exceeds what the business is worth, needs the debt itself cut. A debt-for-equity swap converts part of the loan into ownership, diluting or wiping out the existing owner. If the parties cannot agree, lenders can enforce their security, in Europe often by taking the shares of the holding company, so the group changes hands without the operating companies entering insolvency. Court processes, such as a UK scheme of arrangement or restructuring plan, administration, or Chapter 11 in the US, bind dissenting creditors or protect the company while a deal is done. The classic error is treating a solvency problem with liquidity tools, which only delays the loss."}}, {"@type": "Question", "name": "In a debt-for-equity swap, how do you work out what a lender actually recovers?", "acceptedAnswer": {"@type": "Answer", "text": "Recovery is the new debt plus the value of the equity received; the equity part is uncertain but carries the upside. In a debt-for-equity swap, lenders exchange part of what they are owed for ownership of the business. Say lenders are owed £200m and the business is worth £160m. Leaving £200m of debt in place would keep it insolvent, so the deal reinstates £100m as new debt the business can service and converts the rest into 100% of the equity. The equity is worth the enterprise value less the new debt, £160m minus £100m, or £60m. The lenders' recovery is £100m plus £60m, £160m, or 80% of their claim. Two things make this different from a cash recovery. The equity part is uncertain, since it depends on a valuation, and illiquid, since it cannot easily be sold. But it also carries upside: if the business recovers and is later sold for £220m, the equity is worth £120m and the lenders recover £220m in total, more than they were owed. The lender also has to be allowed and equipped to own a company, including appointing a board."}}, {"@type": "Question", "name": "How does a share pledge enforcement work in practice, and how can wiped-out junior creditors challenge it?", "acceptedAnswer": {"@type": "Answer", "text": "The security agent sells the holding company's shares, the intercreditor releases junior claims, and a fair process is the defence against challenge. When lenders decide to enforce, the security agent, acting for all of them, takes control of the pledged shares of the holding company and either appropriates them, taking ownership at a fair valuation, or sells them. Often the buyer is a new company owned by the senior lenders themselves, which pays by releasing part of their debt, known as a credit bid. The operating companies keep trading throughout. For the buyer to receive a clean group, the junior debt and its guarantees must fall away, so the intercreditor agreement contains distressed disposal provisions that let senior lenders release junior claims on an enforcement sale, provided conditions are met, typically a sale for cash or a credit bid at fair value, supported by an independent valuation or a public sale process. Junior creditors who are wiped out can challenge a sale they think was too cheap, arguing that the proper price was not obtained or the intercreditor conditions were not met. A well-run process with a defensible valuation is the senior lenders' protection, and the threat of enforcement alone often pushes the sponsor to agree a consensual deal."}}, {"@type": "Question", "name": "How do a UK scheme of arrangement and a restructuring plan differ, and why does cross-class cram down matter?", "acceptedAnswer": {"@type": "Answer", "text": "A restructuring plan can bind a dissenting class of creditors if it is no worse off than the alternative; a scheme cannot. Both are court processes under UK company law that let a company bind creditors to a restructuring even if some vote against it. Creditors vote in classes grouped by similar rights. At the time of writing, a scheme of arrangement needs, in every class, a majority in number representing at least 75% by value of those voting, and if any class rejects it the scheme fails. A restructuring plan, introduced in 2020 for companies in financial difficulty, needs 75% by value of those voting in a class, with no headcount test, and crucially allows cross-class cram down: the court can impose the plan on a dissenting class if its members would be no worse off than in the relevant alternative, usually an administration or liquidation, and at least one class with a genuine economic interest in that alternative has voted in favour. A senior class can push a deal through over a junior class that is out of the money, and hold-outs lose much of their leverage. The court still has discretion to refuse sanction, and recent cases have scrutinised whether the benefits of a plan are fairly shared."}}, {"@type": "Question", "name": "What is the absolute priority rule, and why do junior creditors and shareholders often still receive something?", "acceptedAnswer": {"@type": "Answer", "text": "Priority says seniors are paid in full first, but juniors are often paid to cooperate because delay and litigation cost everyone. The absolute priority rule says each class must be paid in full before any class below it receives anything, so in a strict waterfall out-of-the-money junior creditors and shareholders get nothing. In practice they often receive a small amount, such as a slice of the new equity, warrants or cash. The reasons are practical. A contested process takes time and money, and value can drain away while the business is in limbo, so seniors may pay a modest sum to buy consent and speed. Valuation is uncertain, and juniors can argue the business is worth more, which creates litigation risk. The existing private equity owner may contribute new money in exchange for keeping some equity. And management often keeps an incentive plan because the new owners need them to run the business. Courts and creditors scrutinise these payments, since value given to juniors comes out of senior recoveries, but a deal that is slightly unfair and quick often beats one that is perfectly fair and slow."}}, {"@type": "Question", "name": "What is a liability management exercise, and why does it worry lenders in loosely documented deals?", "acceptedAnswer": {"@type": "Answer", "text": "Borrowers use gaps in the documents to raise new money ahead of existing lenders, cutting the recoveries of those left out. A liability management exercise is a transaction where a struggling borrower uses flexibility in its documents to restructure its debt without everyone's consent. In an uptier, the borrower and a majority of lenders amend the documents to create new debt ranking ahead of the existing loan, and the majority roll their own loans into it, leaving the minority behind them. In a drop-down, valuable assets such as intellectual property are moved into a subsidiary outside the lenders' security, which then raises new debt against them. Either way, the lenders left out lose value. Say the business is worth £120m and £150m of loans rank equally: each recovers 80%. If £60m of new debt is placed ahead, those loans share only £60m and recover 40%. These deals became common in covenant-lite US syndicated loans, where majority votes and generous baskets allow them. Lenders defend themselves with sacred rights protecting ranking and pro rata sharing, and with blockers on moving material assets out of the security net."}}, {"@type": "Question", "name": "Which structural features most improve a lender's recovery, before anything goes wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Low leverage, protected ranking, tight leakage controls and early-warning covenants do more for recovery than any late negotiation. Most of a lender's recovery is decided when the loan is made. The biggest lever is leverage relative to value: lower last-dollar leverage, the leverage through to the final pound of the loan, means a larger equity and junior cushion beneath it to absorb any fall. Next is protecting rank: a full security package, guarantees from the companies that hold most of the earnings, a cap on super senior debt and limits on new debt ranking alongside. Then leakage controls, restrictions on dividends, investments in unrestricted subsidiaries and asset transfers, which stop value leaving the group before default. Maintenance covenants, ratio tests checked every quarter, matter because they force a conversation while the business still has value, rather than after the cash has gone. Amortisation and cash sweeps reduce exposure over time. Information rights, such as monthly management accounts, give early warning. Finally, voting rights and sacred rights stop a majority stripping protections in a liability management exercise. Interviewers often ask this to see whether you link documentation to downside outcomes."}}, {"@type": "Question", "name": "A loan trades at 60 and you expect it to recover 75 in one year. What return do you earn, and what are the main risks?", "acceptedAnswer": {"@type": "Answer", "text": "Return is gain over the price paid: (75 − 60) ÷ 60 is 25%, but it depends entirely on the recovery estimate and the timing. Distressed debt trades at a percentage of face value, so buying at 60 means paying £60 for each £100 of claim. If it recovers 75 in a year, the gain is 15 on an outlay of 60, a 25% return. Treating the 15 points as a 15% return, or dividing by the recovery of 75 to get 20%, are both wrong-base errors. The return is only as good as the inputs. If the restructuring takes two years instead of one, the annualised return falls to about 11.8%, since 1.25 spread over two years compounds to roughly 1.118 a year. If the valuation behind the 75 is too optimistic, or new money is placed ahead in a liability management exercise, the recovery can fall below the purchase price. Investors who buy the fulcrum class aiming to own the business, called loan-to-own, also take equity risk and must be able to run or sell a company. The edge comes from better valuation work and understanding the documents and the process."}}, {"@type": "Question", "name": "How does recovery analysis feed into the decision to lend and the price charged?", "acceptedAnswer": {"@type": "Answer", "text": "Downside recovery sets how much a lender will lend and at what rank; margin compensates for expected loss, not for a bad structure. Recovery analysis turns into decisions in three ways. First, it sets the structure. If the downside case shows the senior loan recovering 83%, a lender may accept it, but if it shows 50%, the answer is usually less leverage, more security or a lower position in the structure, not a higher margin. Second, it informs pricing. Expected loss, the probability of default times the loss given default, should be comfortably covered by the margin, leaving a return for capital, illiquidity and the cost of running the fund. A loan with a higher recovery can be priced tighter for the same return after losses. Third, it sets position size and monitoring: weaker recoveries mean smaller holds and closer watching. The discipline is that price cannot fix a bad downside. A lender can earn an extra 1% a year in margin, but losing 50% of the loan in a default wipes out decades of that extra margin, which is why credit committees focus first on the downside."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=pcrecovery">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

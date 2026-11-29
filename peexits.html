@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exits flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/peexits.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/peexits.html">
+<meta property="og:title" content="Exits flashcards | ViewPrep">
+<meta property="og:description" content="How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exits flashcards | ViewPrep">
+<meta name="twitter:description" content="How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=peexits">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private equity</p>
+  <h1>Exits</h1>
+  <p class="lede">A private equity deal is only as good as its exit, the sale that turns a valuation into cash for the fund’s investors. Interviewers test exits because the route, timing and terms of a sale decide the returns, and because every investment case must explain who will buy the business later. This deck covers the main exit routes and when each suits, why trade buyers can pay more, secondary buyouts and IPOs, dual tracks, timing, comparing an IPO with a trade sale in cash terms, debt markets, dividend recaps and minority sales as partial exits, continuation funds, preparing for sale, choosing a sale process, vendor due diligence, staple financing, management, valuing earn-outs, and what to do when no good exit exists.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Private equity</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What is an exit in private equity, and why does it matter so much?</h2>
+    <p class="takeaway">The exit is the sale that turns a paper gain into cash; its route, timing and terms are planned from the day of purchase.</p>
+    <p class="answer">An exit is how a private equity fund sells its stake in a portfolio company and turns the value it has built into cash for its investors. Until then, any gain exists only as a valuation estimate. The exit matters for several reasons. Returns are measured on cash in and cash out, so the price and timing of the exit largely decide the fund’s internal rate of return (IRR, the annual compound return) and its money multiple. Funds have a limited life, typically around ten years, so every company must be sold within it. And cash actually returned is what persuades investors to back the firm’s next fund. That is why the investment memo names likely buyers before the deal is signed, and why the firm starts preparing a company for sale a year or two before it plans to exit. Interviewers ask about exits to see whether you understand that a deal is only as good as its sale.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What are the main exit routes for a private equity investment?</h2>
+    <div class="diagram"><svg id="dg-peexits-1" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-1 .on{fill:var(--contrast);}#dg-peexits-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EXIT ROUTES</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Route</text>
+  <text x="240" y="37" text-anchor="middle" class="lbl">Buyer or funder</text>
+  <text x="385" y="37" text-anchor="middle" class="lbl">Full exit?</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Trade sale</text>
+  <text x="240" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Strategic company</text>
+  <text x="385" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Secondary buyout</text>
+  <text x="240" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Another sponsor</text>
+  <text x="385" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">IPO</text>
+  <text x="240" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Public investors</text>
+  <text x="385" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Over time</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Dividend recap</text>
+  <text x="240" y="125" text-anchor="middle" class="val" style="font-size:10.5px">New lenders</text>
+  <text x="385" y="125" text-anchor="middle" class="val" style="font-size:10.5px">No, partial</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Continuation fund</text>
+  <text x="240" y="147" text-anchor="middle" class="val" style="font-size:10.5px">New fund investors</text>
+  <text x="385" y="147" text-anchor="middle" class="val" style="font-size:10.5px">Partial</text>
+</svg></div>
+    <p class="takeaway">Trade sale, sale to another sponsor and stock market listing, plus partial routes such as dividend recaps and continuation funds.</p>
+    <p class="answer">A trade sale sells the company to a strategic buyer, a business in the same or a related industry. A secondary buyout sells it to another private equity firm. An initial public offering, or IPO, lists the shares on a stock exchange, with the sponsor selling some at listing and the rest over time. These are full exits, or become full over time. Partial routes return some cash while the sponsor keeps ownership. In a dividend recapitalisation the company borrows new debt to pay a dividend to its owners. In a continuation fund the sponsor moves the company into a new vehicle backed by fresh investors, letting existing investors choose to cash out. Selling a minority stake to another investor is a further partial option. Less happily, a company can be sold for little or handed to its lenders. The right route depends on the business, the likely buyers and market conditions at the time.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>Why can a trade buyer often pay more than a financial buyer, and what are the drawbacks of a trade sale?</h2>
+    <div class="diagram"><svg id="dg-peexits-2" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-2 .on{fill:var(--contrast);}#dg-peexits-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">MAXIMUM PRICE FOR £50M OF EBITDA, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="61" width="56" height="85" rx="4" fill="var(--blue)"/>
+  <text x="110" y="56" text-anchor="middle" class="val">500</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Financial buyer</text>
+  <text x="110" y="171" text-anchor="middle" class="lbl">at 10x</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--green)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">600</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Trade buyer with</text>
+  <text x="330" y="171" text-anchor="middle" class="lbl">£10m synergies</text>
+</svg></div>
+    <p class="takeaway">Strategic buyers can pay for synergies a financial buyer cannot capture, but deals can be slower and face competition review.</p>
+    <p class="answer">A trade buyer can value the target including synergies, the extra profit from combining it with its own business: removing duplicate costs, selling through its own channels or buying inputs more cheaply. Say the target earns EBITDA, operating profit before depreciation and amortisation, of £50m, and a financial buyer would pay 10x, £500m. A trade buyer expecting £10m a year of cost savings, valued at the same multiple, could in theory pay up to £600m before the synergies stop covering the extra price. It will try to pay less, but competition between strategic bidders can push the price well above what a sponsor could justify. A trade sale is also a clean, full exit for cash. The drawbacks: competition authorities may review a deal between rivals, adding months and risk; trade buyers can be slow or withdraw if their own share price falls; they often demand stronger contractual protections; and a rival seeing confidential data is a risk if the deal fails.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>Why are secondary buyouts such a common exit, and why are they sometimes criticised?</h2>
+    <p class="takeaway">Other sponsors are plentiful, fast, well-funded buyers, but investors who own both funds may pay fees twice for the same company.</p>
+    <p class="answer">In a secondary buyout one private equity firm sells a company to another, and it has become one of the most common exits. For the selling sponsor the attractions are practical. Other sponsors hold committed capital that must be invested within a set period, so there are usually several of them bidding. They move quickly, rarely face competition review, and readily take on the leveraged structure and management equity plan already in place, so the sale is simpler to negotiate. Management can often sell part of their shares and reinvest the rest alongside the new owner, which keeps them backing the sale. Critics, including some fund investors, raise two concerns. A pension fund invested in both the selling and the buying fund pays fees and carried interest, the sponsors’ share of profits, on both sides, yet ends up owning the same company. And if the buyer’s returns rest on more debt or a higher exit multiple rather than new improvements, it may simply have overpaid. Investors therefore ask what the second owner can do that the first could not.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>What are the advantages and drawbacks of an IPO as a private equity exit?</h2>
+    <p class="takeaway">An IPO can achieve a high valuation and keep upside, but rarely gives a full exit at once; the sponsor sells down over time.</p>
+    <p class="answer">In an IPO, the company lists its shares on a stock exchange and sells them to public investors. The attractions: for large, high-quality businesses, public markets can pay a valuation at or above what private buyers offer, the sponsor keeps exposure to further upside, and management often welcome the profile of a listed company. The drawbacks are mainly timing and certainty. The sponsor usually sells only part of its stake at listing, because investors are wary of an owner selling everything at once, and agrees to a lock-up, typically six months to a year, during which it cannot sell more. It then sells the rest in later share placings, staying exposed to the share price for perhaps one to three years. Shares are usually priced at a discount to their expected trading value to attract investors, the market window can shut suddenly, and the costs, disclosure and governance burden are heavy. IPOs therefore suit large companies in strong markets.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>What is a dual-track exit, and why do sponsors run one?</h2>
+    <p class="takeaway">Preparing an IPO and a sale at the same time creates competition and a fallback, at the cost of extra work and fees.</p>
+    <p class="answer">In a dual-track process the sponsor prepares the company for an IPO while also running a sale process with trade and financial buyers. Both tracks need much of the same groundwork: audited accounts, a clear equity story, vendor due diligence and a strong management team. The benefits are competition and insurance. Buyers know the sponsor has a credible alternative, so they must bid at or above the value the stock market is likely to give, often adding a premium for offering a full exit in cash. If markets turn and the listing window closes, the sale track continues; if bids disappoint, the listing can go ahead. The costs are real: the management team is stretched by two processes at once, adviser fees are higher, and preparing a listing involves significant public disclosure. Many dual tracks end in a sale, because a buyer offering a full cash exit at a similar headline value usually beats an IPO’s staged sell-down and price risk.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>How does a sponsor decide when to sell a portfolio company?</h2>
+    <p class="takeaway">Sell when the thesis is largely delivered and the next owner can still see upside, subject to market conditions and fund life.</p>
+    <p class="answer">Several forces meet. The plan: the best time is usually when the main value creation steps are complete and visible in the accounts, while a credible next chapter remains for the buyer, since buyers pay for future growth as well as past results. Markets: valuation multiples and the availability of debt for buyers vary over time, and a strong market can bring an exit forward. Fund life: a fund near the end of its term must return cash, and its investors look at how much cash, not just paper value, it has returned. Returns arithmetic: holding longer can raise the money multiple but lower IRR, the annual return, unless value keeps growing quickly. Company events: a major contract renewal, a product launch or a chief executive ready to retire can all shift the timing. A useful test is whether the next two years of ownership will add more value than the price available today, after allowing for the risk of waiting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>How does the choice of exit route affect the sponsor’s returns?</h2>
+    <div class="diagram"><svg id="dg-peexits-7" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-7 .on{fill:var(--contrast);}#dg-peexits-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">COMPARING ROUTES</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Route</text>
+  <text x="190" y="37" text-anchor="middle" class="lbl">Price</text>
+  <text x="300" y="37" text-anchor="middle" class="lbl">Speed</text>
+  <text x="390" y="37" text-anchor="middle" class="lbl">Certainty</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Trade sale</text>
+  <text x="190" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Highest if synergies</text>
+  <text x="300" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Slower</text>
+  <text x="390" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Medium</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Secondary buyout</text>
+  <text x="190" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Full, no synergies</text>
+  <text x="300" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Fast</text>
+  <text x="390" y="81" text-anchor="middle" class="val" style="font-size:10.5px">High</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">IPO</text>
+  <text x="190" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Can be high</text>
+  <text x="300" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Staged</text>
+  <text x="390" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Market risk</text>
+</svg></div>
+    <p class="takeaway">Routes differ in price, speed, certainty and the risk the seller keeps, which changes both the IRR and the money multiple.</p>
+    <p class="answer">Headline price is only part of it. A trade buyer may pay the most if it can capture synergies, and pays in cash at completion. A secondary buyout is usually quicker and more certain, often at a price close to what a trade buyer would pay for a business without obvious synergies. An IPO may achieve a high valuation, but the sponsor sells in stages over one to three years at whatever the share price then is, usually after an initial IPO discount, so realised proceeds can end up above or below the listing value and arrive later, which lowers IRR. Terms matter too. Earn-outs and deferred payments delay cash and add risk. Warranties, promises about the state of the business that can lead to claims, keep the seller exposed after completion, and escrow, money held back to meet possible claims, ties up proceeds. Sponsors therefore compare routes on expected cash, timing and certainty, not headline value alone.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>A trade buyer offers £1,000m for the equity. An IPO values it at £1,100m less a 10% discount; the sponsor sells 40% at listing and the rest later at £1,100m. Which raises more?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>IPO, about £1,100m</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>Trade sale; IPO £990m</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>IPO, about £1,056m</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>Trade sale; IPO £396m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-peexits-8" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-8 .on{fill:var(--contrast);}#dg-peexits-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CASH TO THE SPONSOR, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="45" y="49" width="56" height="97" rx="4" fill="var(--blue)"/>
+  <text x="73" y="44" text-anchor="middle" class="val">1000</text>
+  <text x="73" y="160" text-anchor="middle" class="lbl">Trade sale</text>
+  <rect x="192" y="44" width="56" height="102" rx="4" fill="var(--green)"/>
+  <text x="220" y="39" text-anchor="middle" class="val">1056</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">IPO if shares</text>
+  <text x="220" y="171" text-anchor="middle" class="lbl">hold</text>
+  <rect x="339" y="54" width="56" height="92" rx="4" fill="var(--amber)"/>
+  <text x="367" y="49" text-anchor="middle" class="val">957</text>
+  <text x="367" y="160" text-anchor="middle" class="lbl">IPO if shares</text>
+  <text x="367" y="171" text-anchor="middle" class="lbl">fall 15%</text>
+</svg></div>
+    <p class="takeaway">Compare exit routes on the cash actually received and when, not the headline valuation: an IPO is priced at a discount and sold in stages.</p>
+    <p class="answer">Shares sold in an IPO, an initial public offering, are usually priced at a discount to the value they are expected to trade at, here 10%, so the listing price values the equity at £990m. Selling 40% at listing raises £396m. The other 60% is sold later; if the shares then trade at a value of £1,100m, that raises £660m. Total proceeds are £1,056m, about 6% more than the trade sale. Quoting £1,100m ignores the discount; applying the discount to every share gives £990m and wrongly favours the trade sale; and counting only the £396m forgets the stake kept. But the extra £56m arrives later and at risk. If the shares fall 15% before the sell-down, the remaining 60% raises £561m and the total is £957m, below the trade offer. The delay also lowers IRR, the annual return, and later sales are often made at a small discount too. A sponsor takes the IPO route when it expects the shares to hold their value and wants the remaining upside.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>Why do conditions in debt markets matter so much to exit prices?</h2>
+    <div class="diagram"><svg id="dg-peexits-9" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-9 .on{fill:var(--contrast);}#dg-peexits-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">PRICE WITH £250M OF BUYER EQUITY, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="63" width="56" height="83" rx="4" fill="var(--blue)"/>
+  <text x="110" y="58" text-anchor="middle" class="val">450</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Lenders</text>
+  <text x="110" y="171" text-anchor="middle" class="lbl">offer 4x</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--green)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">550</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Lenders</text>
+  <text x="330" y="171" text-anchor="middle" class="lbl">offer 6x</text>
+</svg></div>
+    <p class="takeaway">Most buyers fund deals partly with debt, so the more lenders will provide, the more a buyer can pay for the same equity cheque.</p>
+    <p class="answer">A sponsor bidding for a company sizes its offer from the equity it is prepared to invest and the debt it can raise on top. Say a buyer will invest £250m of equity in a business with EBITDA, operating profit before depreciation and amortisation, of £50m. If lenders will provide 4x EBITDA, £200m, the buyer can pay £450m, or 9x. If lenders will provide 6x, £300m, the same equity supports a price of £550m, or 11x. In reality more debt also means more interest and more risk, so the buyer would not pay the whole difference, but the direction is clear. Trade buyers are affected too, since many fund acquisitions partly with borrowing, and share prices tend to fall when credit tightens. That is why private equity exit activity tends to rise when debt is cheap and plentiful and to slow sharply when it is not, and why sellers watch lending conditions as closely as valuation multiples.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>When does a dividend recap make sense as a partial exit, and what are its risks?</h2>
+    <p class="takeaway">A recap suits a steady, cash-generative company that has paid down debt while lenders are keen; it banks cash but adds risk for the rest of the hold.</p>
+    <p class="answer">In a dividend recapitalisation, or recap, the company borrows new debt and pays it to its owners as a dividend, returning part of the fund’s money without selling the business. It makes sense in particular conditions. The company should generate strong, steady cash, because it must service the extra debt for the rest of the hold. It has usually repaid much of its original borrowing, so leverage, debt as a multiple of EBITDA, can be taken back up towards the level at entry. Lenders must be keen to lend. And there is a reason not to sell yet, such as further upside or buyers offering too little. The fund returns cash early, which lifts its IRR and its distributions while keeping full ownership. The risks fall on the company: less room if trading weakens, and higher interest that can squeeze investment. Legal limits apply too, since a UK company can pay dividends only out of distributable profits, and its directors must consider whether it can still meet its debts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>What is a continuation fund, and why do sponsors use them?</h2>
+    <div class="diagram"><svg id="dg-peexits-11" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-11 .on{fill:var(--contrast);}#dg-peexits-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">HOW A CONTINUATION FUND WORKS</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Old fund</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">near its end</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Sells company</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">to new vehicle</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Investors sell</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">or roll over</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Sponsor keeps</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">managing it</text>
+</svg></div>
+    <p class="takeaway">The sponsor sells a company from an old fund to a new vehicle it also manages, letting existing investors cash out or roll over.</p>
+    <p class="answer">A continuation fund is a new vehicle, managed by the same private equity firm, that buys one or more companies from an older fund nearing the end of its life. It is backed by secondary investors, specialists who buy existing private equity interests. Investors in the old fund choose either to sell and receive cash or to roll their interest into the new vehicle. The sponsor usually reinvests too, and typically gets a fresh set of fees and carried interest, its share of profits. Sponsors use continuation funds when a company still has significant upside but the old fund must return cash: rather than sell a strong asset early, they keep it for several more years. The obvious problem is a conflict of interest, because the sponsor is effectively both seller and buyer. Safeguards include setting the price through a competitive process led by a secondary investor, an independent fairness opinion on the price, and approval from the old fund’s investor advisory committee.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>How does a sponsor prepare a portfolio company for sale?</h2>
+    <p class="takeaway">Prove the track record, clean up the numbers, settle the management team, fix known problems and build the equity story.</p>
+    <p class="answer">Preparation starts a year or two before the planned exit. The most persuasive evidence is a record of hitting plan: buyers pay more for a company that delivered its budgets for the last two years than for one with a promising forecast. Next, the numbers: reported and adjusted EBITDA should reconcile easily, with few one-off adjustments, and monthly KPIs, the key performance indicators, should be consistent and verifiable. Known problems are best fixed in advance, such as a disputed contract, an open tax question, or weak systems a buyer would mark the price down for. Management must be settled, because buyers want to know who will run the business after the sale and whether they will reinvest. The sponsor and its advisers then build the equity story, the clear argument for why the business will keep growing under a new owner, and the business plan that supports it. Vendor due diligence is often commissioned at this stage, so problems surface on the seller’s timetable.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>When selling, how does a sponsor choose between a broad auction and a narrow or bilateral process?</h2>
+    <div class="diagram"><svg id="dg-peexits-13" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-13 .on{fill:var(--contrast);}#dg-peexits-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">BROAD AUCTION</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Many bidders</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Strongest price evidence</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Slower, more disruptive</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Confidentiality risk</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">NARROW OR BILATERAL</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">A few likely buyers</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Faster and confidential</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Less competitive tension</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Shortlist must be right</text>
+</svg></div>
+    <p class="takeaway">A broad auction maximises competition; a narrow process protects confidentiality and management time. The choice depends on how many credible buyers exist.</p>
+    <p class="answer">A broad auction approaches dozens of potential buyers, trade and financial, to find the one who values the business most. It suits a company with wide appeal and no obvious single buyer, and it gives the seller the strongest evidence that it achieved full value, which matters to fund investors. Its costs are time, disruption to management, who must present repeatedly, and leaks: competitors who see the information pack learn a great deal even if they never bid. A narrow process invites only a handful of the most likely buyers, often chosen because they can pay for synergies or have shown interest before. It is faster and more confidential, and still creates competition if the shortlist is right. A bilateral sale to one buyer, often after an unsolicited approach, makes sense when that buyer offers a price others are unlikely to match, but the seller gives up its main source of bargaining power. Sponsors often start narrow and widen the field only if early interest disappoints.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>What is vendor due diligence, and why do sellers commission it?</h2>
+    <p class="takeaway">Independent reports paid for by the seller, used to speed the sale, shape the story and avoid late surprises that cut the price.</p>
+    <p class="answer">In vendor due diligence the seller hires accountants, and often commercial, tax, legal or technical advisers, to investigate the business and write reports for prospective buyers before the sale begins. The financial report usually covers the quality of earnings, meaning how much of EBITDA is genuinely sustainable, together with net debt and working capital, the items that move the final price. The seller benefits in several ways. Problems are found early, while they can still be fixed or explained, rather than by a buyer who then cuts its price late in the process. Every bidder works from the same baseline, so bids are easier to compare. Buyers can move faster with less diligence of their own. And the winning bidder and its lenders can usually rely on the reports through a reliance letter, which speeds up financing. The cost to the seller is transparency: problems it might have hoped buyers would miss are now written down for every bidder to read, but in a competitive sale that openness usually supports the price rather than cutting it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>What is staple financing, and why might a seller offer it in an exit?</h2>
+    <p class="takeaway">A debt package arranged in advance and offered to every bidder, which supports the price, speeds the sale and cuts financing risk.</p>
+    <p class="answer">In staple financing the seller arranges a debt package in advance, with amounts, terms and lenders lined up, that any bidder may use to fund its purchase. The name reflects the idea of the financing terms being stapled to the sale documents. For the seller it has three benefits. It signals how much debt the business can carry, which supports bid prices, because sponsors work out what they can pay from the debt available. It speeds the process, since each bidder does not have to find lenders from scratch. And it reduces the risk of a winning bid failing for lack of financing. Bidders are not obliged to use it and often find better terms elsewhere, using the staple as a benchmark. Staples are often provided by the bank advising on the sale, which creates a potential conflict because the bank earns fees on both sides; sellers manage this by keeping the advisory and financing teams separate and testing the terms against other lenders.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>How does the management team’s position affect a private equity exit?</h2>
+    <p class="takeaway">Management’s credibility drives the price, and their equity, reinvestment and future roles must be settled before the sale.</p>
+    <p class="answer">Buyers are paying for the future, and the management team presents and delivers it, so the price depends heavily on their credibility. Several issues need handling. Incentives: at exit, management’s sweet equity, the low-cost ordinary shares they were given at entry, turns into cash, often large sums, and the sponsor needs managers focused on the sale rather than on their own payouts. Reinvestment: in a secondary buyout the new sponsor usually expects key managers to reinvest a meaningful share of their proceeds, and the size of that rollover is negotiated alongside the price. Continuity: if the chief executive plans to retire, a successor should be in place well before the sale. Conflicts: managers may favour a buyer offering them better personal terms rather than the best price for all shareholders, so the sponsor and its adviser control the process and keep management’s own negotiations separate and late. A stable team with a record of hitting plan is one of a seller’s most valuable assets.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>Why might a sponsor sell a minority stake in a portfolio company rather than the whole business?</h2>
+    <p class="takeaway">A minority sale returns cash and sets a valuation while the sponsor keeps control and most of the upside, in exchange for strong rights for the new investor.</p>
+    <p class="answer">In a partial exit the sponsor sells a minority stake, perhaps 25% to 40%, to another investor, such as a pension fund, a sovereign wealth fund or another private equity firm, and keeps control. It suits a strong company the sponsor wants to hold longer, for instance because an acquisition programme or international expansion still has years to run. The sale returns cash to fund investors now, improving the distributions they watch closely, and sets an independent valuation that supports the fund’s marks. It can also bring in a partner with sector knowledge or capital for the next stage. The costs are real. Minority buyers want protection for not being in control: board seats, vetoes over major decisions, the right to sell alongside the sponsor on the same terms, known as tag-along rights, and sometimes the right to force a sale after a set period. Those rights limit the sponsor’s freedom and can complicate the eventual full exit. The price may also carry a discount for lack of control.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>A buyer offers £400m now plus a £60m earn-out in two years. If the seller sees a 50% chance it is paid and discounts at 10% a year, what is the offer worth today?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£460m</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£430m</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£450m</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>£425m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-peexits-18" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-peexits-18 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-peexits-18 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-peexits-18 .val{font:700 12px Arial;fill:var(--ink);}#dg-peexits-18 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-peexits-18 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-peexits-18 .on{fill:var(--contrast);}#dg-peexits-18 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">VALUING THE OFFER, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="55" y="41" text-anchor="middle" class="val">460</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Headline</text>
+  <rect x="139" y="46" width="52" height="7" rx="3" fill="var(--amber)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">−30</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Probability</text>
+  <rect x="249" y="53" width="52" height="2" rx="3" fill="var(--amber)"/>
+  <text x="275" y="48" text-anchor="middle" class="val">−5.2</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Discounting</text>
+  <rect x="359" y="54" width="52" height="102" rx="3" fill="var(--ink)"/>
+  <text x="385" y="49" text-anchor="middle" class="val">424.8</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Value today</text>
+</svg></div>
+    <p class="takeaway">Value an earn-out at its probability-weighted, discounted amount; for a fund seller it is often worth far less than its face value.</p>
+    <p class="answer">An earn-out is a payment that depends on the business hitting targets after the sale, here £60m due in two years. Its value today is the amount, times the chance it is paid, discounted for the wait. The expected payment is 50% of £60m, £30m. Discounting two years at 10% means dividing by 1.1 squared, 1.21, which gives about £24.8m. The offer is therefore worth about £425m, not the £460m headline. Ignoring both adjustments gives £460m; using the probability but not the discount gives £430m; discounting but ignoring the probability gives about £450m. Private equity sellers often value earn-outs even lower. The payment depends on results they no longer control, since the buyer now runs the business and may integrate it in ways that change the profit being measured. The delay lowers the fund’s IRR, its annual return, and the fund may have to stay open to collect. Sponsors therefore accept earn-outs mainly when the alternative is a much lower price, and insist on tight definitions.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>What can a sponsor do if no attractive exit is available when the fund needs to sell?</h2>
+    <p class="takeaway">Hold longer, return part of the value through a recap or minority sale, use a continuation fund, or accept a lower price.</p>
+    <p class="answer">Sometimes buyers will not pay a price the sponsor thinks is fair, perhaps because markets have fallen, debt is expensive or the company has had a difficult year. The options trade value against time. The fund can hold longer, using any extension to its life that investors agree; this preserves value if the problem is temporary but delays cash and lowers IRR. It can return part of the value now through a dividend recap, if lenders and the company’s cash flow allow, or by selling a minority stake to another investor. It can move the company into a continuation fund, giving investors who want cash the option to sell while others stay in. Or it can accept a lower price than hoped, which may still beat holding a company whose prospects are not improving. The right answer depends on whether the problem lies with the market or with the company: waiting tends to help the first, but rarely the second.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=peexits">Study Exits</a>
+  </div>
+  <h2 class="track">More private equity decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pelbo.html"><span class="deck-tag">LBO modelling</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO Modelling &amp; Paper LBOs</span><span class="deck-desc">How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peirr.html"><span class="deck-tag">IRR and MOIC</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">IRR &amp; MOIC</span><span class="deck-desc">How private equity measures returns, why time and multiple pull apart, and what fees do to the result.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevaluation.html"><span class="deck-tag">Buyout valuation</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Valuation for Buyouts</span><span class="deck-desc">How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pedebt.html"><span class="deck-tag">Debt financing</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt Financing</span><span class="deck-desc">The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pediligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">How a buyer checks the thesis and the numbers before signing, and how findings change the price.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pethesis.html"><span class="deck-tag">Thesis &amp; memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Memos</span><span class="deck-desc">Building a thesis, writing the investment committee memo, risks and mitigants, and answering case studies.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pesourcing.html"><span class="deck-tag">Sourcing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Sourcing &amp; Screening</span><span class="deck-desc">Where private equity deals come from, how auctions work, screening targets, sector theses and buy-and-build.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevalue.html"><span class="deck-tag">Value creation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Value Creation</span><span class="deck-desc">How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pemonitoring.html"><span class="deck-tag">Monitoring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Portfolio Monitoring</span><span class="deck-desc">Tracking portfolio companies: KPIs, board packs, covenant headroom, problem deals and quarterly valuation marks.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an exit in private equity, and why does it matter so much?", "acceptedAnswer": {"@type": "Answer", "text": "The exit is the sale that turns a paper gain into cash; its route, timing and terms are planned from the day of purchase. An exit is how a private equity fund sells its stake in a portfolio company and turns the value it has built into cash for its investors. Until then, any gain exists only as a valuation estimate. The exit matters for several reasons. Returns are measured on cash in and cash out, so the price and timing of the exit largely decide the fund’s internal rate of return (IRR, the annual compound return) and its money multiple. Funds have a limited life, typically around ten years, so every company must be sold within it. And cash actually returned is what persuades investors to back the firm’s next fund. That is why the investment memo names likely buyers before the deal is signed, and why the firm starts preparing a company for sale a year or two before it plans to exit. Interviewers ask about exits to see whether you understand that a deal is only as good as its sale."}}, {"@type": "Question", "name": "What are the main exit routes for a private equity investment?", "acceptedAnswer": {"@type": "Answer", "text": "Trade sale, sale to another sponsor and stock market listing, plus partial routes such as dividend recaps and continuation funds. A trade sale sells the company to a strategic buyer, a business in the same or a related industry. A secondary buyout sells it to another private equity firm. An initial public offering, or IPO, lists the shares on a stock exchange, with the sponsor selling some at listing and the rest over time. These are full exits, or become full over time. Partial routes return some cash while the sponsor keeps ownership. In a dividend recapitalisation the company borrows new debt to pay a dividend to its owners. In a continuation fund the sponsor moves the company into a new vehicle backed by fresh investors, letting existing investors choose to cash out. Selling a minority stake to another investor is a further partial option. Less happily, a company can be sold for little or handed to its lenders. The right route depends on the business, the likely buyers and market conditions at the time."}}, {"@type": "Question", "name": "Why can a trade buyer often pay more than a financial buyer, and what are the drawbacks of a trade sale?", "acceptedAnswer": {"@type": "Answer", "text": "Strategic buyers can pay for synergies a financial buyer cannot capture, but deals can be slower and face competition review. A trade buyer can value the target including synergies, the extra profit from combining it with its own business: removing duplicate costs, selling through its own channels or buying inputs more cheaply. Say the target earns EBITDA, operating profit before depreciation and amortisation, of £50m, and a financial buyer would pay 10x, £500m. A trade buyer expecting £10m a year of cost savings, valued at the same multiple, could in theory pay up to £600m before the synergies stop covering the extra price. It will try to pay less, but competition between strategic bidders can push the price well above what a sponsor could justify. A trade sale is also a clean, full exit for cash. The drawbacks: competition authorities may review a deal between rivals, adding months and risk; trade buyers can be slow or withdraw if their own share price falls; they often demand stronger contractual protections; and a rival seeing confidential data is a risk if the deal fails."}}, {"@type": "Question", "name": "Why are secondary buyouts such a common exit, and why are they sometimes criticised?", "acceptedAnswer": {"@type": "Answer", "text": "Other sponsors are plentiful, fast, well-funded buyers, but investors who own both funds may pay fees twice for the same company. In a secondary buyout one private equity firm sells a company to another, and it has become one of the most common exits. For the selling sponsor the attractions are practical. Other sponsors hold committed capital that must be invested within a set period, so there are usually several of them bidding. They move quickly, rarely face competition review, and readily take on the leveraged structure and management equity plan already in place, so the sale is simpler to negotiate. Management can often sell part of their shares and reinvest the rest alongside the new owner, which keeps them backing the sale. Critics, including some fund investors, raise two concerns. A pension fund invested in both the selling and the buying fund pays fees and carried interest, the sponsors’ share of profits, on both sides, yet ends up owning the same company. And if the buyer’s returns rest on more debt or a higher exit multiple rather than new improvements, it may simply have overpaid. Investors therefore ask what the second owner can do that the first could not."}}, {"@type": "Question", "name": "What are the advantages and drawbacks of an IPO as a private equity exit?", "acceptedAnswer": {"@type": "Answer", "text": "An IPO can achieve a high valuation and keep upside, but rarely gives a full exit at once; the sponsor sells down over time. In an IPO, the company lists its shares on a stock exchange and sells them to public investors. The attractions: for large, high-quality businesses, public markets can pay a valuation at or above what private buyers offer, the sponsor keeps exposure to further upside, and management often welcome the profile of a listed company. The drawbacks are mainly timing and certainty. The sponsor usually sells only part of its stake at listing, because investors are wary of an owner selling everything at once, and agrees to a lock-up, typically six months to a year, during which it cannot sell more. It then sells the rest in later share placings, staying exposed to the share price for perhaps one to three years. Shares are usually priced at a discount to their expected trading value to attract investors, the market window can shut suddenly, and the costs, disclosure and governance burden are heavy. IPOs therefore suit large companies in strong markets."}}, {"@type": "Question", "name": "What is a dual-track exit, and why do sponsors run one?", "acceptedAnswer": {"@type": "Answer", "text": "Preparing an IPO and a sale at the same time creates competition and a fallback, at the cost of extra work and fees. In a dual-track process the sponsor prepares the company for an IPO while also running a sale process with trade and financial buyers. Both tracks need much of the same groundwork: audited accounts, a clear equity story, vendor due diligence and a strong management team. The benefits are competition and insurance. Buyers know the sponsor has a credible alternative, so they must bid at or above the value the stock market is likely to give, often adding a premium for offering a full exit in cash. If markets turn and the listing window closes, the sale track continues; if bids disappoint, the listing can go ahead. The costs are real: the management team is stretched by two processes at once, adviser fees are higher, and preparing a listing involves significant public disclosure. Many dual tracks end in a sale, because a buyer offering a full cash exit at a similar headline value usually beats an IPO’s staged sell-down and price risk."}}, {"@type": "Question", "name": "How does a sponsor decide when to sell a portfolio company?", "acceptedAnswer": {"@type": "Answer", "text": "Sell when the thesis is largely delivered and the next owner can still see upside, subject to market conditions and fund life. Several forces meet. The plan: the best time is usually when the main value creation steps are complete and visible in the accounts, while a credible next chapter remains for the buyer, since buyers pay for future growth as well as past results. Markets: valuation multiples and the availability of debt for buyers vary over time, and a strong market can bring an exit forward. Fund life: a fund near the end of its term must return cash, and its investors look at how much cash, not just paper value, it has returned. Returns arithmetic: holding longer can raise the money multiple but lower IRR, the annual return, unless value keeps growing quickly. Company events: a major contract renewal, a product launch or a chief executive ready to retire can all shift the timing. A useful test is whether the next two years of ownership will add more value than the price available today, after allowing for the risk of waiting."}}, {"@type": "Question", "name": "How does the choice of exit route affect the sponsor’s returns?", "acceptedAnswer": {"@type": "Answer", "text": "Routes differ in price, speed, certainty and the risk the seller keeps, which changes both the IRR and the money multiple. Headline price is only part of it. A trade buyer may pay the most if it can capture synergies, and pays in cash at completion. A secondary buyout is usually quicker and more certain, often at a price close to what a trade buyer would pay for a business without obvious synergies. An IPO may achieve a high valuation, but the sponsor sells in stages over one to three years at whatever the share price then is, usually after an initial IPO discount, so realised proceeds can end up above or below the listing value and arrive later, which lowers IRR. Terms matter too. Earn-outs and deferred payments delay cash and add risk. Warranties, promises about the state of the business that can lead to claims, keep the seller exposed after completion, and escrow, money held back to meet possible claims, ties up proceeds. Sponsors therefore compare routes on expected cash, timing and certainty, not headline value alone."}}, {"@type": "Question", "name": "A trade buyer offers £1,000m for the equity. An IPO values it at £1,100m less a 10% discount; the sponsor sells 40% at listing and the rest later at £1,100m. Which raises more?", "acceptedAnswer": {"@type": "Answer", "text": "Compare exit routes on the cash actually received and when, not the headline valuation: an IPO is priced at a discount and sold in stages. Shares sold in an IPO, an initial public offering, are usually priced at a discount to the value they are expected to trade at, here 10%, so the listing price values the equity at £990m. Selling 40% at listing raises £396m. The other 60% is sold later; if the shares then trade at a value of £1,100m, that raises £660m. Total proceeds are £1,056m, about 6% more than the trade sale. Quoting £1,100m ignores the discount; applying the discount to every share gives £990m and wrongly favours the trade sale; and counting only the £396m forgets the stake kept. But the extra £56m arrives later and at risk. If the shares fall 15% before the sell-down, the remaining 60% raises £561m and the total is £957m, below the trade offer. The delay also lowers IRR, the annual return, and later sales are often made at a small discount too. A sponsor takes the IPO route when it expects the shares to hold their value and wants the remaining upside."}}, {"@type": "Question", "name": "Why do conditions in debt markets matter so much to exit prices?", "acceptedAnswer": {"@type": "Answer", "text": "Most buyers fund deals partly with debt, so the more lenders will provide, the more a buyer can pay for the same equity cheque. A sponsor bidding for a company sizes its offer from the equity it is prepared to invest and the debt it can raise on top. Say a buyer will invest £250m of equity in a business with EBITDA, operating profit before depreciation and amortisation, of £50m. If lenders will provide 4x EBITDA, £200m, the buyer can pay £450m, or 9x. If lenders will provide 6x, £300m, the same equity supports a price of £550m, or 11x. In reality more debt also means more interest and more risk, so the buyer would not pay the whole difference, but the direction is clear. Trade buyers are affected too, since many fund acquisitions partly with borrowing, and share prices tend to fall when credit tightens. That is why private equity exit activity tends to rise when debt is cheap and plentiful and to slow sharply when it is not, and why sellers watch lending conditions as closely as valuation multiples."}}, {"@type": "Question", "name": "When does a dividend recap make sense as a partial exit, and what are its risks?", "acceptedAnswer": {"@type": "Answer", "text": "A recap suits a steady, cash-generative company that has paid down debt while lenders are keen; it banks cash but adds risk for the rest of the hold. In a dividend recapitalisation, or recap, the company borrows new debt and pays it to its owners as a dividend, returning part of the fund’s money without selling the business. It makes sense in particular conditions. The company should generate strong, steady cash, because it must service the extra debt for the rest of the hold. It has usually repaid much of its original borrowing, so leverage, debt as a multiple of EBITDA, can be taken back up towards the level at entry. Lenders must be keen to lend. And there is a reason not to sell yet, such as further upside or buyers offering too little. The fund returns cash early, which lifts its IRR and its distributions while keeping full ownership. The risks fall on the company: less room if trading weakens, and higher interest that can squeeze investment. Legal limits apply too, since a UK company can pay dividends only out of distributable profits, and its directors must consider whether it can still meet its debts."}}, {"@type": "Question", "name": "What is a continuation fund, and why do sponsors use them?", "acceptedAnswer": {"@type": "Answer", "text": "The sponsor sells a company from an old fund to a new vehicle it also manages, letting existing investors cash out or roll over. A continuation fund is a new vehicle, managed by the same private equity firm, that buys one or more companies from an older fund nearing the end of its life. It is backed by secondary investors, specialists who buy existing private equity interests. Investors in the old fund choose either to sell and receive cash or to roll their interest into the new vehicle. The sponsor usually reinvests too, and typically gets a fresh set of fees and carried interest, its share of profits. Sponsors use continuation funds when a company still has significant upside but the old fund must return cash: rather than sell a strong asset early, they keep it for several more years. The obvious problem is a conflict of interest, because the sponsor is effectively both seller and buyer. Safeguards include setting the price through a competitive process led by a secondary investor, an independent fairness opinion on the price, and approval from the old fund’s investor advisory committee."}}, {"@type": "Question", "name": "How does a sponsor prepare a portfolio company for sale?", "acceptedAnswer": {"@type": "Answer", "text": "Prove the track record, clean up the numbers, settle the management team, fix known problems and build the equity story. Preparation starts a year or two before the planned exit. The most persuasive evidence is a record of hitting plan: buyers pay more for a company that delivered its budgets for the last two years than for one with a promising forecast. Next, the numbers: reported and adjusted EBITDA should reconcile easily, with few one-off adjustments, and monthly KPIs, the key performance indicators, should be consistent and verifiable. Known problems are best fixed in advance, such as a disputed contract, an open tax question, or weak systems a buyer would mark the price down for. Management must be settled, because buyers want to know who will run the business after the sale and whether they will reinvest. The sponsor and its advisers then build the equity story, the clear argument for why the business will keep growing under a new owner, and the business plan that supports it. Vendor due diligence is often commissioned at this stage, so problems surface on the seller’s timetable."}}, {"@type": "Question", "name": "When selling, how does a sponsor choose between a broad auction and a narrow or bilateral process?", "acceptedAnswer": {"@type": "Answer", "text": "A broad auction maximises competition; a narrow process protects confidentiality and management time. The choice depends on how many credible buyers exist. A broad auction approaches dozens of potential buyers, trade and financial, to find the one who values the business most. It suits a company with wide appeal and no obvious single buyer, and it gives the seller the strongest evidence that it achieved full value, which matters to fund investors. Its costs are time, disruption to management, who must present repeatedly, and leaks: competitors who see the information pack learn a great deal even if they never bid. A narrow process invites only a handful of the most likely buyers, often chosen because they can pay for synergies or have shown interest before. It is faster and more confidential, and still creates competition if the shortlist is right. A bilateral sale to one buyer, often after an unsolicited approach, makes sense when that buyer offers a price others are unlikely to match, but the seller gives up its main source of bargaining power. Sponsors often start narrow and widen the field only if early interest disappoints."}}, {"@type": "Question", "name": "What is vendor due diligence, and why do sellers commission it?", "acceptedAnswer": {"@type": "Answer", "text": "Independent reports paid for by the seller, used to speed the sale, shape the story and avoid late surprises that cut the price. In vendor due diligence the seller hires accountants, and often commercial, tax, legal or technical advisers, to investigate the business and write reports for prospective buyers before the sale begins. The financial report usually covers the quality of earnings, meaning how much of EBITDA is genuinely sustainable, together with net debt and working capital, the items that move the final price. The seller benefits in several ways. Problems are found early, while they can still be fixed or explained, rather than by a buyer who then cuts its price late in the process. Every bidder works from the same baseline, so bids are easier to compare. Buyers can move faster with less diligence of their own. And the winning bidder and its lenders can usually rely on the reports through a reliance letter, which speeds up financing. The cost to the seller is transparency: problems it might have hoped buyers would miss are now written down for every bidder to read, but in a competitive sale that openness usually supports the price rather than cutting it."}}, {"@type": "Question", "name": "What is staple financing, and why might a seller offer it in an exit?", "acceptedAnswer": {"@type": "Answer", "text": "A debt package arranged in advance and offered to every bidder, which supports the price, speeds the sale and cuts financing risk. In staple financing the seller arranges a debt package in advance, with amounts, terms and lenders lined up, that any bidder may use to fund its purchase. The name reflects the idea of the financing terms being stapled to the sale documents. For the seller it has three benefits. It signals how much debt the business can carry, which supports bid prices, because sponsors work out what they can pay from the debt available. It speeds the process, since each bidder does not have to find lenders from scratch. And it reduces the risk of a winning bid failing for lack of financing. Bidders are not obliged to use it and often find better terms elsewhere, using the staple as a benchmark. Staples are often provided by the bank advising on the sale, which creates a potential conflict because the bank earns fees on both sides; sellers manage this by keeping the advisory and financing teams separate and testing the terms against other lenders."}}, {"@type": "Question", "name": "How does the management team’s position affect a private equity exit?", "acceptedAnswer": {"@type": "Answer", "text": "Management’s credibility drives the price, and their equity, reinvestment and future roles must be settled before the sale. Buyers are paying for the future, and the management team presents and delivers it, so the price depends heavily on their credibility. Several issues need handling. Incentives: at exit, management’s sweet equity, the low-cost ordinary shares they were given at entry, turns into cash, often large sums, and the sponsor needs managers focused on the sale rather than on their own payouts. Reinvestment: in a secondary buyout the new sponsor usually expects key managers to reinvest a meaningful share of their proceeds, and the size of that rollover is negotiated alongside the price. Continuity: if the chief executive plans to retire, a successor should be in place well before the sale. Conflicts: managers may favour a buyer offering them better personal terms rather than the best price for all shareholders, so the sponsor and its adviser control the process and keep management’s own negotiations separate and late. A stable team with a record of hitting plan is one of a seller’s most valuable assets."}}, {"@type": "Question", "name": "Why might a sponsor sell a minority stake in a portfolio company rather than the whole business?", "acceptedAnswer": {"@type": "Answer", "text": "A minority sale returns cash and sets a valuation while the sponsor keeps control and most of the upside, in exchange for strong rights for the new investor. In a partial exit the sponsor sells a minority stake, perhaps 25% to 40%, to another investor, such as a pension fund, a sovereign wealth fund or another private equity firm, and keeps control. It suits a strong company the sponsor wants to hold longer, for instance because an acquisition programme or international expansion still has years to run. The sale returns cash to fund investors now, improving the distributions they watch closely, and sets an independent valuation that supports the fund’s marks. It can also bring in a partner with sector knowledge or capital for the next stage. The costs are real. Minority buyers want protection for not being in control: board seats, vetoes over major decisions, the right to sell alongside the sponsor on the same terms, known as tag-along rights, and sometimes the right to force a sale after a set period. Those rights limit the sponsor’s freedom and can complicate the eventual full exit. The price may also carry a discount for lack of control."}}, {"@type": "Question", "name": "A buyer offers £400m now plus a £60m earn-out in two years. If the seller sees a 50% chance it is paid and discounts at 10% a year, what is the offer worth today?", "acceptedAnswer": {"@type": "Answer", "text": "Value an earn-out at its probability-weighted, discounted amount; for a fund seller it is often worth far less than its face value. An earn-out is a payment that depends on the business hitting targets after the sale, here £60m due in two years. Its value today is the amount, times the chance it is paid, discounted for the wait. The expected payment is 50% of £60m, £30m. Discounting two years at 10% means dividing by 1.1 squared, 1.21, which gives about £24.8m. The offer is therefore worth about £425m, not the £460m headline. Ignoring both adjustments gives £460m; using the probability but not the discount gives £430m; discounting but ignoring the probability gives about £450m. Private equity sellers often value earn-outs even lower. The payment depends on results they no longer control, since the buyer now runs the business and may integrate it in ways that change the profit being measured. The delay lowers the fund’s IRR, its annual return, and the fund may have to stay open to collect. Sponsors therefore accept earn-outs mainly when the alternative is a much lower price, and insist on tight definitions."}}, {"@type": "Question", "name": "What can a sponsor do if no attractive exit is available when the fund needs to sell?", "acceptedAnswer": {"@type": "Answer", "text": "Hold longer, return part of the value through a recap or minority sale, use a continuation fund, or accept a lower price. Sometimes buyers will not pay a price the sponsor thinks is fair, perhaps because markets have fallen, debt is expensive or the company has had a difficult year. The options trade value against time. The fund can hold longer, using any extension to its life that investors agree; this preserves value if the problem is temporary but delays cash and lowers IRR. It can return part of the value now through a dividend recap, if lenders and the company’s cash flow allow, or by selling a minority stake to another investor. It can move the company into a continuation fund, giving investors who want cash the option to sell while others stay in. Or it can accept a lower price than hoped, which may still beat holding a company whose prospects are not improving. The right answer depends on whether the problem lies with the market or with the company: waiting tends to help the first, but rarely the second."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=peexits">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Value Creation flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/pevalue.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/pevalue.html">
+<meta property="og:title" content="Value Creation flashcards | ViewPrep">
+<meta property="og:description" content="How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Value Creation flashcards | ViewPrep">
+<meta name="twitter:description" content="How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=pevalue">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private equity</p>
+  <h1>Value Creation</h1>
+  <p class="lede">Value creation is what a private equity owner does to make a company worth more between buying and selling it. When debt is expensive and entry prices are high, returns depend more on improving the business rather than on leverage or a higher exit multiple, so interviewers ask candidates how they would make a company more valuable. This deck covers the main operational levers: revenue growth and pricing, margin improvement and why £1 of cost saved adds more profit than £1 of new sales, working capital and the cash conversion cycle, and capex discipline. It then turns to the 100-day plan, management changes and operating partners, sweet equity, ratchets and leaver terms, buy-and-build synergies, EBITDA bridges, ESG, prioritisation and why plans fail.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Private equity</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What does value creation mean in private equity, and why has it become more important?</h2>
+    <p class="takeaway">Value creation is making the business itself worth more, mainly by growing EBITDA, rather than relying on debt or a higher exit price.</p>
+    <p class="answer">Value creation is everything an owner does to make a company more valuable between buying and selling it. A buyout’s equity grows in three ways: higher EBITDA (earnings before interest, tax, depreciation and amortisation, a measure of operating profit), a higher valuation multiple at exit, or less debt. When borrowing was cheap and market valuations were rising, the last two did much of the work: a fund could buy, borrow heavily, sell at a higher multiple and earn strong returns with modest operational change. When debt is expensive and entry multiples are already high, those tailwinds weaken, so returns must come mainly from improving the business itself: growing revenue, widening margins and turning more profit into cash. That is why most firms now employ operating specialists, why 100-day plans are standard, and why interviewers ask how you would make a company more valuable rather than only how you would finance it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What are the main operational levers a private equity owner can pull?</h2>
+    <div class="diagram"><svg id="dg-pevalue-1" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-1 .on{fill:var(--contrast);}#dg-pevalue-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FIVE GROUPS OF LEVERS</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Lever</text>
+  <text x="285" y="37" text-anchor="middle" class="lbl">Examples</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Revenue</text>
+  <text x="285" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Price, customers, new regions</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Margin</text>
+  <text x="285" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Procurement, sites, mix</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Cash</text>
+  <text x="285" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Working capital, capex</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Acquisitions</text>
+  <text x="285" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Add-ons for scale</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">People</text>
+  <text x="285" y="147" text-anchor="middle" class="val" style="font-size:10.5px">Team, incentives, reporting</text>
+</svg></div>
+    <p class="takeaway">Grow revenue, widen margins, release cash, buy add-ons and strengthen people; most plans are detail within these five.</p>
+    <p class="answer">Most value creation plans draw on five groups of levers. Revenue: raising prices, selling more to existing customers, winning new ones, and entering new regions, channels or products. Margin: buying more cheaply, simplifying sites and overheads, and shifting the mix towards more profitable products and customers. Cash: collecting from customers faster, holding less stock, and spending capital only on projects that earn their keep. Acquisitions: buying smaller competitors for scale and capabilities. People and governance: the right management team, incentives tied to equity value, and reporting that shows what is working. Revenue and margin levers raise EBITDA, operating profit before depreciation and amortisation, which the exit buyer then multiplies: £1m of extra recurring EBITDA at a 10x exit multiple adds about £10m to the sale price. Cash levers work differently. They do not change EBITDA, but each pound released repays a pound of debt and so adds a pound to the equity.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>How can a private equity owner grow a company’s revenue?</h2>
+    <div class="diagram"><svg id="dg-pevalue-2" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-2 .on{fill:var(--contrast);}#dg-pevalue-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">REVENUE LEVERS BY EXECUTION RISK</text>
+  <line x1="20" y1="52" x2="420" y2="52" stroke="var(--line)" stroke-width="2"/>
+  <text x="20" y="78" class="lbl">Lower risk</text>
+  <text x="420" y="78" text-anchor="end" class="lbl">Higher risk</text>
+  <circle cx="52" cy="52" r="7" fill="var(--green)"/>
+  <text x="52" y="38" text-anchor="middle" class="lbl-strong" style="font-size:10px">Price</text>
+  <circle cx="140" cy="52" r="7" fill="var(--green)"/>
+  <text x="140" y="38" text-anchor="middle" class="lbl-strong" style="font-size:10px">Retention</text>
+  <circle cx="228" cy="52" r="7" fill="var(--blue)"/>
+  <text x="228" y="38" text-anchor="middle" class="lbl-strong" style="font-size:10px">Cross-sell</text>
+  <circle cx="320" cy="52" r="7" fill="var(--amber)"/>
+  <text x="320" y="38" text-anchor="middle" class="lbl-strong" style="font-size:10px">New regions</text>
+  <circle cx="396" cy="52" r="7" fill="var(--amber)"/>
+  <text x="396" y="38" text-anchor="middle" class="lbl-strong" style="font-size:10px">New products</text>
+</svg></div>
+    <p class="takeaway">Price, retention, cross-selling, new customers, then new regions or products, starting with the levers closest to what already works.</p>
+    <p class="answer">Think of revenue as the number of customers times what each spends, then work through each part. Pricing usually comes first: many founder-run businesses have never raised prices systematically, and discounts vary widely between customers. Retention is next: reducing churn, the share of customers lost each year, is usually cheaper than winning new ones. Cross-selling offers more of the range to customers who already trust the company. New customers come from a stronger sales team with clear targets, better marketing and sales data the company has never tracked. Expansion into new regions, new channels such as online, or adjacent products carries more risk, because the company has no track record there. A useful discipline is to rank the levers by how close they sit to what the company already does well. Interviewers value answers that tie each lever to evidence, such as customer interviews showing prices below rivals, over a list of generic growth ideas.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>A company has revenue of £100m and EBITDA of £15m. If it raises prices 3% with no loss of volume, by how much does EBITDA rise in percentage terms?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>20%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>3%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>18%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>17%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevalue-3" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-3 .on{fill:var(--contrast);}#dg-pevalue-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EBITDA, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="61" width="56" height="85" rx="4" fill="var(--ink)"/>
+  <text x="110" y="56" text-anchor="middle" class="val">15</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">EBITDA</text>
+  <text x="110" y="171" text-anchor="middle" class="lbl">before</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--green)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">18</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">EBITDA after</text>
+  <text x="330" y="171" text-anchor="middle" class="lbl">3% price rise</text>
+</svg></div>
+    <p class="takeaway">A price rise with no volume loss drops straight to EBITDA, so its effect on profit is far larger than its effect on revenue.</p>
+    <p class="answer">A price rise with unchanged volume adds revenue without adding cost, so the whole increase falls straight to EBITDA, operating profit before depreciation and amortisation. Revenue rises by 3% of £100m, which is £3m, and EBITDA rises from £15m to £18m: £3m on a base of £15m, or 20%. Assuming EBITDA moves in line with prices gives 3%. Answering 18% confuses the new EBITDA level of £18m with the change. Dividing £3m by the new £18m gives 17%, the wrong base. The thinner the margin, the stronger the effect: at a 5% margin the same price rise would lift EBITDA by 60%. That is why pricing is usually the first lever a sponsor examines. The catch is volume: if customers leave, the gain shrinks, so pricing work relies on evidence of how sensitive each customer group is to price and where the company sits against rivals.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>What are the main ways a private equity owner improves margins?</h2>
+    <div class="diagram"><svg id="dg-pevalue-4" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-4 .on{fill:var(--contrast);}#dg-pevalue-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">MARGIN FROM 10% TO 15% ON £200M REVENUE, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="83" width="52" height="73" rx="3" fill="var(--ink)"/>
+  <text x="55" y="78" text-anchor="middle" class="val">20</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">EBITDA today</text>
+  <rect x="139" y="61" width="52" height="22" rx="3" fill="var(--green)"/>
+  <text x="165" y="56" text-anchor="middle" class="val">+6</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Procurement</text>
+  <rect x="249" y="46" width="52" height="15" rx="3" fill="var(--green)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+4</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Overheads</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">30</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">EBITDA after</text>
+</svg></div>
+    <p class="takeaway">Buy better, simplify sites and overheads, and fix the mix, while protecting the spending that drives future growth.</p>
+    <p class="answer">Procurement is often first: consolidating suppliers, renegotiating contracts and using the purchasing scale of the wider portfolio. Then footprint, merging sites, warehouses or offices, and overheads, removing duplicate layers of management and automating manual finance or customer-service work. Mix matters too: shifting sales towards higher-margin products and customers, or exiting loss-making lines. Say a business has revenue of £200m and a 10% EBITDA margin, so EBITDA of £20m. Saving £6m in procurement and £4m in overheads lifts EBITDA to £30m, a 15% margin. Each lever needs care. Savings must be sustainable, not one-off cuts that quietly reverse, and they cost money to achieve, through redundancy payments, consultants and new systems, so the plan should show the cost of delivery. Cutting spending on sales, maintenance or product development flatters EBITDA for a year or two but damages growth, and the buyer’s due diligence at exit will usually spot it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>A company has a 25% contribution margin. How much extra revenue would add as much EBITDA as a £3m cost saving?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£3m</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>£12m</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£0.75m</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£4m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevalue-5" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-5 .on{fill:var(--contrast);}#dg-pevalue-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">TWO ROUTES TO £3M MORE EBITDA, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="120" width="56" height="26" rx="4" fill="var(--green)"/>
+  <text x="110" y="116" text-anchor="middle" class="val">3</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Cost saved</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">12</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Extra revenue</text>
+  <text x="330" y="171" text-anchor="middle" class="lbl">needed</text>
+</svg></div>
+    <p class="takeaway">A pound of cost saved reaches EBITDA in full; a pound of new sales brings only its contribution margin, so matching a saving takes far more revenue.</p>
+    <p class="answer">Contribution margin is the share of each extra pound of sales left after the variable costs of making it, such as materials, delivery and commission. A £3m cost saving adds £3m to EBITDA, operating profit before depreciation and amortisation. New volume adds only 25p of profit per pound sold, so matching £3m needs £3m divided by 0.25, which is £12m of extra revenue. Answering £3m treats revenue as profit; £0.75m multiplies by the margin instead of dividing; and £4m divides by 75%, the variable cost share. At a 10x exit multiple, either route adds about £30m of value. That is why owners often start with costs and pricing, which reach profit in full. But growth has its own advantages: it compounds year after year, it does not run out the way cost cuts eventually do, and exit buyers usually pay a higher multiple for a growing business than for one that has simply been trimmed. Good plans use both.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>A company with £365m of annual revenue cuts its debtor days from 60 to 45. How much cash does this release?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£15m every year</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£45m, once</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£60m, once</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>£15m, once</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevalue-6" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-6 .on{fill:var(--contrast);}#dg-pevalue-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">RECEIVABLES, £M</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="45" y="44" width="56" height="102" rx="4" fill="var(--amber)"/>
+  <text x="73" y="39" text-anchor="middle" class="val">60</text>
+  <text x="73" y="160" text-anchor="middle" class="lbl">Receivables at</text>
+  <text x="73" y="171" text-anchor="middle" class="lbl">60 days</text>
+  <rect x="192" y="70" width="56" height="76" rx="4" fill="var(--blue)"/>
+  <text x="220" y="64" text-anchor="middle" class="val">45</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">Receivables at</text>
+  <text x="220" y="171" text-anchor="middle" class="lbl">45 days</text>
+  <rect x="339" y="120" width="56" height="26" rx="4" fill="var(--green)"/>
+  <text x="367" y="116" text-anchor="middle" class="val">15</text>
+  <text x="367" y="160" text-anchor="middle" class="lbl">Cash released</text>
+  <text x="367" y="171" text-anchor="middle" class="lbl">once</text>
+</svg></div>
+    <p class="takeaway">Cutting debtor days releases cash once, equal to the days saved times daily revenue; it does not recur every year.</p>
+    <p class="answer">Debtor days measure how long customers take to pay: receivables, the money customers owe, divided by daily revenue. Daily revenue here is £365m over 365 days, £1m. At 60 days receivables are £60m; at 45 days they are £45m. The £15m difference is collected once, as cash. It is not £15m every year: after the improvement the business simply carries a permanently lower balance, so the release happens once, although the business also ties up less extra cash as it grows. £45m and £60m are the balances, not the change. In a buyout this one-off cash usually repays debt early, which helps returns, but it does not raise EBITDA, so it adds nothing to exit value through the multiple. Pressing customers too hard can damage relationships, and the buyer at exit will compare working capital with a normal level, so the improvement must be sustainable rather than a year-end push.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>What is the cash conversion cycle, and how can an owner shorten it?</h2>
+    <div class="diagram"><svg id="dg-pevalue-7" viewBox="0 0 440 110" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-7 .on{fill:var(--contrast);}#dg-pevalue-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="28" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="38" y="48" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Debtor days</text>
+  <text x="38" y="62" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">45</text>
+  <text x="98" y="58" text-anchor="middle" class="op">+</text>
+  <rect x="122" y="28" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="159" y="48" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Stock days</text>
+  <text x="159" y="62" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">60</text>
+  <text x="220" y="58" text-anchor="middle" class="op">−</text>
+  <rect x="243" y="28" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="281" y="48" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Creditor</text>
+  <text x="281" y="62" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">days 40</text>
+  <text x="342" y="58" text-anchor="middle" class="op">=</text>
+  <rect x="364" y="20" width="76" height="62" rx="8" fill="var(--green)"/>
+  <text x="402" y="48" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Cash cycle</text>
+  <text x="402" y="62" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">65 days</text>
+</svg></div>
+    <p class="takeaway">Debtor days plus stock days minus creditor days: the days of activity the business must fund before customers pay.</p>
+    <p class="answer">The cash conversion cycle is the number of days between paying for inputs and collecting cash from customers. It equals debtor days (how long customers take to pay) plus stock days (how long inventory sits before it is sold) minus creditor days (how long the company takes to pay its suppliers). With 45, 60 and 40 days, the cycle is 65 days, so the business must fund 65 days of activity from its own cash or borrowing. An owner shortens it through faster invoicing and collection, tighter stock control (better demand forecasting, fewer slow-moving lines, fewer stock locations) and longer supplier terms. Each day saved releases cash in proportion to the daily value of the sales, stock or purchases involved. The limits matter: squeezing small suppliers can lead them to raise prices or cut service, and too little stock loses sales. Sponsors set targets for each part and track them monthly, so improvements are real rather than timing tricks at the year end.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>How does capex discipline create value in a buyout, and where does it go wrong?</h2>
+    <p class="takeaway">Fund projects that clear a return hurdle and stop the rest, but never starve the maintenance the business needs to keep running.</p>
+    <p class="answer">Capital expenditure, or capex, is spending on equipment, property and systems, and it competes directly with debt repayment for the company’s cash. Sponsors usually split it into maintenance capex, needed to keep existing operations running, and growth capex, spent on new capacity, sites or products. Growth projects must then compete for funds: each must show its expected payback or return, and those that fall short are stopped. Leasing or outsourcing can replace large purchases, and better purchasing lowers the cost of what is bought. Say a business with EBITDA of £40m spends £12m a year on capex, so it converts 70% of EBITDA into cash before working capital. Cutting low-return projects to bring capex to £8m lifts that to 80%, freeing £4m a year for debt repayment or better projects. The danger is cutting maintenance: cash looks better for a while, but equipment ages, breakdowns rise, and the next owner’s diligence finds the backlog and lowers its price.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>What is a 100-day plan, and what does it usually contain?</h2>
+    <div class="diagram"><svg id="dg-pevalue-9" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-9 .on{fill:var(--contrast);}#dg-pevalue-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">TYPICAL 100-DAY PLAN WORKSTREAMS</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Governance</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">and board</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Reporting</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">and KPIs</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">People and</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">incentives</text>
+  <rect x="0" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="104" y="123" text-anchor="middle" class="lbl-strong" style="font-size:10px">Quick wins</text>
+  <path d="M213 119 L225 119 M220 114 L225 119 L220 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="336" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Long-term</text>
+  <text x="336" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">programme</text>
+</svg></div>
+    <p class="takeaway">The 100-day plan turns the investment thesis into actions, owners and deadlines for the first months after completion.</p>
+    <p class="answer">The 100-day plan is the agreed set of priorities for the period straight after the deal completes, when momentum and management attention are highest. It is drafted during due diligence so work can start on day one. It usually covers five areas. Governance: setting up the new board, the meeting calendar and the decisions that need board approval. Reporting: a monthly management pack showing the key performance indicators, or KPIs, that the thesis depends on, plus the information lenders require. People: confirming the leadership team, filling gaps such as a stronger finance director, and launching the management equity plan. Quick wins: early pricing, purchasing or cash actions that build confidence and momentum. And the longer programme: owners, milestones and budgets for the major initiatives, such as integrating add-ons or consolidating sites. A good plan is short, owned by management rather than imposed on them, and reviewed at every board meeting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>When does a private equity owner change the management team?</h2>
+    <p class="takeaway">Most sponsors back existing leaders, but act quickly where the plan needs skills the team lacks, most often in finance.</p>
+    <p class="answer">Sponsors usually buy a business partly because of its management, so wholesale change is the exception. Changes tend to follow three patterns. The most common is strengthening finance: a founder-owned company’s finance team may produce good annual accounts but not the monthly board and lender reporting, cash forecasting and acquisition work a leveraged business needs, so a new chief financial officer is a frequent early hire. Second, adding capability the plan requires, such as a commercial director to lead pricing or an integration lead for a buy-and-build. Third, replacing a chief executive who is missing the plan or resisting it. Sponsors tend to act faster than many listed company boards, because a year’s delay uses up a large part of a typical four-to-six-year holding period. An experienced chair is often appointed too, to support the chief executive and run the board. The decision should follow from the plan, not from habit.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>What do operating partners and portfolio teams do?</h2>
+    <p class="takeaway">Experienced former executives inside the firm help portfolio companies deliver the plan, working through management rather than around them.</p>
+    <p class="answer">Many private equity firms employ operating partners, experienced former executives such as chief executives, finance directors or functional specialists, and some have a wider portfolio team. Their job is to help portfolio companies deliver the value creation plan, not to run them day to day. During due diligence they test whether proposed improvements are realistic and what they would cost. After completion they may chair the board, recruit senior hires, run programmes across several portfolio companies such as joint purchasing, or provide specialists in pricing, data and technology. They also carry lessons from one portfolio company to the next. Two cautions are worth knowing. Their cost may be charged to the portfolio companies or to the fund rather than paid by the firm, which the fund’s investors watch closely. And management can see them as interference, so the most effective operating partners work through the company’s own leaders.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>How are management teams incentivised in a private equity buyout?</h2>
+    <div class="diagram"><svg id="dg-pevalue-12" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-12 .on{fill:var(--contrast);}#dg-pevalue-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">SPONSOR</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Most of the money</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Loan notes or preference shares</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Fixed compounding return</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Plus most ordinary shares</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">MANAGEMENT</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Small personal investment</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Sweet equity: ordinary shares</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Paid after the fixed return</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Large upside if value grows</text>
+</svg></div>
+    <p class="takeaway">Managers invest their own money and receive low-cost ordinary shares that pay off only if the sponsor makes a strong return.</p>
+    <p class="answer">The aim is to make managers think like owners. Senior managers are asked to invest meaningful personal money, often by rolling over part of their sale proceeds if they were already shareholders, so they share the downside. In return they get sweet equity: ordinary shares bought cheaply, giving them a minority slice of the ordinary equity. The sponsor puts most of its money into instruments that rank ahead of the ordinary shares, usually shareholder loan notes or preference shares, which carry a fixed return that compounds, say 10% a year. The sponsor’s package of these instruments plus most of the ordinary shares is called the institutional strip. Because the ordinary shares receive only what is left after that fixed return, they are worth little unless the business grows strongly, and very valuable if it does. That gearing is the point: managers do well only when the sponsor does well.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>Equity of £100m is £90m of loan notes at 10% compounding plus £10m of ordinary shares, 10% held by managers. Exit equity after five years is £300m. What is the managers’ stake worth?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£30m</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£21m</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>£15.5m</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£16.5m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pevalue-13" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-13 .on{fill:var(--contrast);}#dg-pevalue-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SPLITTING £300M OF EXIT EQUITY, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="55" y="41" text-anchor="middle" class="val">300</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Exit equity</text>
+  <rect x="139" y="46" width="52" height="53" rx="3" fill="var(--amber)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">−145</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Loan notes</text>
+  <text x="165" y="181" text-anchor="middle" class="lbl">and interest</text>
+  <rect x="249" y="99" width="52" height="51" rx="3" fill="var(--blue)"/>
+  <text x="275" y="94" text-anchor="middle" class="val">−139.5</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Sponsor</text>
+  <text x="275" y="181" text-anchor="middle" class="lbl">ordinary</text>
+  <rect x="359" y="150" width="52" height="6" rx="3" fill="var(--ink)"/>
+  <text x="385" y="145" text-anchor="middle" class="val">15.5</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Managers</text>
+</svg></div>
+    <p class="takeaway">Pay the loan notes their compounded return first; the ordinary shares, and management’s slice, share only what is left.</p>
+    <p class="answer">The loan notes rank ahead of the ordinary shares and roll up their 10% interest rather than paying it in cash. After five years they are owed £90m times 1.1 to the power of five, about £145m (£144.9m). The ordinary shares share what remains: £300m minus £145m, about £155m. Management’s 10% is worth about £15.5m. Managers paid only for their share of the £10m of ordinary shares, £1m, so that is roughly 15 times their money, while the sponsor turns about £99m into about £284m, roughly 2.9x. Taking 10% of £300m gives £30m and ignores the loan notes; deducting only the original £90m gives £21m and forgets the interest; and simple rather than compound interest, with £135m owed, gives £16.5m. The structure gears management’s payoff to performance: had exit equity been only £150m, their stake would be worth about £0.5m.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>What are ratchets and leaver provisions in a management equity plan?</h2>
+    <p class="takeaway">Ratchets change management’s share of the equity with performance; leaver terms decide what a departing manager keeps.</p>
+    <p class="answer">A ratchet changes management’s share of the equity depending on returns at exit. If the sponsor makes more than, say, 2.5 times its money, management’s slice of the ordinary shares might rise from 10% to 15%, rewarding outperformance while costing the sponsor nothing in weaker outcomes. Some ratchets work the other way and shrink management’s share if returns are poor. Leaver provisions decide what happens to a manager’s shares if they leave before exit. Definitions vary, but a good leaver, typically someone leaving through death, ill health or retirement, or dismissed without cause, can usually sell their shares at market value. A bad leaver, such as someone who resigns early to join a competitor or is dismissed for misconduct, usually has to sell back at the lower of what they paid and market value, losing the upside. Many plans add vesting, so good-leaver value is earned gradually over several years. Together these keep managers committed through to exit.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>Which synergies from add-on acquisitions are most reliable, and how should a plan treat them?</h2>
+    <div class="diagram"><svg id="dg-pevalue-15" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-15 .on{fill:var(--contrast);}#dg-pevalue-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">COST SYNERGIES</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Back office, purchasing, sites</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Within the owner’s control</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">In the base case</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Example: £1.5m a year</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">REVENUE SYNERGIES</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Cross-selling, bigger contracts</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Depend on customers</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Treated as upside</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Example: £1m a year</text>
+</svg></div>
+    <p class="takeaway">Cost synergies are more within the owner’s control than revenue synergies, so plans count them first and treat cross-selling as upside.</p>
+    <p class="answer">Synergies are the extra profit from combining businesses. Cost synergies come from things the owner controls: merging back offices, combining purchasing, closing overlapping sites and sharing systems. Revenue synergies depend on customers, through cross-selling one company’s products to another’s clients or winning larger contracts as a bigger group; they are real but slower and less certain. A sensible plan includes cost synergies in the base case, phased in over time with an allowance for slippage, and treats revenue synergies as upside. It also budgets the one-off cost of integration: system migrations, redundancies and rebranding. Say a platform buys an add-on with £5m of EBITDA, expecting £1.5m a year of cost savings and £1m of extra profit from cross-selling. The base case might include the £1.5m by year two, after £2m of one-off integration costs, while the cross-selling sits in the upside case. In practice, integration capacity rather than deal flow is often what limits a buy-and-build.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>How do you show where EBITDA growth came from during the holding period?</h2>
+    <div class="diagram"><svg id="dg-pevalue-16" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pevalue-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pevalue-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pevalue-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-pevalue-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pevalue-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pevalue-16 .on{fill:var(--contrast);}#dg-pevalue-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EBITDA BRIDGE, ENTRY TO EXIT, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="13" y="86" width="38" height="70" rx="3" fill="var(--ink)"/>
+  <text x="31" y="81" text-anchor="middle" class="val">40</text>
+  <text x="31" y="170" text-anchor="middle" class="lbl">Entry</text>
+  <rect x="75" y="79" width="38" height="7" rx="3" fill="var(--green)"/>
+  <text x="94" y="74" text-anchor="middle" class="val">+4</text>
+  <text x="94" y="170" text-anchor="middle" class="lbl">Price</text>
+  <rect x="138" y="69" width="38" height="10" rx="3" fill="var(--green)"/>
+  <text x="157" y="64" text-anchor="middle" class="val">+6</text>
+  <text x="157" y="170" text-anchor="middle" class="lbl">Volume</text>
+  <rect x="201" y="55" width="38" height="14" rx="3" fill="var(--blue)"/>
+  <text x="220" y="50" text-anchor="middle" class="val">+8</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Add-ons</text>
+  <rect x="264" y="46" width="38" height="9" rx="3" fill="var(--green)"/>
+  <text x="283" y="41" text-anchor="middle" class="val">+5</text>
+  <text x="283" y="170" text-anchor="middle" class="lbl">Savings</text>
+  <rect x="327" y="46" width="38" height="5" rx="3" fill="var(--amber)"/>
+  <text x="346" y="41" text-anchor="middle" class="val">−3</text>
+  <text x="346" y="170" text-anchor="middle" class="lbl">Inflation</text>
+  <rect x="390" y="51" width="38" height="105" rx="3" fill="var(--ink)"/>
+  <text x="409" y="46" text-anchor="middle" class="val">60</text>
+  <text x="409" y="170" text-anchor="middle" class="lbl">Exit</text>
+</svg></div>
+    <p class="takeaway">An EBITDA bridge splits growth into price, volume, savings, cost inflation and acquisitions, so each lever can be judged.</p>
+    <p class="answer">An EBITDA bridge starts with EBITDA at entry and adds or subtracts each driver to reach EBITDA at exit, or in the latest year. Say entry EBITDA was £40m. Price increases added £4m and volume growth £6m. Acquisitions brought £8m, cost savings £5m, and inflation in wages and materials took away £3m, leaving EBITDA of £60m. The bridge matters to three audiences. The board uses it to see which initiatives are delivering. The fund’s investors use it to separate operational improvement from bought growth, since acquired EBITDA cost money to buy. And the exit buyer uses it to judge what will repeat: organic growth from price and volume is usually valued more highly than growth that came from deals. Showing the drivers honestly also exposes weak spots, such as cost savings that were mostly cancelled out by inflation, which a single total would hide.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>How can ESG work create value in a private equity portfolio company?</h2>
+    <p class="takeaway">It can cut costs, reduce risk, lower borrowing costs and widen the pool of buyers at exit, when tied to the business rather than box-ticking.</p>
+    <p class="answer">ESG means environmental, social and governance factors. Done well, it creates value in concrete ways. Cost: energy efficiency, less waste and better staff retention reduce operating costs. Risk: stronger health and safety, data security and supply-chain checks lower the chance of fines, accidents or scandals that can destroy value quickly. Financing: some loans carry an interest margin that falls if agreed sustainability targets are met, known as sustainability-linked loans. Exit: many trade buyers and investors screen for these issues, so a business with credible data and a clean record faces fewer objections from a wider set of buyers. The investors in private equity funds also increasingly ask sponsors to report on these measures. The weakness is box-ticking: policies with no measurable effect add cost without value. Interviewers prefer answers that link ESG to cash flow, risk or exit value rather than to reputation alone.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>How should a private equity owner prioritise value creation initiatives?</h2>
+    <p class="takeaway">Rank ideas by value, certainty, cost and speed, then run the few big levers that management can actually deliver at once.</p>
+    <p class="answer">A new owner usually finds more ideas than the business can absorb, and a management team running ten programmes at once tends to deliver none of them well. Each initiative is assessed on four things: the EBITDA or cash it could add, how certain that is, the cost and disruption of delivering it, and how quickly it pays back. Quick, certain, cheap actions, such as overdue price increases or supplier renegotiations, go first, because they build cash and confidence for harder work. Large, slower projects, such as a new IT system or merging sites, are scheduled carefully and given dedicated owners. Small or highly uncertain ideas wait. Timing matters because exit value depends on results already visible in the accounts: a saving delivered in year four may not show fully in the EBITDA the buyer pays for, while one delivered in year one also generates cash throughout the hold. The plan should stay short, visible to the board and reviewed each quarter.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Why do value creation plans fail?</h2>
+    <p class="takeaway">Over-optimistic targets, too many initiatives, weak finance teams, cuts that damage growth, slow integration and external shocks.</p>
+    <p class="answer">Several patterns recur. The plan was too optimistic, often because the price demanded it: a bid stretched to win an auction leaves a plan that must hit every target. Too many initiatives compete for the same managers, who also have to run the business day to day. Key capabilities are missing, such as a finance team unable to produce reliable monthly numbers, so problems are spotted late. Cost cuts go too deep and damage sales or service, so revenue falls and the saving disappears. Integration of add-ons slips, leaving the group with extra overhead and none of the savings. And external shocks, such as a recession, sharp inflation or rising interest rates, hit a business whose debt leaves little room for error. Good sponsors reduce these risks with a realistic sponsor case at entry, a short list of priorities, early investment in the finance function, monthly tracking, and a willingness to change the plan or the people quickly when results drift.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=pevalue">Study Value Creation</a>
+  </div>
+  <h2 class="track">More private equity decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pelbo.html"><span class="deck-tag">LBO modelling</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO Modelling &amp; Paper LBOs</span><span class="deck-desc">How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peirr.html"><span class="deck-tag">IRR and MOIC</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">IRR &amp; MOIC</span><span class="deck-desc">How private equity measures returns, why time and multiple pull apart, and what fees do to the result.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevaluation.html"><span class="deck-tag">Buyout valuation</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Valuation for Buyouts</span><span class="deck-desc">How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pedebt.html"><span class="deck-tag">Debt financing</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt Financing</span><span class="deck-desc">The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pediligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">How a buyer checks the thesis and the numbers before signing, and how findings change the price.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pethesis.html"><span class="deck-tag">Thesis &amp; memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Memos</span><span class="deck-desc">Building a thesis, writing the investment committee memo, risks and mitigants, and answering case studies.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pesourcing.html"><span class="deck-tag">Sourcing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Sourcing &amp; Screening</span><span class="deck-desc">Where private equity deals come from, how auctions work, screening targets, sector theses and buy-and-build.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pemonitoring.html"><span class="deck-tag">Monitoring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Portfolio Monitoring</span><span class="deck-desc">Tracking portfolio companies: KPIs, board packs, covenant headroom, problem deals and quarterly valuation marks.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peexits.html"><span class="deck-tag">Exits</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Exits</span><span class="deck-desc">How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does value creation mean in private equity, and why has it become more important?", "acceptedAnswer": {"@type": "Answer", "text": "Value creation is making the business itself worth more, mainly by growing EBITDA, rather than relying on debt or a higher exit price. Value creation is everything an owner does to make a company more valuable between buying and selling it. A buyout’s equity grows in three ways: higher EBITDA (earnings before interest, tax, depreciation and amortisation, a measure of operating profit), a higher valuation multiple at exit, or less debt. When borrowing was cheap and market valuations were rising, the last two did much of the work: a fund could buy, borrow heavily, sell at a higher multiple and earn strong returns with modest operational change. When debt is expensive and entry multiples are already high, those tailwinds weaken, so returns must come mainly from improving the business itself: growing revenue, widening margins and turning more profit into cash. That is why most firms now employ operating specialists, why 100-day plans are standard, and why interviewers ask how you would make a company more valuable rather than only how you would finance it."}}, {"@type": "Question", "name": "What are the main operational levers a private equity owner can pull?", "acceptedAnswer": {"@type": "Answer", "text": "Grow revenue, widen margins, release cash, buy add-ons and strengthen people; most plans are detail within these five. Most value creation plans draw on five groups of levers. Revenue: raising prices, selling more to existing customers, winning new ones, and entering new regions, channels or products. Margin: buying more cheaply, simplifying sites and overheads, and shifting the mix towards more profitable products and customers. Cash: collecting from customers faster, holding less stock, and spending capital only on projects that earn their keep. Acquisitions: buying smaller competitors for scale and capabilities. People and governance: the right management team, incentives tied to equity value, and reporting that shows what is working. Revenue and margin levers raise EBITDA, operating profit before depreciation and amortisation, which the exit buyer then multiplies: £1m of extra recurring EBITDA at a 10x exit multiple adds about £10m to the sale price. Cash levers work differently. They do not change EBITDA, but each pound released repays a pound of debt and so adds a pound to the equity."}}, {"@type": "Question", "name": "How can a private equity owner grow a company’s revenue?", "acceptedAnswer": {"@type": "Answer", "text": "Price, retention, cross-selling, new customers, then new regions or products, starting with the levers closest to what already works. Think of revenue as the number of customers times what each spends, then work through each part. Pricing usually comes first: many founder-run businesses have never raised prices systematically, and discounts vary widely between customers. Retention is next: reducing churn, the share of customers lost each year, is usually cheaper than winning new ones. Cross-selling offers more of the range to customers who already trust the company. New customers come from a stronger sales team with clear targets, better marketing and sales data the company has never tracked. Expansion into new regions, new channels such as online, or adjacent products carries more risk, because the company has no track record there. A useful discipline is to rank the levers by how close they sit to what the company already does well. Interviewers value answers that tie each lever to evidence, such as customer interviews showing prices below rivals, over a list of generic growth ideas."}}, {"@type": "Question", "name": "A company has revenue of £100m and EBITDA of £15m. If it raises prices 3% with no loss of volume, by how much does EBITDA rise in percentage terms?", "acceptedAnswer": {"@type": "Answer", "text": "A price rise with no volume loss drops straight to EBITDA, so its effect on profit is far larger than its effect on revenue. A price rise with unchanged volume adds revenue without adding cost, so the whole increase falls straight to EBITDA, operating profit before depreciation and amortisation. Revenue rises by 3% of £100m, which is £3m, and EBITDA rises from £15m to £18m: £3m on a base of £15m, or 20%. Assuming EBITDA moves in line with prices gives 3%. Answering 18% confuses the new EBITDA level of £18m with the change. Dividing £3m by the new £18m gives 17%, the wrong base. The thinner the margin, the stronger the effect: at a 5% margin the same price rise would lift EBITDA by 60%. That is why pricing is usually the first lever a sponsor examines. The catch is volume: if customers leave, the gain shrinks, so pricing work relies on evidence of how sensitive each customer group is to price and where the company sits against rivals."}}, {"@type": "Question", "name": "What are the main ways a private equity owner improves margins?", "acceptedAnswer": {"@type": "Answer", "text": "Buy better, simplify sites and overheads, and fix the mix, while protecting the spending that drives future growth. Procurement is often first: consolidating suppliers, renegotiating contracts and using the purchasing scale of the wider portfolio. Then footprint, merging sites, warehouses or offices, and overheads, removing duplicate layers of management and automating manual finance or customer-service work. Mix matters too: shifting sales towards higher-margin products and customers, or exiting loss-making lines. Say a business has revenue of £200m and a 10% EBITDA margin, so EBITDA of £20m. Saving £6m in procurement and £4m in overheads lifts EBITDA to £30m, a 15% margin. Each lever needs care. Savings must be sustainable, not one-off cuts that quietly reverse, and they cost money to achieve, through redundancy payments, consultants and new systems, so the plan should show the cost of delivery. Cutting spending on sales, maintenance or product development flatters EBITDA for a year or two but damages growth, and the buyer’s due diligence at exit will usually spot it."}}, {"@type": "Question", "name": "A company has a 25% contribution margin. How much extra revenue would add as much EBITDA as a £3m cost saving?", "acceptedAnswer": {"@type": "Answer", "text": "A pound of cost saved reaches EBITDA in full; a pound of new sales brings only its contribution margin, so matching a saving takes far more revenue. Contribution margin is the share of each extra pound of sales left after the variable costs of making it, such as materials, delivery and commission. A £3m cost saving adds £3m to EBITDA, operating profit before depreciation and amortisation. New volume adds only 25p of profit per pound sold, so matching £3m needs £3m divided by 0.25, which is £12m of extra revenue. Answering £3m treats revenue as profit; £0.75m multiplies by the margin instead of dividing; and £4m divides by 75%, the variable cost share. At a 10x exit multiple, either route adds about £30m of value. That is why owners often start with costs and pricing, which reach profit in full. But growth has its own advantages: it compounds year after year, it does not run out the way cost cuts eventually do, and exit buyers usually pay a higher multiple for a growing business than for one that has simply been trimmed. Good plans use both."}}, {"@type": "Question", "name": "A company with £365m of annual revenue cuts its debtor days from 60 to 45. How much cash does this release?", "acceptedAnswer": {"@type": "Answer", "text": "Cutting debtor days releases cash once, equal to the days saved times daily revenue; it does not recur every year. Debtor days measure how long customers take to pay: receivables, the money customers owe, divided by daily revenue. Daily revenue here is £365m over 365 days, £1m. At 60 days receivables are £60m; at 45 days they are £45m. The £15m difference is collected once, as cash. It is not £15m every year: after the improvement the business simply carries a permanently lower balance, so the release happens once, although the business also ties up less extra cash as it grows. £45m and £60m are the balances, not the change. In a buyout this one-off cash usually repays debt early, which helps returns, but it does not raise EBITDA, so it adds nothing to exit value through the multiple. Pressing customers too hard can damage relationships, and the buyer at exit will compare working capital with a normal level, so the improvement must be sustainable rather than a year-end push."}}, {"@type": "Question", "name": "What is the cash conversion cycle, and how can an owner shorten it?", "acceptedAnswer": {"@type": "Answer", "text": "Debtor days plus stock days minus creditor days: the days of activity the business must fund before customers pay. The cash conversion cycle is the number of days between paying for inputs and collecting cash from customers. It equals debtor days (how long customers take to pay) plus stock days (how long inventory sits before it is sold) minus creditor days (how long the company takes to pay its suppliers). With 45, 60 and 40 days, the cycle is 65 days, so the business must fund 65 days of activity from its own cash or borrowing. An owner shortens it through faster invoicing and collection, tighter stock control (better demand forecasting, fewer slow-moving lines, fewer stock locations) and longer supplier terms. Each day saved releases cash in proportion to the daily value of the sales, stock or purchases involved. The limits matter: squeezing small suppliers can lead them to raise prices or cut service, and too little stock loses sales. Sponsors set targets for each part and track them monthly, so improvements are real rather than timing tricks at the year end."}}, {"@type": "Question", "name": "How does capex discipline create value in a buyout, and where does it go wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Fund projects that clear a return hurdle and stop the rest, but never starve the maintenance the business needs to keep running. Capital expenditure, or capex, is spending on equipment, property and systems, and it competes directly with debt repayment for the company’s cash. Sponsors usually split it into maintenance capex, needed to keep existing operations running, and growth capex, spent on new capacity, sites or products. Growth projects must then compete for funds: each must show its expected payback or return, and those that fall short are stopped. Leasing or outsourcing can replace large purchases, and better purchasing lowers the cost of what is bought. Say a business with EBITDA of £40m spends £12m a year on capex, so it converts 70% of EBITDA into cash before working capital. Cutting low-return projects to bring capex to £8m lifts that to 80%, freeing £4m a year for debt repayment or better projects. The danger is cutting maintenance: cash looks better for a while, but equipment ages, breakdowns rise, and the next owner’s diligence finds the backlog and lowers its price."}}, {"@type": "Question", "name": "What is a 100-day plan, and what does it usually contain?", "acceptedAnswer": {"@type": "Answer", "text": "The 100-day plan turns the investment thesis into actions, owners and deadlines for the first months after completion. The 100-day plan is the agreed set of priorities for the period straight after the deal completes, when momentum and management attention are highest. It is drafted during due diligence so work can start on day one. It usually covers five areas. Governance: setting up the new board, the meeting calendar and the decisions that need board approval. Reporting: a monthly management pack showing the key performance indicators, or KPIs, that the thesis depends on, plus the information lenders require. People: confirming the leadership team, filling gaps such as a stronger finance director, and launching the management equity plan. Quick wins: early pricing, purchasing or cash actions that build confidence and momentum. And the longer programme: owners, milestones and budgets for the major initiatives, such as integrating add-ons or consolidating sites. A good plan is short, owned by management rather than imposed on them, and reviewed at every board meeting."}}, {"@type": "Question", "name": "When does a private equity owner change the management team?", "acceptedAnswer": {"@type": "Answer", "text": "Most sponsors back existing leaders, but act quickly where the plan needs skills the team lacks, most often in finance. Sponsors usually buy a business partly because of its management, so wholesale change is the exception. Changes tend to follow three patterns. The most common is strengthening finance: a founder-owned company’s finance team may produce good annual accounts but not the monthly board and lender reporting, cash forecasting and acquisition work a leveraged business needs, so a new chief financial officer is a frequent early hire. Second, adding capability the plan requires, such as a commercial director to lead pricing or an integration lead for a buy-and-build. Third, replacing a chief executive who is missing the plan or resisting it. Sponsors tend to act faster than many listed company boards, because a year’s delay uses up a large part of a typical four-to-six-year holding period. An experienced chair is often appointed too, to support the chief executive and run the board. The decision should follow from the plan, not from habit."}}, {"@type": "Question", "name": "What do operating partners and portfolio teams do?", "acceptedAnswer": {"@type": "Answer", "text": "Experienced former executives inside the firm help portfolio companies deliver the plan, working through management rather than around them. Many private equity firms employ operating partners, experienced former executives such as chief executives, finance directors or functional specialists, and some have a wider portfolio team. Their job is to help portfolio companies deliver the value creation plan, not to run them day to day. During due diligence they test whether proposed improvements are realistic and what they would cost. After completion they may chair the board, recruit senior hires, run programmes across several portfolio companies such as joint purchasing, or provide specialists in pricing, data and technology. They also carry lessons from one portfolio company to the next. Two cautions are worth knowing. Their cost may be charged to the portfolio companies or to the fund rather than paid by the firm, which the fund’s investors watch closely. And management can see them as interference, so the most effective operating partners work through the company’s own leaders."}}, {"@type": "Question", "name": "How are management teams incentivised in a private equity buyout?", "acceptedAnswer": {"@type": "Answer", "text": "Managers invest their own money and receive low-cost ordinary shares that pay off only if the sponsor makes a strong return. The aim is to make managers think like owners. Senior managers are asked to invest meaningful personal money, often by rolling over part of their sale proceeds if they were already shareholders, so they share the downside. In return they get sweet equity: ordinary shares bought cheaply, giving them a minority slice of the ordinary equity. The sponsor puts most of its money into instruments that rank ahead of the ordinary shares, usually shareholder loan notes or preference shares, which carry a fixed return that compounds, say 10% a year. The sponsor’s package of these instruments plus most of the ordinary shares is called the institutional strip. Because the ordinary shares receive only what is left after that fixed return, they are worth little unless the business grows strongly, and very valuable if it does. That gearing is the point: managers do well only when the sponsor does well."}}, {"@type": "Question", "name": "Equity of £100m is £90m of loan notes at 10% compounding plus £10m of ordinary shares, 10% held by managers. Exit equity after five years is £300m. What is the managers’ stake worth?", "acceptedAnswer": {"@type": "Answer", "text": "Pay the loan notes their compounded return first; the ordinary shares, and management’s slice, share only what is left. The loan notes rank ahead of the ordinary shares and roll up their 10% interest rather than paying it in cash. After five years they are owed £90m times 1.1 to the power of five, about £145m (£144.9m). The ordinary shares share what remains: £300m minus £145m, about £155m. Management’s 10% is worth about £15.5m. Managers paid only for their share of the £10m of ordinary shares, £1m, so that is roughly 15 times their money, while the sponsor turns about £99m into about £284m, roughly 2.9x. Taking 10% of £300m gives £30m and ignores the loan notes; deducting only the original £90m gives £21m and forgets the interest; and simple rather than compound interest, with £135m owed, gives £16.5m. The structure gears management’s payoff to performance: had exit equity been only £150m, their stake would be worth about £0.5m."}}, {"@type": "Question", "name": "What are ratchets and leaver provisions in a management equity plan?", "acceptedAnswer": {"@type": "Answer", "text": "Ratchets change management’s share of the equity with performance; leaver terms decide what a departing manager keeps. A ratchet changes management’s share of the equity depending on returns at exit. If the sponsor makes more than, say, 2.5 times its money, management’s slice of the ordinary shares might rise from 10% to 15%, rewarding outperformance while costing the sponsor nothing in weaker outcomes. Some ratchets work the other way and shrink management’s share if returns are poor. Leaver provisions decide what happens to a manager’s shares if they leave before exit. Definitions vary, but a good leaver, typically someone leaving through death, ill health or retirement, or dismissed without cause, can usually sell their shares at market value. A bad leaver, such as someone who resigns early to join a competitor or is dismissed for misconduct, usually has to sell back at the lower of what they paid and market value, losing the upside. Many plans add vesting, so good-leaver value is earned gradually over several years. Together these keep managers committed through to exit."}}, {"@type": "Question", "name": "Which synergies from add-on acquisitions are most reliable, and how should a plan treat them?", "acceptedAnswer": {"@type": "Answer", "text": "Cost synergies are more within the owner’s control than revenue synergies, so plans count them first and treat cross-selling as upside. Synergies are the extra profit from combining businesses. Cost synergies come from things the owner controls: merging back offices, combining purchasing, closing overlapping sites and sharing systems. Revenue synergies depend on customers, through cross-selling one company’s products to another’s clients or winning larger contracts as a bigger group; they are real but slower and less certain. A sensible plan includes cost synergies in the base case, phased in over time with an allowance for slippage, and treats revenue synergies as upside. It also budgets the one-off cost of integration: system migrations, redundancies and rebranding. Say a platform buys an add-on with £5m of EBITDA, expecting £1.5m a year of cost savings and £1m of extra profit from cross-selling. The base case might include the £1.5m by year two, after £2m of one-off integration costs, while the cross-selling sits in the upside case. In practice, integration capacity rather than deal flow is often what limits a buy-and-build."}}, {"@type": "Question", "name": "How do you show where EBITDA growth came from during the holding period?", "acceptedAnswer": {"@type": "Answer", "text": "An EBITDA bridge splits growth into price, volume, savings, cost inflation and acquisitions, so each lever can be judged. An EBITDA bridge starts with EBITDA at entry and adds or subtracts each driver to reach EBITDA at exit, or in the latest year. Say entry EBITDA was £40m. Price increases added £4m and volume growth £6m. Acquisitions brought £8m, cost savings £5m, and inflation in wages and materials took away £3m, leaving EBITDA of £60m. The bridge matters to three audiences. The board uses it to see which initiatives are delivering. The fund’s investors use it to separate operational improvement from bought growth, since acquired EBITDA cost money to buy. And the exit buyer uses it to judge what will repeat: organic growth from price and volume is usually valued more highly than growth that came from deals. Showing the drivers honestly also exposes weak spots, such as cost savings that were mostly cancelled out by inflation, which a single total would hide."}}, {"@type": "Question", "name": "How can ESG work create value in a private equity portfolio company?", "acceptedAnswer": {"@type": "Answer", "text": "It can cut costs, reduce risk, lower borrowing costs and widen the pool of buyers at exit, when tied to the business rather than box-ticking. ESG means environmental, social and governance factors. Done well, it creates value in concrete ways. Cost: energy efficiency, less waste and better staff retention reduce operating costs. Risk: stronger health and safety, data security and supply-chain checks lower the chance of fines, accidents or scandals that can destroy value quickly. Financing: some loans carry an interest margin that falls if agreed sustainability targets are met, known as sustainability-linked loans. Exit: many trade buyers and investors screen for these issues, so a business with credible data and a clean record faces fewer objections from a wider set of buyers. The investors in private equity funds also increasingly ask sponsors to report on these measures. The weakness is box-ticking: policies with no measurable effect add cost without value. Interviewers prefer answers that link ESG to cash flow, risk or exit value rather than to reputation alone."}}, {"@type": "Question", "name": "How should a private equity owner prioritise value creation initiatives?", "acceptedAnswer": {"@type": "Answer", "text": "Rank ideas by value, certainty, cost and speed, then run the few big levers that management can actually deliver at once. A new owner usually finds more ideas than the business can absorb, and a management team running ten programmes at once tends to deliver none of them well. Each initiative is assessed on four things: the EBITDA or cash it could add, how certain that is, the cost and disruption of delivering it, and how quickly it pays back. Quick, certain, cheap actions, such as overdue price increases or supplier renegotiations, go first, because they build cash and confidence for harder work. Large, slower projects, such as a new IT system or merging sites, are scheduled carefully and given dedicated owners. Small or highly uncertain ideas wait. Timing matters because exit value depends on results already visible in the accounts: a saving delivered in year four may not show fully in the EBITDA the buyer pays for, while one delivered in year one also generates cash throughout the hold. The plan should stay short, visible to the board and reviewed each quarter."}}, {"@type": "Question", "name": "Why do value creation plans fail?", "acceptedAnswer": {"@type": "Answer", "text": "Over-optimistic targets, too many initiatives, weak finance teams, cuts that damage growth, slow integration and external shocks. Several patterns recur. The plan was too optimistic, often because the price demanded it: a bid stretched to win an auction leaves a plan that must hit every target. Too many initiatives compete for the same managers, who also have to run the business day to day. Key capabilities are missing, such as a finance team unable to produce reliable monthly numbers, so problems are spotted late. Cost cuts go too deep and damage sales or service, so revenue falls and the saving disappears. Integration of add-ons slips, leaving the group with extra overhead and none of the savings. And external shocks, such as a recession, sharp inflation or rising interest rates, hit a business whose debt leaves little room for error. Good sponsors reduce these risks with a realistic sponsor case at entry, a short list of priorities, early investment in the finance function, monthly tracking, and a willingness to change the plan or the people quickly when results drift."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=pevalue">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

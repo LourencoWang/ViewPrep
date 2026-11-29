@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valuation flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/hfvaluation.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/hfvaluation.html">
+<meta property="og:title" content="Valuation flashcards | ViewPrep">
+<meta property="og:description" content="How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Valuation flashcards | ViewPrep">
+<meta name="twitter:description" content="How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=hfvaluation">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Hedge funds</p>
+  <h1>Valuation</h1>
+  <p class="lede">A hedge fund investor does not value a company to set a deal price. The price is already on the screen; the job is to decide whether it is wrong, by how much, and what will correct it. Interviewers test valuation because every pitch and every trade rests on it, and because sloppy use of a multiple quickly reveals a weak grasp of how businesses are financed. This deck covers P/E and EV/EBITDA and why they disagree, PEG, free cash flow yield and the adjustments it needs, EBITDA and capital intensity, multiples against history, the sources of a share&#x27;s return, sum of the parts and conglomerate discounts, implied expectations and reverse DCFs, cyclicals, banks, loss-making growth companies, value traps, and choosing the right measure.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Hedge funds</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>How does valuation for a hedge fund investor differ from valuation for a banker?</h2>
+    <p class="takeaway">A banker values a company to set a price for a deal; an investor values it to judge whether today&#x27;s market price is wrong, and whether that will be corrected.</p>
+    <p class="answer">A banker values a company to answer a transaction question: what a buyer might pay, or where to price a share sale. The output is a range that clients and lawyers can rely on. A hedge fund investor already has a price, the one on the screen, and asks a different question: is it too high or too low, by how much, and what will make the market change its mind? So investor valuation is relative and practical. It leans on the multiples the market actually uses for that sector, compares them with the company&#x27;s own history and its peers, and works backwards from the share price to what it implies about growth or margins. It is done in bear, base and bull scenarios rather than as one number, because the skew, the balance of upside and downside, matters as much as the central value. And it has a time element: a share that is 30% undervalued but will stay so for five years may be a poor trade.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What does a P/E ratio tell you, and when does it mislead?</h2>
+    <p class="takeaway">P/E is the price paid for each pound of annual earnings; it misleads when earnings are distorted by one-offs, debt or the economic cycle.</p>
+    <p class="answer">The price-to-earnings ratio, P/E, is the share price divided by earnings per share, EPS, the profit after interest and tax attributable to each share. A share at £12 with EPS of 80p trades on 15 times earnings: investors pay £15 for every £1 of annual profit. Flip it and you get the earnings yield, 1 ÷ 15, about 6.7%, which can be compared with bond yields. A higher P/E usually means the market expects faster growth, lower risk or both. It is the most widely quoted multiple because it is simple and relates directly to what shareholders own. It misleads in several ways. One-off gains or charges distort EPS, so investors use adjusted or normalised earnings. Leverage changes it, since debt alters earnings per share without changing the business. It is meaningless when earnings are negative or close to zero. And for cyclical companies it is lowest at the peak of profits and highest at the bottom, the opposite of what a naive reading suggests.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>A company has 200m shares at £5.00, debt of £600m, cash of £100m and EBITDA of £250m. What is its EV/EBITDA multiple?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>6.0x</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>4.0x</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>6.8x</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>6.4x</span></li>
+    </ul>
+    <p class="takeaway">Enterprise value is market capitalisation plus debt minus cash; divide it by EBITDA, which is earned for all capital providers.</p>
+    <p class="answer">Start with market capitalisation, the value of all the shares: 200m × £5.00 = £1,000m. Enterprise value, the value of the whole business to both shareholders and lenders, adds debt and subtracts cash, since a buyer would take on the debt but could use the cash to pay some of it off: £1,000m + £600m − £100m = £1,500m. EBITDA is operating profit before depreciation and amortisation, earned before lenders and shareholders are paid, so it pairs with enterprise value. The multiple is £1,500m ÷ £250m = 6.0x. The common slips are dividing market capitalisation by EBITDA, which gives 4.0x and mixes an equity value with a pre-interest profit; adding the cash instead of subtracting it, 6.8x; or ignoring it, 6.4x. A full bridge would also add items such as lease liabilities, pension deficits and minority interests where they are material, and investors check that peers are treated consistently, especially on leases.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>Two companies trade on the same EV/EBITDA, but one has no debt and the other is heavily indebted. Why can their P/E ratios differ?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-3" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-3 .on{fill:var(--contrast);}#dg-hfvaluation-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SAME BUSINESS VALUE, DIFFERENT P/E</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">No debt</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Indebted</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">EV / EBITDA</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">10.0x</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">10.0x</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Net debt</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£0m</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£500m</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Net income</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">£60m</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">£37.5m</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Market cap</text>
+  <text x="230" y="125" text-anchor="middle" class="val" style="font-size:10.5px">£1,000m</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">£500m</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">P/E</text>
+  <text x="230" y="147" text-anchor="middle" class="val" style="font-size:10.5px">16.7x</text>
+  <text x="370" y="147" text-anchor="middle" class="val" style="font-size:10.5px">13.3x</text>
+</svg></div>
+    <p class="takeaway">P/E is affected by debt and depreciation while EV/EBITDA is not, so leverage can make a company look cheaper on P/E without making it better value.</p>
+    <p class="answer">Take two businesses each with an enterprise value of £1,000m, EBITDA of £100m, depreciation of £20m and a 25% tax rate, so both trade on 10x EBITDA. The first has no debt: operating profit of £80m, taxed at 25%, gives net income of £60m on a £1,000m market capitalisation, a P/E of 16.7x. The second has £500m of net debt at 6%, so £30m of interest leaves £50m before tax and £37.5m after it, on a market capitalisation of only £500m: a P/E of 13.3x. The indebted company looks cheaper on P/E because its after-tax cost of debt, 4.5%, is below the 6% earnings yield of the unlevered business, so swapping equity for debt raises earnings per pound of share price. But its shares are riskier: a fall in profit hits them much harder. Differences in depreciation, tax rates and accounting also open gaps between the two multiples, which is why investors compare indebted and debt-free companies on enterprise value multiples first.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>Why can EV/EBITDA make a capital-intensive company look cheaper than it is, and what do investors check alongside it?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-4" viewBox="0 0 440 160" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-4 .on{fill:var(--contrast);}#dg-hfvaluation-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SAME 12X EV/EBITDA, DIFFERENT CASH COST</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Light capex: EBITDA</text>
+  <rect x="140" y="26" width="75" height="18" rx="4" fill="var(--blue)"/>
+  <text x="221" y="39" class="val">12x</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Light capex: less capex</text>
+  <rect x="140" y="56" width="83" height="18" rx="4" fill="var(--blue)"/>
+  <text x="229" y="69" class="val">13.3x</text>
+  <text x="440" y="69" text-anchor="end" class="cap">£1,200m ÷ £90m</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Heavy capex: EBITDA</text>
+  <rect x="140" y="86" width="75" height="18" rx="4" fill="var(--amber)"/>
+  <text x="221" y="99" class="val">12x</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Heavy capex: less capex</text>
+  <rect x="140" y="116" width="150" height="18" rx="4" fill="var(--amber)"/>
+  <text x="296" y="129" class="val">24x</text>
+  <text x="440" y="129" text-anchor="end" class="cap">£1,200m ÷ £50m</text>
+</svg></div>
+    <p class="takeaway">EBITDA ignores the cost of replacing worn-out assets, so compare capital-heavy businesses on EV/EBIT or EV to EBITDA minus capex as well.</p>
+    <p class="answer">EBITDA, operating profit before depreciation and amortisation, leaves out the cost of the assets a business wears out. For a software company that cost is small; for a telecoms network, a chemicals plant or a car rental fleet it is large and recurring, because the assets must be replaced to keep earning. Say two companies each have an enterprise value of £1,200m and EBITDA of £100m, so both trade on 12x. The first spends £10m a year on capital expenditure, capex, the money spent on equipment and other long-lived assets; the second spends £50m. On enterprise value to EBITDA minus capex, the first is on £1,200m ÷ £90m, about 13.3x, and the second on £1,200m ÷ £50m, 24x. For the cash it actually generates, the second is far more expensive. Investors therefore cross-check with EV/EBIT, which deducts depreciation as a rough proxy for replacement spending, or with EBITDA minus capex, separating maintenance capex from spending on growth, which a fast-growing company can justify.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>What is the PEG ratio, and what are its limits?</h2>
+    <p class="takeaway">PEG divides the P/E by expected earnings growth, so a fast grower on a high P/E can be cheaper than a slow grower on a low one.</p>
+    <p class="answer">The PEG ratio is the P/E divided by the expected annual growth rate of earnings per share, expressed as a whole number. A company on 30x earnings growing EPS 20% a year has a PEG of 1.5; one on 15x growing 5% has a PEG of 3.0. On this measure the expensive-looking company is the cheaper of the two, because its earnings will catch up with its price faster. A PEG around 1 is often treated as fair, though that rule of thumb has no firm theoretical basis. Its limits are real. It depends on a growth forecast that is itself uncertain, and the result changes a lot depending on whether you use one, three or five years of growth. It ignores how long growth will last, how much investment the growth requires, and how risky the business is. It also breaks down for low or negative growth. It is best used as a quick screen to compare growth companies in the same sector, not as a valuation in its own right.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>Operating cash flow after interest and tax is £260m, capital expenditure is £110m, market capitalisation is £2,000m and net debt £1,000m. What is the free cash flow yield?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>13.0%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>7.5%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>5.0%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>13.3%</span></li>
+    </ul>
+    <p class="takeaway">Equity free cash flow yield is the cash left for shareholders divided by market capitalisation: a direct measure of what the share price buys.</p>
+    <p class="answer">Free cash flow to shareholders is operating cash flow after interest and tax, minus capital expenditure, the spending on equipment and other long-lived assets: £260m − £110m = £150m. Because interest has already been paid, this cash belongs to shareholders, so divide by market capitalisation, the value of the equity: £150m ÷ £2,000m = 7.5%. Investors like the measure because it is harder to flatter than earnings and shows how much cash is available for dividends, buybacks or paying down debt; it can also be compared with bond yields. The mistakes are forgetting capital expenditure, giving 13.0%; dividing by enterprise value of £3,000m, 5.0%, which mismatches a shareholder cash flow with a value for all investors; or confusing it with the multiple of 13.3 times. If you want a yield on enterprise value, use unlevered free cash flow, before interest, instead.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>What adjustments make free cash flow yields comparable between companies?</h2>
+    <p class="takeaway">Treat share-based pay and lease payments as real costs, strip out one-off working capital swings, and be careful with growth capital spending.</p>
+    <p class="answer">Reported free cash flow can flatter some companies relative to others. Stock-based compensation, paying staff in shares, is added back in the cash flow statement because no cash leaves, but it is a real cost to shareholders through dilution, so investors either deduct it or count the extra shares. Leases matter after IFRS 16, the accounting standard that puts most leases on the balance sheet: lease payments are largely shown as financing, so operating cash flow excludes much of the rent on shops or aircraft, and a retailer that leases looks more cash-generative than one that owns. Deducting lease payments fixes it. Working capital can swing for one year: a company that delays paying suppliers boosts cash once, so use a normalised figure. Capital spending needs splitting into maintenance, which keeps the business running, and growth, which expands it. Excluding growth spending shows underlying cash generation, but only if that spending genuinely produces growth. Pension deficit payments and restructuring costs also need consistent treatment.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>A share trades at 12x earnings against an average of about 15x over the past eight years. Is it cheap?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-8" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-8 .on{fill:var(--contrast);}#dg-hfvaluation-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">P/E OVER EIGHT YEARS, Y8 = TODAY</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Y1</text>
+  <text x="87" y="164" text-anchor="middle" class="lbl">Y2</text>
+  <text x="144" y="164" text-anchor="middle" class="lbl">Y3</text>
+  <text x="201" y="164" text-anchor="middle" class="lbl">Y4</text>
+  <text x="259" y="164" text-anchor="middle" class="lbl">Y5</text>
+  <text x="316" y="164" text-anchor="middle" class="lbl">Y6</text>
+  <text x="373" y="164" text-anchor="middle" class="lbl">Y7</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Y8</text>
+  <polyline points="30,46 87,53 144,40 201,46 259,53 316,59 373,66 430,72" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="64" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">P/E</text>
+  <text x="34" y="26" class="cap">x</text>
+</svg></div>
+    <p class="takeaway">A multiple below its history is cheap only if the business, growth outlook, risk and interest rates are the same as when that history was set.</p>
+    <p class="answer">Not necessarily. Comparing a multiple with its own history is useful, but the history was earned under particular conditions. Ask what has changed. Growth may have slowed, so the business deserves a lower multiple permanently. Risk may have risen: more debt, a new competitor, a regulatory threat. Returns on capital may have fallen. Interest rates may be higher, which lowers what investors pay for every company&#x27;s future earnings. The share might also be optically cheap because earnings are at a cyclical peak. If none of these explains the gap, and the discount appeared because of a temporary problem the market is over-weighting, the share may be genuinely mispriced. The interview answer is to say what the market is worried about, whether you think that worry is justified or temporary, and what would make the multiple move back towards its history. A de-rating, a fall in the multiple, that reflects a lasting change is not an opportunity; one that reflects fear about something fixable can be.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>How can you break a share&#x27;s expected return into its sources?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-9" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-9 .on{fill:var(--contrast);}#dg-hfvaluation-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHERE THE GAIN COMES FROM, £ PER SHARE</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="73" width="52" height="83" rx="3" fill="var(--ink)"/>
+  <text x="55" y="68" text-anchor="middle" class="val">10</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Price now</text>
+  <rect x="139" y="64" width="52" height="8" rx="3" fill="var(--green)"/>
+  <text x="165" y="59" text-anchor="middle" class="val">+1.0</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">EPS growth</text>
+  <rect x="249" y="46" width="52" height="18" rx="3" fill="var(--green)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+2.2</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Re-rating</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">13.2</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Price later</text>
+</svg></div>
+    <p class="takeaway">Total return is earnings growth plus any change in the multiple plus dividends; be clear which one your thesis relies on.</p>
+    <p class="answer">Over a holding period, a share&#x27;s return comes from three sources: growth in earnings per share, a change in the multiple the market pays, and the dividends received. Say a share is at £10 on 10x earnings of £1.00 a share. You expect EPS to grow 10% to £1.10 and the market to re-rate the shares, raising the multiple, to 12x once a concern fades. The price becomes £1.10 × 12 = £13.20. Of the £3.20 gain, £1.00 comes from earnings growth at the old multiple and £2.20 from re-rating applied to the higher earnings. Add a 4% dividend and the total return is about 36%. Splitting a thesis this way shows what you are relying on. Earnings growth is something you can model and track; a re-rating depends on changing other investors&#x27; minds, which is less certain, so a thesis that relies mostly on the multiple needs a clear catalyst. It also shows the danger in reverse: a de-rating can wipe out years of earnings growth.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>Division A makes £100m EBITDA (peers 10x), division B £50m (peers 6x). Central costs are £10m (8x), net debt £420m, 100m shares. What is the sum-of-the-parts value per share?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>£8.00</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£12.20</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£8.80</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£8.70</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfvaluation-10" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-10 .on{fill:var(--contrast);}#dg-hfvaluation-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SUM OF THE PARTS, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="71" width="52" height="85" rx="3" fill="var(--ink)"/>
+  <text x="44" y="66" text-anchor="middle" class="val">1000</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Division A</text>
+  <rect x="106" y="46" width="52" height="25" rx="3" fill="var(--blue)"/>
+  <text x="132" y="41" text-anchor="middle" class="val">+300</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Division B</text>
+  <rect x="194" y="46" width="52" height="7" rx="3" fill="var(--amber)"/>
+  <text x="220" y="41" text-anchor="middle" class="val">−80</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Central</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">costs</text>
+  <rect x="282" y="53" width="52" height="36" rx="3" fill="var(--amber)"/>
+  <text x="308" y="48" text-anchor="middle" class="val">−420</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Net debt</text>
+  <rect x="370" y="88" width="52" height="68" rx="3" fill="var(--ink)"/>
+  <text x="396" y="83" text-anchor="middle" class="val">800</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Equity</text>
+</svg></div>
+    <p class="takeaway">Value each division on its own peers&#x27; multiple, subtract capitalised central costs and net debt, then divide by the share count.</p>
+    <p class="answer">A sum-of-the-parts valuation values each business on the multiple its pure-play peers trade on, rather than one multiple for the whole group. Division A is worth £100m × 10 = £1,000m and division B £50m × 6 = £300m. Central costs, head office and group functions, are a real annual drain that no division carries, so capitalise them, here at a blended 8x: £10m × 8 = £80m to subtract. Enterprise value is £1,000m + £300m − £80m = £1,220m. Subtract net debt of £420m for equity of £800m, or £8.00 a share across 100m shares. If the shares trade at £6, the group sits at a 25% discount to its parts. The slips are forgetting net debt, which gives £12.20; ignoring central costs, £8.80; or deducting one year of central costs rather than their capitalised value, £8.70. Investors use the method to spot groups whose separate businesses are worth more than the market is paying for the whole.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>Why do groups with several unrelated businesses often trade below their sum of the parts, and when is that discount justified?</h2>
+    <p class="takeaway">A conglomerate discount reflects costs, complexity and capital allocation; it is an opportunity only if something can close it.</p>
+    <p class="answer">Groups with unrelated divisions often trade at a discount to the value of their parts, the conglomerate discount. Some reasons are real. Central costs reduce value. Management may allocate capital poorly, using cash from a strong division to prop up a weak one or to fund acquisitions. Investors who want exposure to one division cannot buy it on its own, so specialist funds may avoid the shares entirely, and the group is harder to analyse. Separating the businesses would itself cost money: tax on disposals, advisory fees, and dis-synergies, extra costs when shared services have to be duplicated. If those costs are large, or management will keep allocating capital badly, much of the discount is deserved. It becomes an opportunity when there is a credible route to closing it: a planned spin-off of a division as a separately listed company, a sale of a business to a buyer who will pay full value, an activist investor pushing for a break-up, or a new management team committed to simplifying the group.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>What does it mean to ask what is priced into a share, and why do investors often start there?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-12" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-12 .on{fill:var(--contrast);}#dg-hfvaluation-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WORKING BACK FROM THE PRICE</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="53" text-anchor="middle" class="lbl-strong" style="font-size:10px">Share price</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Implied growth</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">and margins</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Compare with</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">your view</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Buy, short</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">or pass</text>
+</svg></div>
+    <p class="takeaway">Instead of forecasting a value, work backwards from the share price to the growth and margins it implies, then judge whether they are believable.</p>
+    <p class="answer">A normal valuation starts with your forecasts and produces a value. Implied expectations analysis runs the other way: it takes the share price as given and works out what the market must be assuming for it to be fair. This is sometimes called a reverse DCF, because it solves a discounted cash flow model for the growth rate or margin that produces today&#x27;s price. Investors like it for two reasons. Forecasts are uncertain, so rather than arguing about whether a company is worth £14 or £16, it is easier to ask whether 12% growth for a decade is realistic. And it frames the trade directly: if the price implies something unlikely, either very good or very bad, there is an opportunity. Say a retailer&#x27;s price implies margins falling from 8% to 4% and staying there. If the evidence suggests 6% is more likely, the shares are too cheap, and the thesis is a clear statement of where you disagree with the market.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>A share trades at £20 and next year&#x27;s free cash flow is £1 a share. With a 9% required return and steady growth assumed forever, what growth rate is priced in?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>9%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>5%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>14%</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>4%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfvaluation-13" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-13 .on{fill:var(--contrast);}#dg-hfvaluation-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHAT GROWTH THE PRICE IMPLIES</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Required return</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">9%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">−</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">FCF yield</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£1 ÷ £20 = 5%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Implied growth</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">4% a year</text>
+</svg></div>
+    <p class="takeaway">In a perpetuity model the implied growth rate is the required return minus the free cash flow yield.</p>
+    <p class="answer">The simple perpetuity model says price equals next year&#x27;s free cash flow divided by the required return minus long-term growth: P = FCF ÷ (r − g). Rearranged, g = r − FCF ÷ P. The free cash flow yield is £1 ÷ £20 = 5%, so the implied growth rate is 9% − 5% = 4% a year, forever. Then ask whether that is believable. Growing cash flow at 4% a year indefinitely is demanding for a mature company, since it is close to the long-run growth of a developed economy in money terms, including inflation. If the business is mature and losing market share, the shares look expensive; if it has a long runway of reinvestment at high returns, 4% may be modest. The common errors are to treat the yield itself as the growth rate, 5%; to add the yield to the required return, 14%; or to quote the required return, 9%. Real reverse DCFs use several stages of growth, but the logic is the same.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>Why do cyclical shares often look cheapest on P/E at exactly the wrong time?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-14" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-14 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-14 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-14 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-14 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-14 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-14 .on{fill:var(--contrast);}#dg-hfvaluation-14 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SAME £15 SHARE PRICE, P/E THROUGH THE CYCLE</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="45" y="120" width="56" height="26" rx="4" fill="var(--amber)"/>
+  <text x="73" y="116" text-anchor="middle" class="val">7.5x</text>
+  <text x="73" y="160" text-anchor="middle" class="lbl">Peak EPS</text>
+  <text x="73" y="171" text-anchor="middle" class="lbl">£2.00</text>
+  <rect x="192" y="104" width="56" height="42" rx="4" fill="var(--blue)"/>
+  <text x="220" y="98" text-anchor="middle" class="val">12.5x</text>
+  <text x="220" y="160" text-anchor="middle" class="lbl">Mid-cycle EPS</text>
+  <text x="220" y="171" text-anchor="middle" class="lbl">£1.20</text>
+  <rect x="339" y="44" width="56" height="102" rx="4" fill="var(--green)"/>
+  <text x="367" y="39" text-anchor="middle" class="val">30x</text>
+  <text x="367" y="160" text-anchor="middle" class="lbl">Trough EPS</text>
+  <text x="367" y="171" text-anchor="middle" class="lbl">£0.50</text>
+</svg></div>
+    <p class="takeaway">At the top of the cycle, earnings are high and the P/E looks low; at the bottom, earnings collapse and the P/E looks high. Low P/Es in cyclicals often warn of a peak.</p>
+    <p class="answer">Cyclical companies, such as chemicals makers, steel producers, housebuilders and airlines, have earnings that swing with the economy. Investors know the swing will reverse, so share prices move much less than earnings. Say a chemicals company trades at £15. At the peak its earnings per share are £2.00, so the P/E is 7.5x and it looks cheap. In a downturn EPS falls to £0.50 and, even if the share price holds at £15, the P/E is 30x and it looks expensive. On mid-cycle earnings of £1.20 it is on 12.5x. The low P/E at the peak is a trap: the market is pricing in a fall in earnings, and buying at that point often means buying just before profits and the shares drop. The old saying is to buy cyclicals on high P/Es and sell them on low ones. Investors therefore value cyclicals on normalised earnings across the cycle, not on the current year.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>How do you value a cyclical company when its current earnings are unusually high or low?</h2>
+    <p class="takeaway">Value the earnings the business makes in an average year, using mid-cycle margins, asset values or replacement cost, not the current year&#x27;s profits.</p>
+    <p class="answer">The aim is to value what the business earns on average across a full cycle. The common method is normalised, or mid-cycle, earnings: apply an average margin from past cycles to a sensible estimate of current revenue. Say a building materials company has £2bn of revenue and is currently earning a 16% operating margin, £320m, the top of its range. Over the last cycle margins ran from 4% to 16%, averaging about 10%. Mid-cycle operating profit is about £200m, and the multiple is applied to that, not to £320m. Investors also use asset-based measures: price to book value, compared with the return on equity the company earns through the cycle; enterprise value per unit of capacity, such as per tonne of annual production, compared with what new capacity would cost to build. If the market values a producer well below replacement cost, new supply is unlikely, which supports prices later. The risk is assuming the old cycle repeats when the industry has structurally changed.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>Why are banks valued on price to book rather than EV/EBITDA, and what determines the right multiple?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-16" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-16 .on{fill:var(--contrast);}#dg-hfvaluation-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHAT PRICE TO BOOK A BANK DESERVES</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">ROE − growth</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">12% − 2%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="60" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Cost of equity</text>
+  <text x="220" y="73" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">− growth</text>
+  <text x="220" y="86" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">10% − 2%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Price to book</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">1.25x</text>
+</svg></div>
+    <p class="takeaway">For a bank, interest is the business and its assets are financial, so value is driven by how much return it earns on its equity compared with what that equity costs.</p>
+    <p class="answer">For an industrial company, debt finances the business and EBITDA measures operating profit before paying lenders. For a bank, borrowing through deposits and lending it out is the business itself, so interest is an operating item, EBITDA is meaningless and enterprise value has no useful meaning. Its assets and liabilities are mostly financial and carried close to their value on the balance sheet, so investors value it on price to book, the share price divided by book value of equity per share, alongside P/E. The right price to book depends on return on equity, ROE, profit divided by shareholders&#x27; equity, compared with the cost of equity, the return shareholders require. A simple model gives price to book = (ROE − growth) ÷ (cost of equity − growth). With an ROE of 12%, a cost of equity of 10% and growth of 2%, that is 10% ÷ 8%, 1.25x. If ROE falls to 8%, it is 6% ÷ 8%, 0.75x. A bank earning less than its cost of equity deserves to trade below book.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>How do investors value a fast-growing company that is not yet profitable?</h2>
+    <p class="takeaway">Estimate what the business could earn at maturity, value that, discount it back, and weigh the chance it never gets there.</p>
+    <p class="answer">When there are no earnings, P/E and EV/EBITDA cannot be used, so investors often start with EV to sales, enterprise value divided by revenue, compared with similar companies at the same stage, adjusted for growth and gross margin, the profit left after direct costs. A sales multiple alone says nothing about whether the company will ever be profitable, so the more rigorous approach values the future. Say a software company is expected to reach £1bn of revenue in five years with a 25% operating margin, £250m of operating profit. If mature software companies trade on 20x operating profit, it would be worth £5bn then. Discounting at 10% a year for five years, dividing by 1.1 to the power of five, about 1.61, gives roughly £3.1bn today. Compare that with today&#x27;s enterprise value. Then adjust for the chance of missing the plan, and for dilution from new shares issued to fund losses along the way. The key question is unit economics: whether each new customer will eventually be profitable.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>What is a value trap, and how do you tell it apart from a genuinely cheap share?</h2>
+    <p class="takeaway">A value trap looks cheap on today&#x27;s numbers but is cheap because its earnings are shrinking; check what the multiple will be on future earnings.</p>
+    <p class="answer">A value trap is a share that looks cheap on standard multiples but stays cheap, or gets cheaper, because the business is in decline. Say a share trades at £6 on earnings per share of £1.00, a P/E of 6x. If earnings are falling 15% a year because customers are moving to a new technology, EPS in three years will be about £0.61, and the share is really on almost 10x those future earnings. The low multiple was not a mistake by the market; it was a fair price for a shrinking business. Signs of a trap include falling market share, a structural threat such as disruption or regulation, high debt that leaves little margin for error, dividends funded by borrowing or asset sales, and management cutting investment to prop up profits. A genuinely cheap share has a temporary or misunderstood problem, stable or growing earnings power, a balance sheet that can survive the wait, and a catalyst that will make the market reassess it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Which valuation measures would you use for a stable consumer company, a bank, a cyclical, a loss-making growth company and a conglomerate?</h2>
+    <div class="diagram"><svg id="dg-hfvaluation-19" viewBox="0 0 440 188" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfvaluation-19 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfvaluation-19 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfvaluation-19 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfvaluation-19 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfvaluation-19 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfvaluation-19 .on{fill:var(--contrast);}#dg-hfvaluation-19 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">MATCHING THE MEASURE TO THE BUSINESS</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Situation</text>
+  <text x="310" y="37" text-anchor="middle" class="lbl">Main measures</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Stable consumer</text>
+  <text x="310" y="59" text-anchor="middle" class="val" style="font-size:10.5px">P/E, FCF yield</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Indebted, asset-heavy</text>
+  <text x="310" y="81" text-anchor="middle" class="val" style="font-size:10.5px">EV/EBITDA, EBITDA − capex</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Bank or insurer</text>
+  <text x="310" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Price to book vs ROE</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Cyclical</text>
+  <text x="310" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Mid-cycle earnings, P/B</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Loss-making growth</text>
+  <text x="310" y="147" text-anchor="middle" class="val" style="font-size:10.5px">EV/sales, value at maturity</text>
+  <line x1="0" y1="176" x2="440" y2="176" class="axis"/>
+  <text x="6" y="169" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Conglomerate</text>
+  <text x="310" y="169" text-anchor="middle" class="val" style="font-size:10.5px">Sum of the parts</text>
+</svg></div>
+    <p class="takeaway">Pick the measure that matches how the business creates value and what the market actually trades it on; then cross-check with a second method.</p>
+    <p class="answer">A stable consumer goods company with modest debt is usually valued on P/E and free cash flow yield, because earnings are reliable and closely track cash. A capital-heavy or indebted business, such as a telecoms operator, is compared on EV/EBITDA, often alongside EBITDA minus capital spending, because debt and heavy investment distort earnings. A bank or insurer uses price to book against return on equity, because interest is part of its business. A cyclical needs mid-cycle earnings, price to book or value per unit of capacity, since current earnings mislead. A loss-making growth company is compared on EV to sales and valued on what it could earn at maturity. A conglomerate needs a sum of the parts, with each division on its own peers&#x27; multiple. In every case, cross-check with a second method and with what is implied by the share price. Interviewers ask this to test whether you choose a tool for a reason or apply the same multiple to everything.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=hfvaluation">Study Valuation</a>
+  </div>
+  <h2 class="track">More hedge funds decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/hfstrategies.html"><span class="deck-tag">Fund strategies</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fund Strategies</span><span class="deck-desc">How the main hedge fund strategies make money, what makes each lose it, and how funds charge.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Stock Pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfcatalysts.html"><span class="deck-tag">Catalysts</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Catalysts</span><span class="deck-desc">Hard and soft catalysts, results, corporate actions, takeovers, regulation, timing a thesis and event-driven setups.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfshort.html"><span class="deck-tag">Short selling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Short Selling</span><span class="deck-desc">How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro &amp; Rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk Management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfsizing.html"><span class="deck-tag">Position sizing</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Position Sizing</span><span class="deck-desc">How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance Metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does valuation for a hedge fund investor differ from valuation for a banker?", "acceptedAnswer": {"@type": "Answer", "text": "A banker values a company to set a price for a deal; an investor values it to judge whether today's market price is wrong, and whether that will be corrected. A banker values a company to answer a transaction question: what a buyer might pay, or where to price a share sale. The output is a range that clients and lawyers can rely on. A hedge fund investor already has a price, the one on the screen, and asks a different question: is it too high or too low, by how much, and what will make the market change its mind? So investor valuation is relative and practical. It leans on the multiples the market actually uses for that sector, compares them with the company's own history and its peers, and works backwards from the share price to what it implies about growth or margins. It is done in bear, base and bull scenarios rather than as one number, because the skew, the balance of upside and downside, matters as much as the central value. And it has a time element: a share that is 30% undervalued but will stay so for five years may be a poor trade."}}, {"@type": "Question", "name": "What does a P/E ratio tell you, and when does it mislead?", "acceptedAnswer": {"@type": "Answer", "text": "P/E is the price paid for each pound of annual earnings; it misleads when earnings are distorted by one-offs, debt or the economic cycle. The price-to-earnings ratio, P/E, is the share price divided by earnings per share, EPS, the profit after interest and tax attributable to each share. A share at £12 with EPS of 80p trades on 15 times earnings: investors pay £15 for every £1 of annual profit. Flip it and you get the earnings yield, 1 ÷ 15, about 6.7%, which can be compared with bond yields. A higher P/E usually means the market expects faster growth, lower risk or both. It is the most widely quoted multiple because it is simple and relates directly to what shareholders own. It misleads in several ways. One-off gains or charges distort EPS, so investors use adjusted or normalised earnings. Leverage changes it, since debt alters earnings per share without changing the business. It is meaningless when earnings are negative or close to zero. And for cyclical companies it is lowest at the peak of profits and highest at the bottom, the opposite of what a naive reading suggests."}}, {"@type": "Question", "name": "A company has 200m shares at £5.00, debt of £600m, cash of £100m and EBITDA of £250m. What is its EV/EBITDA multiple?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise value is market capitalisation plus debt minus cash; divide it by EBITDA, which is earned for all capital providers. Start with market capitalisation, the value of all the shares: 200m × £5.00 = £1,000m. Enterprise value, the value of the whole business to both shareholders and lenders, adds debt and subtracts cash, since a buyer would take on the debt but could use the cash to pay some of it off: £1,000m + £600m − £100m = £1,500m. EBITDA is operating profit before depreciation and amortisation, earned before lenders and shareholders are paid, so it pairs with enterprise value. The multiple is £1,500m ÷ £250m = 6.0x. The common slips are dividing market capitalisation by EBITDA, which gives 4.0x and mixes an equity value with a pre-interest profit; adding the cash instead of subtracting it, 6.8x; or ignoring it, 6.4x. A full bridge would also add items such as lease liabilities, pension deficits and minority interests where they are material, and investors check that peers are treated consistently, especially on leases."}}, {"@type": "Question", "name": "Two companies trade on the same EV/EBITDA, but one has no debt and the other is heavily indebted. Why can their P/E ratios differ?", "acceptedAnswer": {"@type": "Answer", "text": "P/E is affected by debt and depreciation while EV/EBITDA is not, so leverage can make a company look cheaper on P/E without making it better value. Take two businesses each with an enterprise value of £1,000m, EBITDA of £100m, depreciation of £20m and a 25% tax rate, so both trade on 10x EBITDA. The first has no debt: operating profit of £80m, taxed at 25%, gives net income of £60m on a £1,000m market capitalisation, a P/E of 16.7x. The second has £500m of net debt at 6%, so £30m of interest leaves £50m before tax and £37.5m after it, on a market capitalisation of only £500m: a P/E of 13.3x. The indebted company looks cheaper on P/E because its after-tax cost of debt, 4.5%, is below the 6% earnings yield of the unlevered business, so swapping equity for debt raises earnings per pound of share price. But its shares are riskier: a fall in profit hits them much harder. Differences in depreciation, tax rates and accounting also open gaps between the two multiples, which is why investors compare indebted and debt-free companies on enterprise value multiples first."}}, {"@type": "Question", "name": "Why can EV/EBITDA make a capital-intensive company look cheaper than it is, and what do investors check alongside it?", "acceptedAnswer": {"@type": "Answer", "text": "EBITDA ignores the cost of replacing worn-out assets, so compare capital-heavy businesses on EV/EBIT or EV to EBITDA minus capex as well. EBITDA, operating profit before depreciation and amortisation, leaves out the cost of the assets a business wears out. For a software company that cost is small; for a telecoms network, a chemicals plant or a car rental fleet it is large and recurring, because the assets must be replaced to keep earning. Say two companies each have an enterprise value of £1,200m and EBITDA of £100m, so both trade on 12x. The first spends £10m a year on capital expenditure, capex, the money spent on equipment and other long-lived assets; the second spends £50m. On enterprise value to EBITDA minus capex, the first is on £1,200m ÷ £90m, about 13.3x, and the second on £1,200m ÷ £50m, 24x. For the cash it actually generates, the second is far more expensive. Investors therefore cross-check with EV/EBIT, which deducts depreciation as a rough proxy for replacement spending, or with EBITDA minus capex, separating maintenance capex from spending on growth, which a fast-growing company can justify."}}, {"@type": "Question", "name": "What is the PEG ratio, and what are its limits?", "acceptedAnswer": {"@type": "Answer", "text": "PEG divides the P/E by expected earnings growth, so a fast grower on a high P/E can be cheaper than a slow grower on a low one. The PEG ratio is the P/E divided by the expected annual growth rate of earnings per share, expressed as a whole number. A company on 30x earnings growing EPS 20% a year has a PEG of 1.5; one on 15x growing 5% has a PEG of 3.0. On this measure the expensive-looking company is the cheaper of the two, because its earnings will catch up with its price faster. A PEG around 1 is often treated as fair, though that rule of thumb has no firm theoretical basis. Its limits are real. It depends on a growth forecast that is itself uncertain, and the result changes a lot depending on whether you use one, three or five years of growth. It ignores how long growth will last, how much investment the growth requires, and how risky the business is. It also breaks down for low or negative growth. It is best used as a quick screen to compare growth companies in the same sector, not as a valuation in its own right."}}, {"@type": "Question", "name": "Operating cash flow after interest and tax is £260m, capital expenditure is £110m, market capitalisation is £2,000m and net debt £1,000m. What is the free cash flow yield?", "acceptedAnswer": {"@type": "Answer", "text": "Equity free cash flow yield is the cash left for shareholders divided by market capitalisation: a direct measure of what the share price buys. Free cash flow to shareholders is operating cash flow after interest and tax, minus capital expenditure, the spending on equipment and other long-lived assets: £260m − £110m = £150m. Because interest has already been paid, this cash belongs to shareholders, so divide by market capitalisation, the value of the equity: £150m ÷ £2,000m = 7.5%. Investors like the measure because it is harder to flatter than earnings and shows how much cash is available for dividends, buybacks or paying down debt; it can also be compared with bond yields. The mistakes are forgetting capital expenditure, giving 13.0%; dividing by enterprise value of £3,000m, 5.0%, which mismatches a shareholder cash flow with a value for all investors; or confusing it with the multiple of 13.3 times. If you want a yield on enterprise value, use unlevered free cash flow, before interest, instead."}}, {"@type": "Question", "name": "What adjustments make free cash flow yields comparable between companies?", "acceptedAnswer": {"@type": "Answer", "text": "Treat share-based pay and lease payments as real costs, strip out one-off working capital swings, and be careful with growth capital spending. Reported free cash flow can flatter some companies relative to others. Stock-based compensation, paying staff in shares, is added back in the cash flow statement because no cash leaves, but it is a real cost to shareholders through dilution, so investors either deduct it or count the extra shares. Leases matter after IFRS 16, the accounting standard that puts most leases on the balance sheet: lease payments are largely shown as financing, so operating cash flow excludes much of the rent on shops or aircraft, and a retailer that leases looks more cash-generative than one that owns. Deducting lease payments fixes it. Working capital can swing for one year: a company that delays paying suppliers boosts cash once, so use a normalised figure. Capital spending needs splitting into maintenance, which keeps the business running, and growth, which expands it. Excluding growth spending shows underlying cash generation, but only if that spending genuinely produces growth. Pension deficit payments and restructuring costs also need consistent treatment."}}, {"@type": "Question", "name": "A share trades at 12x earnings against an average of about 15x over the past eight years. Is it cheap?", "acceptedAnswer": {"@type": "Answer", "text": "A multiple below its history is cheap only if the business, growth outlook, risk and interest rates are the same as when that history was set. Not necessarily. Comparing a multiple with its own history is useful, but the history was earned under particular conditions. Ask what has changed. Growth may have slowed, so the business deserves a lower multiple permanently. Risk may have risen: more debt, a new competitor, a regulatory threat. Returns on capital may have fallen. Interest rates may be higher, which lowers what investors pay for every company's future earnings. The share might also be optically cheap because earnings are at a cyclical peak. If none of these explains the gap, and the discount appeared because of a temporary problem the market is over-weighting, the share may be genuinely mispriced. The interview answer is to say what the market is worried about, whether you think that worry is justified or temporary, and what would make the multiple move back towards its history. A de-rating, a fall in the multiple, that reflects a lasting change is not an opportunity; one that reflects fear about something fixable can be."}}, {"@type": "Question", "name": "How can you break a share's expected return into its sources?", "acceptedAnswer": {"@type": "Answer", "text": "Total return is earnings growth plus any change in the multiple plus dividends; be clear which one your thesis relies on. Over a holding period, a share's return comes from three sources: growth in earnings per share, a change in the multiple the market pays, and the dividends received. Say a share is at £10 on 10x earnings of £1.00 a share. You expect EPS to grow 10% to £1.10 and the market to re-rate the shares, raising the multiple, to 12x once a concern fades. The price becomes £1.10 × 12 = £13.20. Of the £3.20 gain, £1.00 comes from earnings growth at the old multiple and £2.20 from re-rating applied to the higher earnings. Add a 4% dividend and the total return is about 36%. Splitting a thesis this way shows what you are relying on. Earnings growth is something you can model and track; a re-rating depends on changing other investors' minds, which is less certain, so a thesis that relies mostly on the multiple needs a clear catalyst. It also shows the danger in reverse: a de-rating can wipe out years of earnings growth."}}, {"@type": "Question", "name": "Division A makes £100m EBITDA (peers 10x), division B £50m (peers 6x). Central costs are £10m (8x), net debt £420m, 100m shares. What is the sum-of-the-parts value per share?", "acceptedAnswer": {"@type": "Answer", "text": "Value each division on its own peers' multiple, subtract capitalised central costs and net debt, then divide by the share count. A sum-of-the-parts valuation values each business on the multiple its pure-play peers trade on, rather than one multiple for the whole group. Division A is worth £100m × 10 = £1,000m and division B £50m × 6 = £300m. Central costs, head office and group functions, are a real annual drain that no division carries, so capitalise them, here at a blended 8x: £10m × 8 = £80m to subtract. Enterprise value is £1,000m + £300m − £80m = £1,220m. Subtract net debt of £420m for equity of £800m, or £8.00 a share across 100m shares. If the shares trade at £6, the group sits at a 25% discount to its parts. The slips are forgetting net debt, which gives £12.20; ignoring central costs, £8.80; or deducting one year of central costs rather than their capitalised value, £8.70. Investors use the method to spot groups whose separate businesses are worth more than the market is paying for the whole."}}, {"@type": "Question", "name": "Why do groups with several unrelated businesses often trade below their sum of the parts, and when is that discount justified?", "acceptedAnswer": {"@type": "Answer", "text": "A conglomerate discount reflects costs, complexity and capital allocation; it is an opportunity only if something can close it. Groups with unrelated divisions often trade at a discount to the value of their parts, the conglomerate discount. Some reasons are real. Central costs reduce value. Management may allocate capital poorly, using cash from a strong division to prop up a weak one or to fund acquisitions. Investors who want exposure to one division cannot buy it on its own, so specialist funds may avoid the shares entirely, and the group is harder to analyse. Separating the businesses would itself cost money: tax on disposals, advisory fees, and dis-synergies, extra costs when shared services have to be duplicated. If those costs are large, or management will keep allocating capital badly, much of the discount is deserved. It becomes an opportunity when there is a credible route to closing it: a planned spin-off of a division as a separately listed company, a sale of a business to a buyer who will pay full value, an activist investor pushing for a break-up, or a new management team committed to simplifying the group."}}, {"@type": "Question", "name": "What does it mean to ask what is priced into a share, and why do investors often start there?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of forecasting a value, work backwards from the share price to the growth and margins it implies, then judge whether they are believable. A normal valuation starts with your forecasts and produces a value. Implied expectations analysis runs the other way: it takes the share price as given and works out what the market must be assuming for it to be fair. This is sometimes called a reverse DCF, because it solves a discounted cash flow model for the growth rate or margin that produces today's price. Investors like it for two reasons. Forecasts are uncertain, so rather than arguing about whether a company is worth £14 or £16, it is easier to ask whether 12% growth for a decade is realistic. And it frames the trade directly: if the price implies something unlikely, either very good or very bad, there is an opportunity. Say a retailer's price implies margins falling from 8% to 4% and staying there. If the evidence suggests 6% is more likely, the shares are too cheap, and the thesis is a clear statement of where you disagree with the market."}}, {"@type": "Question", "name": "A share trades at £20 and next year's free cash flow is £1 a share. With a 9% required return and steady growth assumed forever, what growth rate is priced in?", "acceptedAnswer": {"@type": "Answer", "text": "In a perpetuity model the implied growth rate is the required return minus the free cash flow yield. The simple perpetuity model says price equals next year's free cash flow divided by the required return minus long-term growth: P = FCF ÷ (r − g). Rearranged, g = r − FCF ÷ P. The free cash flow yield is £1 ÷ £20 = 5%, so the implied growth rate is 9% − 5% = 4% a year, forever. Then ask whether that is believable. Growing cash flow at 4% a year indefinitely is demanding for a mature company, since it is close to the long-run growth of a developed economy in money terms, including inflation. If the business is mature and losing market share, the shares look expensive; if it has a long runway of reinvestment at high returns, 4% may be modest. The common errors are to treat the yield itself as the growth rate, 5%; to add the yield to the required return, 14%; or to quote the required return, 9%. Real reverse DCFs use several stages of growth, but the logic is the same."}}, {"@type": "Question", "name": "Why do cyclical shares often look cheapest on P/E at exactly the wrong time?", "acceptedAnswer": {"@type": "Answer", "text": "At the top of the cycle, earnings are high and the P/E looks low; at the bottom, earnings collapse and the P/E looks high. Low P/Es in cyclicals often warn of a peak. Cyclical companies, such as chemicals makers, steel producers, housebuilders and airlines, have earnings that swing with the economy. Investors know the swing will reverse, so share prices move much less than earnings. Say a chemicals company trades at £15. At the peak its earnings per share are £2.00, so the P/E is 7.5x and it looks cheap. In a downturn EPS falls to £0.50 and, even if the share price holds at £15, the P/E is 30x and it looks expensive. On mid-cycle earnings of £1.20 it is on 12.5x. The low P/E at the peak is a trap: the market is pricing in a fall in earnings, and buying at that point often means buying just before profits and the shares drop. The old saying is to buy cyclicals on high P/Es and sell them on low ones. Investors therefore value cyclicals on normalised earnings across the cycle, not on the current year."}}, {"@type": "Question", "name": "How do you value a cyclical company when its current earnings are unusually high or low?", "acceptedAnswer": {"@type": "Answer", "text": "Value the earnings the business makes in an average year, using mid-cycle margins, asset values or replacement cost, not the current year's profits. The aim is to value what the business earns on average across a full cycle. The common method is normalised, or mid-cycle, earnings: apply an average margin from past cycles to a sensible estimate of current revenue. Say a building materials company has £2bn of revenue and is currently earning a 16% operating margin, £320m, the top of its range. Over the last cycle margins ran from 4% to 16%, averaging about 10%. Mid-cycle operating profit is about £200m, and the multiple is applied to that, not to £320m. Investors also use asset-based measures: price to book value, compared with the return on equity the company earns through the cycle; enterprise value per unit of capacity, such as per tonne of annual production, compared with what new capacity would cost to build. If the market values a producer well below replacement cost, new supply is unlikely, which supports prices later. The risk is assuming the old cycle repeats when the industry has structurally changed."}}, {"@type": "Question", "name": "Why are banks valued on price to book rather than EV/EBITDA, and what determines the right multiple?", "acceptedAnswer": {"@type": "Answer", "text": "For a bank, interest is the business and its assets are financial, so value is driven by how much return it earns on its equity compared with what that equity costs. For an industrial company, debt finances the business and EBITDA measures operating profit before paying lenders. For a bank, borrowing through deposits and lending it out is the business itself, so interest is an operating item, EBITDA is meaningless and enterprise value has no useful meaning. Its assets and liabilities are mostly financial and carried close to their value on the balance sheet, so investors value it on price to book, the share price divided by book value of equity per share, alongside P/E. The right price to book depends on return on equity, ROE, profit divided by shareholders' equity, compared with the cost of equity, the return shareholders require. A simple model gives price to book = (ROE − growth) ÷ (cost of equity − growth). With an ROE of 12%, a cost of equity of 10% and growth of 2%, that is 10% ÷ 8%, 1.25x. If ROE falls to 8%, it is 6% ÷ 8%, 0.75x. A bank earning less than its cost of equity deserves to trade below book."}}, {"@type": "Question", "name": "How do investors value a fast-growing company that is not yet profitable?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate what the business could earn at maturity, value that, discount it back, and weigh the chance it never gets there. When there are no earnings, P/E and EV/EBITDA cannot be used, so investors often start with EV to sales, enterprise value divided by revenue, compared with similar companies at the same stage, adjusted for growth and gross margin, the profit left after direct costs. A sales multiple alone says nothing about whether the company will ever be profitable, so the more rigorous approach values the future. Say a software company is expected to reach £1bn of revenue in five years with a 25% operating margin, £250m of operating profit. If mature software companies trade on 20x operating profit, it would be worth £5bn then. Discounting at 10% a year for five years, dividing by 1.1 to the power of five, about 1.61, gives roughly £3.1bn today. Compare that with today's enterprise value. Then adjust for the chance of missing the plan, and for dilution from new shares issued to fund losses along the way. The key question is unit economics: whether each new customer will eventually be profitable."}}, {"@type": "Question", "name": "What is a value trap, and how do you tell it apart from a genuinely cheap share?", "acceptedAnswer": {"@type": "Answer", "text": "A value trap looks cheap on today's numbers but is cheap because its earnings are shrinking; check what the multiple will be on future earnings. A value trap is a share that looks cheap on standard multiples but stays cheap, or gets cheaper, because the business is in decline. Say a share trades at £6 on earnings per share of £1.00, a P/E of 6x. If earnings are falling 15% a year because customers are moving to a new technology, EPS in three years will be about £0.61, and the share is really on almost 10x those future earnings. The low multiple was not a mistake by the market; it was a fair price for a shrinking business. Signs of a trap include falling market share, a structural threat such as disruption or regulation, high debt that leaves little margin for error, dividends funded by borrowing or asset sales, and management cutting investment to prop up profits. A genuinely cheap share has a temporary or misunderstood problem, stable or growing earnings power, a balance sheet that can survive the wait, and a catalyst that will make the market reassess it."}}, {"@type": "Question", "name": "Which valuation measures would you use for a stable consumer company, a bank, a cyclical, a loss-making growth company and a conglomerate?", "acceptedAnswer": {"@type": "Answer", "text": "Pick the measure that matches how the business creates value and what the market actually trades it on; then cross-check with a second method. A stable consumer goods company with modest debt is usually valued on P/E and free cash flow yield, because earnings are reliable and closely track cash. A capital-heavy or indebted business, such as a telecoms operator, is compared on EV/EBITDA, often alongside EBITDA minus capital spending, because debt and heavy investment distort earnings. A bank or insurer uses price to book against return on equity, because interest is part of its business. A cyclical needs mid-cycle earnings, price to book or value per unit of capacity, since current earnings mislead. A loss-making growth company is compared on EV to sales and valued on what it could earn at maturity. A conglomerate needs a sum of the parts, with each division on its own peers' multiple. In every case, cross-check with a second method and with what is implied by the share price. Interviewers ask this to test whether you choose a tool for a reason or apply the same multiple to everything."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=hfvaluation">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

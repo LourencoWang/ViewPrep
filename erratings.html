@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ratings &amp; Price Targets flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Buy, Hold and Sell ratings and price targets are set, changed and kept independent. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/erratings.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/erratings.html">
+<meta property="og:title" content="Ratings &amp; Price Targets flashcards | ViewPrep">
+<meta property="og:description" content="How Buy, Hold and Sell ratings and price targets are set, changed and kept independent. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ratings &amp; Price Targets flashcards | ViewPrep">
+<meta name="twitter:description" content="How Buy, Hold and Sell ratings and price targets are set, changed and kept independent. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=erratings">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Equity research</p>
+  <h1>Ratings &amp; Price Targets</h1>
+  <p class="lede">Every sell-side research note ends in a rating and a price target, the most visible and most scrutinised part of an analyst&#x27;s work. Interviewers test them because they reveal whether a candidate can turn forecasts into a value, link that value to a recommendation and understand the conflicts and rules around both. This deck covers absolute and relative rating systems, why Sells are rare, how targets are built from multiples, DCFs and sums of the parts, total return, rolling a value forward, scenarios, sanity checks, why targets are missed, Hold ratings, what to do when a target is reached, changing a rating, why changes move prices, how fund managers use ratings, top picks, independence, disclosures, restrictions and targets for loss-making companies.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Equity research</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What are stock ratings and price targets, and why do they matter?</h2>
+    <div class="diagram"><svg id="dg-erratings-0" viewBox="0 0 440 110" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-0 .on{fill:var(--contrast);}#dg-erratings-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="28" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="48" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Price target</text>
+  <text x="58" y="62" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">480p</text>
+  <text x="139" y="58" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="28" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="48" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Share price</text>
+  <text x="220" y="62" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">400p</text>
+  <text x="301" y="58" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="20" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="48" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">1.20: upside</text>
+  <text x="382" y="62" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">+20%, a Buy</text>
+</svg></div>
+    <p class="takeaway">A rating is the analyst&#x27;s recommendation; the price target is the value they expect in about a year. Together they turn a view into something testable.</p>
+    <p class="answer">Every company note from a sell-side analyst carries a rating, such as Buy, Hold or Sell, and a price target, the share price the analyst expects the stock to reach, usually over the next twelve months. The rating summarises the recommendation; the target puts a number on it. If the shares are 400p and the target is 480p, the analyst expects a 20% rise, which under most rating systems would justify a Buy. Ratings and targets matter because they are the most visible part of research: data providers collect them, the press reports changes, and a change of rating by a well-regarded analyst can move a share price on the day. They also make the analyst accountable, since anyone can check later whether the call was right. Interviewers ask about them to see whether a candidate understands how a target is built, how it links to the rating, and the rules that keep both independent.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What is the difference between absolute and relative rating systems?</h2>
+    <div class="diagram"><svg id="dg-erratings-1" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-1 .on{fill:var(--contrast);}#dg-erratings-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Absolute</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Buy: return above, say, 10%</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Hold: between 0% and 10%</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Sell: return below 0%</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Judged on total return</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Relative</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Overweight: beat the sector</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Equal-weight: match it</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Underweight: lag it</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Judged against a benchmark</text>
+</svg></div>
+    <p class="takeaway">Absolute ratings compare expected return with a fixed threshold; relative ratings compare a stock with its sector or the market.</p>
+    <p class="answer">Banks define their own rating systems, and they come in two broad kinds. Under an absolute system, the rating depends on the expected total return over the next twelve months, meaning the price change to the target plus dividends. A bank might rate a stock Buy if it expects a return above 10%, Sell if below zero, and Hold in between, though the exact bands vary by bank and sometimes by sector. Under a relative system, typically labelled Overweight, Equal-weight and Underweight, or Outperform and Underperform, the rating compares the stock&#x27;s expected performance with its sector or the wider market. A stock can be expected to fall 5% and still be Overweight if the sector is expected to fall 15%. Relative systems suit fund managers who must stay invested in a sector and only decide how much to hold. Because the words differ, readers should always check the bank&#x27;s rating definitions, which are disclosed in every note.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>Why are Sell ratings much rarer than Buy ratings?</h2>
+    <p class="takeaway">Conflicts of interest, management access, a client base mostly holding shares and the career cost of being wrong all push analysts away from Sell.</p>
+    <p class="answer">Across the market, Buy and Hold ratings far outnumber Sells. Several forces explain it. Historically, banks wanted investment banking business from the companies their analysts covered, and a Sell could damage that relationship; rules now separate research from banking, but the pressure has not entirely vanished. Companies can also be less welcoming to an analyst who is negative, limiting meetings and access. Most fund managers run long-only portfolios, so they can act on a Buy by purchasing shares but can act on a Sell only if they already own the stock, which makes Sells less commercially useful to a broker. And being wrong with a Sell on a rising stock is very visible. As a result, many fund managers read a Hold as a polite Sell, and a genuine Sell from a respected analyst can carry real weight because it is rare and costly to publish. Analysts who use the full range of ratings tend to be trusted more.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>How do analysts set a price target?</h2>
+    <div class="diagram"><svg id="dg-erratings-3" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-3 .on{fill:var(--contrast);}#dg-erratings-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM FORECASTS TO A PRICE TARGET</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Forecast</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">earnings</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Choose a</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">method</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Value in</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">12 months</text>
+  <rect x="0" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="104" y="123" text-anchor="middle" class="lbl-strong" style="font-size:10px">Cross-check</text>
+  <path d="M213 119 L225 119 M220 114 L225 119 L220 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="336" y="123" text-anchor="middle" class="lbl-strong" style="font-size:10px">Set rating</text>
+</svg></div>
+    <p class="takeaway">Value the shares as they should be in twelve months, usually with a multiple on forward earnings or a DCF, then cross-check with another method.</p>
+    <p class="answer">A price target is the analyst&#x27;s estimate of what the shares should be worth about twelve months from now. The most common method applies a target multiple, such as a P/E, the share price divided by earnings per share, to the earnings expected a year ahead. The target multiple is chosen with reference to the company&#x27;s history, its peers and its growth and returns. Another common method is a discounted cash flow, or DCF, which values the forecast cash flows at a rate that reflects their risk and then rolls the value forward a year. For companies with distinct divisions, analysts use a sum of the parts, valuing each division with its own multiple. Banks are often valued on price to book value and property companies on net asset value. Whatever the main method, a good analyst cross-checks the result with a second approach and checks the multiples the target implies against history and peers before publishing it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>Shares are 500p. You apply a target P/E of 15x to forecast EPS of 40p and expect a 15p dividend over the year. What is the expected total return?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>+20%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>+23%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>+19.2%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>+3%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erratings-4" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-4 .on{fill:var(--contrast);}#dg-erratings-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">12-MONTH EXPECTED RETURN, PENCE</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="67" width="52" height="89" rx="3" fill="var(--ink)"/>
+  <text x="55" y="62" text-anchor="middle" class="val">500</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Share price</text>
+  <rect x="139" y="49" width="52" height="18" rx="3" fill="var(--blue)"/>
+  <text x="165" y="44" text-anchor="middle" class="val">+100</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Price upside</text>
+  <rect x="249" y="46" width="52" height="3" rx="3" fill="var(--green)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+15</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Dividend</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">615</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Total value</text>
+</svg></div>
+    <p class="takeaway">Total return is the move to the target plus dividends, divided by today&#x27;s price; ratings are usually set on this, not price upside alone.</p>
+    <p class="answer">The price target is 15 × 40p = 600p. The expected gain to the target is 600p − 500p = 100p, and the dividend adds 15p, so the total expected gain is 115p. Divided by today&#x27;s price of 500p, the expected total return is 23%. Leaving out the dividend gives a price upside of 20%, which understates the return investors expect, and for high-yielding stocks the difference can move the rating across a band. Dividing by the target price rather than the current price, 115p ÷ 600p ≈ 19.2%, is a common slip: returns are always measured on what an investor pays today. The 15p dividend alone is a 3% yield. Under an absolute system with a Buy threshold of, say, 15%, a 23% expected return justifies a Buy. The analyst should still ask whether the 15x multiple is justified, since the whole return rests on it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>Division A has EBITDA of £100m valued at 8x; division B £50m at 12x. Central costs are £10m, valued at 8x, net debt is £400m and there are 200m shares. What is the sum-of-the-parts value per share?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>700p</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>500p</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>460p</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>540p</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erratings-5" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-5 .on{fill:var(--contrast);}#dg-erratings-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SUM OF THE PARTS, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="93" width="52" height="63" rx="3" fill="var(--ink)"/>
+  <text x="44" y="88" text-anchor="middle" class="val">800</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Division A</text>
+  <rect x="106" y="46" width="52" height="47" rx="3" fill="var(--blue)"/>
+  <text x="132" y="41" text-anchor="middle" class="val">+600</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Division B</text>
+  <rect x="194" y="46" width="52" height="6" rx="3" fill="var(--amber)"/>
+  <text x="220" y="41" text-anchor="middle" class="val">−80</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Central costs</text>
+  <rect x="282" y="52" width="52" height="31" rx="3" fill="var(--amber)"/>
+  <text x="308" y="47" text-anchor="middle" class="val">−400</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Net debt</text>
+  <rect x="370" y="84" width="52" height="72" rx="3" fill="var(--ink)"/>
+  <text x="396" y="79" text-anchor="middle" class="val">920</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Equity</text>
+</svg></div>
+    <p class="takeaway">Value each division on its own multiple, subtract capitalised central costs and net debt, then divide by the share count.</p>
+    <p class="answer">A sum of the parts, or SOTP, values each division as if it were a separate company, which suits groups whose businesses deserve very different multiples. Division A is worth 8 × £100m = £800m and division B 12 × £50m = £600m, giving £1,400m of enterprise value, the value of the operating businesses to all providers of capital. Head office costs are real and recurring, so they are capitalised too, here at 8 × £10m = £80m, and deducted, leaving £1,320m. Subtracting net debt of £400m gives equity value of £920m, or 460p a share across 200m shares. Forgetting the net debt gives 660p, or 700p if the central costs are ignored as well; forgetting only the central costs gives 500p, and adding them instead of deducting them gives 540p. SOTP targets often show a value well above the share price, but the gap only closes if something releases it, such as a disposal or demerger, so the analyst should say what would.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>How do bull, bear and base cases feed into a price target?</h2>
+    <div class="diagram"><svg id="dg-erratings-6" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-6 .on{fill:var(--contrast);}#dg-erratings-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SCENARIO VALUES, PENCE</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Bull case</text>
+  <rect x="140" y="26" width="150" height="18" rx="4" fill="var(--green)"/>
+  <text x="296" y="39" class="val">700p</text>
+  <text x="440" y="39" text-anchor="end" class="cap">25% probability</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Base case</text>
+  <rect x="140" y="56" width="118" height="18" rx="4" fill="var(--blue)"/>
+  <text x="264" y="69" class="val">550p</text>
+  <text x="440" y="69" text-anchor="end" class="cap">50% probability</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Weighted value</text>
+  <rect x="140" y="86" width="115" height="18" rx="4" fill="var(--ink)"/>
+  <text x="261" y="99" class="val">537.5p</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Share price</text>
+  <rect x="140" y="116" width="107" height="18" rx="4" fill="var(--ink-faint)"/>
+  <text x="253" y="129" class="val">500p</text>
+  <text x="0" y="159" class="lbl-strong" style="font-size:10px">Bear case</text>
+  <rect x="140" y="146" width="75" height="18" rx="4" fill="var(--amber)"/>
+  <text x="221" y="159" class="val">350p</text>
+  <text x="440" y="159" text-anchor="end" class="cap">25% probability</text>
+</svg></div>
+    <p class="takeaway">Value each scenario, weight them by probability and compare the result and the downside with the price; asymmetry matters as much as the base case.</p>
+    <p class="answer">A single price target hides the uncertainty around it, so many analysts publish scenario values. Say the shares are 500p. The base case, the analyst&#x27;s central forecast, gives 550p; a bull case with faster growth and better margins gives 700p; a bear case with a recession and lost share gives 350p. If the analyst judges the probabilities at 25%, 50% and 25%, the probability-weighted value is 0.25 × 700 + 0.5 × 550 + 0.25 × 350 = 175 + 275 + 87.5 = 537.5p, only 7.5% above the price even though the base case shows 10%. That is because the bear case falls further below the base than the bull case rises above it. The downside to the bear case is 30%, against 40% upside to the bull. Fund managers look closely at this balance, since it tells them how much they could lose if the analyst is wrong, and an analyst whose rating rests only on the base case can mislead.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>Your DCF says the shares are worth 500p today. The cost of equity is 10% and you expect a 15p dividend over the year. What should the 12-month price target be?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>550p</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>500p</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>565p</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>535p</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-erratings-7" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-7 .on{fill:var(--contrast);}#dg-erratings-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">ROLLING A DCF VALUE FORWARD, PENCE</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="56" width="52" height="100" rx="3" fill="var(--ink)"/>
+  <text x="55" y="51" text-anchor="middle" class="val">500</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Value today</text>
+  <rect x="139" y="46" width="52" height="10" rx="3" fill="var(--blue)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">+50</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Cost of equity</text>
+  <rect x="249" y="46" width="52" height="3" rx="3" fill="var(--amber)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">−15</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Dividend paid</text>
+  <rect x="359" y="49" width="52" height="107" rx="3" fill="var(--ink)"/>
+  <text x="385" y="44" text-anchor="middle" class="val">535</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Target</text>
+</svg></div>
+    <p class="takeaway">Roll today&#x27;s value forward at the cost of equity, then take off the dividend paid in the meantime, since that value leaves the share price.</p>
+    <p class="answer">A DCF, discounted cash flow, values the shares today, but a price target refers to a point twelve months ahead. If 500p is fair value now and the shares are fairly priced, investors expect to earn the cost of equity, 10%, the return they require for the risk, over the year: 50p in total. Part of that comes as the 15p dividend, which is paid out and so no longer sits in the share price. The rest, 35p, must come from the price rising. So the target is 500p × 1.10 − 15p = 535p. Forgetting the dividend gives 550p, which double counts it; adding it gives 565p; leaving the DCF value unrolled gives 500p, which understates the target. The same logic explains why targets tend to drift up over time even when nothing changes: each time the analyst rolls the model forward, the value rises by roughly the cost of equity less the dividend yield.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>How should you sanity-check a price target before publishing it?</h2>
+    <div class="diagram"><svg id="dg-erratings-8" viewBox="0 0 440 136" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-8 .on{fill:var(--contrast);}#dg-erratings-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CROSS-CHECKS AGAINST A 600P TARGET</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Own history 12-16x</text>
+  <line x1="130" y1="35" x2="430" y2="35" class="axis"/>
+  <rect x="166" y="26" width="192" height="18" rx="4" fill="var(--blue)"/>
+  <text x="162" y="39" text-anchor="end" class="cap">480p</text>
+  <text x="362" y="39" class="cap">640p</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Peers 13-15x</text>
+  <line x1="130" y1="65" x2="430" y2="65" class="axis"/>
+  <rect x="214" y="56" width="96" height="18" rx="4" fill="var(--blue)"/>
+  <text x="210" y="69" text-anchor="end" class="cap">520p</text>
+  <text x="314" y="69" class="cap">600p</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">DCF</text>
+  <line x1="130" y1="95" x2="430" y2="95" class="axis"/>
+  <rect x="238" y="86" width="168" height="18" rx="4" fill="var(--blue)"/>
+  <text x="234" y="99" text-anchor="end" class="cap">540p</text>
+  <text x="410" y="99" class="cap">680p</text>
+</svg></div>
+    <p class="takeaway">Check the multiples the target implies against history and peers, test it with a second method, and ask what growth the market price already assumes.</p>
+    <p class="answer">A target produced by one method can hide unrealistic assumptions, so analysts test it from several angles. Say the target is 600p on forecast EPS of 40p, an implied P/E of 15x. If the company has traded between 12x and 16x over the past decade, that range on 40p gives 480p to 640p. Peers trading on 13-15x give 520p to 600p. A DCF with sensible assumptions gives 540p to 680p. A 600p target sits inside all three, which is reassuring; one that needed 20x when the company has never traded above 16x would need a strong reason, such as a lasting change in growth or returns. Analysts also check the implied EV/EBITDA, enterprise value to earnings before interest, tax, depreciation and amortisation, and run a reverse DCF, solving for the growth the current price already implies. If the market price already assumes the growth in the analyst&#x27;s forecast, the upside depends on beating it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>Why are price targets so often missed?</h2>
+    <p class="takeaway">Forecasts start optimistic, targets roll up mechanically, and shares are moved by news no one can forecast; treat a target as a central estimate, not a promise.</p>
+    <p class="answer">Studies of analysts&#x27; targets have found that, on average, they sit above the current share price and that a large share are not reached within the stated twelve months. Several reasons combine. Earnings forecasts tend to start too high and are cut over time, so a target built on them inherits the optimism. The commercial pressures that keep Sell ratings rare also tilt targets upwards. Targets are point estimates for a highly uncertain variable: a stock with typical volatility can easily end a year 25% away from any central estimate, purely because of market moves, interest rates or news no analyst could predict. And the market may simply disagree for longer than a year. None of this makes targets useless. A target shows the analyst&#x27;s assumptions in a testable form, and the reasoning behind it matters more than the number. Fund managers tend to judge analysts on whether their arguments and estimate changes proved right, not on whether the share hit a precise price.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>What does a Hold rating really signal?</h2>
+    <p class="takeaway">Hold says expected return is unremarkable; in practice it is often read as a soft Sell, because analysts are reluctant to say Sell outright.</p>
+    <p class="answer">Formally, a Hold means the analyst expects a total return inside the neutral band, perhaps between 0% and 10% over twelve months, or in line with the sector under a relative system. An investor who owns the stock has no strong reason to sell, and one who does not has no strong reason to buy. But Hold does more work than that. Because Sells are rare, a Hold is where analysts park stocks they doubt but are unwilling to rate negatively, so a downgrade from Buy to Hold often hits the shares almost as hard as a Sell would. It is also where analysts put stocks they find hard to call, which can become a habit. A good Hold note still takes a view: it states what is priced in, what would change the rating in either direction and the key debate. A Hold with no argument tells a fund manager only that the analyst has no idea.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>A stock you rate Buy rises through your price target. What are your options?</h2>
+    <div class="diagram"><svg id="dg-erratings-11" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-11 .on{fill:var(--contrast);}#dg-erratings-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Credible responses</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Raise target on new forecasts</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Downgrade: thesis played out</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Hold rating, explain catalyst</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Show the new assumptions</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Damaging response</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Lift the multiple to fit</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">No new forecasts or evidence</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Target chases the price</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Rating loses its meaning</text>
+</svg></div>
+    <p class="takeaway">Raise the target only for new reasons, otherwise downgrade or explain why you are keeping the rating; never just nudge the target up to fit the price.</p>
+    <p class="answer">A rating and target that no longer agree confuse clients, so the analyst must act. There are three honest options. The first is to raise the target if something has genuinely changed: higher forecasts after strong results, a lower discount rate, or new evidence that justifies a higher multiple. The note should state the new assumptions so readers can judge them. The second is to downgrade, typically to Hold, because the thesis has played out and the shares now reflect it. Taking a correct call off the table is a mark of discipline, and clients remember it. The third is to keep the rating with a clear explanation, for instance that an imminent event will lift forecasts, which should then come quickly. What damages credibility is lifting the target to sit just above the new price, with a higher multiple and no new reason. That turns the target into a description of the share price rather than an estimate of value.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>When should an analyst change a rating, and how should the change be justified?</h2>
+    <p class="takeaway">Change the rating when the expected return moves across a band or the thesis is proved or broken; explain what changed, with numbers.</p>
+    <p class="answer">A rating should change for a reason that can be stated simply. Valuation is one: after a big price move the expected return crosses a band, as when a Buy at 450p with a 550p target is now at 540p. New information is another: results, guidance or industry data that change forecasts enough to alter the expected return. The third is the thesis itself, either proved, so it is now priced in, or broken, as when the margin recovery the case relied on fails to appear. A good rating-change note leads with the change and the reason in the title, sets out old and new forecasts and targets, explains what the market now prices in and says what would change the view again. Analysts should avoid frequent reversals, since flipping between Buy and Hold every few months suggests the original analysis was weak. Equally, they should not keep a broken rating to avoid admitting error; clients value analysts who change their minds openly and promptly.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>Why do rating changes move share prices?</h2>
+    <p class="takeaway">A change from a respected analyst can carry new information, prompt clients to trade and draw attention; downgrades often have the larger effect.</p>
+    <p class="answer">When a well-followed analyst upgrades or downgrades a stock, the shares often move on the day, sometimes by several percent. Part of the move reflects information: the change may come with new forecasts or evidence, such as a channel check or a fresh analysis of a driver, that the market had not priced. Part reflects action: the analyst&#x27;s salespeople call clients with the new view, and some clients trade on it, especially when the analyst has a strong record in the sector. Part reflects attention, since a rating change is reported by news services and prompts investors to look again. Academic research has found that price moves after rating changes partly persist, which suggests they carry information rather than being pure noise, and that downgrades tend to have a larger effect than upgrades. That is consistent with Sells being rarer and costlier for analysts to publish, which makes a negative change more informative. Rating changes on crowded stocks move prices most.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>Do fund managers actually follow analysts&#x27; ratings?</h2>
+    <p class="takeaway">Mostly not directly: they value the forecasts, evidence and arguments behind a rating more than the rating itself.</p>
+    <p class="answer">Fund managers make their own decisions and are wary of herding into the consensus Buy list. Most say the rating is the least useful part of a note. They focus instead on how the analyst&#x27;s forecasts compare with consensus, the evidence behind them, the debate the analyst identifies and the analyst&#x27;s knowledge of the industry and the company. A fund manager may happily buy a stock from an analyst who rates it Hold, if the analyst&#x27;s work shows the risks are smaller than the market fears. That said, ratings still matter in aggregate. Changes in the balance of Buys and Sells are watched as a sentiment indicator, rating changes move prices in the short term, and some funds use screens based on revisions to ratings or estimates. For the analyst, the practical lesson is that the rating should follow clearly from the work, because the work is what clients pay for and what they use to judge the analyst in broker reviews.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>What is a top pick, and why do relative calls within a sector matter?</h2>
+    <p class="takeaway">A top pick is the analyst&#x27;s highest-conviction stock in the sector; ranking stocks against each other is often more useful to clients than any single rating.</p>
+    <p class="answer">Many fund managers run sector or regional portfolios and must hold some exposure to each sector, so their real question is not whether to own the sector but which stocks within it. An analyst covering ten companies can be most useful by ranking them. Banks often ask analysts to name a top pick, sometimes a least preferred stock too, and to publish sector notes that rank coverage by expected return or conviction. A strong relative call explains why one company should outperform another facing the same industry conditions: a cheaper valuation for similar growth, better cost control, a stronger balance sheet, or more exposure to a recovering end market. Relative calls are also more robust to forecast errors in the sector as a whole, since an unexpected downturn hits all the stocks. Fund managers often pair them, buying the top pick and selling the least preferred to isolate the difference. An analyst whose top picks consistently outperform builds a reputation quickly.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>Why does research independence matter, and how is it protected?</h2>
+    <p class="takeaway">Clients must trust that ratings reflect the analyst&#x27;s view, not the bank&#x27;s deals or the analyst&#x27;s own trades; rules separate research from both.</p>
+    <p class="answer">A rating is only valuable if it is honest. The main threats are the bank&#x27;s investment banking business, which earns fees from the same companies analysts cover, pressure from companies that want favourable coverage, and the analyst&#x27;s own interests. In the early 2000s, investigations in the US found analysts publicly recommending stocks they privately doubted to win banking business, leading to a settlement with regulators and stricter rules on both sides of the Atlantic. In the UK, FCA conflict rules require banks to manage these conflicts. Research is separated from corporate finance by information barriers; analysts&#x27; pay must not be linked to specific banking deals; bankers cannot direct what analysts write; firms may not offer favourable research to win business; and companies may not see a draft containing the rating or target. Analysts&#x27; personal dealing is also restricted: they generally cannot trade in stocks they cover against their published recommendations, and trades need pre-approval from compliance.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>What must UK research disclose about its ratings and price targets?</h2>
+    <div class="diagram"><svg id="dg-erratings-17" viewBox="0 0 440 146" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-17 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-17 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-17 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-17 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-17 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-17 .on{fill:var(--contrast);}#dg-erratings-17 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="6" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="21" text-anchor="start" class="lbl">Disclosure</text>
+  <text x="325" y="21" text-anchor="middle" class="lbl">Why it matters</text>
+  <line x1="0" y1="50" x2="440" y2="50" class="axis"/>
+  <text x="6" y="43" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Target basis and risks</text>
+  <text x="325" y="43" text-anchor="middle" class="val" style="font-size:10.5px">Test the method</text>
+  <line x1="0" y1="72" x2="440" y2="72" class="axis"/>
+  <text x="6" y="65" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Rating meaning, horizon</text>
+  <text x="325" y="65" text-anchor="middle" class="val" style="font-size:10.5px">Read the call right</text>
+  <line x1="0" y1="94" x2="440" y2="94" class="axis"/>
+  <text x="6" y="87" text-anchor="start" class="lbl-strong" style="font-size:10.5px">12-month history</text>
+  <text x="325" y="87" text-anchor="middle" class="val" style="font-size:10.5px">See changes of view</text>
+  <line x1="0" y1="116" x2="440" y2="116" class="axis"/>
+  <text x="6" y="109" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Ratings distribution</text>
+  <text x="325" y="109" text-anchor="middle" class="val" style="font-size:10.5px">Spot a bullish skew</text>
+  <line x1="0" y1="138" x2="440" y2="138" class="axis"/>
+  <text x="6" y="131" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Conflicts of interest</text>
+  <text x="325" y="131" text-anchor="middle" class="val" style="font-size:10.5px">Judge the incentives</text>
+</svg></div>
+    <p class="takeaway">The basis of the target and its risks, what the rating means and over what period, the past twelve months of recommendations, and conflicts of interest.</p>
+    <p class="answer">UK market abuse rules include specific requirements for investment recommendations. A research note must say who produced it and when, and the methodology or basis used for the price target, along with the main risks to it. It must explain what the rating means and the period it covers, and show the history of recommendations and targets on the stock over the previous twelve months, so readers can see how the view has changed. Firms must also publish, every quarter, the proportion of all their ratings that are Buy, Hold and Sell, and for each, the proportion of companies to which the firm has provided material investment banking services in the past year. Conflicts must be disclosed, including any investment banking relationship with the company, market making in the shares, and, at the time of writing, a net long or short position in the company&#x27;s shares above 0.5% of its issued share capital. These disclosures let readers judge both the call and the incentives behind it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>When can a bank be prevented from publishing a rating on a stock?</h2>
+    <p class="takeaway">If the bank is advising the company on a deal, is involved in an offering, or holds inside information, compliance can restrict research until it is resolved.</p>
+    <p class="answer">Banks keep a restricted list of companies on which research, trading or both are limited, usually because the bank is advising on a confidential transaction or holds inside information. If the company an analyst covers is about to announce a takeover on which the bank is advising, the analyst may be told only that the stock is restricted, and must stop publishing until the deal is announced. Sometimes the rating and target are formally suspended, shown as not rated, so clients do not rely on a stale view. Equity offerings bring further limits. When the bank helps run an initial public offering, its connected analysts publish pre-deal research under strict controls, and banks then observe quiet periods around and after the listing during which those analysts do not publish. In takeovers, UK takeover rules add their own constraints on research by advisers to the companies involved. These restrictions can frustrate clients, but they protect the independence and legality of research.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>How do you set a price target for a growth company that is not yet profitable?</h2>
+    <div class="diagram"><svg id="dg-erratings-19" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-erratings-19 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-erratings-19 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-erratings-19 .val{font:700 12px Arial;fill:var(--ink);}#dg-erratings-19 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-erratings-19 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-erratings-19 .on{fill:var(--contrast);}#dg-erratings-19 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">DISCOUNTING A FUTURE VALUE BACK</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Year-3 value</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1,250p</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1.10 squared</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">= 1.21</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Target</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">about 1,033p</text>
+</svg></div>
+    <p class="takeaway">Value it on future earnings or cash flows, then discount that value back to twelve months from now at a rate that reflects the risk.</p>
+    <p class="answer">A company with no earnings today cannot be valued on a current P/E, so analysts look further ahead. One approach applies a multiple to earnings several years out and discounts back. Say the analyst forecasts EPS of 50p in three years and believes the company will then deserve 25x, a multiple typical of growth companies at that stage. That implies a value of 1,250p in three years. The price target is for twelve months from now, two years before that point, so discounting at a 10% cost of equity gives 1,250p ÷ 1.10² = 1,250p ÷ 1.21, about 1,033p. A DCF with a long explicit forecast does the same job more fully. Some analysts use EV/sales, enterprise value to revenue, cross-checked against peers&#x27; margins. Whatever the method, the value rests on distant forecasts, so small changes in growth or the discount rate move it a lot, and a scenario range is essential.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=erratings">Study Ratings &amp; Price Targets</a>
+  </div>
+  <h2 class="track">More equity research decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/erindustry.html"><span class="deck-tag">Industry analysis</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Industry Analysis</span><span class="deck-desc">How industries make money: structure, competitive forces, unit economics, cycles and earnings drivers.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ermodelling.html"><span class="deck-tag">Coverage models</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">Building and maintaining a research coverage model: drivers, segments, updates and consistency.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erforecast.html"><span class="deck-tag">Forecasting</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Forecasting</span><span class="deck-desc">How analysts forecast revenue and margins: price, volume and mix, operating leverage, guidance and scenarios.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erearnings.html"><span class="deck-tag">Earnings analysis</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Earnings Analysis</span><span class="deck-desc">Reading results like an analyst: beats and misses, quality of the beat, guidance and the share price reaction.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ermultiples.html"><span class="deck-tag">Multiples</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation Multiples</span><span class="deck-desc">P/E, EV/EBITDA, PEG and yields: what each measures, which suits which sector, and what multiples imply.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ercalls.html"><span class="deck-tag">Calls &amp; checks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Management Calls &amp; Channel Checks</span><span class="deck-desc">Questioning management, reading between the lines, channel checks and the inside information rules.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erquality.html"><span class="deck-tag">Earnings quality</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Quality of Earnings</span><span class="deck-desc">Accounting red flags: revenue recognition, capitalised costs, adjusted profit, working capital and cash.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erwriting.html"><span class="deck-tag">Report writing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Report Writing</span><span class="deck-desc">How research notes are built: initiations, results notes, headline-first writing, charts and what clients want.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/erpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">The Stock Pitch</span><span class="deck-desc">Pitching a stock like an equity analyst: rating, target, forecast gap, valuation, catalysts and pushback.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are stock ratings and price targets, and why do they matter?", "acceptedAnswer": {"@type": "Answer", "text": "A rating is the analyst's recommendation; the price target is the value they expect in about a year. Together they turn a view into something testable. Every company note from a sell-side analyst carries a rating, such as Buy, Hold or Sell, and a price target, the share price the analyst expects the stock to reach, usually over the next twelve months. The rating summarises the recommendation; the target puts a number on it. If the shares are 400p and the target is 480p, the analyst expects a 20% rise, which under most rating systems would justify a Buy. Ratings and targets matter because they are the most visible part of research: data providers collect them, the press reports changes, and a change of rating by a well-regarded analyst can move a share price on the day. They also make the analyst accountable, since anyone can check later whether the call was right. Interviewers ask about them to see whether a candidate understands how a target is built, how it links to the rating, and the rules that keep both independent."}}, {"@type": "Question", "name": "What is the difference between absolute and relative rating systems?", "acceptedAnswer": {"@type": "Answer", "text": "Absolute ratings compare expected return with a fixed threshold; relative ratings compare a stock with its sector or the market. Banks define their own rating systems, and they come in two broad kinds. Under an absolute system, the rating depends on the expected total return over the next twelve months, meaning the price change to the target plus dividends. A bank might rate a stock Buy if it expects a return above 10%, Sell if below zero, and Hold in between, though the exact bands vary by bank and sometimes by sector. Under a relative system, typically labelled Overweight, Equal-weight and Underweight, or Outperform and Underperform, the rating compares the stock's expected performance with its sector or the wider market. A stock can be expected to fall 5% and still be Overweight if the sector is expected to fall 15%. Relative systems suit fund managers who must stay invested in a sector and only decide how much to hold. Because the words differ, readers should always check the bank's rating definitions, which are disclosed in every note."}}, {"@type": "Question", "name": "Why are Sell ratings much rarer than Buy ratings?", "acceptedAnswer": {"@type": "Answer", "text": "Conflicts of interest, management access, a client base mostly holding shares and the career cost of being wrong all push analysts away from Sell. Across the market, Buy and Hold ratings far outnumber Sells. Several forces explain it. Historically, banks wanted investment banking business from the companies their analysts covered, and a Sell could damage that relationship; rules now separate research from banking, but the pressure has not entirely vanished. Companies can also be less welcoming to an analyst who is negative, limiting meetings and access. Most fund managers run long-only portfolios, so they can act on a Buy by purchasing shares but can act on a Sell only if they already own the stock, which makes Sells less commercially useful to a broker. And being wrong with a Sell on a rising stock is very visible. As a result, many fund managers read a Hold as a polite Sell, and a genuine Sell from a respected analyst can carry real weight because it is rare and costly to publish. Analysts who use the full range of ratings tend to be trusted more."}}, {"@type": "Question", "name": "How do analysts set a price target?", "acceptedAnswer": {"@type": "Answer", "text": "Value the shares as they should be in twelve months, usually with a multiple on forward earnings or a DCF, then cross-check with another method. A price target is the analyst's estimate of what the shares should be worth about twelve months from now. The most common method applies a target multiple, such as a P/E, the share price divided by earnings per share, to the earnings expected a year ahead. The target multiple is chosen with reference to the company's history, its peers and its growth and returns. Another common method is a discounted cash flow, or DCF, which values the forecast cash flows at a rate that reflects their risk and then rolls the value forward a year. For companies with distinct divisions, analysts use a sum of the parts, valuing each division with its own multiple. Banks are often valued on price to book value and property companies on net asset value. Whatever the main method, a good analyst cross-checks the result with a second approach and checks the multiples the target implies against history and peers before publishing it."}}, {"@type": "Question", "name": "Shares are 500p. You apply a target P/E of 15x to forecast EPS of 40p and expect a 15p dividend over the year. What is the expected total return?", "acceptedAnswer": {"@type": "Answer", "text": "Total return is the move to the target plus dividends, divided by today's price; ratings are usually set on this, not price upside alone. The price target is 15 × 40p = 600p. The expected gain to the target is 600p − 500p = 100p, and the dividend adds 15p, so the total expected gain is 115p. Divided by today's price of 500p, the expected total return is 23%. Leaving out the dividend gives a price upside of 20%, which understates the return investors expect, and for high-yielding stocks the difference can move the rating across a band. Dividing by the target price rather than the current price, 115p ÷ 600p ≈ 19.2%, is a common slip: returns are always measured on what an investor pays today. The 15p dividend alone is a 3% yield. Under an absolute system with a Buy threshold of, say, 15%, a 23% expected return justifies a Buy. The analyst should still ask whether the 15x multiple is justified, since the whole return rests on it."}}, {"@type": "Question", "name": "Division A has EBITDA of £100m valued at 8x; division B £50m at 12x. Central costs are £10m, valued at 8x, net debt is £400m and there are 200m shares. What is the sum-of-the-parts value per share?", "acceptedAnswer": {"@type": "Answer", "text": "Value each division on its own multiple, subtract capitalised central costs and net debt, then divide by the share count. A sum of the parts, or SOTP, values each division as if it were a separate company, which suits groups whose businesses deserve very different multiples. Division A is worth 8 × £100m = £800m and division B 12 × £50m = £600m, giving £1,400m of enterprise value, the value of the operating businesses to all providers of capital. Head office costs are real and recurring, so they are capitalised too, here at 8 × £10m = £80m, and deducted, leaving £1,320m. Subtracting net debt of £400m gives equity value of £920m, or 460p a share across 200m shares. Forgetting the net debt gives 660p, or 700p if the central costs are ignored as well; forgetting only the central costs gives 500p, and adding them instead of deducting them gives 540p. SOTP targets often show a value well above the share price, but the gap only closes if something releases it, such as a disposal or demerger, so the analyst should say what would."}}, {"@type": "Question", "name": "How do bull, bear and base cases feed into a price target?", "acceptedAnswer": {"@type": "Answer", "text": "Value each scenario, weight them by probability and compare the result and the downside with the price; asymmetry matters as much as the base case. A single price target hides the uncertainty around it, so many analysts publish scenario values. Say the shares are 500p. The base case, the analyst's central forecast, gives 550p; a bull case with faster growth and better margins gives 700p; a bear case with a recession and lost share gives 350p. If the analyst judges the probabilities at 25%, 50% and 25%, the probability-weighted value is 0.25 × 700 + 0.5 × 550 + 0.25 × 350 = 175 + 275 + 87.5 = 537.5p, only 7.5% above the price even though the base case shows 10%. That is because the bear case falls further below the base than the bull case rises above it. The downside to the bear case is 30%, against 40% upside to the bull. Fund managers look closely at this balance, since it tells them how much they could lose if the analyst is wrong, and an analyst whose rating rests only on the base case can mislead."}}, {"@type": "Question", "name": "Your DCF says the shares are worth 500p today. The cost of equity is 10% and you expect a 15p dividend over the year. What should the 12-month price target be?", "acceptedAnswer": {"@type": "Answer", "text": "Roll today's value forward at the cost of equity, then take off the dividend paid in the meantime, since that value leaves the share price. A DCF, discounted cash flow, values the shares today, but a price target refers to a point twelve months ahead. If 500p is fair value now and the shares are fairly priced, investors expect to earn the cost of equity, 10%, the return they require for the risk, over the year: 50p in total. Part of that comes as the 15p dividend, which is paid out and so no longer sits in the share price. The rest, 35p, must come from the price rising. So the target is 500p × 1.10 − 15p = 535p. Forgetting the dividend gives 550p, which double counts it; adding it gives 565p; leaving the DCF value unrolled gives 500p, which understates the target. The same logic explains why targets tend to drift up over time even when nothing changes: each time the analyst rolls the model forward, the value rises by roughly the cost of equity less the dividend yield."}}, {"@type": "Question", "name": "How should you sanity-check a price target before publishing it?", "acceptedAnswer": {"@type": "Answer", "text": "Check the multiples the target implies against history and peers, test it with a second method, and ask what growth the market price already assumes. A target produced by one method can hide unrealistic assumptions, so analysts test it from several angles. Say the target is 600p on forecast EPS of 40p, an implied P/E of 15x. If the company has traded between 12x and 16x over the past decade, that range on 40p gives 480p to 640p. Peers trading on 13-15x give 520p to 600p. A DCF with sensible assumptions gives 540p to 680p. A 600p target sits inside all three, which is reassuring; one that needed 20x when the company has never traded above 16x would need a strong reason, such as a lasting change in growth or returns. Analysts also check the implied EV/EBITDA, enterprise value to earnings before interest, tax, depreciation and amortisation, and run a reverse DCF, solving for the growth the current price already implies. If the market price already assumes the growth in the analyst's forecast, the upside depends on beating it."}}, {"@type": "Question", "name": "Why are price targets so often missed?", "acceptedAnswer": {"@type": "Answer", "text": "Forecasts start optimistic, targets roll up mechanically, and shares are moved by news no one can forecast; treat a target as a central estimate, not a promise. Studies of analysts' targets have found that, on average, they sit above the current share price and that a large share are not reached within the stated twelve months. Several reasons combine. Earnings forecasts tend to start too high and are cut over time, so a target built on them inherits the optimism. The commercial pressures that keep Sell ratings rare also tilt targets upwards. Targets are point estimates for a highly uncertain variable: a stock with typical volatility can easily end a year 25% away from any central estimate, purely because of market moves, interest rates or news no analyst could predict. And the market may simply disagree for longer than a year. None of this makes targets useless. A target shows the analyst's assumptions in a testable form, and the reasoning behind it matters more than the number. Fund managers tend to judge analysts on whether their arguments and estimate changes proved right, not on whether the share hit a precise price."}}, {"@type": "Question", "name": "What does a Hold rating really signal?", "acceptedAnswer": {"@type": "Answer", "text": "Hold says expected return is unremarkable; in practice it is often read as a soft Sell, because analysts are reluctant to say Sell outright. Formally, a Hold means the analyst expects a total return inside the neutral band, perhaps between 0% and 10% over twelve months, or in line with the sector under a relative system. An investor who owns the stock has no strong reason to sell, and one who does not has no strong reason to buy. But Hold does more work than that. Because Sells are rare, a Hold is where analysts park stocks they doubt but are unwilling to rate negatively, so a downgrade from Buy to Hold often hits the shares almost as hard as a Sell would. It is also where analysts put stocks they find hard to call, which can become a habit. A good Hold note still takes a view: it states what is priced in, what would change the rating in either direction and the key debate. A Hold with no argument tells a fund manager only that the analyst has no idea."}}, {"@type": "Question", "name": "A stock you rate Buy rises through your price target. What are your options?", "acceptedAnswer": {"@type": "Answer", "text": "Raise the target only for new reasons, otherwise downgrade or explain why you are keeping the rating; never just nudge the target up to fit the price. A rating and target that no longer agree confuse clients, so the analyst must act. There are three honest options. The first is to raise the target if something has genuinely changed: higher forecasts after strong results, a lower discount rate, or new evidence that justifies a higher multiple. The note should state the new assumptions so readers can judge them. The second is to downgrade, typically to Hold, because the thesis has played out and the shares now reflect it. Taking a correct call off the table is a mark of discipline, and clients remember it. The third is to keep the rating with a clear explanation, for instance that an imminent event will lift forecasts, which should then come quickly. What damages credibility is lifting the target to sit just above the new price, with a higher multiple and no new reason. That turns the target into a description of the share price rather than an estimate of value."}}, {"@type": "Question", "name": "When should an analyst change a rating, and how should the change be justified?", "acceptedAnswer": {"@type": "Answer", "text": "Change the rating when the expected return moves across a band or the thesis is proved or broken; explain what changed, with numbers. A rating should change for a reason that can be stated simply. Valuation is one: after a big price move the expected return crosses a band, as when a Buy at 450p with a 550p target is now at 540p. New information is another: results, guidance or industry data that change forecasts enough to alter the expected return. The third is the thesis itself, either proved, so it is now priced in, or broken, as when the margin recovery the case relied on fails to appear. A good rating-change note leads with the change and the reason in the title, sets out old and new forecasts and targets, explains what the market now prices in and says what would change the view again. Analysts should avoid frequent reversals, since flipping between Buy and Hold every few months suggests the original analysis was weak. Equally, they should not keep a broken rating to avoid admitting error; clients value analysts who change their minds openly and promptly."}}, {"@type": "Question", "name": "Why do rating changes move share prices?", "acceptedAnswer": {"@type": "Answer", "text": "A change from a respected analyst can carry new information, prompt clients to trade and draw attention; downgrades often have the larger effect. When a well-followed analyst upgrades or downgrades a stock, the shares often move on the day, sometimes by several percent. Part of the move reflects information: the change may come with new forecasts or evidence, such as a channel check or a fresh analysis of a driver, that the market had not priced. Part reflects action: the analyst's salespeople call clients with the new view, and some clients trade on it, especially when the analyst has a strong record in the sector. Part reflects attention, since a rating change is reported by news services and prompts investors to look again. Academic research has found that price moves after rating changes partly persist, which suggests they carry information rather than being pure noise, and that downgrades tend to have a larger effect than upgrades. That is consistent with Sells being rarer and costlier for analysts to publish, which makes a negative change more informative. Rating changes on crowded stocks move prices most."}}, {"@type": "Question", "name": "Do fund managers actually follow analysts' ratings?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly not directly: they value the forecasts, evidence and arguments behind a rating more than the rating itself. Fund managers make their own decisions and are wary of herding into the consensus Buy list. Most say the rating is the least useful part of a note. They focus instead on how the analyst's forecasts compare with consensus, the evidence behind them, the debate the analyst identifies and the analyst's knowledge of the industry and the company. A fund manager may happily buy a stock from an analyst who rates it Hold, if the analyst's work shows the risks are smaller than the market fears. That said, ratings still matter in aggregate. Changes in the balance of Buys and Sells are watched as a sentiment indicator, rating changes move prices in the short term, and some funds use screens based on revisions to ratings or estimates. For the analyst, the practical lesson is that the rating should follow clearly from the work, because the work is what clients pay for and what they use to judge the analyst in broker reviews."}}, {"@type": "Question", "name": "What is a top pick, and why do relative calls within a sector matter?", "acceptedAnswer": {"@type": "Answer", "text": "A top pick is the analyst's highest-conviction stock in the sector; ranking stocks against each other is often more useful to clients than any single rating. Many fund managers run sector or regional portfolios and must hold some exposure to each sector, so their real question is not whether to own the sector but which stocks within it. An analyst covering ten companies can be most useful by ranking them. Banks often ask analysts to name a top pick, sometimes a least preferred stock too, and to publish sector notes that rank coverage by expected return or conviction. A strong relative call explains why one company should outperform another facing the same industry conditions: a cheaper valuation for similar growth, better cost control, a stronger balance sheet, or more exposure to a recovering end market. Relative calls are also more robust to forecast errors in the sector as a whole, since an unexpected downturn hits all the stocks. Fund managers often pair them, buying the top pick and selling the least preferred to isolate the difference. An analyst whose top picks consistently outperform builds a reputation quickly."}}, {"@type": "Question", "name": "Why does research independence matter, and how is it protected?", "acceptedAnswer": {"@type": "Answer", "text": "Clients must trust that ratings reflect the analyst's view, not the bank's deals or the analyst's own trades; rules separate research from both. A rating is only valuable if it is honest. The main threats are the bank's investment banking business, which earns fees from the same companies analysts cover, pressure from companies that want favourable coverage, and the analyst's own interests. In the early 2000s, investigations in the US found analysts publicly recommending stocks they privately doubted to win banking business, leading to a settlement with regulators and stricter rules on both sides of the Atlantic. In the UK, FCA conflict rules require banks to manage these conflicts. Research is separated from corporate finance by information barriers; analysts' pay must not be linked to specific banking deals; bankers cannot direct what analysts write; firms may not offer favourable research to win business; and companies may not see a draft containing the rating or target. Analysts' personal dealing is also restricted: they generally cannot trade in stocks they cover against their published recommendations, and trades need pre-approval from compliance."}}, {"@type": "Question", "name": "What must UK research disclose about its ratings and price targets?", "acceptedAnswer": {"@type": "Answer", "text": "The basis of the target and its risks, what the rating means and over what period, the past twelve months of recommendations, and conflicts of interest. UK market abuse rules include specific requirements for investment recommendations. A research note must say who produced it and when, and the methodology or basis used for the price target, along with the main risks to it. It must explain what the rating means and the period it covers, and show the history of recommendations and targets on the stock over the previous twelve months, so readers can see how the view has changed. Firms must also publish, every quarter, the proportion of all their ratings that are Buy, Hold and Sell, and for each, the proportion of companies to which the firm has provided material investment banking services in the past year. Conflicts must be disclosed, including any investment banking relationship with the company, market making in the shares, and, at the time of writing, a net long or short position in the company's shares above 0.5% of its issued share capital. These disclosures let readers judge both the call and the incentives behind it."}}, {"@type": "Question", "name": "When can a bank be prevented from publishing a rating on a stock?", "acceptedAnswer": {"@type": "Answer", "text": "If the bank is advising the company on a deal, is involved in an offering, or holds inside information, compliance can restrict research until it is resolved. Banks keep a restricted list of companies on which research, trading or both are limited, usually because the bank is advising on a confidential transaction or holds inside information. If the company an analyst covers is about to announce a takeover on which the bank is advising, the analyst may be told only that the stock is restricted, and must stop publishing until the deal is announced. Sometimes the rating and target are formally suspended, shown as not rated, so clients do not rely on a stale view. Equity offerings bring further limits. When the bank helps run an initial public offering, its connected analysts publish pre-deal research under strict controls, and banks then observe quiet periods around and after the listing during which those analysts do not publish. In takeovers, UK takeover rules add their own constraints on research by advisers to the companies involved. These restrictions can frustrate clients, but they protect the independence and legality of research."}}, {"@type": "Question", "name": "How do you set a price target for a growth company that is not yet profitable?", "acceptedAnswer": {"@type": "Answer", "text": "Value it on future earnings or cash flows, then discount that value back to twelve months from now at a rate that reflects the risk. A company with no earnings today cannot be valued on a current P/E, so analysts look further ahead. One approach applies a multiple to earnings several years out and discounts back. Say the analyst forecasts EPS of 50p in three years and believes the company will then deserve 25x, a multiple typical of growth companies at that stage. That implies a value of 1,250p in three years. The price target is for twelve months from now, two years before that point, so discounting at a 10% cost of equity gives 1,250p ÷ 1.10² = 1,250p ÷ 1.21, about 1,033p. A DCF with a long explicit forecast does the same job more fully. Some analysts use EV/sales, enterprise value to revenue, cross-checked against peers' margins. Whatever the method, the value rests on distant forecasts, so small changes in growth or the discount rate move it a lot, and a scenario range is essential."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=erratings">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

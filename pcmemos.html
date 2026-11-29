@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Credit Memos flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a credit memo is built and defended, and how to answer a credit case study in an interview. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/pcmemos.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/pcmemos.html">
+<meta property="og:title" content="Credit Memos flashcards | ViewPrep">
+<meta property="og:description" content="How a credit memo is built and defended, and how to answer a credit case study in an interview. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Credit Memos flashcards | ViewPrep">
+<meta name="twitter:description" content="How a credit memo is built and defended, and how to answer a credit case study in an interview. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=pcmemos">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private credit</p>
+  <h1>Credit Memos</h1>
+  <p class="lede">Every private credit loan is approved on the strength of a written credit memo, and much of a junior&#x27;s time goes into building one. Many credit fund interviews include a case study that is, in effect, a short memo written against the clock. This deck covers what a memo is for and how it is structured, the executive summary, sources and uses, writing a credit thesis rather than an equity one, risks and mitigants, the key metrics, deleveraging and pro forma leverage, the downside and recovery section, pricing and relative value, recommendations and risk ratings, how deals move through committee, the questions committees ask, amendment memos, and how to time a case study, avoid the classic mistakes and handle challenge from the interviewer.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Private credit</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What is a credit memo, and why does it matter so much in private credit?</h2>
+    <p class="takeaway">The credit memo is the written case for a loan that the investment committee approves or rejects; it is the deal team&#x27;s main product.</p>
+    <p class="answer">A credit memo, often called an investment committee paper, is the document a deal team writes to ask its fund&#x27;s investment committee, the senior people who approve every loan, for permission to lend. It describes the business and the transaction, analyses the financials, sets out the proposed structure and terms, identifies the key risks and how they are mitigated, shows a downside case and recovery analysis, and ends with a clear recommendation. It matters for three reasons. It forces the team to turn weeks of diligence into a decision someone else can test. It becomes the permanent record of why the fund lent, against which later performance and any amendment request are judged. And it is where juniors are seen: much of an analyst&#x27;s or associate&#x27;s work goes into the memo&#x27;s model, tables and first drafts. Interviewers ask about memos, and set case studies in memo form, because the memo is a direct test of the job&#x27;s core skill: reaching and defending a credit judgement.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What sections does a typical credit memo contain, and in what order?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-1" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-1 .on{fill:var(--contrast);}#dg-pcmemos-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A TYPICAL CREDIT MEMO</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Executive</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">summary</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Transaction</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">overview</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Business</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">and market</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Financial</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">analysis</text>
+  <rect x="0" y="94" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Structure</text>
+  <text x="47" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">and terms</text>
+  <path d="M98 119 L110 119 M104 114 L110 119 L104 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="94" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Risks and</text>
+  <text x="162" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">mitigants</text>
+  <path d="M213 119 L225 119 M220 114 L225 119 L220 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="94" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Downside and</text>
+  <text x="278" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">recovery</text>
+  <path d="M328 119 L340 119 M336 114 L340 119 L336 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="94" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Recommend-</text>
+  <text x="393" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">ation</text>
+</svg></div>
+    <p class="takeaway">Lead with the ask and recommendation, then the business, numbers, structure, risks and downside, so a reader can stop at any point.</p>
+    <p class="answer">Most memos follow a similar order. An executive summary states the ask, the recommendation and the handful of reasons for it. The transaction overview explains the deal: who is buying what, why, the sources and uses of funds and the proposed facilities. The business and market section explains what the company does, how it makes money and its competitive position. Financial analysis covers historical performance, quality of earnings, cash conversion and the lender&#x27;s base case. Structure and terms set out pricing, leverage, covenants, security and key documentation points. Key risks and mitigants come next, followed by the downside case and recovery analysis. Many memos then cover returns and relative value, ESG and compliance, before restating the recommendation with any conditions. The logic is that a busy committee member should be able to read only the first page and know what is being asked and why; everything after it is evidence for that page.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>How does a deal move through a credit fund&#x27;s investment committee, from first look to closing?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-2" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-2 .on{fill:var(--contrast);}#dg-pcmemos-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM FIRST LOOK TO CLOSING</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Screening</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">note</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Early</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">committee</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Diligence</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">and terms</text>
+  <rect x="0" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="104" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Final</text>
+  <text x="104" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">committee</text>
+  <path d="M213 119 L225 119 M220 114 L225 119 L220 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="94" width="209" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="336" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Closing and</text>
+  <text x="336" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">monitoring</text>
+</svg></div>
+    <p class="takeaway">Deals pass through stages: a screening note, an early committee to approve diligence spend, a final committee, then monitoring.</p>
+    <p class="answer">Most funds approve a deal in stages, so that time and money are spent only on credits with a real chance of approval. A short screening note, a page or two, describes the opportunity, the headline terms and the obvious issues, and the team decides whether to pursue it. An early committee, sometimes called a preliminary or first-round committee, approves spending on diligence and lets the team submit an indicative term sheet to the sponsor, often with guidance on the maximum leverage and minimum pricing the committee would accept. As diligence comes back, the team builds the full credit memo, and the final committee approves the loan, often with conditions. After closing, the memo becomes the baseline for monitoring: quarterly reviews, internal rating changes and any amendment memos compare performance with what was promised. Juniors work on every stage, and learning to write the short version well, a clear screening note that kills a weak deal early, saves the team far more time than a long memo ever will.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>What should go in the executive summary of a credit memo?</h2>
+    <p class="takeaway">One page: the ask, the business in two lines, the key numbers, three reasons to lend, three risks with mitigants, the recommendation.</p>
+    <p class="answer">The executive summary must stand alone. It opens with the ask: approve a £210m unitranche to fund a private equity buyer&#x27;s acquisition of a business, with a hold of a stated amount. It describes the business in a sentence or two, then gives the key numbers: EBITDA, earnings before interest, tax, depreciation and amortisation, opening leverage, interest cover, the equity contribution, pricing and expected yield. It sets out the credit thesis, usually three reasons the loan will be repaid, such as defensive demand, strong cash conversion and a large equity cushion. It lists the main risks, each paired with a mitigant. It states the recommendation and any conditions. Committees dislike summaries that narrate the deal history or describe the business at length while burying the numbers. A good test is whether a committee member who reads nothing else could explain to a colleague what is being asked, why it is a good loan and what would make it go wrong.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>A business is bought for £400m with £15m of fees and £5m of cash put on the balance sheet, funded by a £210m unitranche and sponsor equity. What is the equity contribution?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>About 48%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>About 53%</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>50%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>About 45%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pcmemos-4" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-4 .on{fill:var(--contrast);}#dg-pcmemos-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SOURCES AND USES</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Sources</text>
+  <text x="150" y="37" text-anchor="middle" class="lbl">£m</text>
+  <text x="270" y="37" text-anchor="middle" class="lbl">Uses</text>
+  <text x="400" y="37" text-anchor="middle" class="lbl">£m</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Unitranche</text>
+  <text x="150" y="59" text-anchor="middle" class="val" style="font-size:10.5px">210</text>
+  <text x="270" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Purchase price</text>
+  <text x="400" y="59" text-anchor="middle" class="val" style="font-size:10.5px">400</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Sponsor equity</text>
+  <text x="150" y="81" text-anchor="middle" class="val" style="font-size:10.5px">210</text>
+  <text x="270" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Fees and costs</text>
+  <text x="400" y="81" text-anchor="middle" class="val" style="font-size:10.5px">15</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px"></text>
+  <text x="150" y="103" text-anchor="middle" class="val" style="font-size:10.5px"></text>
+  <text x="270" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Cash to balance sheet</text>
+  <text x="400" y="103" text-anchor="middle" class="val" style="font-size:10.5px">5</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Total</text>
+  <text x="150" y="125" text-anchor="middle" class="val" style="font-size:10.5px">420</text>
+  <text x="270" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Total</text>
+  <text x="400" y="125" text-anchor="middle" class="val" style="font-size:10.5px">420</text>
+</svg></div>
+    <p class="takeaway">Sources must equal uses: uses total £420m, so equity is £210m, 50% of total funding, and opening leverage is 4.2x on £50m of EBITDA.</p>
+    <p class="answer">A sources and uses table shows where the money comes from and where it goes, and the two sides must balance. Uses are the £400m purchase price, £15m of fees and costs, and £5m of cash for the balance sheet, a total of £420m. Sources are the £210m unitranche and the sponsor&#x27;s equity, which must therefore be £210m. The equity contribution is £210m divided by £420m, or 50% of total funding. Dividing the £210m by the £400m price alone gives about 53%. Forgetting that the fees and cash also need funding makes equity look like £190m, the gap between price and debt: 47.5% of the price, or about 45% of £420m. The table also shows the price, here 8x EBITDA of £50m, and the opening leverage of 4.2x, and it shows the fees the borrower is paying, which form part of the lender&#x27;s return if paid to it. Committees look at the equity contribution because the sponsor&#x27;s equity is the cushion that takes losses first, and because a sponsor that has committed half the funding has a strong reason to support the company.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>How do you write a credit thesis, as opposed to an equity investment thesis?</h2>
+    <p class="takeaway">A credit thesis explains why the loan will be repaid even if the plan disappoints, not why the business could grow.</p>
+    <p class="answer">An equity thesis explains why the business could be worth much more in five years. A credit thesis explains why the loan will be repaid in full, on time, even if things go less well than planned. It is usually three or four points, each specific and evidenced. Defensive demand: the business provides an essential, non-discretionary service, and revenue fell only 5% in the last downturn. Cash conversion: low capital needs mean around 80% of EBITDA becomes cash, so the business can repay debt or absorb a shock. A large cushion: the sponsor&#x27;s equity is 50% of funding, so value would have to halve before the loan is impaired. Alignment and support: an experienced sponsor with a record of injecting equity when needed. Growth plans and acquisitions belong in the memo but not at the heart of the credit thesis; they are upside for the sponsor and often a source of risk for the lender, since they consume cash and add complexity. Each thesis point should survive the downside case.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>How should key risks and mitigants be written in a credit memo?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-6" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-6 .on{fill:var(--contrast);}#dg-pcmemos-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">RISKS AND MITIGANTS, EXAMPLE ENTRIES</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Risk</text>
+  <text x="330" y="37" text-anchor="middle" class="lbl">Mitigant</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">One customer 20% of sales</text>
+  <text x="330" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Contract outlasts the loan</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Input cost inflation</text>
+  <text x="330" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Price pass-through clauses</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Add-backs in EBITDA</text>
+  <text x="330" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Sized on lender case</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Refinancing at maturity</text>
+  <text x="330" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Deleverages to 3.0x</text>
+</svg></div>
+    <p class="takeaway">Name the risk precisely, quantify its impact, give a mitigant that genuinely reduces it, and say what risk remains.</p>
+    <p class="answer">Weak memos list generic risks, such as competition or key staff, with generic mitigants, such as an experienced management team. Strong memos make each risk specific and quantified. Say one customer is 20% of sales: losing it would cut EBITDA by about £8m and take leverage from 4.2x to 5.0x. The mitigant should genuinely reduce the risk: here, a contract that runs beyond the loan&#x27;s maturity, plus a covenant that would be tested before leverage reached dangerous levels. Rising input costs might be mitigated by price pass-through clauses in customer contracts. Aggressive add-backs in EBITDA are mitigated by sizing the loan on the lender&#x27;s own case. Refinancing risk at maturity is mitigated by a deleveraging path towards 3.0x. Each entry should end with the residual risk, what is left after the mitigant, and whether it is acceptable at this price. Committees trust teams that name uncomfortable risks plainly, and distrust memos where every risk is neatly answered.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>Which credit metrics belong on the first page of a memo, and what does each tell the committee?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-7" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-7 .on{fill:var(--contrast);}#dg-pcmemos-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">KEY METRICS ON PAGE ONE</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Metric</text>
+  <text x="205" y="37" text-anchor="middle" class="lbl">At closing</text>
+  <text x="350" y="37" text-anchor="middle" class="lbl">What it shows</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Leverage</text>
+  <text x="205" y="59" text-anchor="middle" class="val" style="font-size:10.5px">4.2x</text>
+  <text x="350" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Size of debt</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Interest cover</text>
+  <text x="205" y="81" text-anchor="middle" class="val" style="font-size:10.5px">2.4x</text>
+  <text x="350" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Ability to pay</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Loan-to-value</text>
+  <text x="205" y="103" text-anchor="middle" class="val" style="font-size:10.5px">52.5%</text>
+  <text x="350" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Cushion beneath</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Equity contribution</text>
+  <text x="205" y="125" text-anchor="middle" class="val" style="font-size:10.5px">50%</text>
+  <text x="350" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Sponsor at risk</text>
+</svg></div>
+    <p class="takeaway">Leverage, interest cover, loan-to-value and the equity cushion together show size of debt, ability to pay and protection in a loss.</p>
+    <p class="answer">Four or five numbers let a committee place a loan quickly. Leverage, debt divided by EBITDA, shows how large the debt is relative to earnings: £210m on £50m is 4.2x. Interest cover, EBITDA divided by interest, shows whether the business can pay today: with SONIA, the sterling base rate, at say 4% plus a 6% margin, interest on £210m is £21m and cover is about 2.4x. Loan-to-value, debt divided by the value of the business, shows the cushion beneath the loan: £210m against a £400m price is 52.5%. The equity contribution, 50% of funding here, shows the sponsor&#x27;s own exposure. Many memos add free cash flow after interest relative to debt, showing how quickly the loan could be repaid, and liquidity, cash plus undrawn revolver. Each metric is shown at closing, in the lender&#x27;s base case and in the downside, and compared with similar deals the fund has done, because a number means little without a benchmark.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>In the lender&#x27;s case, debt falls from £210m to £180m and EBITDA rises from £50m to £60m over three years. What is leverage in year three?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>3.5x</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>3.0x</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>3.6x</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>4.2x</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pcmemos-8" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-8 .on{fill:var(--contrast);}#dg-pcmemos-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">LEVERAGE, TIMES EBITDA</text>
+  <line x1="30" y1="140" x2="430" y2="140" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="140" class="axis"/>
+  <text x="30" y="154" text-anchor="middle" class="lbl">Close</text>
+  <text x="163" y="154" text-anchor="middle" class="lbl">Y1</text>
+  <text x="297" y="154" text-anchor="middle" class="lbl">Y2</text>
+  <text x="438" y="154" text-anchor="end" class="lbl">Y3</text>
+  <polyline points="30,58 163,50 297,42 430,40" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Downside</text>
+  <polyline points="30,58 163,65 297,73 430,81" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="73" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Lender base case</text>
+</svg></div>
+    <p class="takeaway">Recompute leverage with both numbers moved: £180m ÷ £60m is 3.0x, down from 4.2x at closing.</p>
+    <p class="answer">Leverage in year three is debt then outstanding divided by EBITDA then earned: £180m divided by £60m is 3.0x. Using only one change gives the wrong answer: £210m on £60m is 3.5x, and £180m on £50m is 3.6x. A deleveraging profile shows this path year by year in the base case and the downside. The committee cares for two reasons. First, the risk of the loan falls as leverage falls, so a loan that starts at 4.2x and reaches 3.0x is much safer by the time it must be refinanced. Second, it shows where deleveraging comes from: debt repayment from amortisation and cash sweeps is under the lender&#x27;s control, while EBITDA growth depends on the plan working. In the downside, say EBITDA falls to £40m while debt only edges down to £205m: leverage climbs from 4.2x to about 5.1x by year three, and refinancing at maturity becomes hard. A memo should show both lines and explain which assumptions drive the gap.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>Debt is £210m and EBITDA £50m. An £80m acquisition earning £10m of EBITDA is funded with £60m of new debt and £20m of equity. What is pro forma leverage?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>4.2x</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>5.4x</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>3.5x</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>4.5x</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pcmemos-9" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-9 .on{fill:var(--contrast);}#dg-pcmemos-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">LEVERAGE AFTER AN ADD-ON ACQUISITION</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Debt</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£210m + £60m</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">EBITDA</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£50m + £10m</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Pro forma</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">4.5x</text>
+</svg></div>
+    <p class="takeaway">Pro forma leverage adds both the new debt and the acquired EBITDA: £270m ÷ £60m is 4.5x, up from 4.2x.</p>
+    <p class="answer">Pro forma means calculated as if the acquisition had already happened, including a full year of the target&#x27;s earnings. Debt becomes £210m plus £60m, or £270m. EBITDA becomes £50m plus £10m, or £60m. Pro forma leverage is £270m divided by £60m, or 4.5x, against 4.2x before. Forgetting the acquired EBITDA gives 5.4x; forgetting the new debt gives 3.5x. This calculation sits at the centre of most incremental and amendment memos, because buy-and-build sponsors repeatedly ask lenders to fund add-on acquisitions. The committee will push on three things. Is the £10m real, or does it include synergies, the extra profit expected from combining the businesses, that have not yet happened? Is the price sensible, here 8x EBITDA, the same multiple paid for the original business? And is leverage moving the right way? A deal taking leverage from 4.2x to 4.5x delays the deleveraging the original memo promised, so the memo should show the revised path and what the lender receives in return, such as a fee or a higher margin.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>What should the downside and recovery section of a credit memo show?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-10" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-10 .on{fill:var(--contrast);}#dg-pcmemos-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">RECOVERY IN THE DOWNSIDE, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="44" y="41" text-anchor="middle" class="val">210</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Downside</text>
+  <text x="44" y="181" text-anchor="middle" class="lbl">value</text>
+  <rect x="106" y="46" width="52" height="5" rx="3" fill="var(--ink-faint)"/>
+  <text x="132" y="41" text-anchor="middle" class="val">−10</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Costs</text>
+  <rect x="194" y="51" width="52" height="10" rx="3" fill="var(--blue)"/>
+  <text x="220" y="46" text-anchor="middle" class="val">−20</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Super senior</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">RCF</text>
+  <rect x="282" y="62" width="52" height="94" rx="3" fill="var(--amber)"/>
+  <text x="308" y="57" text-anchor="middle" class="val">−180</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Unitranche</text>
+  <rect x="370" y="156" width="52" height="2" rx="3" fill="var(--ink)"/>
+  <text x="396" y="151" text-anchor="middle" class="val">0</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Left for</text>
+  <text x="396" y="181" text-anchor="middle" class="lbl">equity</text>
+</svg></div>
+    <p class="takeaway">It shows what happens in a plausible bad case: cash, liquidity, covenant headroom, and how much the lender gets back if it all fails.</p>
+    <p class="answer">The downside section answers what happens if the plan fails. It should state the assumptions plainly, for example revenue down 10% and margins squeezed by cost inflation, giving EBITDA of £35m, 30% below today, and explain why that severity is plausible by reference to history or peers. It then shows the consequences: interest cover, liquidity, meaning cash plus undrawn revolver and how many months it lasts, and when the covenant would be breached, which tells the committee how early the lender gets to the table. The recovery analysis values the business in distress, say 6x the downside EBITDA of £35m, or £210m. After £10m of costs and the £20m super senior revolver, undrawn at closing but assumed fully drawn, £180m is left for the £210m unitranche, a recovery of about 86%. Some memos add a severe case to show where the loan would actually start losing money. The committee wants to see that the team has looked hard at failure, not just modelled a mild dip.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>How does a credit memo justify the pricing of a loan?</h2>
+    <p class="takeaway">Pricing is defended by comparison: similar recent deals, the fund&#x27;s target return, and whether the margin covers expected loss.</p>
+    <p class="answer">The returns section first sets out what the loan earns: margin, base rate, upfront fees or original issue discount, the discount at which the loan is issued, and call protection. A loan at SONIA, say 4%, plus 5.5%, issued at 98.5 and assumed repaid after three years, yields roughly 9.5% plus half a point a year, about 10%. Then it argues relative value, meaning whether that return is right for the risk. The team compares it with recent deals of similar size, sector, leverage and structure, done by the fund or seen in the market; with the fund&#x27;s target return; and with the expected loss, the probability of default times the loss if it happens, which the margin must comfortably cover. A memo might say that pricing is 0.25% wider than comparable deals because the business is smaller, or that it is tighter but justified by lower leverage. The committee wants evidence that the team is being paid properly for this risk, not just that the deal is available.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>What makes a good recommendation in a credit memo?</h2>
+    <p class="takeaway">A good recommendation is unambiguous: approve, approve with conditions, or decline, with the hold size and the conditions spelt out.</p>
+    <p class="answer">The recommendation should be clear enough that nobody could misread it. It states the decision sought, such as approval to commit £100m of a £210m unitranche, and the terms on which approval is conditional, for example leverage at closing of no more than 4.5x, a maintenance covenant with headroom of no more than 30%, so it bites early, satisfactory final legal diligence, and consent from a key customer to the change of control. It includes the proposed internal risk rating and any limits on later sell-down. It should be consistent with everything above it: if the risks section flags a serious unresolved issue, the recommendation must address it. A recommendation to decline is valid and sometimes the most valuable output, especially when it explains what would change the answer, such as lower leverage or stronger covenants. What committees dislike is a recommendation that hedges, which pushes the judgement back onto them, or one that is silent on the conditions under which the team would walk away.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>What is an internal risk rating, and how is it used once a loan has been made?</h2>
+    <p class="takeaway">An internal rating grades each loan&#x27;s risk at approval and then tracks it, driving how closely the loan is watched and valued.</p>
+    <p class="answer">Most funds grade every loan on an internal scale, such as one to five, where one means performing at or above plan and five means expected loss. The memo proposes a rating at approval based on leverage, coverage, business quality, structure and sponsor. After closing, the portfolio team updates it each quarter from the borrower&#x27;s reporting: monthly or quarterly accounts and the compliance certificate showing covenant tests. A loan whose EBITDA falls behind the lender&#x27;s case, whose covenant headroom narrows or that misses reporting deadlines moves down the scale. Ratings drive action. Lower-rated loans go on a watchlist with more frequent reviews and earlier contact with the sponsor. They feed into how loans are valued in the fund&#x27;s reported figures and, for regulated or levered funds, into provisions and capital. They also show investors the health of the portfolio. For a junior, the rating connects the memo to monitoring: the memo should state what would cause a downgrade.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>In a timed credit case study, what should you calculate first, and how do you use limited time well?</h2>
+    <p class="takeaway">Calculate the few numbers that decide the credit first, then write around them; an unfinished model with a clear view beats a perfect one without.</p>
+    <p class="answer">Timed case studies, often two to four hours with a set of accounts and a proposed loan, reward prioritisation. Spend the first few minutes reading the brief and the proposed terms, so you know the question. Then calculate the deciding numbers: opening leverage, interest cover, free cash flow after interest and its ratio to debt, loan-to-value or the equity cushion, and a break-even, how far EBITDA can fall before interest is not covered. With these you can already form a view. Next run a simple downside, flexing revenue and margin, and check covenant headroom and liquidity. Leave time to write, since the output is a recommendation, not a spreadsheet: aim for a clear first page with the recommendation, three merits, three risks with mitigants, and the key metrics. If time runs short, state your assumptions and say what you would check with more time. Assessors care more about whether your conclusion follows from your numbers than about the formatting of the model.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>What are the most common mistakes candidates make in credit case studies?</h2>
+    <p class="takeaway">The classic errors are thinking like an equity investor, not committing to a view, and accepting adjusted numbers at face value.</p>
+    <p class="answer">The most common mistake is equity thinking: praising growth potential and the upside of acquisitions when the lender&#x27;s return is capped, and spending little time on what could go wrong. Next is not committing: listing considerations on both sides and never saying whether to lend, at what leverage and on what terms. Taking the sponsor&#x27;s adjusted EBITDA at face value, including add-backs for savings not yet achieved, is another, as is stopping the analysis at EBITDA instead of following it down to cash after capital spending, working capital, tax and interest. Many candidates list risks without quantifying them or without real mitigants, or ignore the structure entirely, never mentioning security, ranking, covenants or what sits ahead of the loan. Some forget the refinancing question: how the loan is repaid at maturity. And some write too much, burying the conclusion. A one-page answer that commits to a view, supported by six correct numbers, beats ten pages that hedge.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>How should you respond when an interviewer challenges your case study recommendation?</h2>
+    <div class="diagram"><svg id="dg-pcmemos-16" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pcmemos-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pcmemos-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pcmemos-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-pcmemos-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pcmemos-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pcmemos-16 .on{fill:var(--contrast);}#dg-pcmemos-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">HANDLING CHALLENGE</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Challenge</text>
+  <text x="310" y="37" text-anchor="middle" class="lbl">How to respond</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Fact or number</text>
+  <text x="310" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Check, correct, re-test</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Assumption</text>
+  <text x="310" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Show a sensitivity</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Judgement</text>
+  <text x="310" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Hold, or adjust structure</text>
+</svg></div>
+    <p class="takeaway">Sort the challenge into fact, assumption or judgement: correct facts, test assumptions with numbers, and hold judgements unless the evidence changes.</p>
+    <p class="answer">Case study presentations often end with the interviewer playing the investment committee and pushing on your weakest point. The pushback is the test, not a sign you were wrong. First work out what kind of challenge it is. If it is a fact or a calculation, check it, and if you were wrong say so quickly and show whether it changes the conclusion; owning an error calmly is a strength. If it is an assumption, answer with a sensitivity. Say you assumed £50m of EBITDA and the interviewer doubts it: at £45m, £210m of debt is about 4.7x rather than 4.2x, so the question becomes whether the covenant and interest cover still work at that level. If it is a judgement, such as whether a key customer will renew, hold your view if your evidence supports it and say what would change your mind. Often the best answer adjusts the structure rather than flipping the recommendation, for example less leverage or a tighter covenant. What interviewers mark down is folding at the first push, or defending a number that is plainly wrong.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>What questions should you expect an investment committee to ask, and how should the memo anticipate them?</h2>
+    <p class="takeaway">Committees ask how the business fails, why the deal is available to us, what we might be missing and what would make us wrong.</p>
+    <p class="answer">Investment committees tend to return to the same questions, and a good memo answers them before they are asked. How does this business fail? The memo should describe the most likely route to default, not just a percentage fall in EBITDA. Why is this deal available to us, and who else looked at it and passed? If other lenders declined, the committee wants to know why. What are we not seeing? Diligence gaps, unusual accounting and anything the sponsor was reluctant to share belong in the memo. What would make us wrong, and would we know early? This links to covenant headroom, reporting and the internal rating. How does this loan fit the portfolio, by sector, sponsor and size? And are we being paid enough compared with alternatives? A memo that raises these itself, with honest answers, builds trust. One that leaves them for the committee to discover suggests the team has not thought hard enough.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>What is an amendment memo, and what should it cover when a borrower asks to change its loan?</h2>
+    <p class="takeaway">An amendment memo judges a borrower&#x27;s request against how the loan has actually performed and what the lender gets in return.</p>
+    <p class="answer">After closing, borrowers regularly ask for changes: a covenant reset because earnings have fallen, an incremental facility to fund an acquisition, permission to pay a dividend, or an extension of maturity. Each request goes back to committee in an amendment memo. It starts with how the borrower has performed against the original lender case, using the latest accounts, covenant tests and the internal rating. It then sets out exactly what is being asked, why, and what it does to the lender&#x27;s position, such as pro forma leverage after an acquisition or headroom after a reset. Next comes what the lender gets in return: an amendment fee, a higher margin, new equity from the sponsor, tighter terms elsewhere or faster repayment. It closes with the options and a recommendation, including the consequence of refusing. A covenant reset with a £20m equity injection and a margin increase is a very different proposition from one granted for a fee alone, and the memo should make that trade-off explicit.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Asked whether you would lend to a business in an interview, how should you frame your answer?</h2>
+    <p class="takeaway">Credit answers are rarely yes or no: say whether you would lend, how much, at what price and on what terms.</p>
+    <p class="answer">A strong answer treats the question as one about structure and price, not just the company. Start with your view of the credit in a sentence: a defensive business with good cash conversion but a concentrated customer base, for example. Then say how much you would lend, expressed as leverage. The proposed 5.5x might be too much, while 4.5x, at a 10% interest rate, would let the business cover its interest more than twice over and still refinance in a downside. Then the price, relative to similar deals, and the terms you would insist on: a maintenance covenant set with sensible headroom, limits on dividends and new debt, full security and guarantees from the companies holding most of the earnings. Finish with what would change your mind, such as evidence that the key customer contract will be renewed. Saying no is acceptable if you explain why and what would turn it into a yes. What interviewers want to hear is that you understand a bad loan can often be made acceptable by changing the structure, and some cannot be made acceptable at any price.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=pcmemos">Study Credit Memos</a>
+  </div>
+  <h2 class="track">More private credit decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pcanalysis.html"><span class="deck-tag">Credit analysis</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Credit Analysis</span><span class="deck-desc">How lenders think, the five Cs, business versus financial risk and what makes a good credit.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pccashflow.html"><span class="deck-tag">Debt capacity</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Cash Flow &amp; Debt Capacity</span><span class="deck-desc">From EBITDA to cash for lenders, cash conversion, sizing debt, repayment profiles and stress cases.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcratios.html"><span class="deck-tag">Credit ratios</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Leverage &amp; Coverage Ratios</span><span class="deck-desc">Total and net leverage, interest and fixed charge cover, DSCR and LTV: how to calculate and read them.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcstructure.html"><span class="deck-tag">Seniority</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Capital Structure &amp; Seniority</span><span class="deck-desc">Secured and unsecured, senior and subordinated, holdco and opco, and how value flows down the stack.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pccovenants.html"><span class="deck-tag">Covenants</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Covenants</span><span class="deck-desc">Maintenance and incurrence tests, headroom, add-backs, cov-lite, breaches, cures, waivers and amendments.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcterms.html"><span class="deck-tag">Loan terms</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Loan Terms &amp; Documentation</span><span class="deck-desc">How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcdirect.html"><span class="deck-tag">Direct lending</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Direct Lending &amp; Unitranche</span><span class="deck-desc">What private credit is, why it grew, how direct lending and unitranche work, and how returns compare.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcrecovery.html"><span class="deck-tag">Recovery</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Downside &amp; Recovery Analysis</span><span class="deck-desc">How lenders stress a business, value it in distress and work out what each tranche gets back.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcdiligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">What lenders check before lending: earnings quality, cash, customers, management, sponsor, legal and security.</span><span class="deck-count">21 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a credit memo, and why does it matter so much in private credit?", "acceptedAnswer": {"@type": "Answer", "text": "The credit memo is the written case for a loan that the investment committee approves or rejects; it is the deal team's main product. A credit memo, often called an investment committee paper, is the document a deal team writes to ask its fund's investment committee, the senior people who approve every loan, for permission to lend. It describes the business and the transaction, analyses the financials, sets out the proposed structure and terms, identifies the key risks and how they are mitigated, shows a downside case and recovery analysis, and ends with a clear recommendation. It matters for three reasons. It forces the team to turn weeks of diligence into a decision someone else can test. It becomes the permanent record of why the fund lent, against which later performance and any amendment request are judged. And it is where juniors are seen: much of an analyst's or associate's work goes into the memo's model, tables and first drafts. Interviewers ask about memos, and set case studies in memo form, because the memo is a direct test of the job's core skill: reaching and defending a credit judgement."}}, {"@type": "Question", "name": "What sections does a typical credit memo contain, and in what order?", "acceptedAnswer": {"@type": "Answer", "text": "Lead with the ask and recommendation, then the business, numbers, structure, risks and downside, so a reader can stop at any point. Most memos follow a similar order. An executive summary states the ask, the recommendation and the handful of reasons for it. The transaction overview explains the deal: who is buying what, why, the sources and uses of funds and the proposed facilities. The business and market section explains what the company does, how it makes money and its competitive position. Financial analysis covers historical performance, quality of earnings, cash conversion and the lender's base case. Structure and terms set out pricing, leverage, covenants, security and key documentation points. Key risks and mitigants come next, followed by the downside case and recovery analysis. Many memos then cover returns and relative value, ESG and compliance, before restating the recommendation with any conditions. The logic is that a busy committee member should be able to read only the first page and know what is being asked and why; everything after it is evidence for that page."}}, {"@type": "Question", "name": "How does a deal move through a credit fund's investment committee, from first look to closing?", "acceptedAnswer": {"@type": "Answer", "text": "Deals pass through stages: a screening note, an early committee to approve diligence spend, a final committee, then monitoring. Most funds approve a deal in stages, so that time and money are spent only on credits with a real chance of approval. A short screening note, a page or two, describes the opportunity, the headline terms and the obvious issues, and the team decides whether to pursue it. An early committee, sometimes called a preliminary or first-round committee, approves spending on diligence and lets the team submit an indicative term sheet to the sponsor, often with guidance on the maximum leverage and minimum pricing the committee would accept. As diligence comes back, the team builds the full credit memo, and the final committee approves the loan, often with conditions. After closing, the memo becomes the baseline for monitoring: quarterly reviews, internal rating changes and any amendment memos compare performance with what was promised. Juniors work on every stage, and learning to write the short version well, a clear screening note that kills a weak deal early, saves the team far more time than a long memo ever will."}}, {"@type": "Question", "name": "What should go in the executive summary of a credit memo?", "acceptedAnswer": {"@type": "Answer", "text": "One page: the ask, the business in two lines, the key numbers, three reasons to lend, three risks with mitigants, the recommendation. The executive summary must stand alone. It opens with the ask: approve a £210m unitranche to fund a private equity buyer's acquisition of a business, with a hold of a stated amount. It describes the business in a sentence or two, then gives the key numbers: EBITDA, earnings before interest, tax, depreciation and amortisation, opening leverage, interest cover, the equity contribution, pricing and expected yield. It sets out the credit thesis, usually three reasons the loan will be repaid, such as defensive demand, strong cash conversion and a large equity cushion. It lists the main risks, each paired with a mitigant. It states the recommendation and any conditions. Committees dislike summaries that narrate the deal history or describe the business at length while burying the numbers. A good test is whether a committee member who reads nothing else could explain to a colleague what is being asked, why it is a good loan and what would make it go wrong."}}, {"@type": "Question", "name": "A business is bought for £400m with £15m of fees and £5m of cash put on the balance sheet, funded by a £210m unitranche and sponsor equity. What is the equity contribution?", "acceptedAnswer": {"@type": "Answer", "text": "Sources must equal uses: uses total £420m, so equity is £210m, 50% of total funding, and opening leverage is 4.2x on £50m of EBITDA. A sources and uses table shows where the money comes from and where it goes, and the two sides must balance. Uses are the £400m purchase price, £15m of fees and costs, and £5m of cash for the balance sheet, a total of £420m. Sources are the £210m unitranche and the sponsor's equity, which must therefore be £210m. The equity contribution is £210m divided by £420m, or 50% of total funding. Dividing the £210m by the £400m price alone gives about 53%. Forgetting that the fees and cash also need funding makes equity look like £190m, the gap between price and debt: 47.5% of the price, or about 45% of £420m. The table also shows the price, here 8x EBITDA of £50m, and the opening leverage of 4.2x, and it shows the fees the borrower is paying, which form part of the lender's return if paid to it. Committees look at the equity contribution because the sponsor's equity is the cushion that takes losses first, and because a sponsor that has committed half the funding has a strong reason to support the company."}}, {"@type": "Question", "name": "How do you write a credit thesis, as opposed to an equity investment thesis?", "acceptedAnswer": {"@type": "Answer", "text": "A credit thesis explains why the loan will be repaid even if the plan disappoints, not why the business could grow. An equity thesis explains why the business could be worth much more in five years. A credit thesis explains why the loan will be repaid in full, on time, even if things go less well than planned. It is usually three or four points, each specific and evidenced. Defensive demand: the business provides an essential, non-discretionary service, and revenue fell only 5% in the last downturn. Cash conversion: low capital needs mean around 80% of EBITDA becomes cash, so the business can repay debt or absorb a shock. A large cushion: the sponsor's equity is 50% of funding, so value would have to halve before the loan is impaired. Alignment and support: an experienced sponsor with a record of injecting equity when needed. Growth plans and acquisitions belong in the memo but not at the heart of the credit thesis; they are upside for the sponsor and often a source of risk for the lender, since they consume cash and add complexity. Each thesis point should survive the downside case."}}, {"@type": "Question", "name": "How should key risks and mitigants be written in a credit memo?", "acceptedAnswer": {"@type": "Answer", "text": "Name the risk precisely, quantify its impact, give a mitigant that genuinely reduces it, and say what risk remains. Weak memos list generic risks, such as competition or key staff, with generic mitigants, such as an experienced management team. Strong memos make each risk specific and quantified. Say one customer is 20% of sales: losing it would cut EBITDA by about £8m and take leverage from 4.2x to 5.0x. The mitigant should genuinely reduce the risk: here, a contract that runs beyond the loan's maturity, plus a covenant that would be tested before leverage reached dangerous levels. Rising input costs might be mitigated by price pass-through clauses in customer contracts. Aggressive add-backs in EBITDA are mitigated by sizing the loan on the lender's own case. Refinancing risk at maturity is mitigated by a deleveraging path towards 3.0x. Each entry should end with the residual risk, what is left after the mitigant, and whether it is acceptable at this price. Committees trust teams that name uncomfortable risks plainly, and distrust memos where every risk is neatly answered."}}, {"@type": "Question", "name": "Which credit metrics belong on the first page of a memo, and what does each tell the committee?", "acceptedAnswer": {"@type": "Answer", "text": "Leverage, interest cover, loan-to-value and the equity cushion together show size of debt, ability to pay and protection in a loss. Four or five numbers let a committee place a loan quickly. Leverage, debt divided by EBITDA, shows how large the debt is relative to earnings: £210m on £50m is 4.2x. Interest cover, EBITDA divided by interest, shows whether the business can pay today: with SONIA, the sterling base rate, at say 4% plus a 6% margin, interest on £210m is £21m and cover is about 2.4x. Loan-to-value, debt divided by the value of the business, shows the cushion beneath the loan: £210m against a £400m price is 52.5%. The equity contribution, 50% of funding here, shows the sponsor's own exposure. Many memos add free cash flow after interest relative to debt, showing how quickly the loan could be repaid, and liquidity, cash plus undrawn revolver. Each metric is shown at closing, in the lender's base case and in the downside, and compared with similar deals the fund has done, because a number means little without a benchmark."}}, {"@type": "Question", "name": "In the lender's case, debt falls from £210m to £180m and EBITDA rises from £50m to £60m over three years. What is leverage in year three?", "acceptedAnswer": {"@type": "Answer", "text": "Recompute leverage with both numbers moved: £180m ÷ £60m is 3.0x, down from 4.2x at closing. Leverage in year three is debt then outstanding divided by EBITDA then earned: £180m divided by £60m is 3.0x. Using only one change gives the wrong answer: £210m on £60m is 3.5x, and £180m on £50m is 3.6x. A deleveraging profile shows this path year by year in the base case and the downside. The committee cares for two reasons. First, the risk of the loan falls as leverage falls, so a loan that starts at 4.2x and reaches 3.0x is much safer by the time it must be refinanced. Second, it shows where deleveraging comes from: debt repayment from amortisation and cash sweeps is under the lender's control, while EBITDA growth depends on the plan working. In the downside, say EBITDA falls to £40m while debt only edges down to £205m: leverage climbs from 4.2x to about 5.1x by year three, and refinancing at maturity becomes hard. A memo should show both lines and explain which assumptions drive the gap."}}, {"@type": "Question", "name": "Debt is £210m and EBITDA £50m. An £80m acquisition earning £10m of EBITDA is funded with £60m of new debt and £20m of equity. What is pro forma leverage?", "acceptedAnswer": {"@type": "Answer", "text": "Pro forma leverage adds both the new debt and the acquired EBITDA: £270m ÷ £60m is 4.5x, up from 4.2x. Pro forma means calculated as if the acquisition had already happened, including a full year of the target's earnings. Debt becomes £210m plus £60m, or £270m. EBITDA becomes £50m plus £10m, or £60m. Pro forma leverage is £270m divided by £60m, or 4.5x, against 4.2x before. Forgetting the acquired EBITDA gives 5.4x; forgetting the new debt gives 3.5x. This calculation sits at the centre of most incremental and amendment memos, because buy-and-build sponsors repeatedly ask lenders to fund add-on acquisitions. The committee will push on three things. Is the £10m real, or does it include synergies, the extra profit expected from combining the businesses, that have not yet happened? Is the price sensible, here 8x EBITDA, the same multiple paid for the original business? And is leverage moving the right way? A deal taking leverage from 4.2x to 4.5x delays the deleveraging the original memo promised, so the memo should show the revised path and what the lender receives in return, such as a fee or a higher margin."}}, {"@type": "Question", "name": "What should the downside and recovery section of a credit memo show?", "acceptedAnswer": {"@type": "Answer", "text": "It shows what happens in a plausible bad case: cash, liquidity, covenant headroom, and how much the lender gets back if it all fails. The downside section answers what happens if the plan fails. It should state the assumptions plainly, for example revenue down 10% and margins squeezed by cost inflation, giving EBITDA of £35m, 30% below today, and explain why that severity is plausible by reference to history or peers. It then shows the consequences: interest cover, liquidity, meaning cash plus undrawn revolver and how many months it lasts, and when the covenant would be breached, which tells the committee how early the lender gets to the table. The recovery analysis values the business in distress, say 6x the downside EBITDA of £35m, or £210m. After £10m of costs and the £20m super senior revolver, undrawn at closing but assumed fully drawn, £180m is left for the £210m unitranche, a recovery of about 86%. Some memos add a severe case to show where the loan would actually start losing money. The committee wants to see that the team has looked hard at failure, not just modelled a mild dip."}}, {"@type": "Question", "name": "How does a credit memo justify the pricing of a loan?", "acceptedAnswer": {"@type": "Answer", "text": "Pricing is defended by comparison: similar recent deals, the fund's target return, and whether the margin covers expected loss. The returns section first sets out what the loan earns: margin, base rate, upfront fees or original issue discount, the discount at which the loan is issued, and call protection. A loan at SONIA, say 4%, plus 5.5%, issued at 98.5 and assumed repaid after three years, yields roughly 9.5% plus half a point a year, about 10%. Then it argues relative value, meaning whether that return is right for the risk. The team compares it with recent deals of similar size, sector, leverage and structure, done by the fund or seen in the market; with the fund's target return; and with the expected loss, the probability of default times the loss if it happens, which the margin must comfortably cover. A memo might say that pricing is 0.25% wider than comparable deals because the business is smaller, or that it is tighter but justified by lower leverage. The committee wants evidence that the team is being paid properly for this risk, not just that the deal is available."}}, {"@type": "Question", "name": "What makes a good recommendation in a credit memo?", "acceptedAnswer": {"@type": "Answer", "text": "A good recommendation is unambiguous: approve, approve with conditions, or decline, with the hold size and the conditions spelt out. The recommendation should be clear enough that nobody could misread it. It states the decision sought, such as approval to commit £100m of a £210m unitranche, and the terms on which approval is conditional, for example leverage at closing of no more than 4.5x, a maintenance covenant with headroom of no more than 30%, so it bites early, satisfactory final legal diligence, and consent from a key customer to the change of control. It includes the proposed internal risk rating and any limits on later sell-down. It should be consistent with everything above it: if the risks section flags a serious unresolved issue, the recommendation must address it. A recommendation to decline is valid and sometimes the most valuable output, especially when it explains what would change the answer, such as lower leverage or stronger covenants. What committees dislike is a recommendation that hedges, which pushes the judgement back onto them, or one that is silent on the conditions under which the team would walk away."}}, {"@type": "Question", "name": "What is an internal risk rating, and how is it used once a loan has been made?", "acceptedAnswer": {"@type": "Answer", "text": "An internal rating grades each loan's risk at approval and then tracks it, driving how closely the loan is watched and valued. Most funds grade every loan on an internal scale, such as one to five, where one means performing at or above plan and five means expected loss. The memo proposes a rating at approval based on leverage, coverage, business quality, structure and sponsor. After closing, the portfolio team updates it each quarter from the borrower's reporting: monthly or quarterly accounts and the compliance certificate showing covenant tests. A loan whose EBITDA falls behind the lender's case, whose covenant headroom narrows or that misses reporting deadlines moves down the scale. Ratings drive action. Lower-rated loans go on a watchlist with more frequent reviews and earlier contact with the sponsor. They feed into how loans are valued in the fund's reported figures and, for regulated or levered funds, into provisions and capital. They also show investors the health of the portfolio. For a junior, the rating connects the memo to monitoring: the memo should state what would cause a downgrade."}}, {"@type": "Question", "name": "In a timed credit case study, what should you calculate first, and how do you use limited time well?", "acceptedAnswer": {"@type": "Answer", "text": "Calculate the few numbers that decide the credit first, then write around them; an unfinished model with a clear view beats a perfect one without. Timed case studies, often two to four hours with a set of accounts and a proposed loan, reward prioritisation. Spend the first few minutes reading the brief and the proposed terms, so you know the question. Then calculate the deciding numbers: opening leverage, interest cover, free cash flow after interest and its ratio to debt, loan-to-value or the equity cushion, and a break-even, how far EBITDA can fall before interest is not covered. With these you can already form a view. Next run a simple downside, flexing revenue and margin, and check covenant headroom and liquidity. Leave time to write, since the output is a recommendation, not a spreadsheet: aim for a clear first page with the recommendation, three merits, three risks with mitigants, and the key metrics. If time runs short, state your assumptions and say what you would check with more time. Assessors care more about whether your conclusion follows from your numbers than about the formatting of the model."}}, {"@type": "Question", "name": "What are the most common mistakes candidates make in credit case studies?", "acceptedAnswer": {"@type": "Answer", "text": "The classic errors are thinking like an equity investor, not committing to a view, and accepting adjusted numbers at face value. The most common mistake is equity thinking: praising growth potential and the upside of acquisitions when the lender's return is capped, and spending little time on what could go wrong. Next is not committing: listing considerations on both sides and never saying whether to lend, at what leverage and on what terms. Taking the sponsor's adjusted EBITDA at face value, including add-backs for savings not yet achieved, is another, as is stopping the analysis at EBITDA instead of following it down to cash after capital spending, working capital, tax and interest. Many candidates list risks without quantifying them or without real mitigants, or ignore the structure entirely, never mentioning security, ranking, covenants or what sits ahead of the loan. Some forget the refinancing question: how the loan is repaid at maturity. And some write too much, burying the conclusion. A one-page answer that commits to a view, supported by six correct numbers, beats ten pages that hedge."}}, {"@type": "Question", "name": "How should you respond when an interviewer challenges your case study recommendation?", "acceptedAnswer": {"@type": "Answer", "text": "Sort the challenge into fact, assumption or judgement: correct facts, test assumptions with numbers, and hold judgements unless the evidence changes. Case study presentations often end with the interviewer playing the investment committee and pushing on your weakest point. The pushback is the test, not a sign you were wrong. First work out what kind of challenge it is. If it is a fact or a calculation, check it, and if you were wrong say so quickly and show whether it changes the conclusion; owning an error calmly is a strength. If it is an assumption, answer with a sensitivity. Say you assumed £50m of EBITDA and the interviewer doubts it: at £45m, £210m of debt is about 4.7x rather than 4.2x, so the question becomes whether the covenant and interest cover still work at that level. If it is a judgement, such as whether a key customer will renew, hold your view if your evidence supports it and say what would change your mind. Often the best answer adjusts the structure rather than flipping the recommendation, for example less leverage or a tighter covenant. What interviewers mark down is folding at the first push, or defending a number that is plainly wrong."}}, {"@type": "Question", "name": "What questions should you expect an investment committee to ask, and how should the memo anticipate them?", "acceptedAnswer": {"@type": "Answer", "text": "Committees ask how the business fails, why the deal is available to us, what we might be missing and what would make us wrong. Investment committees tend to return to the same questions, and a good memo answers them before they are asked. How does this business fail? The memo should describe the most likely route to default, not just a percentage fall in EBITDA. Why is this deal available to us, and who else looked at it and passed? If other lenders declined, the committee wants to know why. What are we not seeing? Diligence gaps, unusual accounting and anything the sponsor was reluctant to share belong in the memo. What would make us wrong, and would we know early? This links to covenant headroom, reporting and the internal rating. How does this loan fit the portfolio, by sector, sponsor and size? And are we being paid enough compared with alternatives? A memo that raises these itself, with honest answers, builds trust. One that leaves them for the committee to discover suggests the team has not thought hard enough."}}, {"@type": "Question", "name": "What is an amendment memo, and what should it cover when a borrower asks to change its loan?", "acceptedAnswer": {"@type": "Answer", "text": "An amendment memo judges a borrower's request against how the loan has actually performed and what the lender gets in return. After closing, borrowers regularly ask for changes: a covenant reset because earnings have fallen, an incremental facility to fund an acquisition, permission to pay a dividend, or an extension of maturity. Each request goes back to committee in an amendment memo. It starts with how the borrower has performed against the original lender case, using the latest accounts, covenant tests and the internal rating. It then sets out exactly what is being asked, why, and what it does to the lender's position, such as pro forma leverage after an acquisition or headroom after a reset. Next comes what the lender gets in return: an amendment fee, a higher margin, new equity from the sponsor, tighter terms elsewhere or faster repayment. It closes with the options and a recommendation, including the consequence of refusing. A covenant reset with a £20m equity injection and a margin increase is a very different proposition from one granted for a fee alone, and the memo should make that trade-off explicit."}}, {"@type": "Question", "name": "Asked whether you would lend to a business in an interview, how should you frame your answer?", "acceptedAnswer": {"@type": "Answer", "text": "Credit answers are rarely yes or no: say whether you would lend, how much, at what price and on what terms. A strong answer treats the question as one about structure and price, not just the company. Start with your view of the credit in a sentence: a defensive business with good cash conversion but a concentrated customer base, for example. Then say how much you would lend, expressed as leverage. The proposed 5.5x might be too much, while 4.5x, at a 10% interest rate, would let the business cover its interest more than twice over and still refinance in a downside. Then the price, relative to similar deals, and the terms you would insist on: a maintenance covenant set with sensible headroom, limits on dividends and new debt, full security and guarantees from the companies holding most of the earnings. Finish with what would change your mind, such as evidence that the key customer contract will be renewed. Saying no is acceptable if you explain why and what would turn it into a yes. What interviewers want to hear is that you understand a bad loan can often be made acceptable by changing the structure, and some cannot be made acceptable at any price."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=pcmemos">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

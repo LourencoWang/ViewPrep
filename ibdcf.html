@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DCF flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest. 22 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/ibdcf.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/ibdcf.html">
+<meta property="og:title" content="DCF flashcards | ViewPrep">
+<meta property="og:description" content="Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest. 22 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DCF flashcards | ViewPrep">
+<meta name="twitter:description" content="Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest. 22 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=ibdcf">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Investment banking</p>
+  <h1>DCF</h1>
+  <p class="lede">A discounted cash flow analysis values a business on the cash it will generate, brought back to today at a rate that reflects its risk. It is the most common technical topic in banking interviews because it tests everything at once: accounting, the cost of capital, judgement about growth and the bridge to a share price. This deck builds the model piece by piece, from unlevered free cash flow and CAPM through WACC, beta relevering and both terminal value methods, then moves to the mid-year convention, sensitivity tables and the checks a reviewer applies when a DCF looks too good. The worked numbers carry through from card to card so you can follow one valuation end to end.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>22 cards</span><span>Investment banking</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 22</div>
+    <h2>What is a DCF, and why do bankers build one when comparable companies are quicker?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-0" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-0 .on{fill:var(--contrast);}#dg-ibdcf-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHAT A DCF ADDS UP</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">PV of forecast</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">cash flows</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">PV of</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">terminal value</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Enterprise</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">value</text>
+</svg></div>
+    <p class="takeaway">A DCF values a business on the cash it will generate, discounted to today, so it measures intrinsic value rather than market mood.</p>
+    <p class="answer">A discounted cash flow analysis, or DCF, values a company from the inside out. You forecast the cash the business will generate for its funders over the next five to ten years, estimate a terminal value for everything after that, and discount the lot back to today at a rate that reflects the risk. The result is enterprise value, the value of the operating business to lenders and shareholders together. Comparable companies and precedent transactions tell you what the market is paying for similar businesses, and those prices can be inflated or depressed by the mood of the moment. A DCF instead asks what this business is worth on its own cash flows, and it forces every assumption into the open: growth, margins, investment and risk. That is why it appears on nearly every valuation page, usually as one bar of the football field alongside the market-based methods.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 22</div>
+    <h2>Walk me through a DCF.</h2>
+    <div class="diagram"><svg id="dg-ibdcf-1" viewBox="0 0 440 170" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-1 .on{fill:var(--contrast);}#dg-ibdcf-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WALKING THROUGH A DCF</text>
+  <rect x="0" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Forecast</text>
+  <text x="66" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">UFCF</text>
+  <path d="M136 49 L148 49 M143 44 L148 49 L143 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Discount</text>
+  <text x="220" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">at WACC</text>
+  <path d="M290 49 L302 49 M297 44 L302 49 L297 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="24" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Add PV of</text>
+  <text x="374" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">terminal value</text>
+  <rect x="0" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="66" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Enterprise</text>
+  <text x="66" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">value</text>
+  <path d="M136 119 L148 119 M143 114 L148 119 L143 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="154" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Less</text>
+  <text x="220" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">net debt</text>
+  <path d="M290 119 L302 119 M297 114 L302 119 L297 124" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="308" y="94" width="132" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="374" y="117" text-anchor="middle" class="lbl-strong" style="font-size:10px">Value per</text>
+  <text x="374" y="129" text-anchor="middle" class="lbl-strong" style="font-size:10px">share</text>
+</svg></div>
+    <p class="takeaway">Forecast unlevered free cash flow, discount it at WACC, add a discounted terminal value, then bridge from enterprise value to value per share.</p>
+    <p class="answer">Start by projecting revenue, margins and investment for five to ten years, and turn each year into unlevered free cash flow, the cash the operations produce after tax and reinvestment but before any payment to lenders or shareholders. Next work out the discount rate, the weighted average cost of capital or WACC, which blends the returns lenders and shareholders each require. Then estimate a terminal value for the years beyond the forecast, either by growing the final cash flow at a modest rate forever or by applying an exit multiple to final-year EBITDA, earnings before interest, tax, depreciation and amortisation. Discount each year&#x27;s cash flow and the terminal value back to today and add them up to get enterprise value. Finally subtract net debt, borrowings less cash, to reach equity value, and divide by the diluted share count for a value per share to set against the market price.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 22</div>
+    <h2>EBIT is £100m, the tax rate 25%, D&amp;A £20m, capex £30m and working capital rises by £5m. What is unlevered free cash flow?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£70m</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>£60m</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£40m</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£65m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-ibdcf-2" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-2 .on{fill:var(--contrast);}#dg-ibdcf-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM EBIT TO UNLEVERED FCF, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="15" y="46" width="44" height="110" rx="3" fill="var(--ink)"/>
+  <text x="37" y="41" text-anchor="middle" class="val">100</text>
+  <text x="37" y="170" text-anchor="middle" class="lbl">EBIT</text>
+  <rect x="88" y="46" width="44" height="28" rx="3" fill="var(--amber)"/>
+  <text x="110" y="41" text-anchor="middle" class="val">−25</text>
+  <text x="110" y="170" text-anchor="middle" class="lbl">Tax</text>
+  <rect x="161" y="51" width="44" height="22" rx="3" fill="var(--blue)"/>
+  <text x="183" y="46" text-anchor="middle" class="val">+20</text>
+  <text x="183" y="170" text-anchor="middle" class="lbl">D&amp;A</text>
+  <rect x="235" y="51" width="44" height="33" rx="3" fill="var(--amber)"/>
+  <text x="257" y="46" text-anchor="middle" class="val">−30</text>
+  <text x="257" y="170" text-anchor="middle" class="lbl">Capex</text>
+  <rect x="308" y="84" width="44" height="6" rx="3" fill="var(--amber)"/>
+  <text x="330" y="80" text-anchor="middle" class="val">−5</text>
+  <text x="330" y="170" text-anchor="middle" class="lbl">NWC</text>
+  <rect x="381" y="90" width="44" height="66" rx="3" fill="var(--ink)"/>
+  <text x="403" y="85" text-anchor="middle" class="val">60</text>
+  <text x="403" y="170" text-anchor="middle" class="lbl">UFCF</text>
+</svg></div>
+    <p class="takeaway">UFCF = EBIT × (1 − tax) + D&amp;A − capex − increase in working capital, which here is £60m.</p>
+    <p class="answer">EBIT, earnings before interest and tax, is operating profit. Tax it as if the company had no debt: £100m less 25% leaves £75m, often called NOPAT, net operating profit after tax. Depreciation and amortisation (D&amp;A) were deducted to reach EBIT but no cash left the business, so add back £20m to reach £95m. Capex, the cash spent on plant and equipment, is real money out, so subtract £30m to reach £65m. Net working capital is stock plus money owed by customers less money owed to suppliers; when it grows by £5m that cash is tied up in the business, so subtract it too. Unlevered free cash flow is £60m. Adding the working capital increase instead of subtracting it gives £70m, ignoring it gives £65m, and forgetting the D&amp;A add-back gives £40m.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 22</div>
+    <h2>Why does a DCF tax EBIT at the full rate instead of using the tax the company actually paid?</h2>
+    <p class="takeaway">Unlevered means debt-free, so you tax EBIT as if no interest existed and let the after-tax cost of debt in WACC carry the interest tax saving.</p>
+    <p class="answer">Unlevered free cash flow is the cash the business would produce if it had no debt at all. A company&#x27;s actual tax bill is lower than 25% of EBIT because interest is deducted before tax: with £100m of EBIT and £28m of interest, taxable profit is £72m and tax is £18m rather than £25m. That £7m saving, the interest tax shield, exists because of how the company is financed, not how it operates. In a WACC-based DCF the shield is already counted in the discount rate, because the cost of debt enters WACC after tax. Using the lower actual bill as well would count the same saving twice and overstate value. So you apply a normalised rate, usually the statutory or expected long-run effective rate, to EBIT, and keep every financing effect inside WACC.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 22</div>
+    <h2>How long should the explicit forecast in a DCF run, and what should its final year look like?</h2>
+    <p class="takeaway">Forecast until the business reaches a steady state, usually five to ten years, so the final year can sensibly be grown at a constant rate forever.</p>
+    <p class="answer">The terminal value assumes the final forecast year repeats forever at a constant growth rate, so the forecast must run long enough for the business to settle down. For a mature industrial company five years is often enough. For a fast-growing software company, whose margins are still expanding and whose growth is far above the economy&#x27;s, you may need ten years so that growth can fade gradually rather than drop off a cliff. The final year should be a plausible steady state: revenue growth close to the terminal rate, margins at a level competitors will allow to persist, capex at or slightly above depreciation so the asset base can support growth, and working capital moving in line with sales. If the final year still shows 15% growth or a one-off item, the terminal value inherits that distortion forever, and since it is usually most of the answer, the error is large.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 22</div>
+    <h2>What is a discount factor, and what is £60m received in three years worth today at 10%?</h2>
+    <p class="takeaway">Discount factor = 1 ÷ (1 + r) to the power n, so £60m in year 3 at 10% is worth 60 × 0.751 = £45.1m today.</p>
+    <p class="answer">Money today is worth more than money later, because it can be invested in the meantime and because future cash is uncertain. The discount rate is the annual return investors require for waiting and bearing that risk; for a whole company it is usually WACC. The discount factor for year n is 1 divided by (1 + r) to the power n. At 10%, 1.10 cubed is 1.331, so the year-3 factor is 1 ÷ 1.331 = 0.751, and £60m × 0.751 = £45.1m. Read it backwards to see what it means: £45.1m invested today at 10% a year grows to £60m in three years, so an investor demanding 10% is indifferent between the two. A DCF is this same sum repeated for every forecast year and for the terminal value, with the results added up.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 22</div>
+    <h2>What is WACC, and why is it the right rate for discounting unlevered free cash flow?</h2>
+    <p class="takeaway">WACC blends the after-tax cost of debt and the cost of equity by market-value weights, matching a cash flow that belongs to all funders.</p>
+    <p class="answer">The weighted average cost of capital, WACC, is the return a company must earn to satisfy everyone who funds it. Lenders want their interest rate; shareholders want more, because they are paid last and promised nothing. WACC averages the two in proportion to how much of each the company uses: WACC = E/V × cost of equity + D/V × cost of debt × (1 − tax rate), where E is the market value of equity, D is debt and V is the two combined. The rate has to match the cash flow. Unlevered free cash flow is earned before any payment to lenders or shareholders, so it belongs to both groups, and the right discount rate is the blended return both require. Discounting it at WACC gives enterprise value. A cash flow that belongs only to shareholders, measured after interest, is discounted at the cost of equity instead.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 22</div>
+    <h2>The risk-free rate is 4.5%, beta is 1.3 and the equity risk premium is 5%. What is the cost of equity under CAPM?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>9.5%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>11.0%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>12.35%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>6.5%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-ibdcf-7" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-7 .on{fill:var(--contrast);}#dg-ibdcf-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CAPM</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Risk-free</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">4.5%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Beta 1.3 ×</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">ERP 5%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Cost of equity</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">11.0%</text>
+</svg></div>
+    <p class="takeaway">Cost of equity = risk-free rate + beta × equity risk premium = 4.5% + 1.3 × 5% = 11.0%.</p>
+    <p class="answer">The cost of equity is the return shareholders need to hold the shares, and the capital asset pricing model, CAPM, builds it in three parts. The risk-free rate is the yield on a government bond in the same currency with a life similar to the cash flows, such as a ten-year gilt for a sterling business. The equity risk premium is the extra return investors expect from the stock market as a whole over that safe rate, usually a long-run historical or house figure. Beta measures how strongly the share moves with the market: 1.3 means it tends to swing 30% more than the index, so it carries more of the risk that diversification cannot remove. The sum is 4.5% + 1.3 × 5% = 4.5% + 6.5% = 11.0%. Multiplying beta by the full 9.5% gives 12.35%, and dropping the risk-free rate gives 6.5%; both are common slips.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 22</div>
+    <h2>Equity is worth £800m and debt £200m. Cost of equity is 11%, pre-tax cost of debt 8% and tax 25%. What is WACC?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>10.4%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>7.0%</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>10.0%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>8.5%</span></li>
+    </ul>
+    <p class="takeaway">After-tax cost of debt is 8% × (1 − 25%) = 6%, so WACC = 80% × 11% + 20% × 6% = 10.0%.</p>
+    <p class="answer">Interest is deducted before tax, so each £1 of interest cuts the tax bill by 25p and borrowing at 8% really costs 8% × (1 − 0.25) = 6%. Next, the weights: equity is £800m of £1,000m of total capital, or 80%, and debt is 20%. WACC is 0.8 × 11% + 0.2 × 6% = 8.8% + 1.2% = 10.0%. Forgetting the tax shield gives 0.8 × 11% + 0.2 × 8% = 10.4%, which understates value. Swapping the weights gives 7.0%, and a simple average of 11% and 6% gives 8.5%, which ignores how the company is actually funded. Debt is cheaper than equity for two reasons visible here: lenders rank ahead of shareholders, so they accept a lower return, and the tax system relieves interest but not dividends.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 22</div>
+    <h2>Why do you weight WACC using market values rather than balance sheet values?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-9" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-9 .on{fill:var(--contrast);}#dg-ibdcf-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SAME COMPANY, TWO WACCS</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Weights used</text>
+  <text x="190" y="37" text-anchor="middle" class="lbl">Equity</text>
+  <text x="290" y="37" text-anchor="middle" class="lbl">Debt</text>
+  <text x="390" y="37" text-anchor="middle" class="lbl">WACC</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Market value</text>
+  <text x="190" y="59" text-anchor="middle" class="val" style="font-size:10.5px">80%</text>
+  <text x="290" y="59" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <text x="390" y="59" text-anchor="middle" class="val" style="font-size:10.5px">10.0%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Book value</text>
+  <text x="190" y="81" text-anchor="middle" class="val" style="font-size:10.5px">60%</text>
+  <text x="290" y="81" text-anchor="middle" class="val" style="font-size:10.5px">40%</text>
+  <text x="390" y="81" text-anchor="middle" class="val" style="font-size:10.5px">9.0%</text>
+</svg></div>
+    <p class="takeaway">Investors price risk on what their stake is worth today, so weights use market value; book equity is history and usually understates it.</p>
+    <p class="answer">Book equity is an accounting figure: share capital raised years ago plus retained profits, less buybacks and dividends. It says nothing about what shareholders have at stake now. Take the company with £800m of market equity and £200m of debt: investors demand their 11% on the £800m they could sell the shares for today, so that is the weight equity deserves, giving a WACC of 10.0%. If book equity were £300m, book weights would be 60% equity and 40% debt, and WACC would fall to 0.6 × 11% + 0.4 × 6% = 9.0%, a full point lower and a much higher valuation. For a profitable company book equity usually sits well below market value, so book weights overweight the cheaper debt and flatter the answer. Debt is the one place book value is usually an acceptable proxy, since a loan&#x27;s carrying value stays close to its market value unless rates have moved sharply or the borrower is in distress.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 22</div>
+    <h2>Why do you unlever and relever beta, and how does the calculation work?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-10" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-10 .on{fill:var(--contrast);}#dg-ibdcf-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">BORROWING A BETA FROM PEERS</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Peer beta</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">1.15</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Unlevered</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">beta 1.00</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Relever at</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">D/E 60%</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Target beta</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">1.45</text>
+</svg></div>
+    <p class="takeaway">Levered beta = unlevered beta × (1 + (1 − t) × D/E): strip each peer&#x27;s debt out, then put the target&#x27;s own debt back in.</p>
+    <p class="answer">A share&#x27;s observed beta, its levered beta, captures two risks: the business itself, and the extra swing that debt adds to shareholders&#x27; returns, because interest must be paid however trading goes. A private target has no share price, and even a listed one may have an unreliable beta, so you borrow betas from peers. Peers carry different amounts of debt, so you first strip the debt out. Take a peer with a beta of 1.15 and debt equal to 20% of its equity, at a 25% tax rate: unlevered beta = 1.15 ÷ (1 + 0.75 × 0.2) = 1.15 ÷ 1.15 = 1.00, the pure business risk. Do this for each peer and take the median, then relever at the target&#x27;s own debt-to-equity ratio of 60%: 1.00 × (1 + 0.75 × 0.6) = 1.45. The (1 − t) term is there because the tax saving on interest softens part of debt&#x27;s burden.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 22</div>
+    <h2>Final-year (year 3) free cash flow is £70m, WACC is 10% and long-run growth 2%. What is the perpetuity growth terminal value?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>£892.5m</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£875.0m</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£714.0m</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£595.0m</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-ibdcf-11" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-11 .on{fill:var(--contrast);}#dg-ibdcf-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">PERPETUITY GROWTH TERMINAL VALUE</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Next-year FCF</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£71.4m</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">WACC − g</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">8%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Terminal value</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">£892.5m</text>
+</svg></div>
+    <p class="takeaway">TV = FCF × (1 + g) ÷ (WACC − g) = 71.4 ÷ 0.08 = £892.5m, a value as at the end of year 3.</p>
+    <p class="answer">The perpetuity growth, or Gordon growth, method assumes free cash flow grows at a steady rate g forever after the forecast. The value of that endless stream at the end of the forecast is next year&#x27;s cash flow divided by the gap between the discount rate and growth. Next year&#x27;s flow is £70m × 1.02 = £71.4m, and £71.4m ÷ (0.10 − 0.02) = £892.5m. Using £70m instead of the grown figure gives £875m, forgetting to subtract growth gives £714m, and adding growth to WACC instead gives £595m. The result is a value as at the end of year 3, so it still has to be discounted back three years like any other year-3 cash flow. Because the growth rate must hold forever, it should sit below the economy&#x27;s long-run nominal growth, roughly real growth plus inflation; most models use 1.5% to 3%.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 22</div>
+    <h2>How does the exit multiple method work, and how do you cross-check it against the perpetuity growth method?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-12" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-12 .on{fill:var(--contrast);}#dg-ibdcf-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">TWO METHODS, ONE CROSS-CHECK</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Method</text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">Terminal value</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Implies</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Exit at 8x EBITDA</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£960.0m</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">2.5% growth</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Growth at 2%</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£892.5m</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">7.4x EBITDA</text>
+</svg></div>
+    <p class="takeaway">Exit TV = final-year EBITDA × a peer multiple; cross-check by backing out the growth rate it implies, and the multiple the growth method implies.</p>
+    <p class="answer">The exit multiple method values the business at the end of the forecast the way a buyer would, as a multiple of final-year EBITDA taken from today&#x27;s trading comparables. With year-3 EBITDA of £120m and peers at 8x, terminal value is 8 × £120m = £960m. To cross-check, rearrange the growth formula to find the growth rate the multiple implies: g = (TV × WACC − FCF) ÷ (TV + FCF). With final-year free cash flow of £70m and WACC of 10%, that is (96 − 70) ÷ (960 + 70) = 26 ÷ 1,030 = 2.5%, close to a 2% assumption. Going the other way, the perpetuity value of £892.5m implies 892.5 ÷ 120 = 7.4x EBITDA. When the two methods sit this close you can defend either. If an 8x multiple implied 6% growth forever, the multiple would be the number to challenge.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 22</div>
+    <h2>What are the strengths and weaknesses of the perpetuity growth and exit multiple methods?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-13" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-13 .on{fill:var(--contrast);}#dg-ibdcf-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">PERPETUITY GROWTH</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Uses only own cash flows</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Theoretically purest</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Very sensitive to g</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Needs a steady-state year</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">EXIT MULTIPLE</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Anchored to market prices</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Easy to explain</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Imports market mood</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Assumes multiple persists</text>
+</svg></div>
+    <p class="takeaway">Perpetuity growth is intrinsic but very sensitive to g; an exit multiple is market-anchored but imports today&#x27;s market pricing into an intrinsic value.</p>
+    <p class="answer">The perpetuity growth method stays true to the idea of a DCF, since value comes only from the company&#x27;s own cash flows. Its weakness is sensitivity: the formula divides by WACC minus growth, and with a gap of only a few points a half-point change in growth moves the answer a lot. It also needs a final year that genuinely represents a steady state. The exit multiple method is simple, easy to explain to a client and anchored in what buyers really pay, which is why bankers often lead with it in practice. Its weakness is that it smuggles a relative valuation into an intrinsic one: if sector multiples are inflated today, the DCF inherits the inflation, and assuming today&#x27;s multiple will still apply in five years is itself a forecast. The sensible approach is to run one as the main case and use the other as a sanity check.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 22</div>
+    <h2>Terminal value makes up around 80% of enterprise value in a DCF. Is that a problem?</h2>
+    <p class="takeaway">Terminal value at 60–80% of EV is normal; the danger is one assumption driving the answer, so test it hard.</p>
+    <p class="answer">It is normal rather than a mistake. A company keeps generating cash long after the forecast ends, so most of its value lies beyond it, and a short forecast pushes the share higher still. In a three-year model with free cash flows of £60m, £65m and £70m at a 10% WACC, the forecast years are worth £160.9m and the discounted terminal value £670.5m, so the terminal value is 81% of an £831.4m enterprise value. A ten-year forecast of the same business would move more of the value into the explicit years. The real concern is concentration: a single growth rate or multiple is driving four-fifths of the answer. So you run the forecast to a steady state, cross-check the terminal value both ways and show a sensitivity table. Once the share climbs towards 90%, the forecast is doing almost no work and the valuation is essentially one assumption.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 22</div>
+    <h2>What is the mid-year convention, and what does it do to the valuation?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-15" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-15 .on{fill:var(--contrast);}#dg-ibdcf-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">DISCOUNT FACTORS AT 10%</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Year</text>
+  <text x="200" y="37" text-anchor="middle" class="lbl">End-year factor</text>
+  <text x="360" y="37" text-anchor="middle" class="lbl">Mid-year factor</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Year 1</text>
+  <text x="200" y="59" text-anchor="middle" class="val" style="font-size:10.5px">0.909</text>
+  <text x="360" y="59" text-anchor="middle" class="val" style="font-size:10.5px">0.953</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Year 2</text>
+  <text x="200" y="81" text-anchor="middle" class="val" style="font-size:10.5px">0.826</text>
+  <text x="360" y="81" text-anchor="middle" class="val" style="font-size:10.5px">0.867</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Year 3</text>
+  <text x="200" y="103" text-anchor="middle" class="val" style="font-size:10.5px">0.751</text>
+  <text x="360" y="103" text-anchor="middle" class="val" style="font-size:10.5px">0.788</text>
+</svg></div>
+    <p class="takeaway">Mid-year discounting assumes cash arrives evenly through each year, so each exponent drops by 0.5 and each factor rises by about 5% at a 10% WACC.</p>
+    <p class="answer">Standard discounting treats each year&#x27;s cash flow as arriving on the last day of the year, which is too harsh for a business collecting cash steadily all year. The mid-year convention assumes it arrives halfway through on average, so year 1 is discounted over 0.5 years, year 2 over 1.5 and so on. At 10% the year-1 factor rises from 0.909 to 0.953 and the year-3 factor from 0.751 to 0.788. Every factor rises by the same proportion, the square root of 1.10, about 4.9%, so forecast cash flows worth £160.9m end-year are worth £168.7m mid-year. The terminal value depends on its method. A perpetuity growth value, built from cash flows that also arrive through the year, is usually moved forward half a year as well, whereas an exit multiple value keeps the full year-end factor, because it represents a sale on a single date.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 22</div>
+    <h2>FCF is £60m, £65m and £70m, terminal value £892.5m at end of year 3, WACC 10%, debt £200m, cash £40m, 100m shares. Value per share?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£8.31</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£6.31</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£8.93</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>£6.71</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-ibdcf-16" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-16 .on{fill:var(--contrast);}#dg-ibdcf-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM CASH FLOWS TO EQUITY VALUE, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="135" width="52" height="21" rx="3" fill="var(--ink)"/>
+  <text x="55" y="130" text-anchor="middle" class="val">160.9</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">PV of FCF</text>
+  <rect x="139" y="46" width="52" height="89" rx="3" fill="var(--blue)"/>
+  <text x="165" y="41" text-anchor="middle" class="val">+670.5</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">PV of TV</text>
+  <rect x="249" y="46" width="52" height="21" rx="3" fill="var(--amber)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">−160</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Net debt</text>
+  <rect x="359" y="67" width="52" height="89" rx="3" fill="var(--ink)"/>
+  <text x="385" y="62" text-anchor="middle" class="val">671.4</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Equity</text>
+  <text x="385" y="181" text-anchor="middle" class="lbl">value</text>
+</svg></div>
+    <p class="takeaway">PV of flows £160.9m + PV of terminal value £670.5m = EV £831.4m; less £160m of net debt = £671.4m, or £6.71 a share.</p>
+    <p class="answer">Discount factors at 10% are 0.909, 0.826 and 0.751, so the three cash flows are worth £54.55m, £53.72m and £52.59m, or £160.9m together. The terminal value is a year-3 amount, so it takes the year-3 factor: £892.5m × 0.7513 = £670.5m. Enterprise value is £160.9m + £670.5m = £831.4m. Shareholders own what is left after lenders, so subtract net debt, the £200m of debt less the £40m of cash that could repay part of it: £831.4m − £160m = £671.4m of equity value. Over 100m shares that is £6.71 each. Forgetting the bridge gives £8.31, subtracting the debt without crediting the cash gives £6.31, and adding the terminal value undiscounted gives £8.93. A full model would also subtract other claims, such as minority interests, and divide by diluted shares.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 22</div>
+    <h2>How do WACC and terminal growth move a DCF value, and why do bankers show a sensitivity table?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-17" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-17 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-17 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-17 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-17 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-17 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-17 .on{fill:var(--contrast);}#dg-ibdcf-17 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">ENTERPRISE VALUE, £M</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">WACC / growth</text>
+  <text x="190" y="37" text-anchor="middle" class="lbl">1%</text>
+  <text x="290" y="37" text-anchor="middle" class="lbl">2%</text>
+  <text x="390" y="37" text-anchor="middle" class="lbl">3%</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">9%</text>
+  <text x="190" y="59" text-anchor="middle" class="val" style="font-size:10.5px">846.2</text>
+  <text x="290" y="59" text-anchor="middle" class="val" style="font-size:10.5px">951.4</text>
+  <text x="390" y="59" text-anchor="middle" class="val" style="font-size:10.5px">1,091.7</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">10%</text>
+  <text x="190" y="81" text-anchor="middle" class="val" style="font-size:10.5px">751.1</text>
+  <text x="290" y="81" text-anchor="middle" class="val" style="font-size:10.5px">831.4</text>
+  <text x="390" y="81" text-anchor="middle" class="val" style="font-size:10.5px">934.7</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">11%</text>
+  <text x="190" y="103" text-anchor="middle" class="val" style="font-size:10.5px">674.9</text>
+  <text x="290" y="103" text-anchor="middle" class="val" style="font-size:10.5px">738.1</text>
+  <text x="390" y="103" text-anchor="middle" class="val" style="font-size:10.5px">817.0</text>
+</svg></div>
+    <p class="takeaway">Value falls as WACC rises and rises with growth, non-linearly, so a WACC-by-growth grid shows a range rather than false precision.</p>
+    <p class="answer">A higher WACC shrinks every discount factor and also widens the gap between WACC and growth in the terminal formula, so value falls on both fronts. Growth works only through the terminal value, but powerfully. In the three-year base case, enterprise value is £831.4m at a 10% WACC and 2% growth. At 11% it falls to £738.1m and at 9% it rises to £951.4m; at 3% growth it rises to £934.7m and at 1% it falls to £751.1m. The moves are lopsided, with a point off WACC adding more than a point on removes, because the terminal formula divides by WACC minus growth and value climbs steeply as that gap narrows. The corner of 9% and 3% gives £1,091.7m, nearly a third above the base. Because the answer is this sensitive to two hard-to-prove inputs, the client sees a grid and the valuation page shows a range.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 22</div>
+    <h2>If a company replaces some of its equity with debt, what happens to its WACC and its DCF value?</h2>
+    <p class="takeaway">Moderate extra debt usually lowers WACC through the tax shield, but beyond a point distress risk pushes both costs up, so WACC is U-shaped.</p>
+    <p class="answer">Debt is cheaper than equity, because lenders rank first and interest is tax-deductible. Shifting the mix towards debt therefore puts more weight on the cheaper source and, at first, lowers WACC and raises DCF value. The swap is not free, though. More debt makes the remaining equity riskier, so the levered beta and the cost of equity rise, offsetting much of the gain; a classic result in corporate finance shows that without taxes the two effects cancel exactly, leaving value unchanged. What survives in the real world is the value of the interest tax shield. Push leverage further and lenders charge more for default risk, the costs of financial distress, such as lost customers and forced asset sales, become likely, and the shield is worth less if profits may not be there to shelter. Both costs climb and WACC turns back up, which is why companies target a sensible leverage range rather than maximising debt.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 22</div>
+    <h2>Cutting final-year capex by £10m adds over £100m to a DCF. Why so much, and why is it usually wrong?</h2>
+    <div class="diagram"><svg id="dg-ibdcf-19" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-ibdcf-19 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-ibdcf-19 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-ibdcf-19 .val{font:700 12px Arial;fill:var(--ink);}#dg-ibdcf-19 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-ibdcf-19 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-ibdcf-19 .on{fill:var(--contrast);}#dg-ibdcf-19 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHAT A £10M CAPEX CUT DOES, £M</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="58" width="52" height="98" rx="3" fill="var(--ink)"/>
+  <text x="55" y="53" text-anchor="middle" class="val">831.4</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Base EV</text>
+  <rect x="139" y="57" width="52" height="2" rx="3" fill="var(--blue)"/>
+  <text x="165" y="52" text-anchor="middle" class="val">+7.5</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Year-3 FCF</text>
+  <rect x="249" y="46" width="52" height="11" rx="3" fill="var(--blue)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+95.8</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Terminal value</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">934.7</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">New EV</text>
+</svg></div>
+    <p class="takeaway">The final year is capitalised forever, so £10m less capex adds about £103m, but capex below depreciation cannot support perpetual growth.</p>
+    <p class="answer">In the three-year base case, year-3 free cash flow rises from £70m to £80m. On its own that adds £10m × 0.7513 = £7.5m of present value. But the terminal value is built on the same year-3 cash flow, so it jumps from £892.5m to £80m × 1.02 ÷ 0.08 = £1,020m, an extra £127.5m at year 3, worth £95.8m today. The total gain is £103.3m, lifting enterprise value from £831.4m to £934.7m, because a one-year saving has been assumed to last forever. The model now claims the business grows 2% a year indefinitely while investing less, which is inconsistent: if capex runs below depreciation the asset base shrinks, and a shrinking asset base cannot deliver growth. In a steady-state final year capex should at least match D&amp;A, and slightly exceed it for a growing company, with working capital rising in line with sales.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 21 of 22</div>
+    <h2>Your DCF comes out 40% above the trading comparables. What do you check, and in what order?</h2>
+    <p class="takeaway">Start with the terminal value and what it implies, then the WACC inputs, then the forecast; only then question the comps.</p>
+    <p class="answer">Go first to the terminal value, because that is where most of the value and most of the mistakes live. Back out its implied exit multiple and implied growth rate and set them against the peers: an implied 12x when the sector trades at 8x, or perpetual growth above the economy&#x27;s nominal growth, usually explains the gap on its own. Next check the WACC inputs: a beta that is too low, a stale risk-free rate, book rather than market weights, or the company&#x27;s actual tax bill used in the cash flows so that the interest tax shield is counted twice. Then read the forecast for heroics, such as margins expanding past every peer, revenue compounding faster than the market, or capex drifting below depreciation. Only after that do you question the comparables set itself, which might genuinely contain slower or riskier businesses. A 40% gap is rarely the market being wrong; it is usually one assumption doing too much work.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 22 of 22</div>
+    <h2>When is an unlevered DCF the wrong tool, and what would you use instead?</h2>
+    <p class="takeaway">Banks and insurers, early-stage loss-makers and deep cyclicals break the standard DCF; use equity-based models, scenarios or normalised figures.</p>
+    <p class="answer">Three cases stand out. For banks and insurers, debt is raw material rather than financing: deposits are what a bank lends out, and interest is both its revenue and its main cost, so EBIT, unlevered free cash flow and WACC lose their meaning. You value the equity directly with a dividend discount model, forecasting the cash the bank can pay out after holding the capital regulators require, discounted at the cost of equity, and cross-check on price to book value. For early-stage companies burning cash, nearly all the value sits in a distant terminal value built on guesswork, so revenue multiples and probability-weighted scenarios are more honest. For highly cyclical businesses, such as miners, the answer depends on where in the cycle the forecast starts, so you normalise margins and commodity prices to mid-cycle levels. Where a fixed debt schedule is central, as after a buyout, a levered DCF at the cost of equity can be cleaner.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=ibdcf">Study DCF</a>
+  </div>
+  <h2 class="track">More investment banking decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/ibaccounting.html"><span class="deck-tag">Accounting</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Accounting</span><span class="deck-desc">Double entry, accruals, revenue recognition, depreciation, working capital and goodwill from first principles.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibthreestatement.html"><span class="deck-tag">Three statements</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Three Statements</span><span class="deck-desc">How the statements link, walking changes through all three, and building and balancing a model.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibevbridge.html"><span class="deck-tag">EV bridge</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Enterprise &amp; Equity Value</span><span class="deck-desc">Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibcomps.html"><span class="deck-tag">Trading comps</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Comparable Companies</span><span class="deck-desc">Choosing peers, spreading comps, LTM and calendarisation, the main multiples and why multiples differ.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibprecedents.html"><span class="deck-tag">Precedents</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Precedent Transactions</span><span class="deck-desc">Choosing past deals, control premiums, synergies in the price, and the limits of old and patchy deal data.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/iblbo.html"><span class="deck-tag">LBO</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO</span><span class="deck-desc">Why leveraged buyouts work, how they are financed, and the paper LBO maths behind sponsor returns.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibmna.html"><span class="deck-tag">M&amp;A</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">M&amp;A &amp; Accretion/Dilution</span><span class="deck-desc">Why companies buy, how buyers value synergies, and the maths of accretion, dilution and goodwill.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibdealprocess.html"><span class="deck-tag">Deal process</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Process &amp; Capital Markets</span><span class="deck-desc">How M&amp;A sales run from teaser to completion, plus IPOs, follow-ons, bonds and how bank teams work.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibexcel.html"><span class="deck-tag">Pitch books/Excel</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Pitch Books, Excel &amp; PowerPoint</span><span class="deck-desc">What goes in a pitch book, how banking models are built and checked, and how to make every number tie.</span><span class="deck-count">21 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a DCF, and why do bankers build one when comparable companies are quicker?", "acceptedAnswer": {"@type": "Answer", "text": "A DCF values a business on the cash it will generate, discounted to today, so it measures intrinsic value rather than market mood. A discounted cash flow analysis, or DCF, values a company from the inside out. You forecast the cash the business will generate for its funders over the next five to ten years, estimate a terminal value for everything after that, and discount the lot back to today at a rate that reflects the risk. The result is enterprise value, the value of the operating business to lenders and shareholders together. Comparable companies and precedent transactions tell you what the market is paying for similar businesses, and those prices can be inflated or depressed by the mood of the moment. A DCF instead asks what this business is worth on its own cash flows, and it forces every assumption into the open: growth, margins, investment and risk. That is why it appears on nearly every valuation page, usually as one bar of the football field alongside the market-based methods."}}, {"@type": "Question", "name": "Walk me through a DCF.", "acceptedAnswer": {"@type": "Answer", "text": "Forecast unlevered free cash flow, discount it at WACC, add a discounted terminal value, then bridge from enterprise value to value per share. Start by projecting revenue, margins and investment for five to ten years, and turn each year into unlevered free cash flow, the cash the operations produce after tax and reinvestment but before any payment to lenders or shareholders. Next work out the discount rate, the weighted average cost of capital or WACC, which blends the returns lenders and shareholders each require. Then estimate a terminal value for the years beyond the forecast, either by growing the final cash flow at a modest rate forever or by applying an exit multiple to final-year EBITDA, earnings before interest, tax, depreciation and amortisation. Discount each year's cash flow and the terminal value back to today and add them up to get enterprise value. Finally subtract net debt, borrowings less cash, to reach equity value, and divide by the diluted share count for a value per share to set against the market price."}}, {"@type": "Question", "name": "EBIT is £100m, the tax rate 25%, D&A £20m, capex £30m and working capital rises by £5m. What is unlevered free cash flow?", "acceptedAnswer": {"@type": "Answer", "text": "UFCF = EBIT × (1 − tax) + D&A − capex − increase in working capital, which here is £60m. EBIT, earnings before interest and tax, is operating profit. Tax it as if the company had no debt: £100m less 25% leaves £75m, often called NOPAT, net operating profit after tax. Depreciation and amortisation (D&A) were deducted to reach EBIT but no cash left the business, so add back £20m to reach £95m. Capex, the cash spent on plant and equipment, is real money out, so subtract £30m to reach £65m. Net working capital is stock plus money owed by customers less money owed to suppliers; when it grows by £5m that cash is tied up in the business, so subtract it too. Unlevered free cash flow is £60m. Adding the working capital increase instead of subtracting it gives £70m, ignoring it gives £65m, and forgetting the D&A add-back gives £40m."}}, {"@type": "Question", "name": "Why does a DCF tax EBIT at the full rate instead of using the tax the company actually paid?", "acceptedAnswer": {"@type": "Answer", "text": "Unlevered means debt-free, so you tax EBIT as if no interest existed and let the after-tax cost of debt in WACC carry the interest tax saving. Unlevered free cash flow is the cash the business would produce if it had no debt at all. A company's actual tax bill is lower than 25% of EBIT because interest is deducted before tax: with £100m of EBIT and £28m of interest, taxable profit is £72m and tax is £18m rather than £25m. That £7m saving, the interest tax shield, exists because of how the company is financed, not how it operates. In a WACC-based DCF the shield is already counted in the discount rate, because the cost of debt enters WACC after tax. Using the lower actual bill as well would count the same saving twice and overstate value. So you apply a normalised rate, usually the statutory or expected long-run effective rate, to EBIT, and keep every financing effect inside WACC."}}, {"@type": "Question", "name": "How long should the explicit forecast in a DCF run, and what should its final year look like?", "acceptedAnswer": {"@type": "Answer", "text": "Forecast until the business reaches a steady state, usually five to ten years, so the final year can sensibly be grown at a constant rate forever. The terminal value assumes the final forecast year repeats forever at a constant growth rate, so the forecast must run long enough for the business to settle down. For a mature industrial company five years is often enough. For a fast-growing software company, whose margins are still expanding and whose growth is far above the economy's, you may need ten years so that growth can fade gradually rather than drop off a cliff. The final year should be a plausible steady state: revenue growth close to the terminal rate, margins at a level competitors will allow to persist, capex at or slightly above depreciation so the asset base can support growth, and working capital moving in line with sales. If the final year still shows 15% growth or a one-off item, the terminal value inherits that distortion forever, and since it is usually most of the answer, the error is large."}}, {"@type": "Question", "name": "What is a discount factor, and what is £60m received in three years worth today at 10%?", "acceptedAnswer": {"@type": "Answer", "text": "Discount factor = 1 ÷ (1 + r) to the power n, so £60m in year 3 at 10% is worth 60 × 0.751 = £45.1m today. Money today is worth more than money later, because it can be invested in the meantime and because future cash is uncertain. The discount rate is the annual return investors require for waiting and bearing that risk; for a whole company it is usually WACC. The discount factor for year n is 1 divided by (1 + r) to the power n. At 10%, 1.10 cubed is 1.331, so the year-3 factor is 1 ÷ 1.331 = 0.751, and £60m × 0.751 = £45.1m. Read it backwards to see what it means: £45.1m invested today at 10% a year grows to £60m in three years, so an investor demanding 10% is indifferent between the two. A DCF is this same sum repeated for every forecast year and for the terminal value, with the results added up."}}, {"@type": "Question", "name": "What is WACC, and why is it the right rate for discounting unlevered free cash flow?", "acceptedAnswer": {"@type": "Answer", "text": "WACC blends the after-tax cost of debt and the cost of equity by market-value weights, matching a cash flow that belongs to all funders. The weighted average cost of capital, WACC, is the return a company must earn to satisfy everyone who funds it. Lenders want their interest rate; shareholders want more, because they are paid last and promised nothing. WACC averages the two in proportion to how much of each the company uses: WACC = E/V × cost of equity + D/V × cost of debt × (1 − tax rate), where E is the market value of equity, D is debt and V is the two combined. The rate has to match the cash flow. Unlevered free cash flow is earned before any payment to lenders or shareholders, so it belongs to both groups, and the right discount rate is the blended return both require. Discounting it at WACC gives enterprise value. A cash flow that belongs only to shareholders, measured after interest, is discounted at the cost of equity instead."}}, {"@type": "Question", "name": "The risk-free rate is 4.5%, beta is 1.3 and the equity risk premium is 5%. What is the cost of equity under CAPM?", "acceptedAnswer": {"@type": "Answer", "text": "Cost of equity = risk-free rate + beta × equity risk premium = 4.5% + 1.3 × 5% = 11.0%. The cost of equity is the return shareholders need to hold the shares, and the capital asset pricing model, CAPM, builds it in three parts. The risk-free rate is the yield on a government bond in the same currency with a life similar to the cash flows, such as a ten-year gilt for a sterling business. The equity risk premium is the extra return investors expect from the stock market as a whole over that safe rate, usually a long-run historical or house figure. Beta measures how strongly the share moves with the market: 1.3 means it tends to swing 30% more than the index, so it carries more of the risk that diversification cannot remove. The sum is 4.5% + 1.3 × 5% = 4.5% + 6.5% = 11.0%. Multiplying beta by the full 9.5% gives 12.35%, and dropping the risk-free rate gives 6.5%; both are common slips."}}, {"@type": "Question", "name": "Equity is worth £800m and debt £200m. Cost of equity is 11%, pre-tax cost of debt 8% and tax 25%. What is WACC?", "acceptedAnswer": {"@type": "Answer", "text": "After-tax cost of debt is 8% × (1 − 25%) = 6%, so WACC = 80% × 11% + 20% × 6% = 10.0%. Interest is deducted before tax, so each £1 of interest cuts the tax bill by 25p and borrowing at 8% really costs 8% × (1 − 0.25) = 6%. Next, the weights: equity is £800m of £1,000m of total capital, or 80%, and debt is 20%. WACC is 0.8 × 11% + 0.2 × 6% = 8.8% + 1.2% = 10.0%. Forgetting the tax shield gives 0.8 × 11% + 0.2 × 8% = 10.4%, which understates value. Swapping the weights gives 7.0%, and a simple average of 11% and 6% gives 8.5%, which ignores how the company is actually funded. Debt is cheaper than equity for two reasons visible here: lenders rank ahead of shareholders, so they accept a lower return, and the tax system relieves interest but not dividends."}}, {"@type": "Question", "name": "Why do you weight WACC using market values rather than balance sheet values?", "acceptedAnswer": {"@type": "Answer", "text": "Investors price risk on what their stake is worth today, so weights use market value; book equity is history and usually understates it. Book equity is an accounting figure: share capital raised years ago plus retained profits, less buybacks and dividends. It says nothing about what shareholders have at stake now. Take the company with £800m of market equity and £200m of debt: investors demand their 11% on the £800m they could sell the shares for today, so that is the weight equity deserves, giving a WACC of 10.0%. If book equity were £300m, book weights would be 60% equity and 40% debt, and WACC would fall to 0.6 × 11% + 0.4 × 6% = 9.0%, a full point lower and a much higher valuation. For a profitable company book equity usually sits well below market value, so book weights overweight the cheaper debt and flatter the answer. Debt is the one place book value is usually an acceptable proxy, since a loan's carrying value stays close to its market value unless rates have moved sharply or the borrower is in distress."}}, {"@type": "Question", "name": "Why do you unlever and relever beta, and how does the calculation work?", "acceptedAnswer": {"@type": "Answer", "text": "Levered beta = unlevered beta × (1 + (1 − t) × D/E): strip each peer's debt out, then put the target's own debt back in. A share's observed beta, its levered beta, captures two risks: the business itself, and the extra swing that debt adds to shareholders' returns, because interest must be paid however trading goes. A private target has no share price, and even a listed one may have an unreliable beta, so you borrow betas from peers. Peers carry different amounts of debt, so you first strip the debt out. Take a peer with a beta of 1.15 and debt equal to 20% of its equity, at a 25% tax rate: unlevered beta = 1.15 ÷ (1 + 0.75 × 0.2) = 1.15 ÷ 1.15 = 1.00, the pure business risk. Do this for each peer and take the median, then relever at the target's own debt-to-equity ratio of 60%: 1.00 × (1 + 0.75 × 0.6) = 1.45. The (1 − t) term is there because the tax saving on interest softens part of debt's burden."}}, {"@type": "Question", "name": "Final-year (year 3) free cash flow is £70m, WACC is 10% and long-run growth 2%. What is the perpetuity growth terminal value?", "acceptedAnswer": {"@type": "Answer", "text": "TV = FCF × (1 + g) ÷ (WACC − g) = 71.4 ÷ 0.08 = £892.5m, a value as at the end of year 3. The perpetuity growth, or Gordon growth, method assumes free cash flow grows at a steady rate g forever after the forecast. The value of that endless stream at the end of the forecast is next year's cash flow divided by the gap between the discount rate and growth. Next year's flow is £70m × 1.02 = £71.4m, and £71.4m ÷ (0.10 − 0.02) = £892.5m. Using £70m instead of the grown figure gives £875m, forgetting to subtract growth gives £714m, and adding growth to WACC instead gives £595m. The result is a value as at the end of year 3, so it still has to be discounted back three years like any other year-3 cash flow. Because the growth rate must hold forever, it should sit below the economy's long-run nominal growth, roughly real growth plus inflation; most models use 1.5% to 3%."}}, {"@type": "Question", "name": "How does the exit multiple method work, and how do you cross-check it against the perpetuity growth method?", "acceptedAnswer": {"@type": "Answer", "text": "Exit TV = final-year EBITDA × a peer multiple; cross-check by backing out the growth rate it implies, and the multiple the growth method implies. The exit multiple method values the business at the end of the forecast the way a buyer would, as a multiple of final-year EBITDA taken from today's trading comparables. With year-3 EBITDA of £120m and peers at 8x, terminal value is 8 × £120m = £960m. To cross-check, rearrange the growth formula to find the growth rate the multiple implies: g = (TV × WACC − FCF) ÷ (TV + FCF). With final-year free cash flow of £70m and WACC of 10%, that is (96 − 70) ÷ (960 + 70) = 26 ÷ 1,030 = 2.5%, close to a 2% assumption. Going the other way, the perpetuity value of £892.5m implies 892.5 ÷ 120 = 7.4x EBITDA. When the two methods sit this close you can defend either. If an 8x multiple implied 6% growth forever, the multiple would be the number to challenge."}}, {"@type": "Question", "name": "What are the strengths and weaknesses of the perpetuity growth and exit multiple methods?", "acceptedAnswer": {"@type": "Answer", "text": "Perpetuity growth is intrinsic but very sensitive to g; an exit multiple is market-anchored but imports today's market pricing into an intrinsic value. The perpetuity growth method stays true to the idea of a DCF, since value comes only from the company's own cash flows. Its weakness is sensitivity: the formula divides by WACC minus growth, and with a gap of only a few points a half-point change in growth moves the answer a lot. It also needs a final year that genuinely represents a steady state. The exit multiple method is simple, easy to explain to a client and anchored in what buyers really pay, which is why bankers often lead with it in practice. Its weakness is that it smuggles a relative valuation into an intrinsic one: if sector multiples are inflated today, the DCF inherits the inflation, and assuming today's multiple will still apply in five years is itself a forecast. The sensible approach is to run one as the main case and use the other as a sanity check."}}, {"@type": "Question", "name": "Terminal value makes up around 80% of enterprise value in a DCF. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Terminal value at 60–80% of EV is normal; the danger is one assumption driving the answer, so test it hard. It is normal rather than a mistake. A company keeps generating cash long after the forecast ends, so most of its value lies beyond it, and a short forecast pushes the share higher still. In a three-year model with free cash flows of £60m, £65m and £70m at a 10% WACC, the forecast years are worth £160.9m and the discounted terminal value £670.5m, so the terminal value is 81% of an £831.4m enterprise value. A ten-year forecast of the same business would move more of the value into the explicit years. The real concern is concentration: a single growth rate or multiple is driving four-fifths of the answer. So you run the forecast to a steady state, cross-check the terminal value both ways and show a sensitivity table. Once the share climbs towards 90%, the forecast is doing almost no work and the valuation is essentially one assumption."}}, {"@type": "Question", "name": "What is the mid-year convention, and what does it do to the valuation?", "acceptedAnswer": {"@type": "Answer", "text": "Mid-year discounting assumes cash arrives evenly through each year, so each exponent drops by 0.5 and each factor rises by about 5% at a 10% WACC. Standard discounting treats each year's cash flow as arriving on the last day of the year, which is too harsh for a business collecting cash steadily all year. The mid-year convention assumes it arrives halfway through on average, so year 1 is discounted over 0.5 years, year 2 over 1.5 and so on. At 10% the year-1 factor rises from 0.909 to 0.953 and the year-3 factor from 0.751 to 0.788. Every factor rises by the same proportion, the square root of 1.10, about 4.9%, so forecast cash flows worth £160.9m end-year are worth £168.7m mid-year. The terminal value depends on its method. A perpetuity growth value, built from cash flows that also arrive through the year, is usually moved forward half a year as well, whereas an exit multiple value keeps the full year-end factor, because it represents a sale on a single date."}}, {"@type": "Question", "name": "FCF is £60m, £65m and £70m, terminal value £892.5m at end of year 3, WACC 10%, debt £200m, cash £40m, 100m shares. Value per share?", "acceptedAnswer": {"@type": "Answer", "text": "PV of flows £160.9m + PV of terminal value £670.5m = EV £831.4m; less £160m of net debt = £671.4m, or £6.71 a share. Discount factors at 10% are 0.909, 0.826 and 0.751, so the three cash flows are worth £54.55m, £53.72m and £52.59m, or £160.9m together. The terminal value is a year-3 amount, so it takes the year-3 factor: £892.5m × 0.7513 = £670.5m. Enterprise value is £160.9m + £670.5m = £831.4m. Shareholders own what is left after lenders, so subtract net debt, the £200m of debt less the £40m of cash that could repay part of it: £831.4m − £160m = £671.4m of equity value. Over 100m shares that is £6.71 each. Forgetting the bridge gives £8.31, subtracting the debt without crediting the cash gives £6.31, and adding the terminal value undiscounted gives £8.93. A full model would also subtract other claims, such as minority interests, and divide by diluted shares."}}, {"@type": "Question", "name": "How do WACC and terminal growth move a DCF value, and why do bankers show a sensitivity table?", "acceptedAnswer": {"@type": "Answer", "text": "Value falls as WACC rises and rises with growth, non-linearly, so a WACC-by-growth grid shows a range rather than false precision. A higher WACC shrinks every discount factor and also widens the gap between WACC and growth in the terminal formula, so value falls on both fronts. Growth works only through the terminal value, but powerfully. In the three-year base case, enterprise value is £831.4m at a 10% WACC and 2% growth. At 11% it falls to £738.1m and at 9% it rises to £951.4m; at 3% growth it rises to £934.7m and at 1% it falls to £751.1m. The moves are lopsided, with a point off WACC adding more than a point on removes, because the terminal formula divides by WACC minus growth and value climbs steeply as that gap narrows. The corner of 9% and 3% gives £1,091.7m, nearly a third above the base. Because the answer is this sensitive to two hard-to-prove inputs, the client sees a grid and the valuation page shows a range."}}, {"@type": "Question", "name": "If a company replaces some of its equity with debt, what happens to its WACC and its DCF value?", "acceptedAnswer": {"@type": "Answer", "text": "Moderate extra debt usually lowers WACC through the tax shield, but beyond a point distress risk pushes both costs up, so WACC is U-shaped. Debt is cheaper than equity, because lenders rank first and interest is tax-deductible. Shifting the mix towards debt therefore puts more weight on the cheaper source and, at first, lowers WACC and raises DCF value. The swap is not free, though. More debt makes the remaining equity riskier, so the levered beta and the cost of equity rise, offsetting much of the gain; a classic result in corporate finance shows that without taxes the two effects cancel exactly, leaving value unchanged. What survives in the real world is the value of the interest tax shield. Push leverage further and lenders charge more for default risk, the costs of financial distress, such as lost customers and forced asset sales, become likely, and the shield is worth less if profits may not be there to shelter. Both costs climb and WACC turns back up, which is why companies target a sensible leverage range rather than maximising debt."}}, {"@type": "Question", "name": "Cutting final-year capex by £10m adds over £100m to a DCF. Why so much, and why is it usually wrong?", "acceptedAnswer": {"@type": "Answer", "text": "The final year is capitalised forever, so £10m less capex adds about £103m, but capex below depreciation cannot support perpetual growth. In the three-year base case, year-3 free cash flow rises from £70m to £80m. On its own that adds £10m × 0.7513 = £7.5m of present value. But the terminal value is built on the same year-3 cash flow, so it jumps from £892.5m to £80m × 1.02 ÷ 0.08 = £1,020m, an extra £127.5m at year 3, worth £95.8m today. The total gain is £103.3m, lifting enterprise value from £831.4m to £934.7m, because a one-year saving has been assumed to last forever. The model now claims the business grows 2% a year indefinitely while investing less, which is inconsistent: if capex runs below depreciation the asset base shrinks, and a shrinking asset base cannot deliver growth. In a steady-state final year capex should at least match D&A, and slightly exceed it for a growing company, with working capital rising in line with sales."}}, {"@type": "Question", "name": "Your DCF comes out 40% above the trading comparables. What do you check, and in what order?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the terminal value and what it implies, then the WACC inputs, then the forecast; only then question the comps. Go first to the terminal value, because that is where most of the value and most of the mistakes live. Back out its implied exit multiple and implied growth rate and set them against the peers: an implied 12x when the sector trades at 8x, or perpetual growth above the economy's nominal growth, usually explains the gap on its own. Next check the WACC inputs: a beta that is too low, a stale risk-free rate, book rather than market weights, or the company's actual tax bill used in the cash flows so that the interest tax shield is counted twice. Then read the forecast for heroics, such as margins expanding past every peer, revenue compounding faster than the market, or capex drifting below depreciation. Only after that do you question the comparables set itself, which might genuinely contain slower or riskier businesses. A 40% gap is rarely the market being wrong; it is usually one assumption doing too much work."}}, {"@type": "Question", "name": "When is an unlevered DCF the wrong tool, and what would you use instead?", "acceptedAnswer": {"@type": "Answer", "text": "Banks and insurers, early-stage loss-makers and deep cyclicals break the standard DCF; use equity-based models, scenarios or normalised figures. Three cases stand out. For banks and insurers, debt is raw material rather than financing: deposits are what a bank lends out, and interest is both its revenue and its main cost, so EBIT, unlevered free cash flow and WACC lose their meaning. You value the equity directly with a dividend discount model, forecasting the cash the bank can pay out after holding the capital regulators require, discounted at the cost of equity, and cross-check on price to book value. For early-stage companies burning cash, nearly all the value sits in a distant terminal value built on guesswork, so revenue multiples and probability-weighted scenarios are more honest. For highly cyclical businesses, such as miners, the answer depends on where in the cycle the forecast starts, so you normalise margins and commodity prices to mid-cycle levels. Where a fixed debt schedule is central, as after a buyout, a levered DCF at the cost of equity can be cleaner."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=ibdcf">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

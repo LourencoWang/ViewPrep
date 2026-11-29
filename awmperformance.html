@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Performance &amp; Risk flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution. 19 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/awmperformance.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/awmperformance.html">
+<meta property="og:title" content="Performance &amp; Risk flashcards | ViewPrep">
+<meta property="og:description" content="Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution. 19 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Performance &amp; Risk flashcards | ViewPrep">
+<meta name="twitter:description" content="Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution. 19 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=awmperformance">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Asset &amp; wealth management</p>
+  <h1>Performance &amp; Risk</h1>
+  <p class="lede">Clients, fund selectors and regulators all want to know how a portfolio has done and how much risk it took to get there. Interviewers test whether you can measure returns correctly, interpret the standard risk measures and explain them in plain English to a client. This deck covers judging performance from several angles, absolute and relative returns, adjusting for client contributions, time-weighted and money-weighted returns, compounding, net real returns and volatility. It then turns to explaining risk to clients, the Sharpe ratio, drawdowns, capture ratios, tracking error and the information ratio, beta, performance attribution, peer rankings and the effect of start dates, and finishes with forecast risk and how to judge whether outperformance reflects skill.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>19 cards</span><span>Asset &amp; wealth management</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 19</div>
+    <h2>How do clients and managers judge whether a portfolio has performed well?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-0" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-0 .on{fill:var(--contrast);}#dg-awmperformance-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Five ways to judge performance</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Question</text>
+  <text x="320" y="37" text-anchor="middle" class="lbl">Measure</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">How much did it make?</text>
+  <text x="320" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Total return, after fees</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Better than the alternative?</text>
+  <text x="320" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Return v benchmark or peers</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">How much risk was taken?</text>
+  <text x="320" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Volatility, drawdown</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Was the risk well paid?</text>
+  <text x="320" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Sharpe, information ratio</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">On track for the goal?</text>
+  <text x="320" y="147" text-anchor="middle" class="val" style="font-size:10.5px">Progress against the plan</text>
+</svg></div>
+    <p class="takeaway">Performance is judged on return after fees, against a benchmark, for the risk taken and, for private clients, against progress towards their goals.</p>
+    <p class="answer">A single return figure says little on its own. A portfolio that made 6% last year could have done well or badly, depending on what it was trying to do and what else was available. Managers and clients therefore look at performance from several angles. First, the return itself, measured as total return, income plus capital growth, after all fees, since that is what the client keeps. Second, relative performance: how the return compares with the benchmark or with similar funds, which shows whether the manager added anything beyond what a cheap index fund would have delivered. Third, risk: how volatile the journey was and how deep the falls, since a smooth 6% and a 6% that included a 25% fall are very different experiences. Fourth, risk-adjusted measures, such as the Sharpe and information ratios, which ask whether the risk taken was well rewarded. Finally, for wealth clients, the question that matters most: is the portfolio on track to fund their goals? This deck works through each of these measures in turn.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 19</div>
+    <h2>A fund fell 8% in a year when its benchmark fell 12%. Did it perform well?</h2>
+    <p class="takeaway">Relative to its benchmark it outperformed by 4 points, but the client still lost money; whether that counts as good depends on what the mandate promised.</p>
+    <p class="answer">It depends on whose question you are answering. Against its benchmark the fund did well: it lost 4 percentage points less than the index, which is outperformance, and for a fund whose job is to beat that index, it did its job. A manager judged on relative return would count this as a good year. The client, though, is 8% poorer, and many private clients think in absolute terms: did I make or lose money? If the fund was sold as an equity fund benchmarked to the market, the client accepted market risk, and the manager should explain that losing less than the market is the outcome they were paying for. If it was sold as a cautious or absolute return fund, with an objective such as positive returns over rolling three-year periods, an 8% loss is a failure whatever the index did. This is why clear objectives matter before performance is ever measured, and why wealth managers report both relative and absolute results. A good interview answer recognises both views and asks what the mandate promised.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 19</div>
+    <h2>A portfolio grows from £100,000 to £125,000 over a year, but the client added £15,000 at the start of the year. What was the investment return?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>8.7%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>25.0%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>10.0%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>8.0%</span></li>
+    </ul>
+    <p class="takeaway">Strip out the client&#x27;s own money: the investment gain is £10,000 on £115,000 invested, a return of 8.7%, not 25%.</p>
+    <p class="answer">The investment return is about 8.7%. The portfolio rose by £25,000, but £15,000 of that was the client&#x27;s own new money, not investment gain. Because the money went in at the start, all £115,000 was invested for the whole year, and the gain was £125,000 minus £115,000, or £10,000. Dividing by £115,000 gives 8.7%. Quoting the 25% rise in value confuses contributions with performance. Dividing the £10,000 by the original £100,000 gives 10%, which overstates the return because more money was working, and dividing by the ending £125,000 gives 8.0%, which understates it. If the money had gone in halfway through the year, it would have been invested for only half the period, and the right method is to measure the return in each sub-period separately and link them, the time-weighted approach covered next. The general rule is that a portfolio&#x27;s change in value equals investment return plus net contributions, and the two must be separated before performance can be judged.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 19</div>
+    <h2>What is the difference between a time-weighted and a money-weighted return, and which should a fund report?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-3" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-3 .on{fill:var(--contrast);}#dg-awmperformance-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">TWR +3.9% a year, MWR −0.7% a year</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">Year 1</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Year 2</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Start value</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£100,000</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£120,000</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Money added</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">None</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£100,000</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Invested</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">£100,000</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">£220,000</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Return</text>
+  <text x="230" y="125" text-anchor="middle" class="val" style="font-size:10.5px">+20%</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">−10%</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">End value</text>
+  <text x="230" y="147" text-anchor="middle" class="val" style="font-size:10.5px">£120,000</text>
+  <text x="370" y="147" text-anchor="middle" class="val" style="font-size:10.5px">£198,000</text>
+</svg></div>
+    <p class="takeaway">Time-weighted return measures the manager, ignoring when clients add money; money-weighted return measures the client&#x27;s actual experience.</p>
+    <p class="answer">The time-weighted return links the returns of each period, removing the effect of money flowing in and out. The money-weighted return is the internal rate of return, the single annual rate that reconciles what the client put in with what they ended up with, so it reflects when the money was invested. Suppose a client invests £100,000, which gains 20% in year one to reach £120,000. Encouraged, they add another £100,000, and the portfolio, now £220,000, falls 10% in year two to £198,000. The time-weighted return is 1.20 times 0.90, a gain of 8% over two years, or about 3.9% a year. But the client put in £200,000 and has £198,000: their money-weighted return is about −0.7% a year, because more money was invested during the bad year. Funds report time-weighted returns, since the manager does not control when investors buy or sell, and that makes managers comparable. Money-weighted returns answer the client&#x27;s own question, how did my money do, and expose the cost of poor timing.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 19</div>
+    <h2>How can a portfolio&#x27;s average annual return be positive while the client has lost money?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-4" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-4 .on{fill:var(--contrast);}#dg-awmperformance-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">+50% then −40%: average +5%, outcome −10%</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Start</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">Year 1</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Year 2</text>
+  <polyline points="30,77 230,40 430,84" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="76" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Portfolio value</text>
+</svg></div>
+    <p class="takeaway">The arithmetic average ignores compounding: a 50% gain then a 40% loss averages +5% a year but leaves the client 10% down.</p>
+    <p class="answer">Take a portfolio that gains 50% in year one and loses 40% in year two. The arithmetic average, the simple mean of the two returns, is +5% a year. But £100 grows to £150 and then loses 40% of £150, or £60, ending at £90: the client is 10% down. The geometric average, the compound annual rate that links the start and end values, is the square root of 0.9 minus one, about −5.1% a year. The gap arises because each return applies to a different starting value, and the loss hit a bigger base than the gain did. The more volatile the returns, the wider the gap; a useful approximation is that the geometric average equals the arithmetic average minus half the variance, the square of volatility. Here the volatility of the two returns is 45%, half its square is about 10%, and 5% minus 10% gives about −5%. For clients, the geometric figure is the one that describes what happened to their money, and it is why lower volatility, at the same average return, builds more wealth over time.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 19</div>
+    <h2>Why should a client care about net real returns rather than the headline return?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-5" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-5 .on{fill:var(--contrast);}#dg-awmperformance-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Headline to real return, approx, % a year</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="44" y="41" text-anchor="middle" class="val">7.0</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Gross</text>
+  <text x="44" y="181" text-anchor="middle" class="lbl">return</text>
+  <rect x="106" y="46" width="52" height="13" rx="3" fill="var(--amber)"/>
+  <text x="132" y="41" text-anchor="middle" class="val">−0.8</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Fund</text>
+  <text x="132" y="181" text-anchor="middle" class="lbl">charges</text>
+  <rect x="194" y="59" width="52" height="11" rx="3" fill="var(--amber)"/>
+  <text x="220" y="54" text-anchor="middle" class="val">−0.7</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Platform</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">and advice</text>
+  <rect x="282" y="70" width="52" height="47" rx="3" fill="var(--blue)"/>
+  <text x="308" y="65" text-anchor="middle" class="val">−3.0</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Inflation</text>
+  <rect x="370" y="117" width="52" height="39" rx="3" fill="var(--ink)"/>
+  <text x="396" y="112" text-anchor="middle" class="val">2.5</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Net real</text>
+  <text x="396" y="181" text-anchor="middle" class="lbl">return</text>
+</svg></div>
+    <p class="takeaway">What the client keeps is the return after all fees and after inflation; a 7% gross return can shrink to about 2.5% in real terms.</p>
+    <p class="answer">A headline return may be before some costs, and it is always in money terms. A private client&#x27;s wealth grows only by what is left after every layer of cost and after inflation. Take an illustrative portfolio earning 7% a year before charges. Fund charges, the ongoing costs of the funds held, take 0.8%. Platform and advice fees, paid for holding the investments and for the wealth manager&#x27;s service, take another 0.7%, leaving a net return of 5.5%. With inflation at 3%, the net real return, the growth in purchasing power, is roughly 2.5%; precisely, 1.055 divided by 1.03, minus one, or 2.4%. Costs of 1.5% have consumed more than a third of the 4% the portfolio earned above inflation, which shows why fees matter so much over decades. UK rules require firms to disclose all costs and charges, including those of underlying funds and transactions, in pounds and percentages. A client planning to spend 4% a year from a portfolio earning 2.5% real will slowly run it down, so plans must be built on net real figures.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 19</div>
+    <h2>A portfolio&#x27;s monthly returns have a standard deviation of 3%. What is its annualised volatility, and what does the number tell a client?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>36.0%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>10.4%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>3.0%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>0.9%</span></li>
+    </ul>
+    <p class="takeaway">Volatility scales with the square root of time: 3% a month × √12 ≈ 10.4% a year, so about two years in three land within 10 points of the average.</p>
+    <p class="answer">Annualised volatility is about 10.4%. Volatility is the standard deviation of returns, a measure of how widely they spread around their average. If each month&#x27;s return is independent of the last, variances add up over time, so volatility grows with the square root of the number of periods: 3% times the square root of 12, about 3.46, gives 10.4%. Multiplying by 12 gives 36%, a common error, because random monthly swings partly cancel out over a year; dividing by the square root of 12 instead of multiplying gives 0.9%. For a client, the number describes a typical range. If the portfolio is expected to return 6% a year with 10.4% volatility, then in roughly two years out of three the return should fall between about −4% and +16%, and in the third year it will fall outside that range, sometimes well outside. Volatility treats rises and falls alike and assumes a tidy bell-shaped spread of returns, whereas real markets produce extreme falls more often than that shape predicts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 19</div>
+    <h2>How would you explain a portfolio&#x27;s risk to a client who does not think in terms of volatility?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-7" viewBox="0 0 440 136" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-7 .on{fill:var(--contrast);}#dg-awmperformance-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Two-thirds range of annual returns</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Cautious</text>
+  <line x1="130" y1="35" x2="430" y2="35" class="axis"/>
+  <rect x="217" y="26" width="79" height="18" rx="4" fill="var(--green)"/>
+  <text x="213" y="39" text-anchor="end" class="cap">-1%</text>
+  <text x="300" y="39" class="cap">9%</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Balanced</text>
+  <line x1="130" y1="65" x2="430" y2="65" class="axis"/>
+  <rect x="193" y="56" width="158" height="18" rx="4" fill="var(--blue)"/>
+  <text x="189" y="69" text-anchor="end" class="cap">-4%</text>
+  <text x="355" y="69" class="cap">16%</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Adventurous</text>
+  <line x1="130" y1="95" x2="430" y2="95" class="axis"/>
+  <rect x="162" y="86" width="237" height="18" rx="4" fill="var(--amber)"/>
+  <text x="158" y="99" text-anchor="end" class="cap">-8%</text>
+  <text x="402" y="99" class="cap">22%</text>
+</svg></div>
+    <p class="takeaway">Translate volatility into ranges of outcomes, in pounds and in bad years: what a typical year looks like and what a 1-in-20 year could cost.</p>
+    <p class="answer">Most clients do not think in standard deviations, so convert the number into outcomes. Take three illustrative portfolios: cautious, expected to return 4% with 5% volatility; balanced, 6% with 10%; adventurous, 7% with 15%. In roughly two years out of three, returns should fall within one volatility of the average: −1% to 9% for cautious, −4% to 16% for balanced and −8% to 22% for adventurous. Then spell out bad years. In about one year in twenty, the balanced portfolio could lose more than about 10%, the expected return minus 1.65 times volatility, and real markets produce extreme years more often than this simple model suggests. Pounds help: on £500,000, a 10% fall is £50,000. Ask how the client would feel and what they would do if it happened; a client who would sell in panic at the bottom is not suited to that portfolio, whatever their questionnaire says. Showing ranges also sets honest expectations that the expected return is a midpoint, not a promise, which makes difficult years easier to discuss when they come.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 19</div>
+    <h2>How would you use the Sharpe ratio to compare two multi-asset funds, and where can it mislead a private client?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-8" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-8 .on{fill:var(--contrast);}#dg-awmperformance-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Sharpe ratios with cash at 3%</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Fund</text>
+  <text x="140" y="37" text-anchor="middle" class="lbl">Return</text>
+  <text x="225" y="37" text-anchor="middle" class="lbl">Volatility</text>
+  <text x="355" y="37" text-anchor="middle" class="lbl">Sharpe ratio</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Balanced</text>
+  <text x="140" y="59" text-anchor="middle" class="val" style="font-size:10.5px">7.0%</text>
+  <text x="225" y="59" text-anchor="middle" class="val" style="font-size:10.5px">10%</text>
+  <text x="355" y="59" text-anchor="middle" class="val" style="font-size:10.5px">(7 − 3) ÷ 10 = 0.4</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Cautious</text>
+  <text x="140" y="81" text-anchor="middle" class="val" style="font-size:10.5px">5.5%</text>
+  <text x="225" y="81" text-anchor="middle" class="val" style="font-size:10.5px">5%</text>
+  <text x="355" y="81" text-anchor="middle" class="val" style="font-size:10.5px">(5.5 − 3) ÷ 5 = 0.5</text>
+</svg></div>
+    <p class="takeaway">The Sharpe ratio is return above cash per unit of volatility; the higher-Sharpe fund is more efficient, but it may not reach the return the client needs.</p>
+    <p class="answer">The Sharpe ratio is a fund&#x27;s return above the risk-free rate, usually cash, divided by its volatility: the reward per unit of risk. Take cash at 3%. A balanced fund returns 7% with 10% volatility, so its Sharpe ratio is 4 divided by 10, or 0.4. A cautious fund returns 5.5% with 5% volatility, a Sharpe ratio of 2.5 divided by 5, or 0.5. The cautious fund used its risk more efficiently. A professional investor could borrow at the cash rate to double its exposure and get about 8% with 10% volatility, beating the balanced fund, which is the theory behind ranking by Sharpe. Private clients, though, rarely borrow to invest. A client whose plan needs 7% a year cannot reach it with the cautious fund, so the lower-Sharpe balanced fund may be the right choice. The ratio has other blind spots: it treats upside and downside swings alike, depends on the period measured, and flatters strategies with smoothed valuations or rare but severe losses. Use it to compare funds with similar aims, not as the single answer.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 19</div>
+    <h2>Why do wealth managers focus on drawdowns and recovery time, not just volatility?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-9" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-9 .on{fill:var(--contrast);}#dg-awmperformance-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A 25% drawdown and four years under water</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Y0</text>
+  <text x="97" y="164" text-anchor="middle" class="lbl">Y1</text>
+  <text x="163" y="164" text-anchor="middle" class="lbl">Y2</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">Y3</text>
+  <text x="297" y="164" text-anchor="middle" class="lbl">Y4</text>
+  <text x="363" y="164" text-anchor="middle" class="lbl">Y5</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Y6</text>
+  <polyline points="30,57 97,46 163,61 230,72 297,61 363,46 430,40" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Portfolio value</text>
+</svg></div>
+    <p class="takeaway">Maximum drawdown is the largest peak-to-trough fall; together with the time taken to recover, it describes the loss clients actually feel.</p>
+    <p class="answer">A drawdown is a fall from a previous peak in value, and the maximum drawdown is the largest such fall over a period. In the illustration, a portfolio rises from 100 to 112, then falls to 84 before recovering: the maximum drawdown is 28 divided by 112, or 25%. Two features make this measure valuable for clients. First, it matches how people experience losses: they remember the peak value on their statement and measure the fall from there, not from an average. Second, it comes with a time dimension. The portfolio here spends four years below its earlier peak, and a 25% fall needs a 33% gain just to get back to where it was. For a retiree drawing income, a deep drawdown is worse than the numbers suggest, because withdrawals made during the fall lock in losses that the later recovery cannot fully repair. Two portfolios can have similar volatility but very different drawdowns, because volatility ignores the order of returns: a run of consecutive losses does more damage than the same losses scattered among gains.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 19</div>
+    <h2>What are upside and downside capture ratios, and why do fund selectors use them?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-10" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-10 .on{fill:var(--contrast);}#dg-awmperformance-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Fund v market, illustrative</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="110" y="39" text-anchor="middle" class="val">80%</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Upside</text>
+  <text x="110" y="171" text-anchor="middle" class="lbl">capture</text>
+  <rect x="302" y="82" width="56" height="64" rx="4" fill="var(--amber)"/>
+  <text x="330" y="77" text-anchor="middle" class="val">50%</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Downside</text>
+  <text x="330" y="171" text-anchor="middle" class="lbl">capture</text>
+</svg></div>
+    <p class="takeaway">Capture ratios show how much of the market&#x27;s rises and falls a fund has shared; capturing less of the downside than the upside protects wealth.</p>
+    <p class="answer">Upside capture measures how much of the market&#x27;s gains a fund delivered in periods when the market rose; downside capture measures how much of the market&#x27;s losses it suffered when the market fell. Suppose that in rising months the market averaged +10% and the fund +8%: upside capture is 80%. In falling months the market averaged −10% and the fund −5%: downside capture is 50%. Over one rise and one fall of 10%, the market ends 1% down, 1.10 times 0.90, while the fund ends 2.6% up, 1.08 times 0.95. Losing less in falls matters more than keeping up in rises, because of how losses compound. Fund selectors at wealth managers like these ratios because they describe a fund&#x27;s character in terms clients understand: a defensive equity fund might capture 85% of the upside and 70% of the downside, while an aggressive one exceeds 100% on both. They also help check that a fund behaves as advertised. Their weaknesses are that results depend on the period and benchmark chosen, and a few extreme months can dominate.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 19</div>
+    <h2>What is tracking error, and what levels would you expect for different kinds of fund?</h2>
+    <p class="takeaway">Tracking error is the volatility of a fund&#x27;s return relative to its benchmark; it measures how far, and how unpredictably, a fund strays from the index.</p>
+    <p class="answer">Tracking error is the standard deviation of the difference between a portfolio&#x27;s return and its benchmark&#x27;s return. If a fund beats its index by 2% one year, lags by 1% the next and beats by 3% the year after, tracking error measures how much those differences vary, not their average. A tracking error of 3% means that in about two years out of three the fund&#x27;s relative return should land within 3 percentage points either side of its average. For an index fund, tracking error should be tiny, typically well below half a percentage point, arising from fees, cash holdings and trading; anything larger suggests the fund is not doing its job. Enhanced index funds, which make small deliberate deviations, might run at around 1% to 2%. Traditional active equity funds commonly sit around 3% to 6%, and concentrated high-conviction funds can exceed 8%. Mandates often cap tracking error, because it is the risk the client has chosen to take relative to the market, and it is the denominator in the information ratio.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 19</div>
+    <h2>Manager A beats the benchmark by 4% a year with 10% tracking error; manager B by 1.5% with 2.5%. Which shows more evidence of skill?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-12" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-12 .on{fill:var(--contrast);}#dg-awmperformance-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Information ratio</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Manager A</text>
+  <rect x="140" y="26" width="100" height="18" rx="4" fill="var(--amber)"/>
+  <text x="246" y="39" class="val">0.4</text>
+  <text x="440" y="39" text-anchor="end" class="cap">4% ÷ 10%</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Manager B</text>
+  <rect x="140" y="56" width="150" height="18" rx="4" fill="var(--green)"/>
+  <text x="296" y="69" class="val">0.6</text>
+  <text x="440" y="69" text-anchor="end" class="cap">1.5% ÷ 2.5%</text>
+</svg></div>
+    <p class="takeaway">The information ratio divides outperformance by tracking error: A scores 0.4 and B 0.6, so B delivers more outperformance per unit of active risk.</p>
+    <p class="answer">On the evidence given, manager B. The information ratio, outperformance against the benchmark divided by tracking error, measures how much excess return a manager produces for each unit of risk taken relative to the index. Manager A&#x27;s is 4 divided by 10, or 0.4; manager B&#x27;s is 1.5 divided by 2.5, or 0.6. A beat the benchmark by more, but took far larger bets to do it, so its results were much less predictable: with 10% tracking error, a year 6 points behind the index would not be unusual. B&#x27;s smaller, steadier outperformance is better evidence of consistent skill. An information ratio of around 0.5 sustained over many years is generally regarded as good. Which manager suits a client is a separate question. B&#x27;s edge could be scaled up by running a more concentrated version of the strategy, if capacity allows, while A might fit a satellite role where large deviations are acceptable. Both figures need a long record, ideally across different market conditions, before they mean much.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 19</div>
+    <h2>A fund beat a rising market. How can its beta show whether that was skill?</h2>
+    <p class="takeaway">A high-beta fund should beat a rising market just by taking more market risk; skill is the return beyond what its beta explains.</p>
+    <p class="answer">Beta measures how sensitive a fund is to the market: a beta of 1.3 means it has tended to move 1.3% for every 1% move in the market, perhaps because it holds more volatile shares or smaller companies. Suppose the market returned 10% and cash 2%, so the market beat cash by 8 points. A fund with a beta of 1.3 would be expected to return 2% plus 1.3 times 8%, or 12.4%, without any skill at all. If it actually returned 12%, it beat the market by 2 points but fell 0.4 points short of what its market exposure implied, a slightly negative alpha, alpha being the return beyond what beta explains. The same fund would be expected to fall harder in a downturn: if the market fell 10%, 12 points below cash, the expected return is 2% minus 1.3 times 12%, or −13.6%. Fund selectors therefore check beta before praising outperformance in a bull market, since clients can get market exposure far more cheaply through an index fund. Beta estimated from past returns can also shift if the manager changes the portfolio&#x27;s style.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 19</div>
+    <h2>Portfolio: 70% equities returning 10%, 30% bonds returning 2%. Benchmark: 60% equities returning 8%, 40% bonds returning 3%. What is the asset allocation effect?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>1.6%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>1.1%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>0.2%</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>0.5%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-awmperformance-14" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-14 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-14 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-14 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-14 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-14 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-14 .on{fill:var(--contrast);}#dg-awmperformance-14 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Explaining 1.6 points of outperformance, %</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="69" width="52" height="87" rx="3" fill="var(--ink)"/>
+  <text x="55" y="64" text-anchor="middle" class="val">6.0</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Benchmark</text>
+  <rect x="139" y="62" width="52" height="7" rx="3" fill="var(--blue)"/>
+  <text x="165" y="57" text-anchor="middle" class="val">+0.5</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Allocation</text>
+  <rect x="249" y="46" width="52" height="16" rx="3" fill="var(--green)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+1.1</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Selection</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">7.6</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Portfolio</text>
+</svg></div>
+    <p class="takeaway">Allocation is the gain from different weights at benchmark returns; selection is the gain from better holdings. Here they add 0.5 and 1.1 points.</p>
+    <p class="answer">The allocation effect is 0.5 percentage points. The portfolio returned 7.6%, 70% of 10% plus 30% of 2%, and the benchmark 6.0%, 60% of 8% plus 40% of 3%, so there are 1.6 points of outperformance to explain. Attribution splits this into the decisions that caused it. Allocation asks what the different weights earned at the benchmark&#x27;s own returns: 10 points more in equities, which returned 8%, adds 0.8; 10 points less in bonds, which returned 3%, costs 0.3; net 0.5. Selection asks whether the holdings within each asset class beat their part of the benchmark, measured here at the portfolio&#x27;s weights: equities beat by 2 points on a 70% weight, adding 1.4, and bonds lagged by 1 point on 30%, costing 0.3; net 1.1. Together, 0.5 plus 1.1 gives the 1.6. Some methods measure each tilt against the benchmark&#x27;s total return of 6%, giving 0.2 for equities and 0.3 for bonds; the total is still 0.5, so quoting the equity leg alone is a common slip. In plain English: the tilt to equities helped a little, and good equity choices helped more.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 19</div>
+    <h2>What does a first-quartile ranking tell you, and what are the pitfalls of peer-group comparisons?</h2>
+    <p class="takeaway">A first-quartile fund beat three-quarters of its peers over the period, but peer groups mix strategies, lose their failures and say nothing about risk.</p>
+    <p class="answer">Peer-group rankings sort funds with similar mandates by return over a period and split them into quarters: first quartile means the top 25%, fourth quartile the bottom. They are popular because they answer a natural question, how did this fund do compared with the alternatives a client could have bought, and because they compare real funds after their fees. The pitfalls are significant. Peer groups are broad, so one sector can contain funds with very different styles and risk levels, and a fund may rank highly simply because its style was in favour. Rankings ignore risk: the top fund may have taken the largest bets. Results depend heavily on the period chosen, and a fund can be first quartile over three years thanks to one exceptional year. Survivorship bias flatters the averages, because poor funds tend to be closed or merged away and drop out of the history. And rankings do not persist reliably: research has found that top-quartile funds in one period are not much more likely than others to repeat it. Consistency across several rolling periods matters more than one headline ranking.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 19</div>
+    <h2>Why can the choice of start and end dates change how a track record looks?</h2>
+    <div class="diagram"><svg id="dg-awmperformance-16" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-awmperformance-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-awmperformance-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-awmperformance-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-awmperformance-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-awmperformance-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-awmperformance-16 .on{fill:var(--contrast);}#dg-awmperformance-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Same fund, different windows</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Period measured</text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">Total return</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Per year</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Year 1 alone</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">−20.0%</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">−20.0%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Years 2 to 5</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">+66.3%</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">+13.6%</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Years 1 to 5</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+33.1%</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+5.9%</text>
+</svg></div>
+    <p class="takeaway">Cumulative returns are hostage to their start point; discrete annual returns over several years give a far more honest picture.</p>
+    <p class="answer">Cumulative and annualised figures depend heavily on where the window starts and ends. Take a fund with annual returns of −20%, +25%, +10%, +8% and +12% over five years. Measured over all five years, it returned 33.1% in total, about 5.9% a year. Start the clock one year later, just after the fall, and the four-year figure is 66.3%, about 13.6% a year, from exactly the same fund. A marketing team choosing the flattering window, or a fund launched just after a crash, can make an ordinary record look exceptional. This is end-point sensitivity. The fix is to look at discrete annual returns, each separate twelve-month period, which show the bad year alongside the good ones, and at rolling returns, such as the return over every three-year window, which show how consistent results have been. UK rules require past performance in marketing to be shown in complete twelve-month periods over several years rather than cherry-picked windows, and global performance standards require firms to report composites, groups of similar portfolios, so they cannot show only their best accounts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 19</div>
+    <h2>What is the difference between ex-post and ex-ante risk, and why do managers need both?</h2>
+    <p class="takeaway">Ex-post risk is measured from past returns; ex-ante risk is a forecast from today&#x27;s holdings, used to set limits before losses happen.</p>
+    <p class="answer">Ex-post risk is calculated from a portfolio&#x27;s actual past returns: the realised volatility, tracking error or drawdown over, say, the last three years. It is objective but backward-looking, and it describes portfolios the manager may no longer hold. Ex-ante risk is a forecast made from the portfolio as it stands today. A risk model takes each holding&#x27;s exposure to common drivers, such as the equity market, sectors, countries, currencies, interest rates and styles like value or momentum, plus each holding&#x27;s specific risk, and estimates how volatile the current portfolio, or its tracking error against the benchmark, is likely to be. Managers need both. Ex-ante figures are what risk limits are set on: if a mandate caps tracking error at 4%, the manager must check before trading that a new position will not push the forecast over the limit. They also show where risk comes from, which is often surprising, for example a stock picker discovering that half their active risk comes from a single style bet. Ex-post figures then test whether the forecasts were realistic and the limits respected.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 19</div>
+    <h2>A fund has beaten its benchmark by 2% a year for three years. How would you judge whether that reflects skill?</h2>
+    <p class="takeaway">Check the risk taken, the source of the outperformance, its consistency and the process behind it; three years of returns alone prove very little.</p>
+    <p class="answer">Three years of outperformance is encouraging but weak evidence, because luck can easily produce it. With a tracking error of 4%, typical for an active fund, a manager with no skill at all has roughly a one-in-five chance of beating the benchmark by 2% a year over three years. A fund selector would ask several questions. Was the outperformance risk-adjusted: what were the tracking error and information ratio, and did a high beta simply ride a rising market? Where did it come from: attribution shows whether it was the stock selection the manager claims to be good at, or an accidental sector, style or currency bet. Was it consistent, spread across many holdings and periods, or produced by one stock or one quarter? Does it fit the stated process, and has that process been stable with the same team in place? How did the fund behave in different conditions, including falling markets? Finally, is the edge likely to survive fees and the fund&#x27;s growth? Skill is a judgement about process and evidence together, not a reading of the return line.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=awmperformance">Study Performance &amp; Risk</a>
+  </div>
+  <h2 class="track">More asset &amp; wealth management decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/awmassets.html"><span class="deck-tag">Asset classes</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Asset Classes</span><span class="deck-desc">Equities, bonds, cash, property and alternatives: how each earns a return and what it does in a portfolio.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmallocation.html"><span class="deck-tag">Asset allocation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio Theory &amp; Asset Allocation</span><span class="deck-desc">Diversification, the efficient frontier, strategic and tactical allocation, risk profiles and the 60/40 mix.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmportfolio.html"><span class="deck-tag">Portfolio mgmt</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio Management</span><span class="deck-desc">Active and passive, benchmarks, investment styles, portfolio construction, rebalancing and turnover.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmfixedincome.html"><span class="deck-tag">Fixed income</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Fixed Income</span><span class="deck-desc">Bond prices and yields, duration and convexity, credit spreads, gilts and index-linked bonds.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmfunds.html"><span class="deck-tag">Funds</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Funds &amp; Products</span><span class="deck-desc">Unit trusts, OEICs, investment trusts and ETFs: how they work, how they are priced and what they cost.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmplanning.html"><span class="deck-tag">Planning &amp; tax</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Planning &amp; Tax</span><span class="deck-desc">Cash flow and goals-based planning, emergency funds, protection, and how ISAs, pensions and GIAs work.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmretirement.html"><span class="deck-tag">Retirement</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Retirement &amp; Estate Planning</span><span class="deck-desc">DB and DC pensions, annuities and drawdown, sequence risk, inheritance tax and trusts.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmclients.html"><span class="deck-tag">Clients</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Clients &amp; Suitability</span><span class="deck-desc">Know your client, risk profiling, suitability, vulnerable clients and building client relationships.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmregulation.html"><span class="deck-tag">UK regulation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Regulation &amp; Qualifications (UK)</span><span class="deck-desc">The FCA and PRA, Consumer Duty, MiFID concepts, fiduciary duty and UK industry qualifications.</span><span class="deck-count">21 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do clients and managers judge whether a portfolio has performed well?", "acceptedAnswer": {"@type": "Answer", "text": "Performance is judged on return after fees, against a benchmark, for the risk taken and, for private clients, against progress towards their goals. A single return figure says little on its own. A portfolio that made 6% last year could have done well or badly, depending on what it was trying to do and what else was available. Managers and clients therefore look at performance from several angles. First, the return itself, measured as total return, income plus capital growth, after all fees, since that is what the client keeps. Second, relative performance: how the return compares with the benchmark or with similar funds, which shows whether the manager added anything beyond what a cheap index fund would have delivered. Third, risk: how volatile the journey was and how deep the falls, since a smooth 6% and a 6% that included a 25% fall are very different experiences. Fourth, risk-adjusted measures, such as the Sharpe and information ratios, which ask whether the risk taken was well rewarded. Finally, for wealth clients, the question that matters most: is the portfolio on track to fund their goals? This deck works through each of these measures in turn."}}, {"@type": "Question", "name": "A fund fell 8% in a year when its benchmark fell 12%. Did it perform well?", "acceptedAnswer": {"@type": "Answer", "text": "Relative to its benchmark it outperformed by 4 points, but the client still lost money; whether that counts as good depends on what the mandate promised. It depends on whose question you are answering. Against its benchmark the fund did well: it lost 4 percentage points less than the index, which is outperformance, and for a fund whose job is to beat that index, it did its job. A manager judged on relative return would count this as a good year. The client, though, is 8% poorer, and many private clients think in absolute terms: did I make or lose money? If the fund was sold as an equity fund benchmarked to the market, the client accepted market risk, and the manager should explain that losing less than the market is the outcome they were paying for. If it was sold as a cautious or absolute return fund, with an objective such as positive returns over rolling three-year periods, an 8% loss is a failure whatever the index did. This is why clear objectives matter before performance is ever measured, and why wealth managers report both relative and absolute results. A good interview answer recognises both views and asks what the mandate promised."}}, {"@type": "Question", "name": "A portfolio grows from £100,000 to £125,000 over a year, but the client added £15,000 at the start of the year. What was the investment return?", "acceptedAnswer": {"@type": "Answer", "text": "Strip out the client's own money: the investment gain is £10,000 on £115,000 invested, a return of 8.7%, not 25%. The investment return is about 8.7%. The portfolio rose by £25,000, but £15,000 of that was the client's own new money, not investment gain. Because the money went in at the start, all £115,000 was invested for the whole year, and the gain was £125,000 minus £115,000, or £10,000. Dividing by £115,000 gives 8.7%. Quoting the 25% rise in value confuses contributions with performance. Dividing the £10,000 by the original £100,000 gives 10%, which overstates the return because more money was working, and dividing by the ending £125,000 gives 8.0%, which understates it. If the money had gone in halfway through the year, it would have been invested for only half the period, and the right method is to measure the return in each sub-period separately and link them, the time-weighted approach covered next. The general rule is that a portfolio's change in value equals investment return plus net contributions, and the two must be separated before performance can be judged."}}, {"@type": "Question", "name": "What is the difference between a time-weighted and a money-weighted return, and which should a fund report?", "acceptedAnswer": {"@type": "Answer", "text": "Time-weighted return measures the manager, ignoring when clients add money; money-weighted return measures the client's actual experience. The time-weighted return links the returns of each period, removing the effect of money flowing in and out. The money-weighted return is the internal rate of return, the single annual rate that reconciles what the client put in with what they ended up with, so it reflects when the money was invested. Suppose a client invests £100,000, which gains 20% in year one to reach £120,000. Encouraged, they add another £100,000, and the portfolio, now £220,000, falls 10% in year two to £198,000. The time-weighted return is 1.20 times 0.90, a gain of 8% over two years, or about 3.9% a year. But the client put in £200,000 and has £198,000: their money-weighted return is about −0.7% a year, because more money was invested during the bad year. Funds report time-weighted returns, since the manager does not control when investors buy or sell, and that makes managers comparable. Money-weighted returns answer the client's own question, how did my money do, and expose the cost of poor timing."}}, {"@type": "Question", "name": "How can a portfolio's average annual return be positive while the client has lost money?", "acceptedAnswer": {"@type": "Answer", "text": "The arithmetic average ignores compounding: a 50% gain then a 40% loss averages +5% a year but leaves the client 10% down. Take a portfolio that gains 50% in year one and loses 40% in year two. The arithmetic average, the simple mean of the two returns, is +5% a year. But £100 grows to £150 and then loses 40% of £150, or £60, ending at £90: the client is 10% down. The geometric average, the compound annual rate that links the start and end values, is the square root of 0.9 minus one, about −5.1% a year. The gap arises because each return applies to a different starting value, and the loss hit a bigger base than the gain did. The more volatile the returns, the wider the gap; a useful approximation is that the geometric average equals the arithmetic average minus half the variance, the square of volatility. Here the volatility of the two returns is 45%, half its square is about 10%, and 5% minus 10% gives about −5%. For clients, the geometric figure is the one that describes what happened to their money, and it is why lower volatility, at the same average return, builds more wealth over time."}}, {"@type": "Question", "name": "Why should a client care about net real returns rather than the headline return?", "acceptedAnswer": {"@type": "Answer", "text": "What the client keeps is the return after all fees and after inflation; a 7% gross return can shrink to about 2.5% in real terms. A headline return may be before some costs, and it is always in money terms. A private client's wealth grows only by what is left after every layer of cost and after inflation. Take an illustrative portfolio earning 7% a year before charges. Fund charges, the ongoing costs of the funds held, take 0.8%. Platform and advice fees, paid for holding the investments and for the wealth manager's service, take another 0.7%, leaving a net return of 5.5%. With inflation at 3%, the net real return, the growth in purchasing power, is roughly 2.5%; precisely, 1.055 divided by 1.03, minus one, or 2.4%. Costs of 1.5% have consumed more than a third of the 4% the portfolio earned above inflation, which shows why fees matter so much over decades. UK rules require firms to disclose all costs and charges, including those of underlying funds and transactions, in pounds and percentages. A client planning to spend 4% a year from a portfolio earning 2.5% real will slowly run it down, so plans must be built on net real figures."}}, {"@type": "Question", "name": "A portfolio's monthly returns have a standard deviation of 3%. What is its annualised volatility, and what does the number tell a client?", "acceptedAnswer": {"@type": "Answer", "text": "Volatility scales with the square root of time: 3% a month × √12 ≈ 10.4% a year, so about two years in three land within 10 points of the average. Annualised volatility is about 10.4%. Volatility is the standard deviation of returns, a measure of how widely they spread around their average. If each month's return is independent of the last, variances add up over time, so volatility grows with the square root of the number of periods: 3% times the square root of 12, about 3.46, gives 10.4%. Multiplying by 12 gives 36%, a common error, because random monthly swings partly cancel out over a year; dividing by the square root of 12 instead of multiplying gives 0.9%. For a client, the number describes a typical range. If the portfolio is expected to return 6% a year with 10.4% volatility, then in roughly two years out of three the return should fall between about −4% and +16%, and in the third year it will fall outside that range, sometimes well outside. Volatility treats rises and falls alike and assumes a tidy bell-shaped spread of returns, whereas real markets produce extreme falls more often than that shape predicts."}}, {"@type": "Question", "name": "How would you explain a portfolio's risk to a client who does not think in terms of volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Translate volatility into ranges of outcomes, in pounds and in bad years: what a typical year looks like and what a 1-in-20 year could cost. Most clients do not think in standard deviations, so convert the number into outcomes. Take three illustrative portfolios: cautious, expected to return 4% with 5% volatility; balanced, 6% with 10%; adventurous, 7% with 15%. In roughly two years out of three, returns should fall within one volatility of the average: −1% to 9% for cautious, −4% to 16% for balanced and −8% to 22% for adventurous. Then spell out bad years. In about one year in twenty, the balanced portfolio could lose more than about 10%, the expected return minus 1.65 times volatility, and real markets produce extreme years more often than this simple model suggests. Pounds help: on £500,000, a 10% fall is £50,000. Ask how the client would feel and what they would do if it happened; a client who would sell in panic at the bottom is not suited to that portfolio, whatever their questionnaire says. Showing ranges also sets honest expectations that the expected return is a midpoint, not a promise, which makes difficult years easier to discuss when they come."}}, {"@type": "Question", "name": "How would you use the Sharpe ratio to compare two multi-asset funds, and where can it mislead a private client?", "acceptedAnswer": {"@type": "Answer", "text": "The Sharpe ratio is return above cash per unit of volatility; the higher-Sharpe fund is more efficient, but it may not reach the return the client needs. The Sharpe ratio is a fund's return above the risk-free rate, usually cash, divided by its volatility: the reward per unit of risk. Take cash at 3%. A balanced fund returns 7% with 10% volatility, so its Sharpe ratio is 4 divided by 10, or 0.4. A cautious fund returns 5.5% with 5% volatility, a Sharpe ratio of 2.5 divided by 5, or 0.5. The cautious fund used its risk more efficiently. A professional investor could borrow at the cash rate to double its exposure and get about 8% with 10% volatility, beating the balanced fund, which is the theory behind ranking by Sharpe. Private clients, though, rarely borrow to invest. A client whose plan needs 7% a year cannot reach it with the cautious fund, so the lower-Sharpe balanced fund may be the right choice. The ratio has other blind spots: it treats upside and downside swings alike, depends on the period measured, and flatters strategies with smoothed valuations or rare but severe losses. Use it to compare funds with similar aims, not as the single answer."}}, {"@type": "Question", "name": "Why do wealth managers focus on drawdowns and recovery time, not just volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Maximum drawdown is the largest peak-to-trough fall; together with the time taken to recover, it describes the loss clients actually feel. A drawdown is a fall from a previous peak in value, and the maximum drawdown is the largest such fall over a period. In the illustration, a portfolio rises from 100 to 112, then falls to 84 before recovering: the maximum drawdown is 28 divided by 112, or 25%. Two features make this measure valuable for clients. First, it matches how people experience losses: they remember the peak value on their statement and measure the fall from there, not from an average. Second, it comes with a time dimension. The portfolio here spends four years below its earlier peak, and a 25% fall needs a 33% gain just to get back to where it was. For a retiree drawing income, a deep drawdown is worse than the numbers suggest, because withdrawals made during the fall lock in losses that the later recovery cannot fully repair. Two portfolios can have similar volatility but very different drawdowns, because volatility ignores the order of returns: a run of consecutive losses does more damage than the same losses scattered among gains."}}, {"@type": "Question", "name": "What are upside and downside capture ratios, and why do fund selectors use them?", "acceptedAnswer": {"@type": "Answer", "text": "Capture ratios show how much of the market's rises and falls a fund has shared; capturing less of the downside than the upside protects wealth. Upside capture measures how much of the market's gains a fund delivered in periods when the market rose; downside capture measures how much of the market's losses it suffered when the market fell. Suppose that in rising months the market averaged +10% and the fund +8%: upside capture is 80%. In falling months the market averaged −10% and the fund −5%: downside capture is 50%. Over one rise and one fall of 10%, the market ends 1% down, 1.10 times 0.90, while the fund ends 2.6% up, 1.08 times 0.95. Losing less in falls matters more than keeping up in rises, because of how losses compound. Fund selectors at wealth managers like these ratios because they describe a fund's character in terms clients understand: a defensive equity fund might capture 85% of the upside and 70% of the downside, while an aggressive one exceeds 100% on both. They also help check that a fund behaves as advertised. Their weaknesses are that results depend on the period and benchmark chosen, and a few extreme months can dominate."}}, {"@type": "Question", "name": "What is tracking error, and what levels would you expect for different kinds of fund?", "acceptedAnswer": {"@type": "Answer", "text": "Tracking error is the volatility of a fund's return relative to its benchmark; it measures how far, and how unpredictably, a fund strays from the index. Tracking error is the standard deviation of the difference between a portfolio's return and its benchmark's return. If a fund beats its index by 2% one year, lags by 1% the next and beats by 3% the year after, tracking error measures how much those differences vary, not their average. A tracking error of 3% means that in about two years out of three the fund's relative return should land within 3 percentage points either side of its average. For an index fund, tracking error should be tiny, typically well below half a percentage point, arising from fees, cash holdings and trading; anything larger suggests the fund is not doing its job. Enhanced index funds, which make small deliberate deviations, might run at around 1% to 2%. Traditional active equity funds commonly sit around 3% to 6%, and concentrated high-conviction funds can exceed 8%. Mandates often cap tracking error, because it is the risk the client has chosen to take relative to the market, and it is the denominator in the information ratio."}}, {"@type": "Question", "name": "Manager A beats the benchmark by 4% a year with 10% tracking error; manager B by 1.5% with 2.5%. Which shows more evidence of skill?", "acceptedAnswer": {"@type": "Answer", "text": "The information ratio divides outperformance by tracking error: A scores 0.4 and B 0.6, so B delivers more outperformance per unit of active risk. On the evidence given, manager B. The information ratio, outperformance against the benchmark divided by tracking error, measures how much excess return a manager produces for each unit of risk taken relative to the index. Manager A's is 4 divided by 10, or 0.4; manager B's is 1.5 divided by 2.5, or 0.6. A beat the benchmark by more, but took far larger bets to do it, so its results were much less predictable: with 10% tracking error, a year 6 points behind the index would not be unusual. B's smaller, steadier outperformance is better evidence of consistent skill. An information ratio of around 0.5 sustained over many years is generally regarded as good. Which manager suits a client is a separate question. B's edge could be scaled up by running a more concentrated version of the strategy, if capacity allows, while A might fit a satellite role where large deviations are acceptable. Both figures need a long record, ideally across different market conditions, before they mean much."}}, {"@type": "Question", "name": "A fund beat a rising market. How can its beta show whether that was skill?", "acceptedAnswer": {"@type": "Answer", "text": "A high-beta fund should beat a rising market just by taking more market risk; skill is the return beyond what its beta explains. Beta measures how sensitive a fund is to the market: a beta of 1.3 means it has tended to move 1.3% for every 1% move in the market, perhaps because it holds more volatile shares or smaller companies. Suppose the market returned 10% and cash 2%, so the market beat cash by 8 points. A fund with a beta of 1.3 would be expected to return 2% plus 1.3 times 8%, or 12.4%, without any skill at all. If it actually returned 12%, it beat the market by 2 points but fell 0.4 points short of what its market exposure implied, a slightly negative alpha, alpha being the return beyond what beta explains. The same fund would be expected to fall harder in a downturn: if the market fell 10%, 12 points below cash, the expected return is 2% minus 1.3 times 12%, or −13.6%. Fund selectors therefore check beta before praising outperformance in a bull market, since clients can get market exposure far more cheaply through an index fund. Beta estimated from past returns can also shift if the manager changes the portfolio's style."}}, {"@type": "Question", "name": "Portfolio: 70% equities returning 10%, 30% bonds returning 2%. Benchmark: 60% equities returning 8%, 40% bonds returning 3%. What is the asset allocation effect?", "acceptedAnswer": {"@type": "Answer", "text": "Allocation is the gain from different weights at benchmark returns; selection is the gain from better holdings. Here they add 0.5 and 1.1 points. The allocation effect is 0.5 percentage points. The portfolio returned 7.6%, 70% of 10% plus 30% of 2%, and the benchmark 6.0%, 60% of 8% plus 40% of 3%, so there are 1.6 points of outperformance to explain. Attribution splits this into the decisions that caused it. Allocation asks what the different weights earned at the benchmark's own returns: 10 points more in equities, which returned 8%, adds 0.8; 10 points less in bonds, which returned 3%, costs 0.3; net 0.5. Selection asks whether the holdings within each asset class beat their part of the benchmark, measured here at the portfolio's weights: equities beat by 2 points on a 70% weight, adding 1.4, and bonds lagged by 1 point on 30%, costing 0.3; net 1.1. Together, 0.5 plus 1.1 gives the 1.6. Some methods measure each tilt against the benchmark's total return of 6%, giving 0.2 for equities and 0.3 for bonds; the total is still 0.5, so quoting the equity leg alone is a common slip. In plain English: the tilt to equities helped a little, and good equity choices helped more."}}, {"@type": "Question", "name": "What does a first-quartile ranking tell you, and what are the pitfalls of peer-group comparisons?", "acceptedAnswer": {"@type": "Answer", "text": "A first-quartile fund beat three-quarters of its peers over the period, but peer groups mix strategies, lose their failures and say nothing about risk. Peer-group rankings sort funds with similar mandates by return over a period and split them into quarters: first quartile means the top 25%, fourth quartile the bottom. They are popular because they answer a natural question, how did this fund do compared with the alternatives a client could have bought, and because they compare real funds after their fees. The pitfalls are significant. Peer groups are broad, so one sector can contain funds with very different styles and risk levels, and a fund may rank highly simply because its style was in favour. Rankings ignore risk: the top fund may have taken the largest bets. Results depend heavily on the period chosen, and a fund can be first quartile over three years thanks to one exceptional year. Survivorship bias flatters the averages, because poor funds tend to be closed or merged away and drop out of the history. And rankings do not persist reliably: research has found that top-quartile funds in one period are not much more likely than others to repeat it. Consistency across several rolling periods matters more than one headline ranking."}}, {"@type": "Question", "name": "Why can the choice of start and end dates change how a track record looks?", "acceptedAnswer": {"@type": "Answer", "text": "Cumulative returns are hostage to their start point; discrete annual returns over several years give a far more honest picture. Cumulative and annualised figures depend heavily on where the window starts and ends. Take a fund with annual returns of −20%, +25%, +10%, +8% and +12% over five years. Measured over all five years, it returned 33.1% in total, about 5.9% a year. Start the clock one year later, just after the fall, and the four-year figure is 66.3%, about 13.6% a year, from exactly the same fund. A marketing team choosing the flattering window, or a fund launched just after a crash, can make an ordinary record look exceptional. This is end-point sensitivity. The fix is to look at discrete annual returns, each separate twelve-month period, which show the bad year alongside the good ones, and at rolling returns, such as the return over every three-year window, which show how consistent results have been. UK rules require past performance in marketing to be shown in complete twelve-month periods over several years rather than cherry-picked windows, and global performance standards require firms to report composites, groups of similar portfolios, so they cannot show only their best accounts."}}, {"@type": "Question", "name": "What is the difference between ex-post and ex-ante risk, and why do managers need both?", "acceptedAnswer": {"@type": "Answer", "text": "Ex-post risk is measured from past returns; ex-ante risk is a forecast from today's holdings, used to set limits before losses happen. Ex-post risk is calculated from a portfolio's actual past returns: the realised volatility, tracking error or drawdown over, say, the last three years. It is objective but backward-looking, and it describes portfolios the manager may no longer hold. Ex-ante risk is a forecast made from the portfolio as it stands today. A risk model takes each holding's exposure to common drivers, such as the equity market, sectors, countries, currencies, interest rates and styles like value or momentum, plus each holding's specific risk, and estimates how volatile the current portfolio, or its tracking error against the benchmark, is likely to be. Managers need both. Ex-ante figures are what risk limits are set on: if a mandate caps tracking error at 4%, the manager must check before trading that a new position will not push the forecast over the limit. They also show where risk comes from, which is often surprising, for example a stock picker discovering that half their active risk comes from a single style bet. Ex-post figures then test whether the forecasts were realistic and the limits respected."}}, {"@type": "Question", "name": "A fund has beaten its benchmark by 2% a year for three years. How would you judge whether that reflects skill?", "acceptedAnswer": {"@type": "Answer", "text": "Check the risk taken, the source of the outperformance, its consistency and the process behind it; three years of returns alone prove very little. Three years of outperformance is encouraging but weak evidence, because luck can easily produce it. With a tracking error of 4%, typical for an active fund, a manager with no skill at all has roughly a one-in-five chance of beating the benchmark by 2% a year over three years. A fund selector would ask several questions. Was the outperformance risk-adjusted: what were the tracking error and information ratio, and did a high beta simply ride a rising market? Where did it come from: attribution shows whether it was the stock selection the manager claims to be good at, or an accidental sector, style or currency bet. Was it consistent, spread across many holdings and periods, or produced by one stock or one quarter? Does it fit the stated process, and has that process been stable with the same team in place? How did the fund behave in different conditions, including falling markets? Finally, is the edge likely to survive fees and the fund's growth? Skill is a judgement about process and evidence together, not a reading of the return line."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=awmperformance">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

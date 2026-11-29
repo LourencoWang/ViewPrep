@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short Selling flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/hfshort.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/hfshort.html">
+<meta property="og:title" content="Short Selling flashcards | ViewPrep">
+<meta property="og:description" content="How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Short Selling flashcards | ViewPrep">
+<meta name="twitter:description" content="How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=hfshort">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Hedge funds</p>
+  <h1>Short Selling</h1>
+  <p class="lede">Being able to short is what lets a hedge fund profit from falling prices and control its market exposure, so interviewers test whether you understand both the mechanics and the judgement. The mechanics are borrowing shares through a prime broker, the carry cost of fees and dividends, and the recall risk that can force you out. The judgement is why shorts carry asymmetric risk, how squeezes happen, what separates a good short from an expensive stock, and how to read a set of accounts for the warning signs. This deck builds from how a short sale works to sizing, red flags and the debate about whether short sellers help markets.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Hedge funds</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What is short selling, and why do hedge funds do it?</h2>
+    <div class="diagram"><svg id="dg-hfshort-0" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-0 .on{fill:var(--contrast);}#dg-hfshort-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A short sale from start to finish</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Borrow 100</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">shares</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Sell at £50</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">= £5,000</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Buy back at</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">£40 = £4,000</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Return shares</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">Profit £1,000</text>
+</svg></div>
+    <p class="takeaway">Shorting means selling borrowed shares and buying them back later; you profit if the price falls, and it lets a fund hedge as well as bet.</p>
+    <p class="answer">Short selling means borrowing shares you do not own, selling them at today&#x27;s price, and buying them back later to return to the lender. If the price has fallen in between, you keep the difference. Borrow 100 shares, sell them at £50 for £5,000, buy them back at £40 for £4,000, return them, and the profit is £1,000 before costs. Hedge funds short for two reasons. The first is alpha, a return that comes from skill rather than from the market rising: a fund that thinks a company is overvalued or deteriorating can profit from that view directly instead of simply not owning it. The second is hedging: shorting weaker companies against the ones it owns reduces the fund&#x27;s exposure to the market as a whole, so returns depend more on stock picking. That ability to make money in falling markets and to control market exposure is a large part of what separates a hedge fund from a long-only fund.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>How does a hedge fund actually borrow the shares it sells short?</h2>
+    <p class="takeaway">The prime broker sources shares from long-term holders through securities lending, against collateral, and the lender can ask for them back.</p>
+    <p class="answer">The fund goes through its prime broker, the bank that provides it with financing, custody and trade settlement. The prime broker either lends shares from its own inventory and other clients&#x27; margin accounts or borrows them from long-term holders such as pension funds, insurers and index funds, usually through their custodian acting as agent lender. The lender earns a fee and is protected by collateral, typically cash or bonds worth slightly more than the shares, often around 102% to 105%, topped up daily as the price moves. The lender keeps the economic exposure: if the company pays a dividend, the borrower must pay an equal amount, a manufactured dividend. What the lender gives up is the vote, because legal title has passed. Before shorting, rules in the UK and US require the seller to have borrowed the shares, arranged to borrow them, or at least confirmed they can be located; selling without one, known as naked shorting, is restricted.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>You short £10m of a stock with a 3% dividend yield and a 2% annual borrow fee. The price ends the year unchanged. Ignoring interest on the proceeds, what do you lose?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£200,000</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>£500,000</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£300,000</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>Nothing, the price is flat</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfshort-2" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-2 .on{fill:var(--contrast);}#dg-hfshort-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Cost of a flat year on a £10m short</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Borrow fee</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">£200k</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Dividends</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">paid £300k</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Annual carry</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">£500k</text>
+</svg></div>
+    <p class="takeaway">A short pays to be held: the borrow fee plus every dividend, so a flat stock is a losing short.</p>
+    <p class="answer">You lose £500,000, or 5% of the position. The borrow fee is charged on the value of the borrowed shares: 2% of £10m is £200,000. The dividends are the part people forget. The lender still owns the economic interest, so every dividend the company pays must be paid by the short seller to the lender: 3% of £10m is another £300,000. With the share price flat there is no gain to offset either, so the total carry cost, the cost of holding the position over time, is £500,000. In practice the fund also earns some interest on the cash raised by the sale, known as the short rebate, which can offset part of this, but for an expensive borrow that rebate can turn negative. The lesson is that a short needs the price to fall by more than its carry just to break even, which is why high-dividend, hard-to-borrow stocks are costly to short for long periods.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>Why is the risk of a short position described as asymmetric?</h2>
+    <div class="diagram"><svg id="dg-hfshort-3" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-3 .on{fill:var(--contrast);}#dg-hfshort-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">P&amp;L from a £100 entry price</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Price moves to</text>
+  <text x="222" y="37" text-anchor="middle" class="lbl">Long 1 share</text>
+  <text x="368" y="37" text-anchor="middle" class="lbl">Short 1 share</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">£0</text>
+  <text x="222" y="59" text-anchor="middle" class="val" style="font-size:10.5px">−£100</text>
+  <text x="368" y="59" text-anchor="middle" class="val" style="font-size:10.5px">+£100</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">£50</text>
+  <text x="222" y="81" text-anchor="middle" class="val" style="font-size:10.5px">−£50</text>
+  <text x="368" y="81" text-anchor="middle" class="val" style="font-size:10.5px">+£50</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">£150</text>
+  <text x="222" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+£50</text>
+  <text x="368" y="103" text-anchor="middle" class="val" style="font-size:10.5px">−£50</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">£300</text>
+  <text x="222" y="125" text-anchor="middle" class="val" style="font-size:10.5px">+£200</text>
+  <text x="368" y="125" text-anchor="middle" class="val" style="font-size:10.5px">−£200</text>
+</svg></div>
+    <p class="takeaway">A long can lose at most 100% but gain without limit; a short is the mirror image, capped gain and uncapped loss.</p>
+    <p class="answer">When you buy a share at £100, the worst case is that it goes to zero and you lose £100, while the upside has no ceiling. A short reverses that. Short at £100 and the best possible outcome is the company failing, a £100 gain, or 100%. But nothing stops the price going to £300 or £500, so the potential loss is unlimited. The distribution of outcomes matters too. Share prices tend to drift up over time as companies grow and markets reward risk, so a short fights that drift every year it is held, on top of paying its carry. And the big moves against a short often arrive suddenly, through a takeover bid or a squeeze, rather than gradually. This is why short books are usually built from more, smaller positions than long books, and why risk limits on shorts tend to be tighter.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>A fund with £100m of capital shorts £5m of a stock. The stock then rises 50%. What is the short now as a percentage of the fund?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>5.0%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>7.5%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>2.6%</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>7.7%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfshort-4" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-4 .on{fill:var(--contrast);}#dg-hfshort-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A losing short grows</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="245" y="37" text-anchor="middle" class="lbl">Before</text>
+  <text x="375" y="37" text-anchor="middle" class="lbl">After +50%</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Short position</text>
+  <text x="245" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£5.0m</text>
+  <text x="375" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£7.5m</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Fund capital</text>
+  <text x="245" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£100.0m</text>
+  <text x="375" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£97.5m</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Short as % of fund</text>
+  <text x="245" y="103" text-anchor="middle" class="val" style="font-size:10.5px">5.0%</text>
+  <text x="375" y="103" text-anchor="middle" class="val" style="font-size:10.5px">7.7%</text>
+</svg></div>
+    <p class="takeaway">Losing shorts get bigger as a share of the fund, while losing longs shrink, so shorts must be actively cut back.</p>
+    <p class="answer">The short is now about 7.7% of the fund. The stock has risen 50%, so the £5m position is now worth £7.5m and the fund has lost £2.5m, taking capital from £100m to £97.5m. Dividing, £7.5m by £97.5m is 7.7%. Compare a long position that goes wrong: a £5m long that falls 50% becomes £2.5m out of a fund of £97.5m, about 2.6%, so the market automatically shrinks the mistake. A short does the opposite. The more wrong you are, the larger the position becomes and the bigger the next move costs. Winning shorts, meanwhile, shrink as the price falls, so the profitable ideas fade from the book. This is why short positions need explicit maximum sizes and regular trimming, rather than the hold-and-wait approach that can work on the long side.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>What is a recall, and what happens if the fund is bought in?</h2>
+    <p class="takeaway">The lender can demand its shares back at any time; if no replacement borrow exists, the short is closed for you at the market price.</p>
+    <p class="answer">Stock loans are usually open-ended, so the lender can ask for the shares back whenever it likes, most often because it wants to sell them or vote them at a shareholder meeting. When that happens, the prime broker tries to find another lender. In a liquid stock that is routine and the fund never notices. In a hard-to-borrow stock there may be no other supply, and the fund must then buy shares in the market to return them, a buy-in, whether or not its view has changed and whatever the price. Recalls cluster at awkward moments: before a contested vote, after a sharp price rise when lenders want to sell, or when many funds are short the same name. A forced buy-in in a crowded short adds buying pressure exactly when it hurts most. Recall risk is therefore a reason to keep shorts in illiquid or crowded names small, even when the thesis is strong.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>What do the borrow fee and utilisation tell you about a short?</h2>
+    <p class="takeaway">Rising utilisation and fees mean supply is running out and the short is crowded, which raises cost, recall risk and squeeze risk.</p>
+    <p class="answer">Most large, liquid shares are easy to borrow and cost a fraction of a percent a year, known as general collateral. When demand to short a stock outstrips the shares available to lend, it becomes hard to borrow, or special, and the fee can climb into double digits. Utilisation measures how much of the lendable supply is already out on loan: if lenders offer 20 million shares and 18 million are borrowed, utilisation is 90%. High utilisation with a rising fee says several things. Other investors share your bearish view, so the story may already be in the price. The short is expensive to hold, so the fall has to come quickly to pay for the carry. Recalls are harder to replace. And if the news turns positive, many short sellers will try to buy at once. A fund will often prefer an idea the market has not crowded into, even with a smaller expected fall.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>A stock has 12m shares sold short, average daily volume of 1.5m shares and a free float of 60m. What is days to cover?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>8 days</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>40 days</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>0.125 days</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>20 days</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfshort-7" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-7 .on{fill:var(--contrast);}#dg-hfshort-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">How crowded is the exit?</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Short interest</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">12m shares</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Daily volume</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1.5m shares</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Days to</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">cover: 8</text>
+</svg></div>
+    <p class="takeaway">Days to cover is short interest divided by average daily volume: how many days of normal trading it would take shorts to buy back.</p>
+    <p class="answer">Days to cover is 8. Short interest, the total number of shares currently sold short, is 12m; average daily volume, the number of shares that normally trade in a day, is 1.5m; 12 divided by 1.5 is 8. It answers a practical question: if every short seller wanted out, how long would it take if they were the only buyers and took all the normal volume? The other figure here measures crowding from a different angle. The free float is the shares available to trade, excluding those locked up by founders or strategic holders, and 12m out of 60m means 20% of the float is short. Both numbers are high. Many investors would treat short interest above 10% of float, or more than about five days to cover, as a warning that an exit could be slow and painful, and that any good news could set off a scramble to buy.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>What is a short squeeze, and how does it feed on itself?</h2>
+    <div class="diagram"><svg id="dg-hfshort-8" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-8 .on{fill:var(--contrast);}#dg-hfshort-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">The squeeze loop</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Positive</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">surprise</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Price jumps,</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">shorts lose</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Shorts buy</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">to cover</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Buying lifts</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">price further</text>
+</svg></div>
+    <p class="takeaway">In a squeeze, short sellers buying back to cut losses push the price up, which forces more of them to buy.</p>
+    <p class="answer">A short squeeze is a sharp price rise driven by short sellers closing their positions. It usually starts with a trigger: better results than feared, a bid rumour, or a coordinated buying campaign. As the price rises, short sellers lose money, risk managers hit their limits, prime brokers ask for more margin and lenders recall shares. Each of those forces someone to buy the stock back, and that buying pushes the price up further, which pushes the next short seller over their limit. The rise therefore has little to do with the company&#x27;s value and a lot to do with who is trapped. Options can amplify it: when investors buy call options, the dealers who sold them hedge by buying the shares, adding fuel. Squeezes can carry a weak company&#x27;s shares several times higher in days before they fall back, and a fund caught in one can lose more on a single position than its whole short book was meant to make.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>Which features make a stock especially vulnerable to a short squeeze?</h2>
+    <p class="takeaway">Crowded short interest, a small float, thin trading, costly borrow and a possible good-news catalyst are the classic squeeze set-up.</p>
+    <p class="answer">Squeezes need fuel and a spark. The fuel is a crowded short: high short interest as a share of free float, many days to cover, high utilisation of the lendable supply and a high borrow fee, all of which mean many sellers would have to buy at once into limited liquidity. A small free float makes it worse, because founders or a strategic holder lock up much of the stock, so a modest amount of buying moves the price a long way. Heavy retail interest and active trading in short-dated call options add more potential buyers. The spark is anything that might move the price up quickly: results, a regulatory decision, a refinancing, a bid. Fundamental short sellers therefore check the technical position before the story. A good thesis in a crowded, illiquid stock can still be a bad trade, because the fund may be forced out before the thesis has time to play out.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>What kinds of company tend to make the best short ideas, and why is a high valuation alone not enough?</h2>
+    <p class="takeaway">The best shorts are businesses whose problems the market is underestimating, such as structural decline, stretched balance sheets or peak earnings, not merely expensive ones.</p>
+    <p class="answer">Overvaluation alone is a weak reason to short, because expensive shares can get more expensive for years while the short pays carry and faces an unlimited loss. Good shorts usually come from a few recurring types. Structural decliners are companies whose market is shrinking or being taken by a new technology, while forecasts still assume stability. Over-borrowed companies face debt that must be refinanced at worse terms, so a small fall in profit can wipe out the equity. Cyclicals at peak earnings look cheap on this year&#x27;s profit just before it falls. Fads and one-product companies trade on growth that competitors or fashion will erode. Aggressive accounting, profit that is not turning into cash, can hide a weaker business than the headline numbers suggest. What these share is a fundamental problem the market underestimates, which consensus forecasts, the average of analysts&#x27; estimates, have not yet absorbed. The idea becomes a trade only with a catalyst that will reveal the problem, a borrow that is cheap and stable, and little chance of a bid, which is why weak, indebted companies that no buyer wants make safer shorts than cheap, attractive ones.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>What are the main types of short position a hedge fund runs?</h2>
+    <div class="diagram"><svg id="dg-hfshort-11" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-11 .on{fill:var(--contrast);}#dg-hfshort-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Four kinds of short</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Type</text>
+  <text x="220" y="37" text-anchor="middle" class="lbl">What it bets on</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Exit when</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Single-name alpha</text>
+  <text x="220" y="59" text-anchor="middle" class="val" style="font-size:10.5px">This stock falls</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Thesis plays out</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Index or sector</text>
+  <text x="220" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Removes market risk</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Longs change</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Pair trade</text>
+  <text x="220" y="103" text-anchor="middle" class="val" style="font-size:10.5px">A beats B</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Gap closes</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Event short</text>
+  <text x="220" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Deal, dilution</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Event passes</text>
+</svg></div>
+    <p class="takeaway">Shorts range from pure alpha bets on single names to hedges on an index or sector; knowing which one you are running sets the size and the exit.</p>
+    <p class="answer">The first type is the single-name alpha short, a view that one company&#x27;s shares will fall, for reasons like those in a stock pitch. The second is the hedge: shorting an index future, a sector exchange-traded fund or a basket of similar companies to remove market or sector exposure from the longs, so that the fund is betting only on its picks. The third is the pair trade, long one company and short a close competitor, which isolates a relative view, for instance that one retailer will take share from another, and is indifferent to whether the sector as a whole rises or falls. The fourth is the event short, built around a specific situation such as a share issue that will dilute holders, a merger likely to fail or a lock-up expiry when insiders can sell. Each behaves differently, so a fund sizes, monitors and exits them differently.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>Apart from the share price rising on fundamentals, what specific risks does a short seller face?</h2>
+    <p class="takeaway">Takeover bids, recalls, squeezes, special dividends and crowding can all hurt a short regardless of whether the thesis is right.</p>
+    <p class="answer">The most dangerous is a takeover. Bidders usually pay a premium, often 30% or more over the undisturbed price, so a short wakes up to an overnight loss with no chance to exit, and cheap, struggling companies are exactly the ones that attract bids. Second, corporate actions: a special dividend has to be paid to the lender in full, and a spin-off or rights issue can complicate the borrow. Third, technical risks covered elsewhere: recalls, buy-ins, rising borrow fees and squeezes. Fourth, crowding: if many funds hold the same short, a few of them closing at once can move the price sharply even with no news. Fifth, time: a short pays carry every day, so being right in three years is often a loss. These risks are why short sellers often prefer companies a bidder would not want, such as those with heavy debt, legal liabilities or structural decline, and why they look at the shareholder register before shorting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>A company&#x27;s reported profit keeps rising but its operating cash flow is falling. Why does that worry a short seller?</h2>
+    <div class="diagram"><svg id="dg-hfshort-13" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-13 .on{fill:var(--contrast);}#dg-hfshort-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Profit up, cash down, £m</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Y1</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">Y2</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Y3</text>
+  <polyline points="30,62 230,51 430,40" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Net income</text>
+  <polyline points="30,73 230,95 430,117" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="109" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Operating cash flow</text>
+</svg></div>
+    <p class="takeaway">Profit is an accounting estimate; cash is harder to fake, so a widening gap between them is the first thing to investigate.</p>
+    <p class="answer">Profit under accrual accounting records revenue when it is earned and costs when they are incurred, which involves judgement about timing and value. Operating cash flow records the cash that actually came in and went out of the business. Over several years the two should broadly track each other. Suppose net income rises from £80m to £90m to £100m while cash from operations falls from £70m to £50m to £30m. Somewhere, profit is being booked that is not turning into cash. The innocent explanations exist, such as a growing business needing more stock, but the gap can also mean revenue recognised before the customer pays, receivables that will never be collected, or costs left on the balance sheet instead of the income statement. A short seller reads the cash flow statement and the working capital notes to find which line is absorbing the difference. A persistent and widening gap is among the most reliable early signs of aggressive accounting.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>Revenue rises from £400m to £440m while receivables rise from £60m to £90m. What happens to days sales outstanding?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>From about 55 to about 82 days</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>From about 15 to about 20 days</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>From about 55 to about 75 days</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>From about 6.7 to about 4.9 days</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-hfshort-14" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-14 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-14 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-14 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-14 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-14 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-14 .on{fill:var(--contrast);}#dg-hfshort-14 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Receivables outrun sales</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">Year 1</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Year 2</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Revenue</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£400m</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£440m</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Receivables</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£60m</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£90m</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">DSO (days)</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">55</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">75</text>
+</svg></div>
+    <p class="takeaway">When receivables grow much faster than sales, customers are paying more slowly or revenue is being booked too early.</p>
+    <p class="answer">Days sales outstanding, or DSO, measures how many days of sales are sitting unpaid: receivables divided by revenue, times 365. In the first year it is £60m divided by £400m, times 365, or about 55 days. In the second it is £90m divided by £440m, times 365, or about 75 days. Revenue grew 10% but receivables grew 50%. The benign readings are a change in the customer mix or longer payment terms offered to win business, which is itself a sign of weak demand. The worrying readings are that the company is pulling sales forward, shipping goods before customers want them, or booking revenue that will never be collected. Each of these flatters reported revenue and profit today and reverses later, often with a write-off. Short sellers compare DSO with past years and with competitors, and read the notes for changes in payment terms, provisions for bad debts and any sale of receivables to a financing company.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>How can capitalising costs flatter a company&#x27;s profit, and how would you spot it?</h2>
+    <div class="diagram"><svg id="dg-hfshort-15" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-15 .on{fill:var(--contrast);}#dg-hfshort-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Same spending, operating profit, £m</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="97" width="56" height="49" rx="4" fill="var(--amber)"/>
+  <text x="110" y="92" text-anchor="middle" class="val">30</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">All expensed</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--blue)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">62</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">£40m capitalised</text>
+</svg></div>
+    <p class="takeaway">Capitalising spending moves it from this year&#x27;s costs to the balance sheet, lifting profit and operating cash flow while the cash still leaves.</p>
+    <p class="answer">Capitalising a cost means recording it as an asset and spreading it over future years through amortisation or depreciation, rather than charging it all as an expense now. Some capitalisation is legitimate, such as building a factory. The judgement areas are development costs, software, customer acquisition costs and maintenance spending. Take a company earning £80m before £50m of development spending. Expense it all and operating profit is £30m. Capitalise £40m of it, expense the other £10m, and charge the first year of five-year amortisation, £8m, and operating profit becomes £62m. Operating cash flow also improves, because the £40m moves to the investing section of the cash flow statement. Free cash flow, which deducts that investment, is unchanged, so it exposes the difference. Warning signs are capitalised costs growing faster than revenue, longer amortisation periods than competitors and a recent change in accounting policy. The same logic applies to stretching the useful lives of assets to cut depreciation.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>Why does a large gap between adjusted and statutory profit interest a short seller?</h2>
+    <div class="diagram"><svg id="dg-hfshort-16" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-16 .on{fill:var(--contrast);}#dg-hfshort-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Building adjusted profit, £m</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="18" y="112" width="52" height="44" rx="3" fill="var(--ink)"/>
+  <text x="44" y="107" text-anchor="middle" class="val">20</text>
+  <text x="44" y="170" text-anchor="middle" class="lbl">Statutory</text>
+  <rect x="106" y="79" width="52" height="33" rx="3" fill="var(--amber)"/>
+  <text x="132" y="74" text-anchor="middle" class="val">+15</text>
+  <text x="132" y="170" text-anchor="middle" class="lbl">Reorg</text>
+  <text x="132" y="181" text-anchor="middle" class="lbl">costs</text>
+  <rect x="194" y="57" width="52" height="22" rx="3" fill="var(--amber)"/>
+  <text x="220" y="52" text-anchor="middle" class="val">+10</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Share</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">pay</text>
+  <rect x="282" y="46" width="52" height="11" rx="3" fill="var(--amber)"/>
+  <text x="308" y="41" text-anchor="middle" class="val">+5</text>
+  <text x="308" y="170" text-anchor="middle" class="lbl">Deal</text>
+  <text x="308" y="181" text-anchor="middle" class="lbl">costs</text>
+  <rect x="370" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="396" y="41" text-anchor="middle" class="val">50</text>
+  <text x="396" y="170" text-anchor="middle" class="lbl">Adjusted</text>
+</svg></div>
+    <p class="takeaway">Adjusted profit strips out costs management calls one-off; if they recur every year, the adjusted figure overstates what the business earns.</p>
+    <p class="answer">Statutory profit is the figure prepared under accounting standards and audited. Many companies also publish an adjusted profit that adds back items management considers unusual: restructuring, acquisition costs, impairments and often share-based pay, the cost of rewarding staff in shares. Some adjustments are fair. The problem is when one-off items appear every year. Suppose statutory operating profit is £20m, and the company adds back £15m of reorganisation costs, £10m of share-based pay and £5m of deal costs to report adjusted operating profit of £50m. If reorganisations happen annually and staff are always paid in shares, the business earns much closer to £20m than £50m, and a valuation multiple on £50m is two and a half times too generous. Short sellers track the gap over time, check whether the same adjustments recur, and compare the adjusted figure with cash flow. A gap that keeps widening while management bonuses are tied to adjusted measures is a classic warning sign.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>Beyond the numbers, what governance and disclosure red flags do short sellers look for?</h2>
+    <p class="takeaway">Auditor or CFO departures, related-party deals, constant acquisitions and heavy insider selling often precede bad news.</p>
+    <p class="answer">Some of the strongest warnings are about people and process rather than ratios. An auditor resigning, or a finance director leaving without a successor lined up, can mean a disagreement about the accounts. Delayed results, restated figures or a qualified audit opinion, where the auditor cannot fully sign off, are louder versions of the same signal. Related-party transactions, deals between the company and businesses owned by its directors, can move value out of the company. Serial acquisitions make it hard to see organic growth, growth from the existing business, and give repeated chances to reset the accounts. Directors selling large amounts of stock suggests insiders see less upside than the market. Supply-chain finance, where a bank pays suppliers early and the company repays later, can make operating cash flow look stronger than it is if it is not clearly disclosed. None of these proves wrongdoing, but several together justify a deep look at the notes.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>How do hedge funds limit the damage when a short goes wrong?</h2>
+    <div class="diagram"><svg id="dg-hfshort-18" viewBox="0 0 440 132" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-hfshort-18 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-hfshort-18 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-hfshort-18 .val{font:700 12px Arial;fill:var(--ink);}#dg-hfshort-18 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-hfshort-18 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-hfshort-18 .on{fill:var(--contrast);}#dg-hfshort-18 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Short the stock</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Loss uncapped</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Pays borrow and dividends</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Can be recalled</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">No time limit</text>
+  <text x="12" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Gains fully if price falls</text>
+  <rect x="226" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Buy a put option</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Loss capped at premium</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Premium decays over time</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">No recall risk</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Expires on a set date</text>
+  <text x="238" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Pricey in crowded names</text>
+</svg></div>
+    <p class="takeaway">Small starting sizes, hard loss limits, trimming as the price rises and sometimes buying put options instead of shorting.</p>
+    <p class="answer">Because losses on a short are uncapped and a losing short grows, funds manage them more tightly than longs. Starting positions are smaller, often a half or a third of a typical long, with a maximum size the position may never exceed as it moves. Many funds use stop-losses or review points, for example a forced reassessment if the stock rises 20% against them, and they trim into strength so the position stays inside its limit. They pair shorts with longs in the same sector so that a sector rally hurts less, and they watch the technicals daily: borrow fee, utilisation and short interest. An alternative is buying a put option, the right to sell at a set price. A put caps the loss at the premium paid and cannot be recalled or squeezed out, but the premium is lost if the fall comes late, and options on crowded stocks are expensive. Funds choose between the two by weighing certainty of cost against cost of being early.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Is short selling good or bad for markets?</h2>
+    <p class="takeaway">Short sellers add liquidity and price discovery and expose fraud; the case against them is that they can amplify falls, which regulators police.</p>
+    <p class="answer">The case for short sellers is strong. They make prices more accurate, because pessimistic investors can act on their views rather than simply staying away, which stops overvalued shares drifting ever higher. They add liquidity, since every short sale is extra supply and every covering is extra demand. And short sellers who research companies in depth have exposed accounting frauds well before auditors or regulators. The case against is that heavy shorting can deepen a sell-off in a fragile company, particularly a bank whose survival depends on confidence, and that spreading false negative stories to profit from a short, sometimes called short and distort, is market manipulation. Regulators mostly respond with rules rather than bans: net short positions above set thresholds must be reported to the regulator, and naked shorting is restricted. At the time of writing, the UK publishes only an anonymised total of large short positions in each company, while the EU names the largest individual holders. The temporary bans on shorting bank and other financial shares in 2008 were found by most studies to have reduced liquidity and slowed price discovery without stopping prices falling.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=hfshort">Study Short Selling</a>
+  </div>
+  <h2 class="track">More hedge funds decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/hfstrategies.html"><span class="deck-tag">Fund strategies</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fund Strategies</span><span class="deck-desc">How the main hedge fund strategies make money, what makes each lose it, and how funds charge.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfvaluation.html"><span class="deck-tag">Valuation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation</span><span class="deck-desc">How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Stock Pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfcatalysts.html"><span class="deck-tag">Catalysts</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Catalysts</span><span class="deck-desc">Hard and soft catalysts, results, corporate actions, takeovers, regulation, timing a thesis and event-driven setups.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro &amp; Rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk Management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfsizing.html"><span class="deck-tag">Position sizing</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Position Sizing</span><span class="deck-desc">How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance Metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is short selling, and why do hedge funds do it?", "acceptedAnswer": {"@type": "Answer", "text": "Shorting means selling borrowed shares and buying them back later; you profit if the price falls, and it lets a fund hedge as well as bet. Short selling means borrowing shares you do not own, selling them at today's price, and buying them back later to return to the lender. If the price has fallen in between, you keep the difference. Borrow 100 shares, sell them at £50 for £5,000, buy them back at £40 for £4,000, return them, and the profit is £1,000 before costs. Hedge funds short for two reasons. The first is alpha, a return that comes from skill rather than from the market rising: a fund that thinks a company is overvalued or deteriorating can profit from that view directly instead of simply not owning it. The second is hedging: shorting weaker companies against the ones it owns reduces the fund's exposure to the market as a whole, so returns depend more on stock picking. That ability to make money in falling markets and to control market exposure is a large part of what separates a hedge fund from a long-only fund."}}, {"@type": "Question", "name": "How does a hedge fund actually borrow the shares it sells short?", "acceptedAnswer": {"@type": "Answer", "text": "The prime broker sources shares from long-term holders through securities lending, against collateral, and the lender can ask for them back. The fund goes through its prime broker, the bank that provides it with financing, custody and trade settlement. The prime broker either lends shares from its own inventory and other clients' margin accounts or borrows them from long-term holders such as pension funds, insurers and index funds, usually through their custodian acting as agent lender. The lender earns a fee and is protected by collateral, typically cash or bonds worth slightly more than the shares, often around 102% to 105%, topped up daily as the price moves. The lender keeps the economic exposure: if the company pays a dividend, the borrower must pay an equal amount, a manufactured dividend. What the lender gives up is the vote, because legal title has passed. Before shorting, rules in the UK and US require the seller to have borrowed the shares, arranged to borrow them, or at least confirmed they can be located; selling without one, known as naked shorting, is restricted."}}, {"@type": "Question", "name": "You short £10m of a stock with a 3% dividend yield and a 2% annual borrow fee. The price ends the year unchanged. Ignoring interest on the proceeds, what do you lose?", "acceptedAnswer": {"@type": "Answer", "text": "A short pays to be held: the borrow fee plus every dividend, so a flat stock is a losing short. You lose £500,000, or 5% of the position. The borrow fee is charged on the value of the borrowed shares: 2% of £10m is £200,000. The dividends are the part people forget. The lender still owns the economic interest, so every dividend the company pays must be paid by the short seller to the lender: 3% of £10m is another £300,000. With the share price flat there is no gain to offset either, so the total carry cost, the cost of holding the position over time, is £500,000. In practice the fund also earns some interest on the cash raised by the sale, known as the short rebate, which can offset part of this, but for an expensive borrow that rebate can turn negative. The lesson is that a short needs the price to fall by more than its carry just to break even, which is why high-dividend, hard-to-borrow stocks are costly to short for long periods."}}, {"@type": "Question", "name": "Why is the risk of a short position described as asymmetric?", "acceptedAnswer": {"@type": "Answer", "text": "A long can lose at most 100% but gain without limit; a short is the mirror image, capped gain and uncapped loss. When you buy a share at £100, the worst case is that it goes to zero and you lose £100, while the upside has no ceiling. A short reverses that. Short at £100 and the best possible outcome is the company failing, a £100 gain, or 100%. But nothing stops the price going to £300 or £500, so the potential loss is unlimited. The distribution of outcomes matters too. Share prices tend to drift up over time as companies grow and markets reward risk, so a short fights that drift every year it is held, on top of paying its carry. And the big moves against a short often arrive suddenly, through a takeover bid or a squeeze, rather than gradually. This is why short books are usually built from more, smaller positions than long books, and why risk limits on shorts tend to be tighter."}}, {"@type": "Question", "name": "A fund with £100m of capital shorts £5m of a stock. The stock then rises 50%. What is the short now as a percentage of the fund?", "acceptedAnswer": {"@type": "Answer", "text": "Losing shorts get bigger as a share of the fund, while losing longs shrink, so shorts must be actively cut back. The short is now about 7.7% of the fund. The stock has risen 50%, so the £5m position is now worth £7.5m and the fund has lost £2.5m, taking capital from £100m to £97.5m. Dividing, £7.5m by £97.5m is 7.7%. Compare a long position that goes wrong: a £5m long that falls 50% becomes £2.5m out of a fund of £97.5m, about 2.6%, so the market automatically shrinks the mistake. A short does the opposite. The more wrong you are, the larger the position becomes and the bigger the next move costs. Winning shorts, meanwhile, shrink as the price falls, so the profitable ideas fade from the book. This is why short positions need explicit maximum sizes and regular trimming, rather than the hold-and-wait approach that can work on the long side."}}, {"@type": "Question", "name": "What is a recall, and what happens if the fund is bought in?", "acceptedAnswer": {"@type": "Answer", "text": "The lender can demand its shares back at any time; if no replacement borrow exists, the short is closed for you at the market price. Stock loans are usually open-ended, so the lender can ask for the shares back whenever it likes, most often because it wants to sell them or vote them at a shareholder meeting. When that happens, the prime broker tries to find another lender. In a liquid stock that is routine and the fund never notices. In a hard-to-borrow stock there may be no other supply, and the fund must then buy shares in the market to return them, a buy-in, whether or not its view has changed and whatever the price. Recalls cluster at awkward moments: before a contested vote, after a sharp price rise when lenders want to sell, or when many funds are short the same name. A forced buy-in in a crowded short adds buying pressure exactly when it hurts most. Recall risk is therefore a reason to keep shorts in illiquid or crowded names small, even when the thesis is strong."}}, {"@type": "Question", "name": "What do the borrow fee and utilisation tell you about a short?", "acceptedAnswer": {"@type": "Answer", "text": "Rising utilisation and fees mean supply is running out and the short is crowded, which raises cost, recall risk and squeeze risk. Most large, liquid shares are easy to borrow and cost a fraction of a percent a year, known as general collateral. When demand to short a stock outstrips the shares available to lend, it becomes hard to borrow, or special, and the fee can climb into double digits. Utilisation measures how much of the lendable supply is already out on loan: if lenders offer 20 million shares and 18 million are borrowed, utilisation is 90%. High utilisation with a rising fee says several things. Other investors share your bearish view, so the story may already be in the price. The short is expensive to hold, so the fall has to come quickly to pay for the carry. Recalls are harder to replace. And if the news turns positive, many short sellers will try to buy at once. A fund will often prefer an idea the market has not crowded into, even with a smaller expected fall."}}, {"@type": "Question", "name": "A stock has 12m shares sold short, average daily volume of 1.5m shares and a free float of 60m. What is days to cover?", "acceptedAnswer": {"@type": "Answer", "text": "Days to cover is short interest divided by average daily volume: how many days of normal trading it would take shorts to buy back. Days to cover is 8. Short interest, the total number of shares currently sold short, is 12m; average daily volume, the number of shares that normally trade in a day, is 1.5m; 12 divided by 1.5 is 8. It answers a practical question: if every short seller wanted out, how long would it take if they were the only buyers and took all the normal volume? The other figure here measures crowding from a different angle. The free float is the shares available to trade, excluding those locked up by founders or strategic holders, and 12m out of 60m means 20% of the float is short. Both numbers are high. Many investors would treat short interest above 10% of float, or more than about five days to cover, as a warning that an exit could be slow and painful, and that any good news could set off a scramble to buy."}}, {"@type": "Question", "name": "What is a short squeeze, and how does it feed on itself?", "acceptedAnswer": {"@type": "Answer", "text": "In a squeeze, short sellers buying back to cut losses push the price up, which forces more of them to buy. A short squeeze is a sharp price rise driven by short sellers closing their positions. It usually starts with a trigger: better results than feared, a bid rumour, or a coordinated buying campaign. As the price rises, short sellers lose money, risk managers hit their limits, prime brokers ask for more margin and lenders recall shares. Each of those forces someone to buy the stock back, and that buying pushes the price up further, which pushes the next short seller over their limit. The rise therefore has little to do with the company's value and a lot to do with who is trapped. Options can amplify it: when investors buy call options, the dealers who sold them hedge by buying the shares, adding fuel. Squeezes can carry a weak company's shares several times higher in days before they fall back, and a fund caught in one can lose more on a single position than its whole short book was meant to make."}}, {"@type": "Question", "name": "Which features make a stock especially vulnerable to a short squeeze?", "acceptedAnswer": {"@type": "Answer", "text": "Crowded short interest, a small float, thin trading, costly borrow and a possible good-news catalyst are the classic squeeze set-up. Squeezes need fuel and a spark. The fuel is a crowded short: high short interest as a share of free float, many days to cover, high utilisation of the lendable supply and a high borrow fee, all of which mean many sellers would have to buy at once into limited liquidity. A small free float makes it worse, because founders or a strategic holder lock up much of the stock, so a modest amount of buying moves the price a long way. Heavy retail interest and active trading in short-dated call options add more potential buyers. The spark is anything that might move the price up quickly: results, a regulatory decision, a refinancing, a bid. Fundamental short sellers therefore check the technical position before the story. A good thesis in a crowded, illiquid stock can still be a bad trade, because the fund may be forced out before the thesis has time to play out."}}, {"@type": "Question", "name": "What kinds of company tend to make the best short ideas, and why is a high valuation alone not enough?", "acceptedAnswer": {"@type": "Answer", "text": "The best shorts are businesses whose problems the market is underestimating, such as structural decline, stretched balance sheets or peak earnings, not merely expensive ones. Overvaluation alone is a weak reason to short, because expensive shares can get more expensive for years while the short pays carry and faces an unlimited loss. Good shorts usually come from a few recurring types. Structural decliners are companies whose market is shrinking or being taken by a new technology, while forecasts still assume stability. Over-borrowed companies face debt that must be refinanced at worse terms, so a small fall in profit can wipe out the equity. Cyclicals at peak earnings look cheap on this year's profit just before it falls. Fads and one-product companies trade on growth that competitors or fashion will erode. Aggressive accounting, profit that is not turning into cash, can hide a weaker business than the headline numbers suggest. What these share is a fundamental problem the market underestimates, which consensus forecasts, the average of analysts' estimates, have not yet absorbed. The idea becomes a trade only with a catalyst that will reveal the problem, a borrow that is cheap and stable, and little chance of a bid, which is why weak, indebted companies that no buyer wants make safer shorts than cheap, attractive ones."}}, {"@type": "Question", "name": "What are the main types of short position a hedge fund runs?", "acceptedAnswer": {"@type": "Answer", "text": "Shorts range from pure alpha bets on single names to hedges on an index or sector; knowing which one you are running sets the size and the exit. The first type is the single-name alpha short, a view that one company's shares will fall, for reasons like those in a stock pitch. The second is the hedge: shorting an index future, a sector exchange-traded fund or a basket of similar companies to remove market or sector exposure from the longs, so that the fund is betting only on its picks. The third is the pair trade, long one company and short a close competitor, which isolates a relative view, for instance that one retailer will take share from another, and is indifferent to whether the sector as a whole rises or falls. The fourth is the event short, built around a specific situation such as a share issue that will dilute holders, a merger likely to fail or a lock-up expiry when insiders can sell. Each behaves differently, so a fund sizes, monitors and exits them differently."}}, {"@type": "Question", "name": "Apart from the share price rising on fundamentals, what specific risks does a short seller face?", "acceptedAnswer": {"@type": "Answer", "text": "Takeover bids, recalls, squeezes, special dividends and crowding can all hurt a short regardless of whether the thesis is right. The most dangerous is a takeover. Bidders usually pay a premium, often 30% or more over the undisturbed price, so a short wakes up to an overnight loss with no chance to exit, and cheap, struggling companies are exactly the ones that attract bids. Second, corporate actions: a special dividend has to be paid to the lender in full, and a spin-off or rights issue can complicate the borrow. Third, technical risks covered elsewhere: recalls, buy-ins, rising borrow fees and squeezes. Fourth, crowding: if many funds hold the same short, a few of them closing at once can move the price sharply even with no news. Fifth, time: a short pays carry every day, so being right in three years is often a loss. These risks are why short sellers often prefer companies a bidder would not want, such as those with heavy debt, legal liabilities or structural decline, and why they look at the shareholder register before shorting."}}, {"@type": "Question", "name": "A company's reported profit keeps rising but its operating cash flow is falling. Why does that worry a short seller?", "acceptedAnswer": {"@type": "Answer", "text": "Profit is an accounting estimate; cash is harder to fake, so a widening gap between them is the first thing to investigate. Profit under accrual accounting records revenue when it is earned and costs when they are incurred, which involves judgement about timing and value. Operating cash flow records the cash that actually came in and went out of the business. Over several years the two should broadly track each other. Suppose net income rises from £80m to £90m to £100m while cash from operations falls from £70m to £50m to £30m. Somewhere, profit is being booked that is not turning into cash. The innocent explanations exist, such as a growing business needing more stock, but the gap can also mean revenue recognised before the customer pays, receivables that will never be collected, or costs left on the balance sheet instead of the income statement. A short seller reads the cash flow statement and the working capital notes to find which line is absorbing the difference. A persistent and widening gap is among the most reliable early signs of aggressive accounting."}}, {"@type": "Question", "name": "Revenue rises from £400m to £440m while receivables rise from £60m to £90m. What happens to days sales outstanding?", "acceptedAnswer": {"@type": "Answer", "text": "When receivables grow much faster than sales, customers are paying more slowly or revenue is being booked too early. Days sales outstanding, or DSO, measures how many days of sales are sitting unpaid: receivables divided by revenue, times 365. In the first year it is £60m divided by £400m, times 365, or about 55 days. In the second it is £90m divided by £440m, times 365, or about 75 days. Revenue grew 10% but receivables grew 50%. The benign readings are a change in the customer mix or longer payment terms offered to win business, which is itself a sign of weak demand. The worrying readings are that the company is pulling sales forward, shipping goods before customers want them, or booking revenue that will never be collected. Each of these flatters reported revenue and profit today and reverses later, often with a write-off. Short sellers compare DSO with past years and with competitors, and read the notes for changes in payment terms, provisions for bad debts and any sale of receivables to a financing company."}}, {"@type": "Question", "name": "How can capitalising costs flatter a company's profit, and how would you spot it?", "acceptedAnswer": {"@type": "Answer", "text": "Capitalising spending moves it from this year's costs to the balance sheet, lifting profit and operating cash flow while the cash still leaves. Capitalising a cost means recording it as an asset and spreading it over future years through amortisation or depreciation, rather than charging it all as an expense now. Some capitalisation is legitimate, such as building a factory. The judgement areas are development costs, software, customer acquisition costs and maintenance spending. Take a company earning £80m before £50m of development spending. Expense it all and operating profit is £30m. Capitalise £40m of it, expense the other £10m, and charge the first year of five-year amortisation, £8m, and operating profit becomes £62m. Operating cash flow also improves, because the £40m moves to the investing section of the cash flow statement. Free cash flow, which deducts that investment, is unchanged, so it exposes the difference. Warning signs are capitalised costs growing faster than revenue, longer amortisation periods than competitors and a recent change in accounting policy. The same logic applies to stretching the useful lives of assets to cut depreciation."}}, {"@type": "Question", "name": "Why does a large gap between adjusted and statutory profit interest a short seller?", "acceptedAnswer": {"@type": "Answer", "text": "Adjusted profit strips out costs management calls one-off; if they recur every year, the adjusted figure overstates what the business earns. Statutory profit is the figure prepared under accounting standards and audited. Many companies also publish an adjusted profit that adds back items management considers unusual: restructuring, acquisition costs, impairments and often share-based pay, the cost of rewarding staff in shares. Some adjustments are fair. The problem is when one-off items appear every year. Suppose statutory operating profit is £20m, and the company adds back £15m of reorganisation costs, £10m of share-based pay and £5m of deal costs to report adjusted operating profit of £50m. If reorganisations happen annually and staff are always paid in shares, the business earns much closer to £20m than £50m, and a valuation multiple on £50m is two and a half times too generous. Short sellers track the gap over time, check whether the same adjustments recur, and compare the adjusted figure with cash flow. A gap that keeps widening while management bonuses are tied to adjusted measures is a classic warning sign."}}, {"@type": "Question", "name": "Beyond the numbers, what governance and disclosure red flags do short sellers look for?", "acceptedAnswer": {"@type": "Answer", "text": "Auditor or CFO departures, related-party deals, constant acquisitions and heavy insider selling often precede bad news. Some of the strongest warnings are about people and process rather than ratios. An auditor resigning, or a finance director leaving without a successor lined up, can mean a disagreement about the accounts. Delayed results, restated figures or a qualified audit opinion, where the auditor cannot fully sign off, are louder versions of the same signal. Related-party transactions, deals between the company and businesses owned by its directors, can move value out of the company. Serial acquisitions make it hard to see organic growth, growth from the existing business, and give repeated chances to reset the accounts. Directors selling large amounts of stock suggests insiders see less upside than the market. Supply-chain finance, where a bank pays suppliers early and the company repays later, can make operating cash flow look stronger than it is if it is not clearly disclosed. None of these proves wrongdoing, but several together justify a deep look at the notes."}}, {"@type": "Question", "name": "How do hedge funds limit the damage when a short goes wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Small starting sizes, hard loss limits, trimming as the price rises and sometimes buying put options instead of shorting. Because losses on a short are uncapped and a losing short grows, funds manage them more tightly than longs. Starting positions are smaller, often a half or a third of a typical long, with a maximum size the position may never exceed as it moves. Many funds use stop-losses or review points, for example a forced reassessment if the stock rises 20% against them, and they trim into strength so the position stays inside its limit. They pair shorts with longs in the same sector so that a sector rally hurts less, and they watch the technicals daily: borrow fee, utilisation and short interest. An alternative is buying a put option, the right to sell at a set price. A put caps the loss at the premium paid and cannot be recalled or squeezed out, but the premium is lost if the fall comes late, and options on crowded stocks are expensive. Funds choose between the two by weighing certainty of cost against cost of being early."}}, {"@type": "Question", "name": "Is short selling good or bad for markets?", "acceptedAnswer": {"@type": "Answer", "text": "Short sellers add liquidity and price discovery and expose fraud; the case against them is that they can amplify falls, which regulators police. The case for short sellers is strong. They make prices more accurate, because pessimistic investors can act on their views rather than simply staying away, which stops overvalued shares drifting ever higher. They add liquidity, since every short sale is extra supply and every covering is extra demand. And short sellers who research companies in depth have exposed accounting frauds well before auditors or regulators. The case against is that heavy shorting can deepen a sell-off in a fragile company, particularly a bank whose survival depends on confidence, and that spreading false negative stories to profit from a short, sometimes called short and distort, is market manipulation. Regulators mostly respond with rules rather than bans: net short positions above set thresholds must be reported to the regulator, and naked shorting is restricted. At the time of writing, the UK publishes only an anonymised total of large short positions in each company, while the EU names the largest individual holders. The temporary bans on shorting bank and other financial shares in 2008 were found by most studies to have reduced liquidity and slowed price discovery without stopping prices falling."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=hfshort">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Debt Financing flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/pedebt.html">
+<meta name="theme-color" content="#F2F1EC">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/pedebt.html">
+<meta property="og:title" content="Debt Financing flashcards | ViewPrep">
+<meta property="og:description" content="The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Financing flashcards | ViewPrep">
+<meta name="twitter:description" content="The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea is a ledger, not a dashboard: structure comes from hairline rules,
+   alignment and numbering rather than floating boxes, soft shadows and glows.
+   Surfaces are reserved for things you actually handle, like the flashcard.
+
+   Rules worth keeping:
+   - Sizes come from the scales below. A new value means the scale is wrong, not
+     that the component is special.
+   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
+   - Navy (--accent) is the brand and marks structure: indexes, section rules.
+     Blue (--link) means "this is interactive". Green and red mean right and wrong
+     and nothing else.
+   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#F4F6FA;
+  --ink:#0C0C0D;
+  --ink-soft:#4E535C;
+  --ink-faint:#646A76;
+  --line:rgba(12,12,13,.18);
+  --line-soft:rgba(28,36,60,.11);
+  --surface:#FFFFFF;
+  --surface-strong:#FFFFFF;
+  --hover:rgba(28,36,60,.045);
+  --blue:#2F5FE0;
+  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
+  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
+  --red:#C63A2C;
+  --contrast:#FFFFFF;
+  --ink-hover:#2A2A2E;
+  --shadow:rgba(12,12,13,.10);
+  --focus:#2F5FE0;
+  --accent:var(--amber);
+  --link:var(--blue);
+
+  /* type */
+  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
+  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
+  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
+  --tr-label:.08em;
+  --tr-display:-.025em;
+  --tr-heading:-.012em;
+
+  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+
+  /* shape */
+  --r-1:3px;
+  --r-2:6px;
+  --rule:1px solid var(--line-soft);
+  --rule-strong:1px solid var(--line);
+  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
+  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
+  --scroll-shade:rgba(12,12,13,.14);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
+   near-white, which turns the solid buttons white; --contrast flips the other way
+   so their labels stay readable. Blue, green and red are lifted because the
+   light-mode values do not carry enough contrast on a dark surface. */
+:root[data-theme="dark"]{
+  --bg:#0E1117;
+  --ink:#F1F3F8;
+  --ink-soft:#AEB4C2;
+  --ink-faint:#868D9C;
+  --line:rgba(241,243,248,.24);
+  --line-soft:rgba(241,243,248,.12);
+  --surface:#161A23;
+  --surface-strong:#1E2330;
+  --hover:rgba(241,243,248,.05);
+  --blue:#7BA3FF;
+  --amber:#93B2FF; --amber-ink:#93B2FF;
+  --green:#4FCB8E;
+  --red:#FF7F6E;
+  --contrast:#0E1117;
+  --ink-hover:#DDE0E8;
+  --shadow:rgba(0,0,0,.7);
+  --focus:#7BA3FF;
+  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--blue);color:#fff;}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- labels ----------
+   One recipe for every piece of uppercase metadata on the site. It used to exist
+   as a dozen near-identical variants; these selectors now share it. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. Not green,
+   amber and red: on this site those colours mean right and wrong. The bars are
+   gradients, so the marker needs no images and no extra markup. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
+[data-level="intermediate"]{--l2:var(--accent);}
+[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-5);
+  min-height:4.5rem;padding:var(--s-3) 0;
+  border-bottom:var(--rule);
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;color:var(--ink);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
+.wm-sq{fill:var(--ink);}
+.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-3);
+  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast);
+}
+/* The active section is marked with a rule, the way a tab is, rather than a
+   pill: it reads as position in the site, not as a button. */
+.nav-item::after{
+  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-med);
+}
+.nav-item:hover{color:var(--ink);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
+.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
+.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+
+/* secondary controls are quiet on purpose: the page content is the point */
+.theme-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover{color:var(--ink);background:var(--hover);}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+
+/* ---------- buttons ----------
+   Solid ink for the one action that matters on a screen; an outline for
+   everything secondary. Square-cornered, label type, 44px tall. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  background:transparent;color:var(--ink);border:1px solid var(--line);
+}
+.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
+.prev-btn[disabled]{opacity:.35;cursor:default;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+
+/* ---------- section heading ----------
+   A short navy rule above the heading, the brand mark, instead of the heavy
+   left bar: it sits on the text's own left edge, so headings and body align. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:var(--s-4);
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:var(--tr-heading);color:var(--ink);
+}
+.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
+  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- small screens ----------
+   The section nav becomes its own scrolling strip under the logo instead of
+   pushing the whole page wider than the phone. */
+@media (max-width:860px){
+  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+  .main-nav{
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .main-nav::-webkit-scrollbar{display:none;}
+  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+     the nav would also hide the dropdown menus that open from it. */
+  .main-nav::after{
+    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+  }
+  .header-actions,.header-nav{margin-left:auto;}
+}
+/* On a phone the logo, the theme switch and one action must share a line. */
+@media (max-width:640px){
+  .site-header{column-gap:var(--s-3);}
+  .header-actions,.header-nav{gap:var(--s-1);}
+  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
+}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
+    margin:0 0 var(--s-5);text-wrap:balance;
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+    </nav>
+    <nav class="header-nav">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="header-cta" href="https://viewprep.net/?deck=pedebt">Study these cards</a>
+    </nav>
+  </header>
+
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private equity</p>
+  <h1>Debt Financing</h1>
+  <p class="lede">Debt is what puts the leverage in a leveraged buyout, and private equity interviewers expect you to know the financing market as well as the maths. This deck covers the main instruments, from senior term loans and revolvers to unitranche, second lien, mezzanine and high yield bonds, and where each ranks and roughly what it costs. It then turns to how lenders decide how much to lend, how to calculate leverage and interest cover, what cov-lite means, how an equity cure fixes a breach, why recoveries follow ranking, and the practical issues sponsors manage after closing: hedging floating rates, call protection, UK interest deductibility and refinancing.</p>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Private equity</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What kinds of debt fund a leveraged buyout, and how do they rank?</h2>
+    <div class="diagram"><svg id="dg-pedebt-0" viewBox="0 0 440 160" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-0 .on{fill:var(--contrast);}#dg-pedebt-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Illustrative 10.0x buyout, turns of EBITDA</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Senior secured</text>
+  <rect x="140" y="26" width="133" height="18" rx="4" fill="var(--blue)"/>
+  <text x="279" y="39" class="val">4.0x</text>
+  <text x="440" y="39" text-anchor="end" class="cap">repaid first</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Second lien</text>
+  <rect x="140" y="56" width="33" height="18" rx="4" fill="var(--blue)"/>
+  <text x="179" y="69" class="val">1.0x</text>
+  <text x="440" y="69" text-anchor="end" class="cap">repaid second</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Mezzanine</text>
+  <rect x="140" y="86" width="17" height="18" rx="4" fill="var(--amber)"/>
+  <text x="163" y="99" class="val">0.5x</text>
+  <text x="440" y="99" text-anchor="end" class="cap">repaid third</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Sponsor equity</text>
+  <rect x="140" y="116" width="150" height="18" rx="4" fill="var(--ink)"/>
+  <text x="296" y="129" class="val">4.5x</text>
+  <text x="440" y="129" text-anchor="end" class="cap">repaid last</text>
+</svg></div>
+    <p class="takeaway">Senior secured loans are repaid first and cost least; second lien, mezzanine and other junior debt rank lower and cost more; equity takes what is left.</p>
+    <p class="answer">A buyout is funded with a stack of claims ranked by who is repaid first if the company fails. At the top sits senior secured debt, loans backed by a charge over the company’s assets, including the revolving credit facility used for day-to-day liquidity. Next can come second lien loans, secured on the same assets but paid only after the senior lenders. Below them sit junior layers such as unsecured high yield bonds and mezzanine, subordinated loans that often pay part of their interest by adding it to the debt and may carry rights to buy equity. At the bottom is the sponsor’s equity. In an illustrative buyout at 10.0x EBITDA, earnings before interest, tax, depreciation and amortisation, senior loans might fund 4.0x, second lien 1.0x, mezzanine 0.5x and equity the other 4.5x. Each step down carries more risk and demands a higher return, and layering lets the sponsor borrow more in total than any single lender would provide.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What is the difference between a term loan A, a term loan B and a revolving credit facility?</h2>
+    <div class="diagram"><svg id="dg-pedebt-1" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-1 .on{fill:var(--contrast);}#dg-pedebt-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Senior facilities compared</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="165" y="37" text-anchor="middle" class="lbl">Term loan A</text>
+  <text x="275" y="37" text-anchor="middle" class="lbl">Term loan B</text>
+  <text x="385" y="37" text-anchor="middle" class="lbl">Revolver</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Lenders</text>
+  <text x="165" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Banks</text>
+  <text x="275" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Institutions</text>
+  <text x="385" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Banks</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Repayment</text>
+  <text x="165" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Amortising</text>
+  <text x="275" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Mostly bullet</text>
+  <text x="385" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Draw and repay</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Typical tenor</text>
+  <text x="165" y="103" text-anchor="middle" class="val" style="font-size:10.5px">5-6 years</text>
+  <text x="275" y="103" text-anchor="middle" class="val" style="font-size:10.5px">About 7 years</text>
+  <text x="385" y="103" text-anchor="middle" class="val" style="font-size:10.5px">5-6 years</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Used for</text>
+  <text x="165" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Purchase</text>
+  <text x="275" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Purchase</text>
+  <text x="385" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Liquidity</text>
+</svg></div>
+    <p class="takeaway">A TLA amortises and is held by banks; a TLB is mostly repaid at maturity and held by institutions; the revolver is a flexible facility for liquidity.</p>
+    <p class="answer">All three are usually senior secured and pay a floating base rate plus a margin. A term loan A is provided by banks and amortises, meaning it is repaid in instalments over its life, often five to six years, so it needs strong cash flow from day one. A term loan B is sold to institutional investors such as loan funds and CLOs, collateralised loan obligations, which pool loans into rated securities. It has little or no amortisation (1% a year is typical in the US), with the balance repaid at maturity, often about seven years away, and pays a higher margin for that patience. A revolving credit facility, or revolver, is a committed line the company can draw, repay and redraw, used for working capital swings and emergencies rather than to fund the purchase; it pays a margin when drawn and a commitment fee when not. Sponsors favour TLBs because little cash is diverted to scheduled repayment.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>What is a unitranche loan, and why has it become so common in mid-market buyouts?</h2>
+    <p class="takeaway">A unitranche is one loan from a direct lender that replaces senior and junior layers with a single blended price and one set of documents.</p>
+    <p class="answer">A unitranche combines what would have been senior and junior debt into one facility, usually provided by a direct lender, a private credit fund lending its investors’ money rather than a bank arranging the loan and selling it on. The borrower pays one blended margin that sits between what senior and junior lenders would charge separately, and there is usually little or no amortisation. For a sponsor the attractions are speed, certainty and simplicity: one counterparty, one set of documents, no need to sell the loan into a market that might move against it, and negotiations that stay confidential. Leverage can also be higher than a bank would offer for a business of that size. Behind the scenes, lenders sometimes split the loan in an agreement among lenders into first-out and last-out pieces with different risk and pricing, which the borrower does not see. The trade-off is a higher cost than pure senior debt.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>What is second lien debt, and why would a sponsor use it?</h2>
+    <p class="takeaway">Second lien shares the senior lenders’ security but is repaid only after them, so it costs more and stretches leverage beyond senior limits.</p>
+    <p class="answer">Second lien loans are secured on the same assets as the senior debt, but an intercreditor agreement, the contract between the lender groups, puts them behind the senior lenders: if the business is sold in distress, senior lenders are repaid first from the collateral, and second lien lenders take what remains. Because they rank lower, they charge a higher margin, often several percentage points above senior, and usually come with call protection, premiums payable if the loan is repaid early. A sponsor uses second lien to borrow beyond what senior lenders will provide, say taking total debt from 4.5x to 5.5x EBITDA, at a cost still far below the equity’s target return. Being secured, it is normally cheaper than mezzanine. The risk for second lien lenders is that in a downturn the value of the business may barely cover the senior debt, so their security can turn out to be worth very little.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>What is mezzanine debt, and how does a mezzanine lender earn its return?</h2>
+    <div class="diagram"><svg id="dg-pedebt-4" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-4 .on{fill:var(--contrast);}#dg-pedebt-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Illustrative mezzanine return</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Cash interest</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">6%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">PIK interest</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">6%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">12% plus</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">warrants</text>
+</svg></div>
+    <p class="takeaway">Mezzanine is subordinated debt between senior loans and equity, earning a mix of cash interest, PIK interest and sometimes equity warrants.</p>
+    <p class="answer">Mezzanine sits below the senior and second lien debt, usually unsecured or with only junior security, and often lent to a holding company above the operating business. Because its risk is close to equity’s, mezzanine lenders target returns in the low to mid teens, built from three pieces. Cash interest is paid each period, say 6%. PIK interest, payment in kind, is added to the principal instead of paid, say another 6%, which protects the company’s cash flow. And there may be warrants, rights to buy a small slice of the equity cheaply, which could add two or three points of return if the deal goes well, taking the total to around 14%. That is cheaper than equity but much dearer than senior debt. Mezzanine was a mainstay of mid-market buyouts and is less common now, because unitranche loans often provide similar leverage more simply, but it remains useful where senior lenders’ appetite is limited.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>What are high yield bonds, and when does a buyout use them instead of loans?</h2>
+    <p class="takeaway">High yield bonds are fixed-rate, long-dated, bullet debt sold to bond investors, used in large buyouts for flexible terms and long maturities.</p>
+    <p class="answer">High yield bonds are bonds rated below investment grade. In a buyout they are typically fixed-rate, run for around seven to eight years, are repaid in one go at maturity, and are sold to a wide base of bond investors. Their appeal is flexibility. Their covenants are incurrence-based, tested only when the company takes an action such as raising more debt or paying a dividend, rather than every quarter, and there is no amortisation. The drawbacks are call protection, a non-call period of often two to three years followed by premiums for early repayment, which makes bonds costly to refinance or repay early; public disclosure requirements; and the need for a credit rating and a deal large enough to justify the fixed costs. Loans, by contrast, are floating-rate and can usually be repaid at little or no cost. Sponsors therefore use bonds for large deals, often alongside a term loan B, and loans or private credit for smaller ones.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>How much debt will lenders let a buyout carry?</h2>
+    <p class="takeaway">Lenders size debt on multiples of EBITDA, interest cover and cash flow, and the answer moves with the business’s stability and the credit cycle.</p>
+    <p class="answer">There is no fixed answer, but lenders apply three tests. Leverage is total debt divided by EBITDA. Stable, cash-generative businesses might support somewhere around 4x to 6x in normal markets, cyclical or capital-hungry ones less, and the highest-quality software businesses sometimes more. Interest cover is EBITDA divided by interest, which lenders usually want comfortably above 2x, so higher rates directly reduce how much they will lend. Cash flow is whether free cash flow can repay a meaningful share of the debt over the loan’s life. Say a company has £50m of EBITDA and lenders accept 5.0x, £250m. If the all-in rate is 9%, interest is £22.5m and cover is only 2.2x, so the cover test, not the leverage test, is the one that binds. Company size, the sponsor’s track record and competition among lenders matter too, which is why the ceiling rises in buoyant credit markets and falls sharply in nervous ones.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>Roughly what does each layer of buyout financing cost?</h2>
+    <div class="diagram"><svg id="dg-pedebt-7" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-7 .on{fill:var(--contrast);}#dg-pedebt-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Illustrative all-in cost, base rate 4%</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Senior secured</text>
+  <rect x="140" y="26" width="60" height="18" rx="4" fill="var(--blue)"/>
+  <text x="206" y="39" class="val">8%</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Unitranche</text>
+  <rect x="140" y="56" width="75" height="18" rx="4" fill="var(--blue)"/>
+  <text x="221" y="69" class="val">10%</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Second lien</text>
+  <rect x="140" y="86" width="86" height="18" rx="4" fill="var(--amber)"/>
+  <text x="232" y="99" class="val">11.5%</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Mezzanine</text>
+  <rect x="140" y="116" width="105" height="18" rx="4" fill="var(--amber)"/>
+  <text x="251" y="129" class="val">14%</text>
+  <text x="440" y="129" text-anchor="end" class="cap">cash, PIK, warrants</text>
+  <text x="0" y="159" class="lbl-strong" style="font-size:10px">Sponsor equity</text>
+  <rect x="140" y="146" width="150" height="18" rx="4" fill="var(--ink)"/>
+  <text x="296" y="159" class="val">20%</text>
+  <text x="440" y="159" text-anchor="end" class="cap">target return</text>
+</svg></div>
+    <p class="takeaway">Cost rises down the stack: senior debt is cheapest, then unitranche and second lien, then mezzanine, with equity demanding the most.</p>
+    <p class="answer">Floating-rate loans are priced as a base rate, such as SONIA in sterling, an average of the overnight rates banks pay to borrow, plus a margin. With an illustrative base rate of 4%, senior secured term loans might cost around 8% all-in, a unitranche around 10%, second lien around 11.5% and mezzanine around 14%, counting cash interest, PIK interest and warrants. The sponsor’s equity is the most expensive capital of all, since it targets 20% or more. The ranking makes sense: each layer is repaid later and recovers less in a default, so it demands more. The figures move with markets, but the shape does not. Two further points matter. Interest is usually tax-deductible, so the after-tax cost of debt is lower again. And lenders also charge fees, often by lending at a discount to face value, which raise the real cost. The cheapest structure is not automatically the best, since cheap senior debt can bring tighter covenants and scheduled repayments.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>EBITDA is £80m. The company has £300m of senior debt at 8% and £100m of mezzanine at 12% cash interest. What are leverage and interest cover?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>3.75x and 3.3x</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>5.0x and 3.3x</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>5.0x and 2.0x</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>5.0x and 2.2x</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pedebt-8" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-8 .on{fill:var(--contrast);}#dg-pedebt-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Leverage and cover</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Tranche</text>
+  <text x="180" y="37" text-anchor="middle" class="lbl">Debt, £m</text>
+  <text x="280" y="37" text-anchor="middle" class="lbl">Rate</text>
+  <text x="385" y="37" text-anchor="middle" class="lbl">Interest, £m</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Senior</text>
+  <text x="180" y="59" text-anchor="middle" class="val" style="font-size:10.5px">300</text>
+  <text x="280" y="59" text-anchor="middle" class="val" style="font-size:10.5px">8%</text>
+  <text x="385" y="59" text-anchor="middle" class="val" style="font-size:10.5px">24</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Mezzanine</text>
+  <text x="180" y="81" text-anchor="middle" class="val" style="font-size:10.5px">100</text>
+  <text x="280" y="81" text-anchor="middle" class="val" style="font-size:10.5px">12%</text>
+  <text x="385" y="81" text-anchor="middle" class="val" style="font-size:10.5px">12</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Total</text>
+  <text x="180" y="103" text-anchor="middle" class="val" style="font-size:10.5px">400</text>
+  <text x="280" y="103" text-anchor="middle" class="val" style="font-size:10.5px">9% blended</text>
+  <text x="385" y="103" text-anchor="middle" class="val" style="font-size:10.5px">36</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Vs £80m EBITDA</text>
+  <text x="180" y="125" text-anchor="middle" class="val" style="font-size:10.5px">5.0x</text>
+  <text x="280" y="125" text-anchor="middle" class="val" style="font-size:10.5px"></text>
+  <text x="385" y="125" text-anchor="middle" class="val" style="font-size:10.5px">2.2x cover</text>
+</svg></div>
+    <p class="takeaway">Total debt of £400m is 5.0x EBITDA, and £36m of interest gives cover of 80 ÷ 36, about 2.2x.</p>
+    <p class="answer">Leverage is total debt divided by EBITDA: (300 + 100) ÷ 80 = 5.0x. Interest is 8% of £300m, £24m, plus 12% of £100m, £12m, so £36m in total, and interest cover, EBITDA divided by interest, is 80 ÷ 36, about 2.2x. The wrong answers come from real slips. Ignoring the junior layer gives 3.75x and 3.3x, senior-only figures that lenders do track but that understate the risk. Including the mezzanine in leverage but forgetting its interest gives 3.3x cover. Applying an average rate of 10% to all the debt gives £40m of interest and 2.0x cover, but the blended rate here is 9%, because more of the debt is cheap senior. Both ratios matter. Leverage measures how much debt the business carries relative to its earnings, while cover measures whether it can afford the interest each year, which is why rising rates can make a deal fragile without leverage changing at all.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>What is the difference between maintenance and incurrence covenants, and what does cov-lite mean?</h2>
+    <div class="diagram"><svg id="dg-pedebt-9" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-9 .on{fill:var(--contrast);}#dg-pedebt-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Maintenance</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Tested every quarter</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Breach possible with no action</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Early warning for lenders</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Common in private credit</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Incurrence</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Tested only when the firm acts</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Blocks new debt or dividends</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Problems surface later</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Standard in cov-lite and bonds</text>
+</svg></div>
+    <p class="takeaway">Maintenance covenants are tested regularly whatever happens; incurrence covenants bite only when the borrower acts. Cov-lite loans drop maintenance tests.</p>
+    <p class="answer">A covenant is a promise in the loan agreement. A maintenance covenant must be met at every test date, usually quarterly, whether or not the company does anything: for example, net debt must stay below 5.5x EBITDA. If trading falls, the company can breach it without taking any action, which brings lenders to the table early. An incurrence covenant is tested only when the company wants to do something, such as raise more debt, pay a dividend or make an acquisition, and blocks that action if a ratio would be exceeded; otherwise it sleeps. Covenant-lite, or cov-lite, loans have only incurrence covenants, like bonds, and are standard in the large syndicated loan market. Often the only maintenance test left is a springing covenant on the revolver, which applies only when the revolver is drawn above a set level, say 40%. Cov-lite gives sponsors time to fix problems, but lenders discover trouble later and tend to recover less.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>Net debt is £480m, EBITDA £75m and the leverage covenant 6.0x. How much equity cures the breach if counted as EBITDA, and if used to repay debt?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£30m either way</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£5m either way</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>£5m via EBITDA, £30m via debt</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£30m via EBITDA, £5m via debt</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-pedebt-10" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-10 .on{fill:var(--contrast);}#dg-pedebt-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Curing a 6.4x breach of a 6.0x covenant</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Cure route</text>
+  <text x="245" y="37" text-anchor="middle" class="lbl">Test to pass</text>
+  <text x="385" y="37" text-anchor="middle" class="lbl">Equity needed</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Counted as EBITDA</text>
+  <text x="245" y="59" text-anchor="middle" class="val" style="font-size:10.5px">EBITDA of £80m</text>
+  <text x="385" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£5m</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Repays debt</text>
+  <text x="245" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Net debt of £450m</text>
+  <text x="385" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£30m</text>
+</svg></div>
+    <p class="takeaway">Counted as EBITDA, £5m lifts it to £80m; used to repay debt, £30m cuts net debt to £450m. EBITDA cures are cheaper, so lenders restrict them.</p>
+    <p class="answer">Leverage is 480 ÷ 75 = 6.4x, above the 6.0x limit, so the covenant is breached. An equity cure lets the sponsor inject new money to fix the test, and the loan agreement says how that money counts. If it is treated as extra EBITDA, the company needs EBITDA of 480 ÷ 6.0 = £80m, so £5m of equity cures it. If it must reduce net debt, the company needs net debt of 6.0 × 75 = £450m, so £30m is required. The EBITDA route is six times cheaper, because each pound added to EBITDA supports six pounds of debt, which is why many lenders allow only debt-reducing cures or cap the EBITDA kind. Cures are also limited in number, often to four or five over the loan’s life and not in consecutive quarters. The wrong options mix the two routes up: £30m either way, £5m either way, or the figures swapped. After a cure the sponsor still checks headroom, the cushion before the next breach, because covenants often step down over time and a cure that only just passes may be needed again.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>Why do senior lenders recover far more than junior lenders when a buyout fails?</h2>
+    <div class="diagram"><svg id="dg-pedebt-11" viewBox="0 0 440 160" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-11 .on{fill:var(--contrast);}#dg-pedebt-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Recovery from £330m of value, %</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">Super senior RCF</text>
+  <rect x="140" y="26" width="150" height="18" rx="4" fill="var(--blue)"/>
+  <text x="296" y="39" class="val">100%</text>
+  <text x="440" y="39" text-anchor="end" class="cap">£50m of £50m</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">Senior term loan</text>
+  <rect x="140" y="56" width="140" height="18" rx="4" fill="var(--blue)"/>
+  <text x="286" y="69" class="val">93%</text>
+  <text x="440" y="69" text-anchor="end" class="cap">£280m of £300m</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">Second lien</text>
+  <rect x="140" y="86" width="0" height="18" rx="4" fill="var(--amber)"/>
+  <text x="146" y="99" class="val">0%</text>
+  <text x="440" y="99" text-anchor="end" class="cap">nothing</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">Holdco PIK notes</text>
+  <rect x="140" y="116" width="0" height="18" rx="4" fill="var(--amber)"/>
+  <text x="146" y="129" class="val">0%</text>
+  <text x="440" y="129" text-anchor="end" class="cap">nothing</text>
+</svg></div>
+    <p class="takeaway">In a default, the remaining value is paid out in order of ranking, so senior secured debt is often repaid almost in full while junior debt and equity are wiped out.</p>
+    <p class="answer">When a leveraged company fails, two things decide who gets what: the value of the business at that point, often far below the price paid, and the order in which claims rank. Say a company bought for £800m is now worth £330m. It owes £50m under a super senior revolver, which ranks first, £300m of senior term loan, £100m of second lien and £80m of holding company PIK notes. The revolver is repaid in full. The term loan gets the remaining £280m, a recovery of about 93%. The second lien, the PIK notes and the sponsor’s equity receive nothing. This is why each step down the stack charges more: much of the price of junior debt is payment for being first in line to lose. In practice restructurings are negotiated rather than run strictly by the rules, and junior creditors sometimes receive a small payment or a sliver of the new equity in return for their agreement, but outcomes usually follow the ranking closely.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>Why does the definition of EBITDA in a loan agreement matter so much?</h2>
+    <p class="takeaway">Covenants and debt capacity are measured on the agreement’s own EBITDA, so generous add-backs inflate it and quietly loosen every test.</p>
+    <p class="answer">Leverage covenants and the limits on extra borrowing are calculated on a contractual EBITDA defined in the loan agreement, not the figure in the accounts. Sponsors negotiate hard for generous add-backs: restructuring costs, one-off items and, most valuable of all, the expected benefit of cost savings and synergies not yet delivered, sometimes capped at a share of EBITDA and sometimes not. Say reported EBITDA is £80m and the agreement allows £20m of expected savings to be added. Covenant EBITDA becomes £100m, so £450m of net debt shows as 4.5x rather than 5.6x, and the company can raise more debt before hitting an incurrence test. For the sponsor that is flexibility. For lenders it means a business may be far more levered in reality than the covenant suggests, which is why lenders and rating agencies also track leverage on reported EBITDA, and why the definition is among the most fought-over clauses in the documents.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>Why do sponsors hedge floating-rate debt, and how is it usually done?</h2>
+    <div class="diagram"><svg id="dg-pedebt-13" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-13 .on{fill:var(--contrast);}#dg-pedebt-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Annual interest on £400m at a 4% margin, £m</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="82" y="78" width="56" height="68" rx="4" fill="var(--blue)"/>
+  <text x="110" y="73" text-anchor="middle" class="val">24</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">Base rate 2%</text>
+  <rect x="302" y="44" width="56" height="102" rx="4" fill="var(--amber)"/>
+  <text x="330" y="39" text-anchor="middle" class="val">36</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">Base rate 5%</text>
+</svg></div>
+    <p class="takeaway">Most buyout loans float with the base rate, so sponsors swap or cap the rate on a large share of the debt to protect cash flow and interest cover.</p>
+    <p class="answer">Leveraged loans charge a base rate plus a fixed margin, so if the base rate rises, so does the interest bill. Say a company has £400m of floating debt with a 4% margin. At a 2% base rate interest is £24m a year; at 5% it is £36m, half as much again, with no change in the business. That squeezes cash and interest cover and can push the company towards its covenants. Lenders therefore often require, and sponsors usually choose, to hedge a large share of the debt, commonly half or more, for the first few years. An interest rate swap converts floating payments into fixed ones, locking in the cost but giving up the benefit if rates fall. An interest rate cap, which is an option, sets a maximum rate in exchange for an upfront premium while keeping the benefit of falling rates. Caps are most expensive when rates are expected to rise and are volatile, which is exactly when hedging feels most urgent.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>What are OID, upfront fees and call protection, and how do they affect the real cost of debt?</h2>
+    <p class="takeaway">Lenders earn fees as well as interest: an issue discount raises their yield, and call protection makes early repayment expensive.</p>
+    <p class="answer">OID, original issue discount, means the lender pays less than face value for the loan: issued at 98, the lender advances £98 for every £100 the company owes. The 2 points are effectively an upfront fee, and spread over an expected life of around four years they add roughly half a percentage point a year to the lender’s yield. Arrangement and underwriting fees paid to banks work in a similar way. Call protection limits early repayment. Loans often carry soft call protection, typically a 1% premium if the loan is repriced or refinanced within the first six or twelve months. Bonds have hard call protection: a non-call period during which they can only be repaid at a punitive make-whole price, followed by a declining schedule of premiums. For a sponsor these terms matter because a quick refinancing, dividend recap or early exit can trigger them, so the lowest headline margin is not always the cheapest debt.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>How does a sponsor choose between private credit and a syndicated loan?</h2>
+    <div class="diagram"><svg id="dg-pedebt-15" viewBox="0 0 440 132" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-15 .on{fill:var(--contrast);}#dg-pedebt-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Syndicated loan</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Banks arrange and sell on</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Lower margin, suits big deals</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Flex if investors balk</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Often cov-lite</text>
+  <text x="12" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Many lenders to manage</text>
+  <rect x="226" y="4" width="214" height="124" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Private credit</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">One lender or a small club</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">Higher margin</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Price fixed at signing</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Usually a maintenance test</text>
+  <text x="238" y="106" class="cap" style="font-size:10px;fill:var(--ink)">Faster and confidential</text>
+</svg></div>
+    <p class="takeaway">Private credit offers certainty, speed and confidentiality at a higher price; syndicated loans are cheaper but depend on investors’ appetite at launch.</p>
+    <p class="answer">In a syndicated loan, banks arrange the financing, often underwriting it so the sponsor is guaranteed the money, and then sell it on to institutional investors. It is usually cheaper and suits larger deals, but the banks normally insist on flex, the right to raise the margin or change terms if investors will not buy at the original price, so the final cost depends on the market at the moment of sale. Private credit, direct lending by funds, keeps the loan rather than selling it. Terms are agreed with one lender or a small club, the price is known at signing, talks stay confidential, and the lender can often be more flexible on structure or leverage. The costs are a higher margin and, usually, at least one maintenance covenant. In a competitive auction, certainty and speed often justify private credit, while for a large, stable business the broad syndicated market’s lower cost tends to win.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>What is structural subordination, and why does it matter for holding company debt?</h2>
+    <div class="diagram"><svg id="dg-pedebt-16" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-pedebt-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-pedebt-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-pedebt-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-pedebt-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-pedebt-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-pedebt-16 .on{fill:var(--contrast);}#dg-pedebt-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Holdco debt sits further from the assets</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="53" text-anchor="middle" class="lbl-strong" style="font-size:10px">Fund</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Holding</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">company</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Operating</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">company</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Assets and</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">cash flow</text>
+</svg></div>
+    <p class="takeaway">Debt raised at a holding company is repaid only from what is left after the operating company’s creditors, whatever its documents say.</p>
+    <p class="answer">A buyout group is a chain of companies: the fund owns a holding company, which owns the operating company that holds the assets and earns the cash. Debt can be raised at either level. Lenders to the operating company have a direct claim on its assets and cash. Lenders to the holding company only have a claim on the holding company, whose main asset is its shares in the operating company. If the business fails, the operating company’s creditors, including its suppliers and staff, are paid first, and holding company lenders receive only the equity value left over. That is structural subordination: it follows from where the debt sits, not from any ranking clause. Holding company PIK notes are the classic example, used to add leverage without cash interest, and they are priced well above the operating company’s debt to reflect it. Guarantees from the operating companies are the usual way lenders try to escape it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>Is interest on buyout debt always tax-deductible in the UK?</h2>
+    <p class="takeaway">No: the UK corporate interest restriction broadly caps net interest deductions at 30% of tax-EBITDA, so heavy leverage can lose part of its tax shield.</p>
+    <p class="answer">Interest is generally deductible against UK corporation tax, which is part of why debt is cheaper than equity: at the 25% main rate that applies at the time of writing, £40m of interest saves up to £10m of tax. Since 2017, however, the corporate interest restriction has limited this. At the time of writing, under its main fixed ratio rule a group’s net interest deductions are broadly capped at 30% of its tax-EBITDA, a tax-adjusted measure of earnings, with the first £2m a year always allowed. Disallowed interest can be carried forward and used in later years when there is spare capacity. Say tax-EBITDA is £100m and net interest is £40m: only £30m is deductible this year, so £10m gets no immediate relief. Highly leveraged buyouts, especially when rates are high, can therefore lose part of the tax shield the model assumed. Transfer pricing and anti-hybrid rules can also limit deductions on shareholder loans, so tax advisers model the structure carefully.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>When and why does a sponsor refinance or reprice buyout debt?</h2>
+    <p class="takeaway">Sponsors refinance to cut cost, extend maturities, loosen terms or fund a dividend, usually after the business has de-levered or markets have improved.</p>
+    <p class="answer">A refinancing replaces existing debt with new debt; a repricing keeps the loan but lowers its margin by agreement with the lenders. Sponsors pursue them for four reasons. Cost: if debt has been paid down and EBITDA has grown, or credit markets have rallied, the company may borrow more cheaply, and cutting 1 percentage point off £500m saves £5m a year. Maturity: buyout debt typically matures in five to eight years, and sponsors usually deal with it a year or two early, because lenders grow wary as the date nears and a cluster of maturities across the market, the maturity wall, can be hard to refinance. Terms: moving to cov-lite, or from private credit to the cheaper syndicated market as the business grows. And recapitalisation: raising extra debt to pay a dividend. The constraints are call protection, fees and the risk that markets shut just when money is needed, which is why amend-and-extend deals, where lenders agree to push maturities out, are common in tougher markets.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>How would you structure the debt for a stable, recurring-revenue business compared with a cyclical one?</h2>
+    <p class="takeaway">Size and shape the debt for the worst plausible year: stable cash flows can carry more, looser debt; cyclical ones need less leverage and more liquidity.</p>
+    <p class="answer">Start from the cash flows. A stable business with contracted, recurring revenue, such as a software company, can carry more debt with little amortisation and loose or cov-lite terms, because lenders trust the earnings. A sponsor might use around 6.0x of term loan B or unitranche, hedge most of the rate exposure and keep a modest revolver. A cyclical business, say a building materials maker whose EBITDA can fall by a third in a downturn, needs a more cautious structure. Leverage might be nearer 3.5x, set on the earnings of a typical year rather than a peak one. Maturities should be long, so nothing falls due in a trough. The revolver should be large enough to fund losses and working capital swings, covenants should have generous headroom or none at all, and hard assets such as property can give lenders security. The principle is that the debt must be serviced in the bad years too, because running out of cash hands the company to its lenders.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=pedebt">Study Debt Financing</a>
+  </div>
+  <h2 class="track">More private equity decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/pelbo.html"><span class="deck-tag">LBO modelling</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO Modelling &amp; Paper LBOs</span><span class="deck-desc">How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peirr.html"><span class="deck-tag">IRR and MOIC</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">IRR &amp; MOIC</span><span class="deck-desc">How private equity measures returns, why time and multiple pull apart, and what fees do to the result.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevaluation.html"><span class="deck-tag">Buyout valuation</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Valuation for Buyouts</span><span class="deck-desc">How a sponsor decides what to pay: target returns, leverage, entry discipline and multiple risk.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pediligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">How a buyer checks the thesis and the numbers before signing, and how findings change the price.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pethesis.html"><span class="deck-tag">Thesis &amp; memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Memos</span><span class="deck-desc">Building a thesis, writing the investment committee memo, risks and mitigants, and answering case studies.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pesourcing.html"><span class="deck-tag">Sourcing</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Sourcing &amp; Screening</span><span class="deck-desc">Where private equity deals come from, how auctions work, screening targets, sector theses and buy-and-build.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pevalue.html"><span class="deck-tag">Value creation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Value Creation</span><span class="deck-desc">How private equity owners grow revenue, widen margins, release cash, build groups and incentivise managers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pemonitoring.html"><span class="deck-tag">Monitoring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Portfolio Monitoring</span><span class="deck-desc">Tracking portfolio companies: KPIs, board packs, covenant headroom, problem deals and quarterly valuation marks.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/peexits.html"><span class="deck-tag">Exits</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Exits</span><span class="deck-desc">How private equity funds sell: trade sales, secondary buyouts, IPOs, recaps, continuation funds and sale terms.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What kinds of debt fund a leveraged buyout, and how do they rank?", "acceptedAnswer": {"@type": "Answer", "text": "Senior secured loans are repaid first and cost least; second lien, mezzanine and other junior debt rank lower and cost more; equity takes what is left. A buyout is funded with a stack of claims ranked by who is repaid first if the company fails. At the top sits senior secured debt, loans backed by a charge over the company’s assets, including the revolving credit facility used for day-to-day liquidity. Next can come second lien loans, secured on the same assets but paid only after the senior lenders. Below them sit junior layers such as unsecured high yield bonds and mezzanine, subordinated loans that often pay part of their interest by adding it to the debt and may carry rights to buy equity. At the bottom is the sponsor’s equity. In an illustrative buyout at 10.0x EBITDA, earnings before interest, tax, depreciation and amortisation, senior loans might fund 4.0x, second lien 1.0x, mezzanine 0.5x and equity the other 4.5x. Each step down carries more risk and demands a higher return, and layering lets the sponsor borrow more in total than any single lender would provide."}}, {"@type": "Question", "name": "What is the difference between a term loan A, a term loan B and a revolving credit facility?", "acceptedAnswer": {"@type": "Answer", "text": "A TLA amortises and is held by banks; a TLB is mostly repaid at maturity and held by institutions; the revolver is a flexible facility for liquidity. All three are usually senior secured and pay a floating base rate plus a margin. A term loan A is provided by banks and amortises, meaning it is repaid in instalments over its life, often five to six years, so it needs strong cash flow from day one. A term loan B is sold to institutional investors such as loan funds and CLOs, collateralised loan obligations, which pool loans into rated securities. It has little or no amortisation (1% a year is typical in the US), with the balance repaid at maturity, often about seven years away, and pays a higher margin for that patience. A revolving credit facility, or revolver, is a committed line the company can draw, repay and redraw, used for working capital swings and emergencies rather than to fund the purchase; it pays a margin when drawn and a commitment fee when not. Sponsors favour TLBs because little cash is diverted to scheduled repayment."}}, {"@type": "Question", "name": "What is a unitranche loan, and why has it become so common in mid-market buyouts?", "acceptedAnswer": {"@type": "Answer", "text": "A unitranche is one loan from a direct lender that replaces senior and junior layers with a single blended price and one set of documents. A unitranche combines what would have been senior and junior debt into one facility, usually provided by a direct lender, a private credit fund lending its investors’ money rather than a bank arranging the loan and selling it on. The borrower pays one blended margin that sits between what senior and junior lenders would charge separately, and there is usually little or no amortisation. For a sponsor the attractions are speed, certainty and simplicity: one counterparty, one set of documents, no need to sell the loan into a market that might move against it, and negotiations that stay confidential. Leverage can also be higher than a bank would offer for a business of that size. Behind the scenes, lenders sometimes split the loan in an agreement among lenders into first-out and last-out pieces with different risk and pricing, which the borrower does not see. The trade-off is a higher cost than pure senior debt."}}, {"@type": "Question", "name": "What is second lien debt, and why would a sponsor use it?", "acceptedAnswer": {"@type": "Answer", "text": "Second lien shares the senior lenders’ security but is repaid only after them, so it costs more and stretches leverage beyond senior limits. Second lien loans are secured on the same assets as the senior debt, but an intercreditor agreement, the contract between the lender groups, puts them behind the senior lenders: if the business is sold in distress, senior lenders are repaid first from the collateral, and second lien lenders take what remains. Because they rank lower, they charge a higher margin, often several percentage points above senior, and usually come with call protection, premiums payable if the loan is repaid early. A sponsor uses second lien to borrow beyond what senior lenders will provide, say taking total debt from 4.5x to 5.5x EBITDA, at a cost still far below the equity’s target return. Being secured, it is normally cheaper than mezzanine. The risk for second lien lenders is that in a downturn the value of the business may barely cover the senior debt, so their security can turn out to be worth very little."}}, {"@type": "Question", "name": "What is mezzanine debt, and how does a mezzanine lender earn its return?", "acceptedAnswer": {"@type": "Answer", "text": "Mezzanine is subordinated debt between senior loans and equity, earning a mix of cash interest, PIK interest and sometimes equity warrants. Mezzanine sits below the senior and second lien debt, usually unsecured or with only junior security, and often lent to a holding company above the operating business. Because its risk is close to equity’s, mezzanine lenders target returns in the low to mid teens, built from three pieces. Cash interest is paid each period, say 6%. PIK interest, payment in kind, is added to the principal instead of paid, say another 6%, which protects the company’s cash flow. And there may be warrants, rights to buy a small slice of the equity cheaply, which could add two or three points of return if the deal goes well, taking the total to around 14%. That is cheaper than equity but much dearer than senior debt. Mezzanine was a mainstay of mid-market buyouts and is less common now, because unitranche loans often provide similar leverage more simply, but it remains useful where senior lenders’ appetite is limited."}}, {"@type": "Question", "name": "What are high yield bonds, and when does a buyout use them instead of loans?", "acceptedAnswer": {"@type": "Answer", "text": "High yield bonds are fixed-rate, long-dated, bullet debt sold to bond investors, used in large buyouts for flexible terms and long maturities. High yield bonds are bonds rated below investment grade. In a buyout they are typically fixed-rate, run for around seven to eight years, are repaid in one go at maturity, and are sold to a wide base of bond investors. Their appeal is flexibility. Their covenants are incurrence-based, tested only when the company takes an action such as raising more debt or paying a dividend, rather than every quarter, and there is no amortisation. The drawbacks are call protection, a non-call period of often two to three years followed by premiums for early repayment, which makes bonds costly to refinance or repay early; public disclosure requirements; and the need for a credit rating and a deal large enough to justify the fixed costs. Loans, by contrast, are floating-rate and can usually be repaid at little or no cost. Sponsors therefore use bonds for large deals, often alongside a term loan B, and loans or private credit for smaller ones."}}, {"@type": "Question", "name": "How much debt will lenders let a buyout carry?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders size debt on multiples of EBITDA, interest cover and cash flow, and the answer moves with the business’s stability and the credit cycle. There is no fixed answer, but lenders apply three tests. Leverage is total debt divided by EBITDA. Stable, cash-generative businesses might support somewhere around 4x to 6x in normal markets, cyclical or capital-hungry ones less, and the highest-quality software businesses sometimes more. Interest cover is EBITDA divided by interest, which lenders usually want comfortably above 2x, so higher rates directly reduce how much they will lend. Cash flow is whether free cash flow can repay a meaningful share of the debt over the loan’s life. Say a company has £50m of EBITDA and lenders accept 5.0x, £250m. If the all-in rate is 9%, interest is £22.5m and cover is only 2.2x, so the cover test, not the leverage test, is the one that binds. Company size, the sponsor’s track record and competition among lenders matter too, which is why the ceiling rises in buoyant credit markets and falls sharply in nervous ones."}}, {"@type": "Question", "name": "Roughly what does each layer of buyout financing cost?", "acceptedAnswer": {"@type": "Answer", "text": "Cost rises down the stack: senior debt is cheapest, then unitranche and second lien, then mezzanine, with equity demanding the most. Floating-rate loans are priced as a base rate, such as SONIA in sterling, an average of the overnight rates banks pay to borrow, plus a margin. With an illustrative base rate of 4%, senior secured term loans might cost around 8% all-in, a unitranche around 10%, second lien around 11.5% and mezzanine around 14%, counting cash interest, PIK interest and warrants. The sponsor’s equity is the most expensive capital of all, since it targets 20% or more. The ranking makes sense: each layer is repaid later and recovers less in a default, so it demands more. The figures move with markets, but the shape does not. Two further points matter. Interest is usually tax-deductible, so the after-tax cost of debt is lower again. And lenders also charge fees, often by lending at a discount to face value, which raise the real cost. The cheapest structure is not automatically the best, since cheap senior debt can bring tighter covenants and scheduled repayments."}}, {"@type": "Question", "name": "EBITDA is £80m. The company has £300m of senior debt at 8% and £100m of mezzanine at 12% cash interest. What are leverage and interest cover?", "acceptedAnswer": {"@type": "Answer", "text": "Total debt of £400m is 5.0x EBITDA, and £36m of interest gives cover of 80 ÷ 36, about 2.2x. Leverage is total debt divided by EBITDA: (300 + 100) ÷ 80 = 5.0x. Interest is 8% of £300m, £24m, plus 12% of £100m, £12m, so £36m in total, and interest cover, EBITDA divided by interest, is 80 ÷ 36, about 2.2x. The wrong answers come from real slips. Ignoring the junior layer gives 3.75x and 3.3x, senior-only figures that lenders do track but that understate the risk. Including the mezzanine in leverage but forgetting its interest gives 3.3x cover. Applying an average rate of 10% to all the debt gives £40m of interest and 2.0x cover, but the blended rate here is 9%, because more of the debt is cheap senior. Both ratios matter. Leverage measures how much debt the business carries relative to its earnings, while cover measures whether it can afford the interest each year, which is why rising rates can make a deal fragile without leverage changing at all."}}, {"@type": "Question", "name": "What is the difference between maintenance and incurrence covenants, and what does cov-lite mean?", "acceptedAnswer": {"@type": "Answer", "text": "Maintenance covenants are tested regularly whatever happens; incurrence covenants bite only when the borrower acts. Cov-lite loans drop maintenance tests. A covenant is a promise in the loan agreement. A maintenance covenant must be met at every test date, usually quarterly, whether or not the company does anything: for example, net debt must stay below 5.5x EBITDA. If trading falls, the company can breach it without taking any action, which brings lenders to the table early. An incurrence covenant is tested only when the company wants to do something, such as raise more debt, pay a dividend or make an acquisition, and blocks that action if a ratio would be exceeded; otherwise it sleeps. Covenant-lite, or cov-lite, loans have only incurrence covenants, like bonds, and are standard in the large syndicated loan market. Often the only maintenance test left is a springing covenant on the revolver, which applies only when the revolver is drawn above a set level, say 40%. Cov-lite gives sponsors time to fix problems, but lenders discover trouble later and tend to recover less."}}, {"@type": "Question", "name": "Net debt is £480m, EBITDA £75m and the leverage covenant 6.0x. How much equity cures the breach if counted as EBITDA, and if used to repay debt?", "acceptedAnswer": {"@type": "Answer", "text": "Counted as EBITDA, £5m lifts it to £80m; used to repay debt, £30m cuts net debt to £450m. EBITDA cures are cheaper, so lenders restrict them. Leverage is 480 ÷ 75 = 6.4x, above the 6.0x limit, so the covenant is breached. An equity cure lets the sponsor inject new money to fix the test, and the loan agreement says how that money counts. If it is treated as extra EBITDA, the company needs EBITDA of 480 ÷ 6.0 = £80m, so £5m of equity cures it. If it must reduce net debt, the company needs net debt of 6.0 × 75 = £450m, so £30m is required. The EBITDA route is six times cheaper, because each pound added to EBITDA supports six pounds of debt, which is why many lenders allow only debt-reducing cures or cap the EBITDA kind. Cures are also limited in number, often to four or five over the loan’s life and not in consecutive quarters. The wrong options mix the two routes up: £30m either way, £5m either way, or the figures swapped. After a cure the sponsor still checks headroom, the cushion before the next breach, because covenants often step down over time and a cure that only just passes may be needed again."}}, {"@type": "Question", "name": "Why do senior lenders recover far more than junior lenders when a buyout fails?", "acceptedAnswer": {"@type": "Answer", "text": "In a default, the remaining value is paid out in order of ranking, so senior secured debt is often repaid almost in full while junior debt and equity are wiped out. When a leveraged company fails, two things decide who gets what: the value of the business at that point, often far below the price paid, and the order in which claims rank. Say a company bought for £800m is now worth £330m. It owes £50m under a super senior revolver, which ranks first, £300m of senior term loan, £100m of second lien and £80m of holding company PIK notes. The revolver is repaid in full. The term loan gets the remaining £280m, a recovery of about 93%. The second lien, the PIK notes and the sponsor’s equity receive nothing. This is why each step down the stack charges more: much of the price of junior debt is payment for being first in line to lose. In practice restructurings are negotiated rather than run strictly by the rules, and junior creditors sometimes receive a small payment or a sliver of the new equity in return for their agreement, but outcomes usually follow the ranking closely."}}, {"@type": "Question", "name": "Why does the definition of EBITDA in a loan agreement matter so much?", "acceptedAnswer": {"@type": "Answer", "text": "Covenants and debt capacity are measured on the agreement’s own EBITDA, so generous add-backs inflate it and quietly loosen every test. Leverage covenants and the limits on extra borrowing are calculated on a contractual EBITDA defined in the loan agreement, not the figure in the accounts. Sponsors negotiate hard for generous add-backs: restructuring costs, one-off items and, most valuable of all, the expected benefit of cost savings and synergies not yet delivered, sometimes capped at a share of EBITDA and sometimes not. Say reported EBITDA is £80m and the agreement allows £20m of expected savings to be added. Covenant EBITDA becomes £100m, so £450m of net debt shows as 4.5x rather than 5.6x, and the company can raise more debt before hitting an incurrence test. For the sponsor that is flexibility. For lenders it means a business may be far more levered in reality than the covenant suggests, which is why lenders and rating agencies also track leverage on reported EBITDA, and why the definition is among the most fought-over clauses in the documents."}}, {"@type": "Question", "name": "Why do sponsors hedge floating-rate debt, and how is it usually done?", "acceptedAnswer": {"@type": "Answer", "text": "Most buyout loans float with the base rate, so sponsors swap or cap the rate on a large share of the debt to protect cash flow and interest cover. Leveraged loans charge a base rate plus a fixed margin, so if the base rate rises, so does the interest bill. Say a company has £400m of floating debt with a 4% margin. At a 2% base rate interest is £24m a year; at 5% it is £36m, half as much again, with no change in the business. That squeezes cash and interest cover and can push the company towards its covenants. Lenders therefore often require, and sponsors usually choose, to hedge a large share of the debt, commonly half or more, for the first few years. An interest rate swap converts floating payments into fixed ones, locking in the cost but giving up the benefit if rates fall. An interest rate cap, which is an option, sets a maximum rate in exchange for an upfront premium while keeping the benefit of falling rates. Caps are most expensive when rates are expected to rise and are volatile, which is exactly when hedging feels most urgent."}}, {"@type": "Question", "name": "What are OID, upfront fees and call protection, and how do they affect the real cost of debt?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders earn fees as well as interest: an issue discount raises their yield, and call protection makes early repayment expensive. OID, original issue discount, means the lender pays less than face value for the loan: issued at 98, the lender advances £98 for every £100 the company owes. The 2 points are effectively an upfront fee, and spread over an expected life of around four years they add roughly half a percentage point a year to the lender’s yield. Arrangement and underwriting fees paid to banks work in a similar way. Call protection limits early repayment. Loans often carry soft call protection, typically a 1% premium if the loan is repriced or refinanced within the first six or twelve months. Bonds have hard call protection: a non-call period during which they can only be repaid at a punitive make-whole price, followed by a declining schedule of premiums. For a sponsor these terms matter because a quick refinancing, dividend recap or early exit can trigger them, so the lowest headline margin is not always the cheapest debt."}}, {"@type": "Question", "name": "How does a sponsor choose between private credit and a syndicated loan?", "acceptedAnswer": {"@type": "Answer", "text": "Private credit offers certainty, speed and confidentiality at a higher price; syndicated loans are cheaper but depend on investors’ appetite at launch. In a syndicated loan, banks arrange the financing, often underwriting it so the sponsor is guaranteed the money, and then sell it on to institutional investors. It is usually cheaper and suits larger deals, but the banks normally insist on flex, the right to raise the margin or change terms if investors will not buy at the original price, so the final cost depends on the market at the moment of sale. Private credit, direct lending by funds, keeps the loan rather than selling it. Terms are agreed with one lender or a small club, the price is known at signing, talks stay confidential, and the lender can often be more flexible on structure or leverage. The costs are a higher margin and, usually, at least one maintenance covenant. In a competitive auction, certainty and speed often justify private credit, while for a large, stable business the broad syndicated market’s lower cost tends to win."}}, {"@type": "Question", "name": "What is structural subordination, and why does it matter for holding company debt?", "acceptedAnswer": {"@type": "Answer", "text": "Debt raised at a holding company is repaid only from what is left after the operating company’s creditors, whatever its documents say. A buyout group is a chain of companies: the fund owns a holding company, which owns the operating company that holds the assets and earns the cash. Debt can be raised at either level. Lenders to the operating company have a direct claim on its assets and cash. Lenders to the holding company only have a claim on the holding company, whose main asset is its shares in the operating company. If the business fails, the operating company’s creditors, including its suppliers and staff, are paid first, and holding company lenders receive only the equity value left over. That is structural subordination: it follows from where the debt sits, not from any ranking clause. Holding company PIK notes are the classic example, used to add leverage without cash interest, and they are priced well above the operating company’s debt to reflect it. Guarantees from the operating companies are the usual way lenders try to escape it."}}, {"@type": "Question", "name": "Is interest on buyout debt always tax-deductible in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "No: the UK corporate interest restriction broadly caps net interest deductions at 30% of tax-EBITDA, so heavy leverage can lose part of its tax shield. Interest is generally deductible against UK corporation tax, which is part of why debt is cheaper than equity: at the 25% main rate that applies at the time of writing, £40m of interest saves up to £10m of tax. Since 2017, however, the corporate interest restriction has limited this. At the time of writing, under its main fixed ratio rule a group’s net interest deductions are broadly capped at 30% of its tax-EBITDA, a tax-adjusted measure of earnings, with the first £2m a year always allowed. Disallowed interest can be carried forward and used in later years when there is spare capacity. Say tax-EBITDA is £100m and net interest is £40m: only £30m is deductible this year, so £10m gets no immediate relief. Highly leveraged buyouts, especially when rates are high, can therefore lose part of the tax shield the model assumed. Transfer pricing and anti-hybrid rules can also limit deductions on shareholder loans, so tax advisers model the structure carefully."}}, {"@type": "Question", "name": "When and why does a sponsor refinance or reprice buyout debt?", "acceptedAnswer": {"@type": "Answer", "text": "Sponsors refinance to cut cost, extend maturities, loosen terms or fund a dividend, usually after the business has de-levered or markets have improved. A refinancing replaces existing debt with new debt; a repricing keeps the loan but lowers its margin by agreement with the lenders. Sponsors pursue them for four reasons. Cost: if debt has been paid down and EBITDA has grown, or credit markets have rallied, the company may borrow more cheaply, and cutting 1 percentage point off £500m saves £5m a year. Maturity: buyout debt typically matures in five to eight years, and sponsors usually deal with it a year or two early, because lenders grow wary as the date nears and a cluster of maturities across the market, the maturity wall, can be hard to refinance. Terms: moving to cov-lite, or from private credit to the cheaper syndicated market as the business grows. And recapitalisation: raising extra debt to pay a dividend. The constraints are call protection, fees and the risk that markets shut just when money is needed, which is why amend-and-extend deals, where lenders agree to push maturities out, are common in tougher markets."}}, {"@type": "Question", "name": "How would you structure the debt for a stable, recurring-revenue business compared with a cyclical one?", "acceptedAnswer": {"@type": "Answer", "text": "Size and shape the debt for the worst plausible year: stable cash flows can carry more, looser debt; cyclical ones need less leverage and more liquidity. Start from the cash flows. A stable business with contracted, recurring revenue, such as a software company, can carry more debt with little amortisation and loose or cov-lite terms, because lenders trust the earnings. A sponsor might use around 6.0x of term loan B or unitranche, hedge most of the rate exposure and keep a modest revolver. A cyclical business, say a building materials maker whose EBITDA can fall by a third in a downturn, needs a more cautious structure. Leverage might be nearer 3.5x, set on the earnings of a typical year rather than a peak one. Maturities should be long, so nothing falls due in a trough. The revolver should be large enough to fund losses and working capital swings, covenants should have generous headroom or none at all, and hard assets such as property can give lenders security. The principle is that the debt must be serviced in the bad years too, because running out of cash hands the company to its lenders."}}]}</script>
+
+  <footer class="site-footer">
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+    <p><a href="https://viewprep.net/?deck=pedebt">Study these cards interactively</a> &middot;
+       <a href="https://viewprep.net/decks/">All decks</a> &middot;
+       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
+       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
+       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
+       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
+       <a href="https://viewprep.net/terms.html">Terms</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+  }
+  paint();
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>
