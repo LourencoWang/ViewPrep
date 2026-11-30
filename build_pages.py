@@ -29,6 +29,24 @@ TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private
               "consulting": "Consulting"}
 TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm"]
 # The six tracks as they appear across the header bar (short, to fit one line).
+# Live deck ids, so a static page can count the cards due in this browser for
+# the Reviews button without counting progress left on retired decks.
+LIVE_IDS = [d["id"] for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decks.json"), encoding="utf-8"))]
+REVIEWS_BTN = (
+    '<a class="reviews-btn" href="' + "{SITE}" + '/#reviews" aria-label="My reviews">'
+    '<svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/>'
+    '<path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span>'
+    '<span class="reviews-n" id="reviews-n" hidden></span></a>')
+# Same rule as the app: answered before and due now. Read-only, and silent if
+# storage is unavailable.
+REVIEWS_COUNT_JS = (
+    "<script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),"
+    "ids=" + json.dumps(LIVE_IDS, separators=(",", ":")) + ",n=0,now=Date.now();"
+    "ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];"
+    "if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});"
+    "var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;"
+    "e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>")
 NAV_LABEL = {"ib": "Investment Banking", "pe": "Private Equity", "pc": "Credit",
              "hf": "Hedge Funds", "er": "Research", "awm": "Wealth"}
 
@@ -280,9 +298,11 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="header-cta" href="{SITE}/{('?deck=' + deck_id) if deck_id else ''}">Study these cards</a>
+      {REVIEWS_BTN.replace("{SITE}", SITE)}
+      <a class="header-cta" href="{SITE}/{('?deck=' + deck_id) if deck_id else ''}">Study<span class="cta-long"> these cards</span></a>
     </nav>
   </header>
+  {REVIEWS_COUNT_JS}
 """
 
 

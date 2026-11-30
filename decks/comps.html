@@ -261,6 +261,47 @@ a{color:inherit;}
 .btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
 .prev-btn[disabled]{opacity:.35;cursor:default;}
+/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
+   number of cards due now in the accent ink when there are any. On a phone the
+   word goes and the icon and count stay, so the top row still fits. */
+.reviews-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast);
+}
+.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
+.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.reviews-btn.is-active{border-color:var(--ink);}
+.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
+  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+@media (max-width:640px){
+  .reviews-btn{padding:0 var(--s-3);}
+  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
+/* A small phone: logo, theme, Reviews and one action on one line. The topic
+   pages' "Study these cards" becomes "Study". */
+@media (max-width:480px){
+  .reviews-btn{padding:0 var(--s-2);}
+  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
+  .cta-long{display:none;}
+}
+@media (max-width:400px){
+  .wordmark{font-size:1.0625rem;gap:.375rem;}
+  .wordmark-mark{width:24px;height:24px;}
+  .site-header{column-gap:var(--s-2);}
+}
+/* The smallest phones (320px): when there is a count, the count is the button. */
+@media (max-width:340px){
+  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
+  .header-actions,.header-nav{gap:2px;}
+}
 .btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
@@ -497,9 +538,11 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="header-cta" href="https://viewprep.net/#catalog">Explore the tracks</a>
+      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
+      <a class="header-cta" href="https://viewprep.net/">Study<span class="cta-long"> these cards</span></a>
     </nav>
   </header>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmplanning","awmretirement","awmclients","awmregulation"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
 
   <a class="archive-banner" href="https://viewprep.net/#catalog"><span>ViewPrep now focuses on finance careers: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management.</span><span class="archive-banner-go">Explore the tracks &#8594;</span></a>
   <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Investment banking</p>

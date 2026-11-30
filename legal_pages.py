@@ -213,10 +213,12 @@ FAQ = [
      "demanding ones, so you can start at accounting fundamentals knowing nothing and work "
      "upward. Most interview prep material assumes you already speak the language."),
     ("How does the review scheduling work?",
-     "After each card you choose Again, Good or Easy. Again brings the card back the same day, "
-     "Good in three days, Easy in a week. Cards you find difficult come round more often, and "
-     "cards you know get out of your way. The intervals are fixed and predictable rather than "
-     "adaptive, because you are preparing over weeks, not years."),
+     "After each card you choose Again, Good or Easy, and the gap before you see it again grows "
+     "each time you know it, in the style of Anki. A new card answered Good comes back the next "
+     "day, then after three days, then about a week, up to three weeks; Easy stretches the gap "
+     "further. Again brings a card back the same day and makes its gaps grow more slowly from "
+     "then on. Gaps stop at three weeks because you are preparing over weeks, not years. "
+     "My reviews, the button beside Sign in, shows what is due now and what is coming up."),
     ("What is on the cards?",
      "Six finance careers, ten topics each. Investment banking: accounting, the three "
      "statements, valuation, LBOs, M&amp;A and the deal process. Private equity: paper LBOs, "

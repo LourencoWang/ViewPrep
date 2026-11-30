@@ -280,6 +280,47 @@ a{color:inherit;}
 .btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
 .prev-btn[disabled]{opacity:.35;cursor:default;}
+/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
+   number of cards due now in the accent ink when there are any. On a phone the
+   word goes and the icon and count stay, so the top row still fits. */
+.reviews-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast);
+}
+.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
+.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.reviews-btn.is-active{border-color:var(--ink);}
+.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
+  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+@media (max-width:640px){
+  .reviews-btn{padding:0 var(--s-3);}
+  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
+/* A small phone: logo, theme, Reviews and one action on one line. The topic
+   pages' "Study these cards" becomes "Study". */
+@media (max-width:480px){
+  .reviews-btn{padding:0 var(--s-2);}
+  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
+  .cta-long{display:none;}
+}
+@media (max-width:400px){
+  .wordmark{font-size:1.0625rem;gap:.375rem;}
+  .wordmark-mark{width:24px;height:24px;}
+  .site-header{column-gap:var(--s-2);}
+}
+/* The smallest phones (320px): when there is a count, the count is the button. */
+@media (max-width:340px){
+  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
+  .header-actions,.header-nav{gap:2px;}
+}
 .btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
@@ -758,6 +799,39 @@ a{color:inherit;}
   .test-diagram svg{display:block;width:100%;height:auto;}
   .quiz-lede-n{color:var(--ink-faint);}
 
+  /* ---------- my reviews ---------- */
+  .reviews{padding:var(--s-6) 0 var(--s-8);}
+  .rv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--rule-strong);border-bottom:var(--rule);}
+  .rv-tiles-4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .rv-tile{padding:var(--s-4) var(--s-4) var(--s-4) 0;}
+  .rv-tile + .rv-tile{border-left:var(--rule);padding-left:var(--s-4);}
+  .rv-n{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,1.25rem + 1.2vw,2.5rem);line-height:1;
+        letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .rv-tile.is-due .rv-n{color:var(--accent);}
+  .rv-l{margin-top:var(--s-2);font-size:var(--fs-label);font-weight:600;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);}
+  .rv-action{margin:var(--s-5) 0 0;}
+  .rv-action p{margin:0;font-size:var(--fs-md);line-height:1.55;color:var(--ink-soft);}
+  .rv-note{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-faint);margin:var(--s-3) 0 0;max-width:62ch;}
+  /* The forecast: one row per window, a bar in the accent ink scaled to the
+     busiest window, the count in text ink beside it. */
+  .rv-fc{border-top:var(--rule);}
+  .rv-row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3rem;align-items:center;column-gap:var(--s-4);
+          padding:var(--s-3) 0;border-bottom:var(--rule);}
+  .rv-row-l{font-size:var(--fs-sm);color:var(--ink);}
+  .rv-track{height:.625rem;background:var(--line-soft);border-radius:2px;overflow:hidden;}
+  .rv-fill{display:block;height:100%;background:var(--accent);border-radius:0 2px 2px 0;min-width:0;}
+  .rv-row.is-now .rv-row-l{font-weight:700;}
+  .rv-row-n{text-align:right;font-family:var(--display);font-weight:700;font-size:var(--fs-md);font-variant-numeric:tabular-nums;color:var(--ink);}
+  .rv-row.is-zero .rv-row-n{color:var(--ink-faint);font-weight:600;}
+  @media (max-width:640px){
+    .rv-tiles-4{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .rv-tiles-4 .rv-tile:nth-child(3){border-left:0;padding-left:0;}
+    .rv-tiles-4 .rv-tile:nth-child(n+3){border-top:var(--rule);}
+    .rv-row{grid-template-columns:6.5rem minmax(0,1fr) 2.5rem;column-gap:var(--s-3);}
+    .rv-tile{padding-right:var(--s-2);}
+    .rv-tile + .rv-tile{padding-left:var(--s-3);}
+  }
+
   /* ---------- test yourself ---------- */
   .test{padding:var(--s-6) 0 var(--s-8);}
   .test-inner{max-width:none;margin:0 auto;}
@@ -929,6 +1003,8 @@ a{color:inherit;}
   .header-link:hover{color:var(--ink);}
   .account-btn{max-width:12rem;overflow:hidden;text-overflow:ellipsis;}
   .account-btn.is-signed-in{text-transform:none;letter-spacing:0;font-weight:600;font-size:var(--fs-xs);}
+  @media (max-width:480px){ .account-btn{max-width:5rem;} }   /* room for Reviews on a small phone */
+  @media (max-width:340px){ .account-btn{max-width:4.5rem;padding:0 var(--s-2);} }
   .account-menu{
     position:absolute;top:calc(100% + var(--s-2));right:0;z-index:60;width:min(18.5rem,calc(100vw - 2rem));
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);
@@ -1150,6 +1226,7 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
+      <button class="reviews-btn" id="reviews-btn" type="button" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></button>
       <button class="account-btn" id="account-btn" type="button" aria-haspopup="true" aria-expanded="false">Sign in</button>
       <div class="account-menu" id="account-menu" hidden>
         <p class="am-label">Signed in as</p>
@@ -1314,6 +1391,27 @@ a{color:inherit;}
     </div>
   </section>
 
+  <!-- My reviews: Anki's deck screen for ViewPrep. What is due now, what is
+       coming up, and each started topic with its own due and new counts. -->
+  <section class="reviews" id="reviews" hidden>
+    <div class="test-inner">
+      <button class="link-back" id="reviews-exit-btn" type="button">&larr; Back to catalog</button>
+      <h2 class="test-h" id="reviews-h" tabindex="-1">My reviews</h2>
+      <p class="test-lede">Every card you have answered comes back on its own schedule. Each time you
+        know it, the gap grows: a day, then three, then about a week, up to three weeks. Each time you
+        miss it, it comes back today and grows more slowly from then on.</p>
+      <div class="rv-tiles" id="rv-tiles"></div>
+      <div class="rv-action" id="rv-action"></div>
+      <p class="test-group-lbl">Coming up</p>
+      <div class="rv-fc" id="rv-forecast" role="table" aria-label="Cards due by day"></div>
+      <p class="test-group-lbl">Your cards</p>
+      <div class="rv-tiles rv-tiles-4" id="rv-states"></div>
+      <p class="rv-note">Learning: missed last time, back today. Reviewing: coming back within a week.
+        Learned: known well enough to wait a week or more.</p>
+      <div id="rv-topics"></div>
+    </div>
+  </section>
+
   <section class="study" id="study" hidden>
     <div class="study-bar">
       <button class="link-back" id="back-btn">&larr; Back to catalog</button>
@@ -1469,7 +1567,9 @@ a{color:inherit;}
 
   var state = {
     deckIndex:0, cardIndex:0, flipped:false, track:null,
-    queue:[], queuePos:0,
+    // Each queue entry names its deck as well as its card ({d: deck index, c: card
+    // index}), so one session can mix topics: "Review all due cards" does that.
+    queue:[], queuePos:0, mixed:false,
     tally:{again:0, good:0, easy:0}
   };
 
@@ -1602,35 +1702,48 @@ a{color:inherit;}
 
   // --- Review scheduling ---
   //
-  // A fixed three-step schedule (a Leitner-style system): every card sits in one of
-  // three boxes and each answer moves it to that box outright, rather than the
-  // interval compounding from its own history. Chosen over an adaptive algorithm
-  // deliberately: this site is used over an 8-12 week interview run-up, where a card
-  // scheduled months out would simply never be seen again before the interview, and
-  // where a schedule the user can predict is easier to trust.
+  // Growing intervals, in the style of Anki's classic scheduler (SM-2): each card
+  // carries its own ease (how quickly its gaps grow, starting at 2.5) and every
+  // successful review multiplies its gap by that ease. Known cards fade into the
+  // background; hard ones keep coming back.
   //
-  //   Again -> same day (also requeued later in the current session)
-  //   Good  -> 3 days
-  //   Easy  -> 1 week
+  //   A new card:     Again -> today   Good -> 1 day        Easy -> 4 days
+  //   A review card:  Again -> today, ease -0.2 (not below 1.3)
+  //                   Good  -> gap x ease (at least one day longer than before)
+  //                   Easy  -> gap x ease x 1.3, ease +0.15
   //
-  // No licensed algorithm is involved; Leitner boxes long predate modern SRS software.
+  // Answering Good every time gives 1, 3, 8, 20, then 21 days. Gaps stop at
+  // MAX_INTERVAL: people use this site over an 8-12 week interview run-up, and a
+  // card scheduled months out would never be seen again before the interview.
+  // Cards scheduled under the old fixed 3-day / 1-week boxes carry straight on:
+  // their stored gap and ease are exactly what this needs.
   var QUALITY_AGAIN = 1;
   var QUALITY_GOOD = 3;
   var QUALITY_EASY = 5;
-
-  var SCHEDULE = {};
-  SCHEDULE[QUALITY_AGAIN] = 0;
-  SCHEDULE[QUALITY_GOOD]  = 3;
-  SCHEDULE[QUALITY_EASY]  = 7;
+  var MAX_INTERVAL = 21;
+  var START_EASE = 2.5, MIN_EASE = 1.3;
 
   function schedule(card, quality){
-    var interval = SCHEDULE[quality];
-    if (interval === undefined) { interval = 0; }
-    // reps counts successful answers in a row, and resets on Again. Nothing in the
-    // schedule depends on it; it is kept as a signal for the "learned" count and so
-    // the stored shape stays stable if the scheduling is ever revisited.
+    var ef = typeof card.ef === 'number' ? card.ef : START_EASE;
+    var gap = card.interval || 0;
+    var interval;
+    if (quality === QUALITY_AGAIN) {
+      interval = 0;
+      if (gap > 0) { ef = Math.max(MIN_EASE, ef - 0.2); }
+    } else if (gap <= 0) {
+      // New, or relearning after Again: the first steps are fixed, as in Anki.
+      interval = quality === QUALITY_EASY ? 4 : 1;
+      if (quality === QUALITY_EASY && card.reps > 0) { ef += 0.15; }
+    } else if (quality === QUALITY_GOOD) {
+      interval = Math.max(gap + 1, Math.round(gap * ef));
+    } else {
+      interval = Math.max(Math.round(gap * ef) + 1, Math.round(gap * ef * 1.3));
+      ef += 0.15;
+    }
+    interval = Math.min(MAX_INTERVAL, interval);
+    // reps counts successful answers in a row, and resets on Again.
     var reps = quality === QUALITY_AGAIN ? 0 : card.reps + 1;
-    return { reps: reps, ef: card.ef, interval: interval };
+    return { reps: reps, ef: Math.round(ef * 100) / 100, interval: interval };
   }
 
   function newCardState(){
@@ -1688,7 +1801,8 @@ a{color:inherit;}
     if (days === 1) { return '1 day'; }
     if (days === 7) { return '1 week'; }
     if (days === 14) { return '2 weeks'; }
-    if (days < 21) { return Math.round(days) + ' days'; }
+    if (days === 21) { return '3 weeks'; }
+    if (days < 30) { return Math.round(days) + ' days'; }
     if (days < 365) { return Math.round(days / 30) + ' mo'; }
     return (Math.round(days / 36.5) / 10) + ' yr';
   }
@@ -1827,26 +1941,162 @@ a{color:inherit;}
     return Object.keys(progress[deck.id] || {}).length;
   }
 
-  // Totals across every deck, grouped by which box each card currently sits in.
-  // Derived from the schedule itself rather than a separate log, so it can never
-  // drift out of step with what the site will actually show you.
-  function overallStats(){
+  // Everything My reviews shows, across every live deck, read straight from the
+  // schedule so it can never disagree with what a study session will serve.
+  //   due       answered before and ready now
+  //   brandNew  never answered
+  //   today     answered at least once today
+  //   days      cards not yet due, by how many calendar days away they are
+  //   learning / young / learned: gap of 0, under MATURE_DAYS, MATURE_DAYS or more
+  function reviewStats(){
     var now = Date.now();
-    var out = { started:0, again:0, good:0, easy:0, due:0, total:0 };
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var today = t0.getTime();
+    var out = { total:0, started:0, due:0, brandNew:0, today:0,
+                learning:0, young:0, learned:0, nextDueMs:null, days:{} };
     decks.forEach(function(deck){
-      out.total += deck.cards.length;
-      var dp = progress[deck.id] || {};
-      Object.keys(dp).forEach(function(k){
-        var cs = dp[k];
-        if (!cs || typeof cs.interval !== 'number') { return; }
+      for (var c = 0; c < deck.cards.length; c++){
+        out.total++;
+        var cs = getCardState(deck.id, c);
+        if (!cs || typeof cs.interval !== 'number') { out.brandNew++; continue; }
         out.started++;
-        if (isCardDue(cs, now)) { out.due++; }
-        if (cs.interval >= SCHEDULE[QUALITY_EASY]) { out.easy++; }
-        else if (cs.interval >= SCHEDULE[QUALITY_GOOD]) { out.good++; }
-        else { out.again++; }
-      });
+        if (cs.last && new Date(cs.last).getTime() >= today) { out.today++; }
+        if (cs.interval <= 0) { out.learning++; }
+        else if (cs.interval >= MATURE_DAYS) { out.learned++; }
+        else { out.young++; }
+        var dueMs = new Date(cs.due).getTime();
+        if (dueMs <= now) { out.due++; continue; }
+        var dd = new Date(dueMs); dd.setHours(0, 0, 0, 0);
+        var away = Math.max(1, Math.round((dd.getTime() - today) / DAY_MS));
+        out.days[away] = (out.days[away] || 0) + 1;
+        if (out.nextDueMs === null || dueMs < out.nextDueMs) { out.nextDueMs = dueMs; }
+      }
     });
     return out;
+  }
+
+  // The count on the header button: cards due now, as Anki shows on its deck screen.
+  function updateReviewsBadge(){
+    var n = document.getElementById('reviews-n');
+    var btn = document.getElementById('reviews-btn');
+    if (!n || !btn || !decks.length) { return; }
+    var due = reviewStats().due;
+    n.hidden = due === 0;
+    n.textContent = due > 99 ? '99+' : String(due);
+    btn.setAttribute('aria-label', due ? 'My reviews, ' + due + ' due' : 'My reviews');
+  }
+
+  function showReviews(){
+    if (!els.study.hidden) { endSession('left'); }
+    els.mainView.hidden = true;
+    els.introSection.hidden = true;
+    els.study.hidden = true;
+    els.testView.hidden = true;
+    els.reviewsView.hidden = false;
+    setNav('reviews');
+    renderReviews();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.getElementById('reviews-h').focus();
+    track('reviews_open', {});
+  }
+  function exitReviews(){
+    els.reviewsView.hidden = true;
+    els.mainView.hidden = false;
+    setNav('decks');
+    renderCatalog();
+  }
+
+  function renderReviews(){
+    var st = reviewStats();
+    var esc = escHtml;
+    function tile(n, label, cls){
+      return '<div class="rv-tile' + (cls ? ' ' + cls : '') + '"><div class="rv-n">' + n.toLocaleString('en-GB') +
+        '</div><div class="rv-l">' + esc(label) + '</div></div>';
+    }
+    document.getElementById('rv-tiles').innerHTML =
+      tile(st.due, 'Due now', st.due ? 'is-due' : '') +
+      tile(st.today, 'Answered today') +
+      tile(st.brandNew, 'Not started yet');
+
+    var act = document.getElementById('rv-action');
+    act.innerHTML = '';
+    if (st.due) {
+      var go = document.createElement('button');
+      go.type = 'button';
+      go.className = 'btn-solid';
+      go.textContent = 'Review all due cards \u00b7 ' + st.due;
+      go.addEventListener('click', openAllDue);
+      act.appendChild(go);
+    } else {
+      var p = document.createElement('p');
+      p.textContent = !st.started
+        ? 'Nothing to review yet. Start a topic from the catalog and its cards will be scheduled here as you answer them.'
+        : 'Nothing due right now.' + (st.nextDueMs ? ' The next card comes back ' + formatWhenDue(st.nextDueMs) + '.' : '');
+      act.appendChild(p);
+    }
+
+    // Windows chosen to match how people plan revision: today, tomorrow, the next
+    // few days, the rest of the week, next week, and the week after.
+    function sum(from, to){ var n = 0; for (var d = from; d <= to; d++) { n += st.days[d] || 0; } return n; }
+    var later = 0;
+    Object.keys(st.days).forEach(function(k){ if (+k > 21) { later += st.days[k]; } });
+    var rows = [
+      ['Due now', st.due, true], ['Tomorrow', sum(1, 1)], ['In 2\u20133 days', sum(2, 3)],
+      ['In 4\u20137 days', sum(4, 7)], ['In 8\u201314 days', sum(8, 14)], ['In 15\u201321 days', sum(15, 21) + later]
+    ];
+    var max = Math.max.apply(null, rows.map(function(r){ return r[1]; })) || 1;
+    document.getElementById('rv-forecast').innerHTML = rows.map(function(r){
+      var pct = r[1] ? Math.max(2, Math.round(r[1] / max * 100)) : 0;
+      return '<div class="rv-row' + (r[2] ? ' is-now' : '') + (r[1] ? '' : ' is-zero') + '" role="row">' +
+        '<span class="rv-row-l" role="rowheader">' + esc(r[0]) + '</span>' +
+        '<span class="rv-track" aria-hidden="true"><span class="rv-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="rv-row-n" role="cell">' + r[1] + '</span></div>';
+    }).join('');
+
+    document.getElementById('rv-states').innerHTML =
+      tile(st.brandNew, 'New') + tile(st.learning, 'Learning') +
+      tile(st.young, 'Reviewing') + tile(st.learned, 'Learned');
+
+    // Started topics only, grouped by track: the part of Anki's deck list that
+    // says where the work is. Each row opens that topic's due and new cards.
+    var wrap = document.getElementById('rv-topics');
+    wrap.innerHTML = '';
+    TRACKS.forEach(function(trk){
+      var rowsHtml = [];
+      decks.forEach(function(deck, i){
+        if (deck.track !== trk.id) { return; }
+        var ds = deckStats(deck);
+        if (!ds.started) { return; }
+        rowsHtml.push({ deck: deck, i: i, ds: ds });
+      });
+      if (!rowsHtml.length) { return; }
+      var lbl = document.createElement('p');
+      lbl.className = 'test-group-lbl';
+      lbl.textContent = trk.name;
+      wrap.appendChild(lbl);
+      var grid = document.createElement('div');
+      grid.className = 'test-deck-grid';
+      rowsHtml.forEach(function(r){
+        var ds = r.ds, bits = [];
+        if (ds.due) { bits.push(ds.due + ' due'); }
+        if (ds.brandNew) { bits.push(ds.brandNew + ' new'); }
+        var meta = bits.length ? bits.join(' \u00b7 ')
+          : (ds.nextDueMs ? 'Next ' + formatWhenDue(ds.nextDueMs) : 'All caught up');
+        var pct = ds.total ? Math.round(ds.mature / ds.total * 100) : 0;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'test-deck' + (!bits.length ? ' is-done' : '');
+        btn.innerHTML = '<span class="test-deck-nm">' + esc(r.deck.name) + '</span>' +
+          '<span class="test-deck-meta"><span>Status</span><span>' + esc(meta) + '</span></span>' +
+          '<span class="test-bar"><span class="test-bar-fill" style="width:' + pct + '%"></span></span>';
+        btn.addEventListener('click', function(){
+          var caughtUp = (ds.due + ds.brandNew) === 0;
+          openDeck(r.i, caughtUp);
+        });
+        grid.appendChild(btn);
+      });
+      wrap.appendChild(grid);
+    });
   }
 
   // Review is deck-scoped, so the button sends you to whichever deck has the most
@@ -1914,6 +2164,7 @@ a{color:inherit;}
     testRetryBtn: document.getElementById('test-retry-btn'),
     testNextBtn: document.getElementById('test-next-btn'),
     testView: document.getElementById('test'),
+    reviewsView: document.getElementById('reviews'),
     testInput: document.getElementById('test-input'),
     testWrite: document.getElementById('test-write'),
     testChoices: document.getElementById('test-choices'),
@@ -2427,7 +2678,9 @@ a{color:inherit;}
   // selected. Study sessions go out through backToCatalog so the session is
   // ended and counted rather than just hidden.
   function goToCatalogTrack(track){
-    if (!els.testView.hidden) {
+    if (!els.reviewsView.hidden) {
+      exitReviews();
+    } else if (!els.testView.hidden) {
       exitTest();
     } else if (!els.study.hidden) {
       backToCatalog();
@@ -2545,6 +2798,7 @@ a{color:inherit;}
   // One track at a time, chosen by the toggle, laid out by category in the same
   // order as the header menu so the page and the menu never disagree.
   function renderCatalog(){
+    updateReviewsBadge();
     els.deckGrid.innerHTML = '';
     if (!decks.length) { return; }
     var groups = DECK_GROUPS[state.track] || [];
@@ -2699,7 +2953,8 @@ a{color:inherit;}
 
   function openDeck(i, includeAll){
     state.deckIndex = i;
-    state.queue = buildSession(decks[i], includeAll);
+    state.mixed = false;
+    state.queue = buildSession(decks[i], includeAll).map(function(c){ return { d: i, c: c }; });
     state.queuePos = 0;
     sessionEnded = false;
     track('deck_open', {
@@ -2708,12 +2963,39 @@ a{color:inherit;}
       due: state.queue.length,
       all: !!includeAll
     });
-    state.cardIndex = state.queue.length ? state.queue[0] : 0;
+    startSession();
+  }
+
+  // Every card due for review, across all topics, in catalog order: Anki's
+  // "study the whole collection". New cards are not included; they are started
+  // topic by topic, so a review session stays a review.
+  function openAllDue(){
+    var now = Date.now(), q = [];
+    decks.forEach(function(deck, i){
+      for (var c = 0; c < deck.cards.length; c++){
+        var cs = getCardState(deck.id, c);
+        if (cs && isCardDue(cs, now)) { q.push({ d: i, c: c }); }
+      }
+    });
+    state.mixed = true;
+    state.queue = q;
+    state.queuePos = 0;
+    state.deckIndex = q.length ? q[0].d : 0;
+    sessionEnded = false;
+    track('review_all_open', { due: q.length });
+    startSession();
+  }
+
+  function startSession(){
+    els.backBtn.innerHTML = state.mixed ? '&larr; Back to my reviews' : '&larr; Back to catalog';
+    els.catalogBtn.textContent = state.mixed ? 'Back to my reviews' : 'Back to catalog';
+    state.cardIndex = state.queue.length ? state.queue[0].c : 0;
     state.tally = {again:0, good:0, easy:0};
     els.introSection.hidden = true;
     els.mainView.hidden = true;
+    els.reviewsView.hidden = true;
     els.study.hidden = false;
-    setNav('decks');
+    setNav(state.mixed ? 'reviews' : 'decks');
     els.complete.hidden = true;
     els.cardStage.hidden = false;
     els.flipBtn.hidden = false;
@@ -2742,7 +3024,7 @@ a{color:inherit;}
     var reviewed = state.tally.again + state.tally.good + state.tally.easy;
     track('session_end', {
       how: how,
-      deck: deck ? deck.id : null,
+      deck: state.mixed ? 'all-due' : (deck ? deck.id : null),
       reviewed: reviewed,
       again: state.tally.again,
       good: state.tally.good,
@@ -3219,6 +3501,7 @@ a{color:inherit;}
   }
 
   function startTest(){
+    els.reviewsView.hidden = true;
     els.mainView.hidden = true;
     els.introSection.hidden = true;
     els.study.hidden = true;
@@ -3256,9 +3539,18 @@ a{color:inherit;}
     for (var i = 0; i < items.length; i++){
       items[i].classList.toggle('is-active', items[i].getAttribute('data-nav') === which);
     }
+    var rb = document.getElementById('reviews-btn');
+    if (rb) { rb.classList.toggle('is-active', which === 'reviews'); }
   }
 
   function backToCatalog(){
+    if (state.mixed) {
+      var done = state.tally.again + state.tally.good + state.tally.easy;
+      if (!currentUser && !savePromptSeenThisVisit && done >= SAVE_PROMPT_MIN_CARDS) { pendingSavePrompt = true; }
+      endSession('left');
+      showReviews();
+      return;
+    }
     var openedDeck = decks[state.deckIndex];
     // Leaving mid-session still counts as having invested effort. Rather than block
     // the click, note it and let the catalog they land on make the offer.
@@ -3378,10 +3670,12 @@ a{color:inherit;}
   window.addEventListener('resize', function(){ sizeCard(); });
 
   function renderCard(){
+    var entry = state.queue[state.queuePos];
+    state.deckIndex = entry.d;
+    state.cardIndex = entry.c;
     var deck = currentDeck();
-    state.cardIndex = state.queue[state.queuePos];
     var card = deck.cards[state.cardIndex];
-    els.deckName.textContent = deck.name;
+    els.deckName.textContent = state.mixed ? 'All due · ' + deck.name : deck.name;
     els.progressText.textContent = (state.queuePos + 1) + ' of ' + state.queue.length + ' due';
     els.progressFill.style.width =
       (state.queue.length ? (state.queuePos / state.queue.length * 100) : 0) + '%';
@@ -3432,6 +3726,7 @@ a{color:inherit;}
     progress[deck.id] = progress[deck.id] || {};
     progress[deck.id][cardIdx] = newState;
     saveProgress(progress);
+    updateReviewsBadge();
     if (currentUser) { upsertRemoteProgress(currentUser.id, deck.id, cardIdx, newState); }
     // The single most important step in the funnel: did they actually study
     // anything, or just look at the catalog and leave?
@@ -3442,7 +3737,7 @@ a{color:inherit;}
       // Requeue a few cards later in this same session rather than immediately next,
       // so it gets another attempt before the session ends but isn't just repeated.
       var insertAt = Math.min(state.queue.length, state.queuePos + 4);
-      state.queue.splice(insertAt, 0, cardIdx);
+      state.queue.splice(insertAt, 0, { d: state.deckIndex, c: cardIdx });
     } else if (quality === QUALITY_GOOD) { state.tally.good++; }
     else { state.tally.easy++; }
 
@@ -3478,7 +3773,8 @@ a{color:inherit;}
 
   function showComplete(){
     var deck = currentDeck();
-    var st = deckStats(deck);
+    var st = state.mixed ? reviewStats() : deckStats(deck);
+    els.restartBtn.hidden = state.mixed;
     endSession('finished');
     els.progressFill.style.width = '100%';
     els.progressText.textContent = 'Session complete';
@@ -3509,8 +3805,8 @@ a{color:inherit;}
     if (reviewed === 0) {
       els.completeHeading.textContent = 'Nothing due right now.';
       els.completeNext.textContent = st.nextDueMs
-        ? 'You are caught up on this deck. The next card is scheduled ' + formatWhenDue(st.nextDueMs) + '.'
-        : 'You are caught up on this deck.';
+        ? 'You are caught up on ' + (state.mixed ? 'every topic' : 'this deck') + '. The next card is scheduled ' + formatWhenDue(st.nextDueMs) + '.'
+        : 'You are caught up on ' + (state.mixed ? 'every topic' : 'this deck') + '.';
     } else {
       els.completeHeading.textContent = 'Session complete.';
       els.completeNext.textContent = st.nextDueMs
@@ -3588,6 +3884,8 @@ a{color:inherit;}
     openDeck(state.deckIndex);
   });
   els.resetBtn.addEventListener('click', resetProgress);
+  document.getElementById('reviews-btn').addEventListener('click', showReviews);
+  document.getElementById('reviews-exit-btn').addEventListener('click', exitReviews);
   function startTrack(t){
     setTrack(t);
     track('hero_start', { track: t });
@@ -3654,6 +3952,7 @@ a{color:inherit;}
   function openFromHash(){
     var h = (window.location.hash || '').toLowerCase();
     if (h === '#test') { startTest(); return true; }
+    if (h === '#reviews') { showReviews(); return true; }
     // The static deck pages link back to a track heading, which only exists once
     // the catalog has rendered, so the scroll happens here rather than natively.
     if (h.indexOf('#track-') === 0 && DECK_GROUPS[h.slice(7)] && h.slice(7) !== 'all'){

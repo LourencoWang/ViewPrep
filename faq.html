@@ -261,6 +261,47 @@ a{color:inherit;}
 .btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
 .prev-btn[disabled]{opacity:.35;cursor:default;}
+/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
+   number of cards due now in the accent ink when there are any. On a phone the
+   word goes and the icon and count stay, so the top row still fits. */
+.reviews-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
+  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
+  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast);
+}
+.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
+.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.reviews-btn.is-active{border-color:var(--ink);}
+.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
+  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+@media (max-width:640px){
+  .reviews-btn{padding:0 var(--s-3);}
+  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
+/* A small phone: logo, theme, Reviews and one action on one line. The topic
+   pages' "Study these cards" becomes "Study". */
+@media (max-width:480px){
+  .reviews-btn{padding:0 var(--s-2);}
+  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
+  .cta-long{display:none;}
+}
+@media (max-width:400px){
+  .wordmark{font-size:1.0625rem;gap:.375rem;}
+  .wordmark-mark{width:24px;height:24px;}
+  .site-header{column-gap:var(--s-2);}
+}
+/* The smallest phones (320px): when there is a count, the count is the button. */
+@media (max-width:340px){
+  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
+  .header-actions,.header-nav{gap:2px;}
+}
 .btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
@@ -497,9 +538,11 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="header-cta" href="https://viewprep.net/">Study these cards</a>
+      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
+      <a class="header-cta" href="https://viewprep.net/">Study<span class="cta-long"> these cards</span></a>
     </nav>
   </header>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmplanning","awmretirement","awmclients","awmregulation"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
 
   <div class="prose">
   <p class="crumb"><a href="/">ViewPrep</a> / FAQ</p>
@@ -512,7 +555,7 @@ a{color:inherit;}
   <h2>Do I need a finance background to use it?</h2>
   <p>No, and that is the point. Every deck is sequenced from the most basic concept to the more demanding ones, so you can start at accounting fundamentals knowing nothing and work upward. Most interview prep material assumes you already speak the language.</p>
   <h2>How does the review scheduling work?</h2>
-  <p>After each card you choose Again, Good or Easy. Again brings the card back the same day, Good in three days, Easy in a week. Cards you find difficult come round more often, and cards you know get out of your way. The intervals are fixed and predictable rather than adaptive, because you are preparing over weeks, not years.</p>
+  <p>After each card you choose Again, Good or Easy, and the gap before you see it again grows each time you know it, in the style of Anki. A new card answered Good comes back the next day, then after three days, then about a week, up to three weeks; Easy stretches the gap further. Again brings a card back the same day and makes its gaps grow more slowly from then on. Gaps stop at three weeks because you are preparing over weeks, not years. My reviews, the button beside Sign in, shows what is due now and what is coming up.</p>
   <h2>What is on the cards?</h2>
   <p>Six finance careers, ten topics each. Investment banking: accounting, the three statements, valuation, LBOs, M&amp;A and the deal process. Private equity: paper LBOs, returns, due diligence, value creation and exits. Private credit: credit analysis, covenants, loan terms and recovery. Hedge funds: strategies, stock pitches, shorting, macro and risk. Equity research: forecasting, earnings, multiples and report writing. Asset and wealth management: asset allocation, fixed income, funds, financial planning, clients and UK regulation.</p>
   <h2>Is this for UK spring weeks and internships?</h2>
@@ -533,7 +576,7 @@ a{color:inherit;}
     <a class="btn" href="/">Study the cards</a>
   </div>
   </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ViewPrep really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely. All 1,214 cards across all 60 topics are free, there is no paid tier, no trial, and no card is held back behind an account."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can study every card signed out, and your progress is saved in your browser. An account only adds two things: your progress survives clearing your browser data, and it follows you between your phone and your laptop."}}, {"@type": "Question", "name": "Do I need a finance background to use it?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is the point. Every deck is sequenced from the most basic concept to the more demanding ones, so you can start at accounting fundamentals knowing nothing and work upward. Most interview prep material assumes you already speak the language."}}, {"@type": "Question", "name": "How does the review scheduling work?", "acceptedAnswer": {"@type": "Answer", "text": "After each card you choose Again, Good or Easy. Again brings the card back the same day, Good in three days, Easy in a week. Cards you find difficult come round more often, and cards you know get out of your way. The intervals are fixed and predictable rather than adaptive, because you are preparing over weeks, not years."}}, {"@type": "Question", "name": "What is on the cards?", "acceptedAnswer": {"@type": "Answer", "text": "Six finance careers, ten topics each. Investment banking: accounting, the three statements, valuation, LBOs, M&A and the deal process. Private equity: paper LBOs, returns, due diligence, value creation and exits. Private credit: credit analysis, covenants, loan terms and recovery. Hedge funds: strategies, stock pitches, shorting, macro and risk. Equity research: forecasting, earnings, multiples and report writing. Asset and wealth management: asset allocation, fixed income, funds, financial planning, clients and UK regulation."}}, {"@type": "Question", "name": "Is this for UK spring weeks and internships?", "acceptedAnswer": {"@type": "Answer", "text": "It suits any early finance interview. It was built during a UK spring week cycle, so the coverage leans towards the technical questions asked at first-year insight programmes, summer internships and graduate interviews."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The site is built to work on a phone, which is where most people actually revise."}}, {"@type": "Question", "name": "How is this different from Anki?", "acceptedAnswer": {"@type": "Answer", "text": "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,214 cards already written and ordered, so there is nothing to build before you can start. If you already have a deck you like, Anki is excellent."}}, {"@type": "Question", "name": "Will you add more cards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. New decks and cards get added over time. Nothing that is free today will move behind a paywall later."}}, {"@type": "Question", "name": "How do I delete my account and data?", "acceptedAnswer": {"@type": "Answer", "text": "Email support@viewprep.net and ask. Your account, your synced progress and any usage events tied to it are removed."}}, {"@type": "Question", "name": "Can I suggest a correction?", "acceptedAnswer": {"@type": "Answer", "text": "Please do. If a card is wrong or misleading, email support@viewprep.net with the deck and the card, and it gets fixed. A confidently wrong answer in an interview is worse than no answer, so corrections are genuinely welcome."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ViewPrep really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely. All 1,214 cards across all 60 topics are free, there is no paid tier, no trial, and no card is held back behind an account."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can study every card signed out, and your progress is saved in your browser. An account only adds two things: your progress survives clearing your browser data, and it follows you between your phone and your laptop."}}, {"@type": "Question", "name": "Do I need a finance background to use it?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is the point. Every deck is sequenced from the most basic concept to the more demanding ones, so you can start at accounting fundamentals knowing nothing and work upward. Most interview prep material assumes you already speak the language."}}, {"@type": "Question", "name": "How does the review scheduling work?", "acceptedAnswer": {"@type": "Answer", "text": "After each card you choose Again, Good or Easy, and the gap before you see it again grows each time you know it, in the style of Anki. A new card answered Good comes back the next day, then after three days, then about a week, up to three weeks; Easy stretches the gap further. Again brings a card back the same day and makes its gaps grow more slowly from then on. Gaps stop at three weeks because you are preparing over weeks, not years. My reviews, the button beside Sign in, shows what is due now and what is coming up."}}, {"@type": "Question", "name": "What is on the cards?", "acceptedAnswer": {"@type": "Answer", "text": "Six finance careers, ten topics each. Investment banking: accounting, the three statements, valuation, LBOs, M&A and the deal process. Private equity: paper LBOs, returns, due diligence, value creation and exits. Private credit: credit analysis, covenants, loan terms and recovery. Hedge funds: strategies, stock pitches, shorting, macro and risk. Equity research: forecasting, earnings, multiples and report writing. Asset and wealth management: asset allocation, fixed income, funds, financial planning, clients and UK regulation."}}, {"@type": "Question", "name": "Is this for UK spring weeks and internships?", "acceptedAnswer": {"@type": "Answer", "text": "It suits any early finance interview. It was built during a UK spring week cycle, so the coverage leans towards the technical questions asked at first-year insight programmes, summer internships and graduate interviews."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The site is built to work on a phone, which is where most people actually revise."}}, {"@type": "Question", "name": "How is this different from Anki?", "acceptedAnswer": {"@type": "Answer", "text": "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,214 cards already written and ordered, so there is nothing to build before you can start. If you already have a deck you like, Anki is excellent."}}, {"@type": "Question", "name": "Will you add more cards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. New decks and cards get added over time. Nothing that is free today will move behind a paywall later."}}, {"@type": "Question", "name": "How do I delete my account and data?", "acceptedAnswer": {"@type": "Answer", "text": "Email support@viewprep.net and ask. Your account, your synced progress and any usage events tied to it are removed."}}, {"@type": "Question", "name": "Can I suggest a correction?", "acceptedAnswer": {"@type": "Answer", "text": "Please do. If a card is wrong or misleading, email support@viewprep.net with the deck and the card, and it gets fixed. A confidently wrong answer in an interview is worse than no answer, so corrections are genuinely welcome."}}]}</script>
 
   <footer class="site-footer">
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
