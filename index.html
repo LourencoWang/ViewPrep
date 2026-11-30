@@ -815,7 +815,7 @@ a{color:inherit;}
   /* The forecast: one row per window, a bar in the accent ink scaled to the
      busiest window, the count in text ink beside it. */
   .rv-fc{border-top:var(--rule);}
-  .rv-row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3rem;align-items:center;column-gap:var(--s-4);
+  .rv-row{display:grid;grid-template-columns:10rem minmax(0,1fr) 3rem;align-items:center;column-gap:var(--s-4);
           padding:var(--s-3) 0;border-bottom:var(--rule);}
   .rv-row-l{font-size:var(--fs-sm);color:var(--ink);}
   .rv-track{height:.625rem;background:var(--line-soft);border-radius:2px;overflow:hidden;}
@@ -827,7 +827,7 @@ a{color:inherit;}
     .rv-tiles-4{grid-template-columns:repeat(2,minmax(0,1fr));}
     .rv-tiles-4 .rv-tile:nth-child(3){border-left:0;padding-left:0;}
     .rv-tiles-4 .rv-tile:nth-child(n+3){border-top:var(--rule);}
-    .rv-row{grid-template-columns:6.5rem minmax(0,1fr) 2.5rem;column-gap:var(--s-3);}
+    .rv-row{grid-template-columns:8rem minmax(0,1fr) 2.5rem;column-gap:var(--s-3);}
     .rv-tile{padding-right:var(--s-2);}
     .rv-tile + .rv-tile{padding-left:var(--s-3);}
   }
@@ -2035,14 +2035,13 @@ a{color:inherit;}
       act.appendChild(p);
     }
 
-    // Windows chosen to match how people plan revision: today, tomorrow, the next
-    // few days, the rest of the week, next week, and the week after.
+    // Three windows: today, the next three days, and everything after that
+    // (up to the three-week cap), so every scheduled card is counted once.
     function sum(from, to){ var n = 0; for (var d = from; d <= to; d++) { n += st.days[d] || 0; } return n; }
     var later = 0;
-    Object.keys(st.days).forEach(function(k){ if (+k > 21) { later += st.days[k]; } });
+    Object.keys(st.days).forEach(function(k){ if (+k >= 4) { later += st.days[k]; } });
     var rows = [
-      ['Due now', st.due, true], ['Tomorrow', sum(1, 1)], ['In 2\u20133 days', sum(2, 3)],
-      ['In 4\u20137 days', sum(4, 7)], ['In 8\u201314 days', sum(8, 14)], ['In 15\u201321 days', sum(15, 21) + later]
+      ['Today', st.due, true], ['In 1\u20133 days', sum(1, 3)], ['In 4 days or later', later]
     ];
     var max = Math.max.apply(null, rows.map(function(r){ return r[1]; })) || 1;
     document.getElementById('rv-forecast').innerHTML = rows.map(function(r){
