@@ -3342,6 +3342,38 @@ a{color:inherit;}
     var cap = Math.max(fh, Math.round(window.innerHeight * 0.84));
     var bh = Math.min(cap, Math.max(fh, backNeed));
     els.flashcard.style.setProperty('--card-h', (state.flipped ? bh : fh) + 'px');
+    // Placed from the question side only, so flipping to a long answer grows
+    // the card downwards instead of moving it.
+    // A frame later, once the study view is showing and the rating buttons
+    // have been hidden, so neither is counted.
+    if (!state.flipped) {
+      requestAnimationFrame(function(){ if (!state.flipped) { placeDesk(fh); } });
+    }
+  }
+
+  // On a screen taller than the study page (a tablet held upright, a large
+  // monitor) the footer would end halfway down with blank screen below it.
+  // The spare height goes to the card area instead: the footer reaches the
+  // bottom and the card sits a little above the middle of the space left.
+  // cardH is the card's target height, since the real one may be mid-animation.
+  function placeDesk(cardH){
+    var desk = els.cardStage.parentNode;
+    desk.style.minHeight = '';
+    desk.style.paddingTop = '';
+    if (els.study.hidden || els.cardStage.hidden) { return; }
+    // The page's own height, not the document's: that never reads less than
+    // the window, which would hide exactly the spare room being measured.
+    var page = els.study.closest('.page');
+    var gap = parseFloat(getComputedStyle(desk).rowGap) || 0, content = 0, n = 0;
+    Array.prototype.forEach.call(desk.children, function(k){
+      if (k.hidden || !k.offsetHeight) { return; }
+      content += (k === els.cardStage ? cardH : k.offsetHeight) + (n++ ? gap : 0);
+    });
+    var rest = page.offsetHeight - desk.offsetHeight;
+    var spare = window.innerHeight - (rest + content);
+    if (spare <= 0) { return; }
+    desk.style.minHeight = (content + spare) + 'px';
+    desk.style.paddingTop = Math.round(spare * 0.4) + 'px';
   }
   window.addEventListener('resize', function(){ sizeCard(); });
 
@@ -3451,6 +3483,7 @@ a{color:inherit;}
     els.progressFill.style.width = '100%';
     els.progressText.textContent = 'Session complete';
     els.cardStage.hidden = true;
+    placeDesk(0);
     els.flipBtn.hidden = true;
     els.ratingRow.hidden = true;
 
