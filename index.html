@@ -321,33 +321,30 @@ a{color:inherit;}
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
-/* Six tracks plus Glossary and Test yourself share the bar, so the items sit a
-   little closer than the base padding. */
-@media (min-width:1280px){
-  .main-nav .nav-item{padding:0 var(--s-2);}
-  .main-nav .nav-item::after{left:var(--s-2);right:var(--s-2);}
-}
-/* ---------- narrower screens ----------
-   Below the width where the eight items fit beside the logo, the section nav
-   becomes its own scrolling strip under the logo instead of pushing the page
+/* ---------- header rows ----------
+   Six tracks plus Glossary and Test yourself are too many to sit beside the
+   logo, so the section nav always has its own row under it. On a screen too
+   narrow for the whole row, it scrolls sideways instead of pushing the page
    wider than the screen. */
-@media (max-width:1279px){
-  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-  .main-nav{
-    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-    scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .main-nav::-webkit-scrollbar{display:none;}
-  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-     the nav would also hide the dropdown menus that open from it. */
-  .main-nav::after{
-    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-  }
-  .header-actions,.header-nav{margin-left:auto;}
+.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+.main-nav{
+  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
-/* On a phone the logo, the theme switch and one action must share a line. */
+.main-nav::-webkit-scrollbar{display:none;}
+/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+   the nav would also hide the dropdown menus that open from it. */
+.main-nav::after{
+  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+}
+.header-actions,.header-nav{margin-left:auto;}
+/* A little more air between items where the row has room for it (a laptop);
+   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
+@media (min-width:1100px){
+  .main-nav{column-gap:var(--s-2);}
+}/* On a phone the logo, the theme switch and one action must share a line. */
 @media (max-width:640px){
   .site-header{column-gap:var(--s-3);}
   .header-actions,.header-nav{gap:var(--s-1);}
@@ -905,20 +902,19 @@ a{color:inherit;}
   .nav-deck{color:var(--ink-soft);}
   .nav-deck:hover{color:var(--ink);}
   .nav-sub-head{padding:var(--s-2) var(--s-3);}
-  @media (max-width:1279px){
-    /* The nav is a scrolling strip here, so a panel anchored to its button would
-       be clipped by it: the panel drops from the header instead. */
-    .nav-drop{position:static;}
-    .nav-panel{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:var(--s-2);
-               background:var(--bg);padding-bottom:var(--s-2);}  /* nothing shows through the gap */
-    .nav-deck{white-space:normal;line-height:1.3;padding-block:var(--s-2);}
-    .nav-cats,.nav-sub{min-width:0;width:100%;}
-    .nav-sub{max-height:44vh;}
-    .nav-cat,.nav-deck{min-height:var(--control-h);font-size:var(--fs-md);}
-  }
-  @media (min-width:721px) and (max-width:1279px){
-    /* A tablet or small laptop has room for the categories and their topics
-       side by side, so it keeps the desktop flyout under the strip. */
+  /* The nav is its own row that can scroll sideways, so a panel anchored to its
+     button would be clipped by it: the panel drops from the header instead.
+     On a phone it is the full width, the categories above their topics. */
+  .nav-drop{position:static;}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:var(--s-2);
+             background:var(--bg);padding-bottom:var(--s-2);}  /* nothing shows through the gap */
+  .nav-deck{white-space:normal;line-height:1.3;padding-block:var(--s-2);}
+  .nav-cats,.nav-sub{min-width:0;width:100%;}
+  .nav-sub{max-height:44vh;}
+  .nav-cat,.nav-deck{min-height:var(--control-h);font-size:var(--fs-md);}
+  @media (min-width:721px){
+    /* A tablet or laptop has room for the categories and their topics side by
+       side; openMenu lines the panel up under the track that opened it. */
     .nav-panel{right:auto;flex-direction:row;align-items:flex-start;background:none;padding-bottom:0;}
     .nav-cats{width:17rem;}
     .nav-sub{width:24rem;max-height:min(70vh,560px);}
@@ -1100,7 +1096,7 @@ a{color:inherit;}
     <div class="wordmark"><svg class="wordmark-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></div>
     <nav class="main-nav" id="main-nav" aria-label="Sections">
       <div class="nav-drop" data-menu="ib">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Banking<span class="nav-chev" aria-hidden="true"></span></button>
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Investment Banking<span class="nav-chev" aria-hidden="true"></span></button>
         <div class="nav-panel" hidden>
           <div class="nav-cats"></div>
           <div class="nav-sub" hidden></div>
@@ -2503,6 +2499,21 @@ a{color:inherit;}
     // (about 480px of the two panels), so open the first category there too and
     // not just on a laptop. Phones still expand on tap.
     if (groups.length && window.innerWidth > 720) { showSubmenu(drop, groups[0]); }
+    placePanel(drop);
+  }
+
+  // From a tablet up the panel starts under the track that opened it, pulled
+  // back left if it would run past the header's right edge. A phone uses the
+  // full width, so the inline position is cleared there.
+  function placePanel(drop){
+    var panel = drop.querySelector('.nav-panel');
+    panel.style.left = '';
+    if (window.innerWidth <= 720 || panel.hidden) { return; }
+    var header = drop.closest('.site-header');
+    var hr = header.getBoundingClientRect();
+    var tr = drop.querySelector('.nav-trigger').getBoundingClientRect();
+    var x = Math.min(tr.left - hr.left, hr.width - panel.offsetWidth);
+    panel.style.left = Math.max(0, Math.round(x)) + 'px';
   }
 
   (function(){
@@ -3314,9 +3325,22 @@ a{color:inherit;}
     if (!els.flashcard || !els.inner) { return; }
     var front = els.inner.querySelector('.face-front'), back = els.inner.querySelector('.face-back');
     if (!front || !back) { return; }
-    var fh = Math.max(200, faceNeed(front));
+    // Measure both faces with the card collapsed to its minimum. A face's text
+    // box stretches to fill the card, so measured at the current height it
+    // reports that height back, and a card that once showed a long answer
+    // would keep that height for every short question after it. The collapse
+    // is undone before the browser paints, with the transition off so the
+    // card animates from where it really was.
+    var fc = els.flashcard, prev = fc.style.getPropertyValue('--card-h');
+    fc.style.transition = 'none';
+    fc.style.setProperty('--card-h', '0px');
+    var frontNeed = faceNeed(front), backNeed = faceNeed(back);
+    if (prev) { fc.style.setProperty('--card-h', prev); } else { fc.style.removeProperty('--card-h'); }
+    void fc.offsetHeight;
+    fc.style.transition = '';
+    var fh = Math.max(200, frontNeed);
     var cap = Math.max(fh, Math.round(window.innerHeight * 0.84));
-    var bh = Math.min(cap, Math.max(fh, faceNeed(back)));
+    var bh = Math.min(cap, Math.max(fh, backNeed));
     els.flashcard.style.setProperty('--card-h', (state.flipped ? bh : fh) + 'px');
   }
   window.addEventListener('resize', function(){ sizeCard(); });

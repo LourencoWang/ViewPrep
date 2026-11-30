@@ -302,33 +302,30 @@ a{color:inherit;}
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
-/* Six tracks plus Glossary and Test yourself share the bar, so the items sit a
-   little closer than the base padding. */
-@media (min-width:1280px){
-  .main-nav .nav-item{padding:0 var(--s-2);}
-  .main-nav .nav-item::after{left:var(--s-2);right:var(--s-2);}
-}
-/* ---------- narrower screens ----------
-   Below the width where the eight items fit beside the logo, the section nav
-   becomes its own scrolling strip under the logo instead of pushing the page
+/* ---------- header rows ----------
+   Six tracks plus Glossary and Test yourself are too many to sit beside the
+   logo, so the section nav always has its own row under it. On a screen too
+   narrow for the whole row, it scrolls sideways instead of pushing the page
    wider than the screen. */
-@media (max-width:1279px){
-  .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-  .main-nav{
-    order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-    margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-    scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .main-nav::-webkit-scrollbar{display:none;}
-  /* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-     the nav would also hide the dropdown menus that open from it. */
-  .main-nav::after{
-    content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-    background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-  }
-  .header-actions,.header-nav{margin-left:auto;}
+.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
+.main-nav{
+  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
+  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
-/* On a phone the logo, the theme switch and one action must share a line. */
+.main-nav::-webkit-scrollbar{display:none;}
+/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
+   the nav would also hide the dropdown menus that open from it. */
+.main-nav::after{
+  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
+  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
+}
+.header-actions,.header-nav{margin-left:auto;}
+/* A little more air between items where the row has room for it (a laptop);
+   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
+@media (min-width:1100px){
+  .main-nav{column-gap:var(--s-2);}
+}/* On a phone the logo, the theme switch and one action must share a line. */
 @media (max-width:640px){
   .site-header{column-gap:var(--s-3);}
   .header-actions,.header-nav{gap:var(--s-1);}
@@ -481,7 +478,7 @@ a{color:inherit;}
   <header class="site-header">
     <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib">Banking</a>
+      <a class="nav-item" href="https://viewprep.net/?track=ib">Investment Banking</a>
       <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
       <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
       <a class="nav-item is-active" href="https://viewprep.net/?track=hf">Hedge Funds</a>

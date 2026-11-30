@@ -29,7 +29,7 @@ TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private
               "consulting": "Consulting"}
 TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm"]
 # The six tracks as they appear across the header bar (short, to fit one line).
-NAV_LABEL = {"ib": "Banking", "pe": "Private Equity", "pc": "Credit",
+NAV_LABEL = {"ib": "Investment Banking", "pe": "Private Equity", "pc": "Credit",
              "hf": "Hedge Funds", "er": "Research", "awm": "Wealth"}
 
 
