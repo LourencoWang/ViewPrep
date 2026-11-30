@@ -302,10 +302,17 @@ a{color:inherit;}
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
-/* ---------- small screens ----------
-   The section nav becomes its own scrolling strip under the logo instead of
-   pushing the whole page wider than the phone. */
-@media (max-width:860px){
+/* Six tracks plus Glossary and Test yourself share the bar, so the items sit a
+   little closer than the base padding. */
+@media (min-width:1280px){
+  .main-nav .nav-item{padding:0 var(--s-2);}
+  .main-nav .nav-item::after{left:var(--s-2);right:var(--s-2);}
+}
+/* ---------- narrower screens ----------
+   Below the width where the eight items fit beside the logo, the section nav
+   becomes its own scrolling strip under the logo instead of pushing the page
+   wider than the screen. */
+@media (max-width:1279px){
   .site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
   .main-nav{
     order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
@@ -474,7 +481,12 @@ a{color:inherit;}
   <header class="site-header">
     <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item is-active" href="https://viewprep.net/decks/">Tracks</a>
+      <a class="nav-item" href="https://viewprep.net/?track=ib">Banking</a>
+      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
+      <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
+      <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
+      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
+      <a class="nav-item is-active" href="https://viewprep.net/?track=awm">Wealth</a>
       <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
       <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
     </nav>

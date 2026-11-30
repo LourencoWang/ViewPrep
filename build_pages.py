@@ -28,6 +28,9 @@ TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private
               "hf": "Hedge funds", "er": "Equity research", "awm": "Asset & wealth management",
               "consulting": "Consulting"}
 TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm"]
+# The six tracks as they appear across the header bar (short, to fit one line).
+NAV_LABEL = {"ib": "Banking", "pe": "Private Equity", "pc": "Credit",
+             "hf": "Hedge Funds", "er": "Research", "awm": "Wealth"}
 
 
 def esc(s):
@@ -226,7 +229,10 @@ def level_tag(deck):
     return f'<span class="deck-level" data-level="{esc(lv)}">{esc(lv.capitalize())}</span>' if lv else ''
 
 
-def head(title, desc, canonical, deck_id=None, section="cards"):
+def head(title, desc, canonical, deck_id=None, section="cards", track=None):
+    nav_tracks = "\n".join(
+        f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{esc(NAV_LABEL[t])}</a>'
+        for t in TRACK_ORDER)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -260,7 +266,7 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
   <header class="site-header">
     <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item{' is-active' if section == 'cards' else ''}" href="{SITE}/{OUT_DIR}/">Tracks</a>
+{nav_tracks}
       <a class="nav-item{' is-active' if section == 'glossary' else ''}" href="{SITE}/glossary.html">Glossary</a>
       <a class="nav-item" href="{SITE}/#test">Test yourself</a>
     </nav>
@@ -324,7 +330,8 @@ def deck_page(deck, all_decks, archived=False):
     desc = f"{deck['description']} {len(cards)} free flashcards with answers, written for people with no finance background."
     canonical = f"{SITE}/{OUT_DIR}/{deck['id']}.html"
 
-    out = [head(title, desc, canonical, None if archived else deck["id"])]
+    out = [head(title, desc, canonical, None if archived else deck["id"],
+                track=None if archived else deck.get("track"))]
     if archived:
         out[0] = out[0].replace(f'href="{SITE}/">Study these cards</a>', f'href="{SITE}/#catalog">Explore the tracks</a>')
         out.append('  <a class="archive-banner" href="' + SITE + '/#catalog">'
