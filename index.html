@@ -156,7 +156,7 @@
 }
 
 /* Dark is a token swap, so nothing below has to be restyled for it. */
-:root[data-theme="dark"]{
+:root[data-theme="dark"],.hero-dark{
   --again:#D65D5D; --good:#DDB33C; --easy:#58B874;
   --bg:#0A0A0A;
   --ink:#EDEDED;
@@ -562,6 +562,42 @@ html,body{overflow-x:clip;}
   @media (max-width:640px){ .page-head.band{padding:var(--s-8) 0 var(--s-7);} .home-hero.band{padding-top:var(--s-8);} }
 
   /* five real cards, fanned, rising from the bottom of the band */
+  /* Hero: always black, lit by soft diagonal beams of navy and royal blue that
+     drift slowly. Pure CSS: blurred strips inside one rotated field, moved with
+     transforms only, so the animation stays on the compositor. */
+  .home-hero.hero-dark{--bg:#000;--acc:#4F74F5;color:var(--ink);}
+  .home-hero.hero-dark .hero-sub{color:#B4BBD0;}
+  .hero-rays{position:absolute;z-index:-1;top:-100vh;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;background:#000;}
+  .ray-field{position:absolute;left:50%;top:calc(100vh + 46%);width:190vmax;height:190vmax;transform:translate(-50%,-50%) rotate(-38deg);}
+  .ray,.beam{position:absolute;top:0;height:100%;will-change:transform;}
+  .ray{filter:blur(28px);border-radius:40%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 34%,#000 66%,transparent 92%);mask-image:linear-gradient(to bottom,transparent 8%,#000 34%,#000 66%,transparent 92%);
+    animation:ray-drift 18s ease-in-out infinite alternate;}
+  .r1{left:40%;width:4.2%;background:linear-gradient(90deg,transparent,#1E3A8A 30%,#2B4FD0 70%,transparent);opacity:.9;animation-duration:19s;}
+  .r2{left:45.2%;width:5.5%;background:linear-gradient(90deg,transparent,#2F56E0 35%,#3D66FF 60%,transparent);animation-duration:23s;animation-delay:-6s;}
+  .r3{left:51.5%;width:6.5%;background:linear-gradient(90deg,transparent,#2546B8 25%,#3459E8 55%,#1A2F7A 85%,transparent);opacity:.95;animation-duration:21s;animation-delay:-11s;}
+  .r4{left:58.8%;width:4.8%;background:linear-gradient(90deg,transparent,#1C3586 40%,#2648B8 70%,transparent);opacity:.75;animation-duration:26s;animation-delay:-3s;}
+  .r5{left:35.5%;width:3.2%;background:linear-gradient(90deg,transparent,#162B6E,transparent);opacity:.7;animation-duration:24s;animation-delay:-9s;}
+  .r6{left:64.5%;width:3%;background:linear-gradient(90deg,transparent,#14286A,transparent);opacity:.6;animation-duration:28s;animation-delay:-14s;}
+  .beam{width:2px;filter:blur(1px);background:linear-gradient(to bottom,transparent 10%,rgba(84,120,255,.85) 45%,rgba(84,120,255,.5) 60%,transparent 90%);
+    animation:ray-drift 30s ease-in-out infinite alternate;}
+  .b1{left:30%;animation-duration:27s;} .b2{left:33.4%;opacity:.6;animation-duration:33s;animation-delay:-8s;}
+  .b3{left:68%;animation-duration:29s;animation-delay:-12s;} .b4{left:71.5%;opacity:.55;animation-duration:35s;animation-delay:-4s;}
+  .b5{left:74.5%;opacity:.4;animation-duration:31s;animation-delay:-17s;}
+  @keyframes ray-drift{
+    0%{transform:translate3d(0,-5%,0) scaleX(1);opacity:var(--o,1);}
+    50%{transform:translate3d(.6%,2%,0) scaleX(1.12);}
+    100%{transform:translate3d(-.5%,6%,0) scaleX(.92);}
+  }
+  /* A light grain over the beams, as in printed gradients. */
+  .hero-rays::after{content:'';position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  /* Fade to black under the headline so the words read cleanly. */
+  .hero-rays::before{content:'';position:absolute;z-index:1;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,transparent,#000);}
+  @media (prefers-reduced-motion:reduce){ .ray,.beam{animation:none;} }
+  /* In the light theme the header stays white; the black hero starts below it. */
+  :root:not([data-theme="dark"]) .hero-rays,:root:not([data-theme="dark"]) .home-hero.hero-dark::before{top:0;}
+  :root:not([data-theme="dark"]) .ray-field{top:46%;}
   .fan{position:relative;height:15rem;margin:var(--s-8) calc(50% - 50vw) 0;overflow:hidden;}
   .hero-sub{text-wrap:balance;}
   .fan-card{position:absolute;top:1.5rem;width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
@@ -1424,7 +1460,12 @@ html,body{overflow-x:clip;}
   <div id="content" tabindex="-1"></div>
 
   <main id="home-view">
-    <section class="home-hero band" id="top">
+    <section class="home-hero band hero-dark" id="top">
+      <div class="hero-rays" aria-hidden="true"><div class="ray-field">
+        <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span><span class="ray r4"></span>
+        <span class="ray r5"></span><span class="ray r6"></span>
+        <span class="beam b1"></span><span class="beam b2"></span><span class="beam b3"></span><span class="beam b4"></span><span class="beam b5"></span>
+      </div></div>
       <h1 class="hero-title">Flip the <em class="acc">card.</em><br>Know the <em class="acc">numbers.</em></h1>
       <p class="hero-sub">Master the technicals behind a career in finance. Free flashcards, worked examples and interview practice across eight career paths.</p>
       <div class="hero-actions">
