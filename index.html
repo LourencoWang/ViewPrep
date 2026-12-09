@@ -567,29 +567,31 @@ html,body{overflow-x:clip;}
      transforms only, so the animation stays on the compositor. */
   .home-hero.hero-dark{--bg:#000;--acc:#4F74F5;color:var(--ink);}
   .home-hero.hero-dark .hero-sub{color:#B4BBD0;}
-  .hero-rays{position:absolute;z-index:-1;top:-100vh;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;background:#000;}
-  /* The light gathers in the middle and falls away to black at the sides. */
-  .ray-field{-webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 55%,transparent 80%);mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.55) 55%,transparent 80%);}
-  .ray-field{position:absolute;left:50%;top:calc(100vh + 46%);width:190vmax;height:190vmax;transform:translate(-50%,-50%) rotate(-38deg);}
+  .hero-rays{position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;
+    /* The light gathers behind the headline and falls away to black around it. */
+    -webkit-mask-image:radial-gradient(ellipse min(46vw,800px) 70% at 50% 44%,#000 28%,rgba(0,0,0,.55) 62%,transparent 100%);
+    mask-image:radial-gradient(ellipse min(46vw,800px) 70% at 50% 44%,#000 28%,rgba(0,0,0,.55) 62%,transparent 100%);}
+  @media (max-width:640px){ .hero-rays{-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 25%,transparent 100%);} }
+  .ray-field{position:absolute;left:50%;top:44%;width:150vmax;height:150vmax;transform:translate(-50%,-50%) rotate(-38deg);}
   .ray,.beam{position:absolute;top:0;height:100%;will-change:transform;}
   .ray{filter:blur(28px);border-radius:40%;
     -webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 34%,#000 66%,transparent 92%);mask-image:linear-gradient(to bottom,transparent 8%,#000 34%,#000 66%,transparent 92%);
-    animation:ray-drift 18s ease-in-out infinite alternate;}
-  .r1{left:40%;width:4.2%;background:linear-gradient(90deg,transparent,#1E3A8A 30%,#2B4FD0 70%,transparent);opacity:.9;animation-duration:19s;}
-  .r2{left:45.2%;width:5.5%;background:linear-gradient(90deg,transparent,#2F56E0 35%,#3D66FF 60%,transparent);animation-duration:23s;animation-delay:-6s;}
-  .r3{left:51.5%;width:6.5%;background:linear-gradient(90deg,transparent,#2546B8 25%,#3459E8 55%,#1A2F7A 85%,transparent);opacity:.95;animation-duration:21s;animation-delay:-11s;}
-  .r4{left:58.8%;width:4.8%;background:linear-gradient(90deg,transparent,#1C3586 40%,#2648B8 70%,transparent);opacity:.75;animation-duration:26s;animation-delay:-3s;}
-  .r5{left:41.5%;width:3.2%;background:linear-gradient(90deg,transparent,#162B6E,transparent);opacity:.7;animation-duration:24s;animation-delay:-9s;}
-  .r6{left:58%;width:3%;background:linear-gradient(90deg,transparent,#14286A,transparent);opacity:.6;animation-duration:28s;animation-delay:-14s;}
+    animation:ray-drift 26s ease-in-out infinite alternate;}
+  .r1{left:39.5%;width:4.2%;background:linear-gradient(90deg,transparent,#1E3A8A 30%,#2B4FD0 70%,transparent);opacity:.9;animation-duration:19s;}
+  .r2{left:44.5%;width:5.5%;background:linear-gradient(90deg,transparent,#2F56E0 35%,#3D66FF 60%,transparent);animation-duration:23s;animation-delay:-6s;}
+  .r3{left:47.2%;width:6.5%;background:linear-gradient(90deg,transparent,#2546B8 25%,#3459E8 55%,#1A2F7A 85%,transparent);opacity:.95;animation-duration:21s;animation-delay:-11s;}
+  .r4{left:54.5%;width:4.8%;background:linear-gradient(90deg,transparent,#1C3586 40%,#2648B8 70%,transparent);opacity:.75;animation-duration:26s;animation-delay:-3s;}
+  .r5{left:35.5%;width:3.2%;background:linear-gradient(90deg,transparent,#162B6E,transparent);opacity:.7;animation-duration:24s;animation-delay:-9s;}
+  .r6{left:60.5%;width:3%;background:linear-gradient(90deg,transparent,#14286A,transparent);opacity:.6;animation-duration:28s;animation-delay:-14s;}
   .beam{width:2px;filter:blur(1px);background:linear-gradient(to bottom,transparent 10%,rgba(84,120,255,.85) 45%,rgba(84,120,255,.5) 60%,transparent 90%);
     animation:ray-drift 30s ease-in-out infinite alternate;}
   .b1{left:42%;animation-duration:27s;} .b2{left:44%;opacity:.6;animation-duration:33s;animation-delay:-8s;}
   .b3{left:56.5%;animation-duration:29s;animation-delay:-12s;} .b4{left:58.5%;opacity:.55;animation-duration:35s;animation-delay:-4s;}
   .b5{left:60.5%;opacity:.4;animation-duration:31s;animation-delay:-17s;}
   @keyframes ray-drift{
-    0%{transform:translate3d(0,-5%,0) scaleX(1);opacity:var(--o,1);}
-    50%{transform:translate3d(.6%,2%,0) scaleX(1.12);}
-    100%{transform:translate3d(-.5%,6%,0) scaleX(.92);}
+    0%{transform:translate3d(0,-9%,0) scaleX(1);}
+    50%{transform:translate3d(.8%,1%,0) scaleX(1.15);}
+    100%{transform:translate3d(-.6%,10%,0) scaleX(.9);}
   }
   /* A light grain over the beams, as in printed gradients. */
   .hero-rays::after{content:'';position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;
@@ -598,8 +600,7 @@ html,body{overflow-x:clip;}
   .hero-rays::before{content:'';position:absolute;z-index:1;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,transparent,#000);}
   @media (prefers-reduced-motion:reduce){ .ray,.beam{animation:none;} }
   /* In the light theme the header stays white; the black hero starts below it. */
-  :root:not([data-theme="dark"]) .hero-rays,:root:not([data-theme="dark"]) .home-hero.hero-dark::before{top:0;}
-  :root:not([data-theme="dark"]) .ray-field{top:46%;}
+  :root:not([data-theme="dark"]) .home-hero.hero-dark::before{top:0;}
   .fan{position:relative;height:15rem;margin:var(--s-8) calc(50% - 50vw) 0;overflow:hidden;}
   .hero-sub{text-wrap:balance;}
   .fan-card{position:absolute;top:1.5rem;width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
@@ -5621,5 +5622,27 @@ html,body{overflow-x:clip;}
 })();
 </script>
 
+<script>
+/* The hero beams drift very slowly at rest and speed up as the page is scrolled,
+   easing back when scrolling returns to the top. Only playback speed changes. */
+(function(){
+  var rays = document.querySelectorAll('.hero-rays .ray, .hero-rays .beam'), hero = document.getElementById('top');
+  if (!rays.length || !hero || !rays[0].getAnimations) { return; }
+  var rate = 1, target = 1, running = false;
+  function step(){
+    rate += (target - rate) * 0.07;
+    if (Math.abs(target - rate) < 0.01) { rate = target; }
+    Array.prototype.forEach.call(rays, function(r){ r.getAnimations().forEach(function(a){ a.playbackRate = rate; }); });
+    if (rate !== target) { requestAnimationFrame(step); } else { running = false; }
+  }
+  function onScroll(){
+    var p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.7 || 1)));
+    target = 1 + p * p * 9;
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
