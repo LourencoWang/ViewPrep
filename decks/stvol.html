@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volatility trading flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/stvol.html">
+<meta name="theme-color" content="#FFFFFF">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/stvol.html">
+<meta property="og:title" content="Volatility trading flashcards | ViewPrep">
+<meta property="og:description" content="Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volatility trading flashcards | ViewPrep">
+<meta name="twitter:description" content="Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
+
+   Rules worth keeping:
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
+
+  /* type */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.875rem;       /* 14 - secondary text */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
+
+  /* space: multiples of 4px */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
+
+  /* shape */
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
+  --rule:1px solid var(--line-soft);
+  --navy:#1E3A8A;          /* ViewPrep navy */
+  --acc:var(--navy);       /* the italic accent words and the V */
+  --serif:'Instrument Serif','Times New Roman',Times,serif;
+  --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
+  --rule-strong:1px solid var(--line);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. */
+:root[data-theme="dark"]{
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --acc:#3457C4;          /* navy, lifted just enough to read on black */
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:23px;margin-right:3px;overflow:visible;}
+.wm-v{fill:var(--acc);stroke:var(--acc);stroke-width:4;stroke-linejoin:round;}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:750;color:var(--ink-strong);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-label{margin:0;padding:var(--s-5) 0 var(--s-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-faint);}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+/* Desktop: the four destinations sit in the centre of the header, with the
+   logo on the left and the actions on the right. */
+@media (min-width:821px){
+  .site-header{display:grid;grid-template-columns:1fr auto 1fr;}
+  .site-header > .wordmark{justify-self:start;}
+  .site-header > .main-nav{justify-self:center;flex:0 0 auto;}
+  .site-header > .header-actions{justify-self:end;margin-left:0;}
+}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
+
+/* ---------- buttons ----------
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
+}
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
+}
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
+@media (max-width:359px){
+  .cta-mid{display:none;}
+  .header-actions{gap:0;}
+  .theme-btn,.icon-btn,.menu-btn{width:2.25rem;height:2.25rem;}
+}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
+
+/* ---------- section heading ----------
+   Sentence case and weight, no ornament. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- skip link: hidden until it receives keyboard focus ---------- */
+.skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
+.skip-link:focus{left:var(--gutter);}
+
+/* ---------- the band ----------
+   The header everywhere, and the top of each main section, sit on a full-width
+   band in the page colour (white in light mode, black in dark): a large centred headline with its key words in navy serif italic.
+   The band paints its background on a pseudo-element as wide as the window;
+   html and body clip sideways overflow, so it never adds a scrollbar. */
+.band{color:var(--ink);}
+.site-header::before,.band::before{
+  content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;background:var(--bg);pointer-events:none;
+}
+.band{position:relative;text-align:center;}
+.band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);-webkit-text-stroke:.018em currentColor;letter-spacing:-.01em;font-size:1.08em;padding-right:.03em;}
+html,body{overflow-x:clip;}
+/* static pages: the crumb, heading and standfirst sit in the band */
+.page > .page-band:not(.site-header):not(.site-footer){max-width:none;}
+.page-band{padding:var(--s-8) 0 var(--s-8);margin-bottom:var(--s-7);}
+.page-band .crumb,.page-band .prose p.crumb{margin:0 0 var(--s-5);color:var(--ink-faint);}
+.page-band h1{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.2vw,4.5rem);
+  line-height:1.03;letter-spacing:-.04em;max-width:20ch;margin:0 auto;color:var(--ink-strong);}
+.page-band .lede,.page-band .prose .lede{max-width:40rem;margin:var(--s-5) auto 0;color:var(--ink-soft);text-wrap:balance;}
+.page-band .ed-meta{margin:var(--s-4) 0 0 !important;}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+  .meta-line a{color:var(--link);text-underline-offset:3px;}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- the Resources menu (the app has the full track menus) ---------- */
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);}
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);padding-bottom:var(--s-2);}
+  .nav-cats{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);padding:var(--s-2);}
+  .nav-cat{display:flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);text-decoration:none;white-space:nowrap;}
+  .nav-cat:hover{background:var(--hover);}
+  .nav-cat:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  @media (min-width:721px){
+    .nav-panel{right:auto;background:none;padding-bottom:0;}
+    .nav-cats{width:17rem;}
+    .nav-cat{min-height:2.5rem;font-size:var(--fs-sm);}
+  }
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 47.22 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M23.65 64Q23.3 64 22.87 63.74Q22.43 63.47 22.25 62.6L8.4 7.01Q7.79 4.56 7.04 3.59Q6.3 2.63 4.54 2.28L3.23 2.02Q2 1.75 2 0.88Q2 0 3.32 0H18.31Q19.53 0 19.53 0.96Q19.53 1.93 18.04 2.02L16.38 2.19Q14.89 2.28 14.49 3.11Q14.1 3.95 14.54 5.87L24.71 48.04Q24.88 48.57 25.28 48.57Q25.67 48.57 25.76 48.04L35.84 7.72Q37.07 2.72 33.21 2.19L31.9 2.02Q30.41 1.75 30.41 0.96Q30.41 0 31.63 0H43.91Q45.22 0 45.22 0.88Q45.22 1.75 43.99 2.02L42.68 2.28Q41.01 2.63 40.09 3.99Q39.17 5.35 38.56 7.8L24.97 62.6Q24.79 63.47 24.4 63.74Q24.01 64 23.65 64Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">Revise<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="account-btn" href="https://viewprep.net/?deck=stvol">Study<span class="cta-long">&nbsp;these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">Revise</a>
+      <p class="mm-label">Resources</p>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
+    </nav>
+  </header>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","stdesk","stmacro","stbonds","strates","stfx","stequities","stoptions","stcredit","stcommod","stpitch","stmaths","stfit","stvol","stswaps","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','Revise, '+n+' ready to review');}}catch(err){}})();</script>
+
+  <div class="band page-band"><p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Sales and trading</p>
+  <h1>Volatility <em class="acc">trading</em></h1>
+  <p class="lede">Volatility trading treats the size of future price moves as something to buy and sell in its own right. Interviews for derivatives and volatility desks test whether you can move beyond option definitions to the reasoning traders use every day: why implied volatility usually sits above realised, how a delta-hedged option makes or loses money, and what the shape of the volatility surface says about fear and demand. This deck covers implied and realised volatility, the rule of 16, the smile and equity skew, risk reversals and butterflies, the term structure, gamma scalping and its P&amp;L, selling volatility and its tail risk, vega by expiry, variance swaps, volatility indices and futures, dispersion, and how to express a view.</p></div>
+  <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>20 cards</span><span>Sales and trading</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What does it mean to trade volatility, and why do markets desks treat it as an asset in its own right?</h2>
+    <p class="takeaway">Option prices depend on how much the market expects prices to move, so buying or selling options with the direction hedged away is a bet on volatility itself.</p>
+    <p class="answer">Volatility measures how much a price moves, usually quoted as the annualised standard deviation of daily returns, a statistical measure of how widely returns are spread. An option&#x27;s price depends heavily on it: the more a share or currency is expected to move, the more likely the option is to end up valuable, so the more it costs. That makes volatility tradable. If a trader buys an option and then hedges its sensitivity to the direction of the price, by buying or selling the underlying asset, what is left is mostly a position in volatility. The trader profits if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. Volatility desks run large books of such positions for clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. They also trade products such as variance swaps that pay out on volatility directly. Interviewers want to see that you understand volatility as a price with its own supply, demand and risk premium.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What is the difference between implied volatility and realised volatility?</h2>
+    <div class="diagram"><svg id="dg-stvol-1" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-1 .on{fill:var(--contrast);}#dg-stvol-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Implied vs realised volatility, % (illustrative)</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Jan</text>
+  <text x="110" y="164" text-anchor="middle" class="lbl">Feb</text>
+  <text x="190" y="164" text-anchor="middle" class="lbl">Mar</text>
+  <text x="270" y="164" text-anchor="middle" class="lbl">Apr</text>
+  <text x="350" y="164" text-anchor="middle" class="lbl">May</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">Jun</text>
+  <polyline points="30,65 110,65 190,61 270,53 350,61 430,65" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="57" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Implied</text>
+  <polyline points="30,87 110,82 190,87 270,40 350,74 430,87" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="79" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Realised</text>
+</svg></div>
+    <p class="takeaway">Realised volatility is how much the price actually moved; implied volatility is the movement priced into options today, the market&#x27;s forecast plus a premium.</p>
+    <p class="answer">Realised volatility, sometimes called historical volatility, is calculated from past prices: take the daily percentage moves over, say, the last month, work out their standard deviation and annualise it. It tells you how turbulent the market has been. Implied volatility runs the other way. Take an option&#x27;s market price, put it into a pricing model such as Black-Scholes, the standard formula that values an option from the share price, strike, time, interest rates and volatility, and solve for the volatility that makes the formula match the price. It is the market&#x27;s view of future movement over the option&#x27;s life, plus whatever extra sellers demand for bearing the risk. The two often differ. In the illustrative chart, implied volatility sits around 20% while realised runs mostly in the mid-teens, then briefly jumps above implied in a sell-off. Volatility traders spend much of their time comparing the two: buying options when implied looks low against the realised volatility they expect, and selling when it looks high.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>A share has an annualised volatility of 32%. Roughly how big is a typical daily move?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>About 0.13%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>About 9.2%</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>About 2%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>About 8%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stvol-2" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-2 .on{fill:var(--contrast);}#dg-stvol-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">The rule of 16</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Annual vol</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">32%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">√252, about</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">16</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Daily move</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">about 2%</text>
+</svg></div>
+    <p class="takeaway">Divide annual volatility by 16, the square root of about 256 trading days, to get the typical daily move: 32% becomes about 2%.</p>
+    <p class="answer">About 2%. Volatility scales with the square root of time, not with time itself, because daily moves are close to independent and their variances add up while standard deviations do not. A year has about 252 trading days, and the square root of 252 is about 15.9, so traders round it to 16 and call this the rule of 16. Dividing 32% by 16 gives a typical daily move, one standard deviation, of about 2%. On a £50 share that is about £1 a day, and roughly two days in three should see a move smaller than that. The rule works in reverse too: a market that is moving about 1% a day is realising about 16% annualised volatility. Dividing by 252 instead, which gives about 0.13%, is the classic mistake, because it treats volatility as if it grew in a straight line with time. The same square-root logic gives a monthly move of about 32% divided by the square root of 12, roughly 9%.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>Why is implied volatility usually higher than the volatility that is later realised?</h2>
+    <p class="takeaway">Option sellers demand a premium for bearing crash risk, so implied volatility on average exceeds realised, which is the variance risk premium.</p>
+    <p class="answer">Over long periods, implied volatility on major equity indices has more often than not been above the volatility that then occurred. The gap is called the volatility, or variance, risk premium, and it exists for the same reason insurance premiums exceed average claims. Investors with large portfolios want protection against crashes and are willing to overpay for put options, which pay out when prices fall. Sellers of those options take on the risk of rare but very large losses, so they demand compensation, and dealers who end up short options need paying for the capital and hedging costs. The premium is not free money. It is earned in small amounts most of the time and given back, often with interest, when markets fall sharply and realised volatility jumps far above what was implied. That is why systematic volatility selling looks excellent in calm years and can lose several years of gains in a few days. A trader quoting the premium should therefore always talk about it alongside the tail risk that pays for it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>How can you read the size of move the options market expects from an upcoming event, such as an earnings announcement?</h2>
+    <p class="takeaway">An at-the-money straddle&#x27;s price is roughly the expected size of the move, so a £6 straddle on a £100 share implies a move of about 6% either way.</p>
+    <p class="answer">A straddle is a call and a put with the same strike and expiry, usually struck at the money, meaning at the current price. It pays out the distance the price ends up from the strike in either direction, so its cost is roughly the market&#x27;s estimate of the average size of the move, whichever way it goes. If a share trades at £100 and the straddle expiring just after results costs £6, the market is pricing a move of about 6% either way. A trader who expects a 10% move would buy the straddle; one who expects a non-event would sell it. Implied volatility on options covering an event typically climbs as it approaches, because one day carries an unusually large move, and then collapses once the news is out, which is often called volatility crush. So the buyer of a straddle needs the move to beat what was priced, not simply for a move to happen. Many buyers lose money on correct directional calls for exactly this reason.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>What is the volatility smile, and why does it exist?</h2>
+    <div class="diagram"><svg id="dg-stvol-5" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-5 .on{fill:var(--contrast);}#dg-stvol-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">An illustrative smile: strike as % of spot</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">80%</text>
+  <text x="130" y="164" text-anchor="middle" class="lbl">90%</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">100%</text>
+  <text x="330" y="164" text-anchor="middle" class="lbl">110%</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">120%</text>
+  <polyline points="30,40 130,64 230,71 330,64 430,40" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Implied vol</text>
+  <text x="34" y="26" class="cap">Vol %</text>
+</svg></div>
+    <p class="takeaway">Options with different strikes on the same asset and expiry trade at different implied volatilities, because real markets have fatter tails than the standard model assumes.</p>
+    <p class="answer">Black-Scholes assumes a single constant volatility and normally distributed returns, so in its world every option on the same asset and expiry would have the same implied volatility. In practice, if you plot implied volatility against strike, the line curves upwards at both ends, like a smile: options far from the current price trade at higher implied volatility than those at the money. The reason is that real returns have fat tails. Big jumps, such as a sudden devaluation or a surprise election result, happen far more often than a normal distribution predicts, so options that only pay off after a big move are worth more than the model says. Traders keep using Black-Scholes as a quoting convention but put a different volatility into it for each strike, so implied volatility becomes a language for price rather than a forecast. The chart shows an illustrative, roughly symmetric smile of the kind seen in many currency pairs, with volatility of 10% at the money rising to 14% at strikes 20% away.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>Why do equity index options show a skew, with low-strike puts trading at much higher implied volatility than high-strike calls?</h2>
+    <div class="diagram"><svg id="dg-stvol-6" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-6 .on{fill:var(--contrast);}#dg-stvol-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Illustrative equity skew: strike as % of spot</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">80%</text>
+  <text x="130" y="164" text-anchor="middle" class="lbl">90%</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">100%</text>
+  <text x="330" y="164" text-anchor="middle" class="lbl">110%</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">120%</text>
+  <polyline points="30,40 130,58 230,73 330,84 430,88" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="80" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Equity index skew</text>
+  <text x="34" y="26" class="cap">Vol %</text>
+</svg></div>
+    <p class="takeaway">Equity markets fall faster than they rise, volatility jumps in sell-offs and investors pay up for crash protection, so downside strikes carry higher implied volatility.</p>
+    <p class="answer">In equity indices the smile is lopsided: implied volatility is highest for low strikes and falls steadily as strikes rise, which is called skew. In the illustrative chart, a put struck 20% below the market trades at 30% volatility, the at-the-money option at 21% and a call 20% above at 17%. Three forces drive it. Markets tend to fall sharply and rise slowly, so large down moves are more likely than large up moves of the same size. Volatility itself rises when prices fall, partly because falling share prices raise companies&#x27; leverage, the proportion of debt relative to equity, and partly because selling begets selling; this negative link is called spot-vol correlation. And demand is one-sided: pension funds and asset managers buy downside puts to protect portfolios, while many investors sell upside calls against shares they own to earn income, which pushes call volatility down. Currencies and commodities can skew the other way, for example oil, where supply shocks drive sudden price spikes, so upside calls can trade richer than puts.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>The 25-delta put trades at 24% implied volatility, at the money at 20% and the 25-delta call at 18%. What is the 25-delta butterfly?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>21 vol points</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>2 vol points</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>−6 vol points</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>1 vol point</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stvol-7" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-7 .on{fill:var(--contrast);}#dg-stvol-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Summarising the smile in three numbers</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Measure</text>
+  <text x="225" y="37" text-anchor="middle" class="lbl">Working</text>
+  <text x="380" y="37" text-anchor="middle" class="lbl">Result</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">25-delta put vol</text>
+  <text x="225" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Market quote</text>
+  <text x="380" y="59" text-anchor="middle" class="val" style="font-size:10.5px">24%</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">At-the-money vol</text>
+  <text x="225" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Market quote</text>
+  <text x="380" y="81" text-anchor="middle" class="val" style="font-size:10.5px">20%</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">25-delta call vol</text>
+  <text x="225" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Market quote</text>
+  <text x="380" y="103" text-anchor="middle" class="val" style="font-size:10.5px">18%</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Risk reversal</text>
+  <text x="225" y="125" text-anchor="middle" class="val" style="font-size:10.5px">18% − 24%</text>
+  <text x="380" y="125" text-anchor="middle" class="val" style="font-size:10.5px">−6 pts</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Butterfly</text>
+  <text x="225" y="147" text-anchor="middle" class="val" style="font-size:10.5px">(24% + 18%) ÷ 2 − 20%</text>
+  <text x="380" y="147" text-anchor="middle" class="val" style="font-size:10.5px">+1 pt</text>
+</svg></div>
+    <p class="takeaway">The risk reversal measures skew, call vol minus put vol; the butterfly measures curvature, the average of the wings minus at-the-money vol.</p>
+    <p class="answer">The butterfly is 1 volatility point. Traders summarise the smile with three numbers. At-the-money volatility gives the level. The 25-delta risk reversal, the 25-delta call&#x27;s volatility minus the 25-delta put&#x27;s, gives the skew: 18% minus 24% is minus 6 points, meaning downside protection is much more expensive than upside. The 25-delta butterfly, the average of the two wing volatilities minus at-the-money volatility, gives the curvature, how much the wings sit above the middle: the average of 24% and 18% is 21%, and 21% minus 20% is 1 point. Delta here is the option&#x27;s sensitivity to the underlying price, and a 25-delta option is moderately out of the money, so quoting by delta rather than strike lets traders compare smiles across assets and expiries. Quoting the minus 6 instead confuses the two measures, subtracting twice the at-the-money volatility from the sum of the wings without halving gives 2, and forgetting to subtract the at-the-money volatility gives 21. A trader who thinks crash fear is overdone might sell the risk reversal; one who expects fatter tails might buy the butterfly.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>What is the volatility term structure, and how does its shape change in a crisis?</h2>
+    <div class="diagram"><svg id="dg-stvol-8" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-8 .on{fill:var(--contrast);}#dg-stvol-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Volatility term structure, % (illustrative)</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">1m</text>
+  <text x="130" y="164" text-anchor="middle" class="lbl">3m</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">6m</text>
+  <text x="330" y="164" text-anchor="middle" class="lbl">1y</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">2y</text>
+  <polyline points="30,112 130,106 230,100 330,98 430,95" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="87" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Calm</text>
+  <polyline points="30,40 130,56 230,68 330,73 430,78" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="70" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Stressed</text>
+</svg></div>
+    <p class="takeaway">Implied volatility normally rises with expiry, but in a sell-off short-dated volatility spikes above long-dated, inverting the curve.</p>
+    <p class="answer">The term structure plots at-the-money implied volatility against expiry, from a week out to several years. In calm markets it usually slopes upwards: short-dated options price the quiet market in front of them, while longer-dated ones carry more uncertainty about what might happen and a bigger risk premium. In the illustrative calm curve, one-month volatility is 14% and two-year volatility 20%. When markets fall sharply, short-dated volatility jumps far more than long-dated, because the immediate turmoil dominates near-term options while traders expect conditions to calm down over a year or two. The curve inverts, here with one-month volatility at 40% and two-year at 26%. This tendency of volatility to mean revert, to drift back towards a long-run average, is why long-dated volatility moves less. Traders express views on the shape with calendar spreads, buying one expiry and selling another. A trader who thinks a panic will fade sells short-dated and buys long-dated volatility; one expecting a calm period to end might buy short-dated volatility while it is cheap.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>What is gamma scalping, and how does a trader long an option make money from it?</h2>
+    <div class="diagram"><svg id="dg-stvol-9" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-9 .on{fill:var(--contrast);}#dg-stvol-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">One round of gamma scalping</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Price falls,</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">delta drops</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Buy to</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">re-hedge</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Price rises,</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">delta climbs</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Sell at a</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">profit</text>
+</svg></div>
+    <p class="takeaway">A delta-hedged long option forces you to buy after falls and sell after rises, locking in small profits each time the price swings.</p>
+    <p class="answer">Gamma is how fast an option&#x27;s delta, its sensitivity to the underlying price, changes as the price moves. A trader who owns options, say an at-the-money straddle, is long gamma. Suppose they start delta-neutral, with the option&#x27;s directional exposure offset by a short position in the underlying. If the price falls, the position&#x27;s delta turns negative, so to get back to neutral the trader buys some of the underlying at the lower price. If the price then rises, delta turns positive and the trader sells at the higher price. Each round trip buys low and sells high, and these small hedging profits are the scalp. The more the price swings back and forth, the more the trader earns. The catch is theta, the time decay of the options: the straddle loses value every day whether or not the price moves. Gamma scalping therefore makes money only if the price moves enough to pay for the decay, which is another way of saying realised volatility must beat the implied volatility paid.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>A delta-hedged position has gamma of 2,000 shares per £1 move and theta of −£4,000 a day. The share moves £3 today. What is the day&#x27;s P&amp;L?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>£5,000 profit</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£14,000 profit</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£9,000 profit</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£1,000 loss</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stvol-10" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-10 .on{fill:var(--contrast);}#dg-stvol-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">One day of a hedged long option, £</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="47" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="73" y="41" text-anchor="middle" class="val">9000</text>
+  <text x="73" y="170" text-anchor="middle" class="lbl">Gamma</text>
+  <text x="73" y="181" text-anchor="middle" class="lbl">gain</text>
+  <rect x="194" y="46" width="52" height="49" rx="3" fill="var(--amber)"/>
+  <text x="220" y="41" text-anchor="middle" class="val">−4000</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">Theta</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">decay</text>
+  <rect x="341" y="95" width="52" height="61" rx="3" fill="var(--ink)"/>
+  <text x="367" y="90" text-anchor="middle" class="val">5000</text>
+  <text x="367" y="170" text-anchor="middle" class="lbl">Net</text>
+  <text x="367" y="181" text-anchor="middle" class="lbl">P&amp;L</text>
+</svg></div>
+    <p class="takeaway">Hedged P&amp;L is about half times gamma times the move squared, minus the day&#x27;s time decay: ½ × 2,000 × 3² − £4,000 = £5,000.</p>
+    <p class="answer">About £5,000 profit. For a delta-hedged option position, the day&#x27;s P&amp;L is approximately half times gamma times the price move squared, plus theta, which is negative for a long option position. Gamma of 2,000 means the position&#x27;s delta changes by 2,000 shares for each £1 the price moves. Half of 2,000 times £3 squared, which is 9, gives £9,000 from the move. Time decay costs £4,000, leaving £5,000. The move is squared, so direction does not matter: a £3 fall earns the same as a £3 rise. Leaving out the half gives £14,000, ignoring theta gives £9,000 and forgetting to square the move gives a £1,000 loss. The breakeven move is where the gamma gain equals the decay: half of 2,000 times the move squared equals £4,000, so the move must be £2. On a £100 share that is 2% a day, which by the rule of 16 is about 32% annualised, roughly the implied volatility the trader paid. Moves bigger than £2 make money; smaller ones lose it.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>Why does a delta-hedged option make money if realised volatility beats implied volatility, whichever way the price goes?</h2>
+    <p class="takeaway">Theta charges you for the implied volatility you paid and gamma pays you for the realised volatility you get, so hedged P&amp;L tracks realised minus implied.</p>
+    <p class="answer">When an option is priced, its daily time decay is set by the implied volatility in the price: theta is, in effect, the rent for the moves the market expects. Gamma, meanwhile, pays the hedger according to the moves that actually happen, because each day&#x27;s gain is proportional to the squared move. Put together, a delta-hedged long option earns, each day, roughly half times gamma times the square of the share price times the difference between realised variance and implied variance, where variance is volatility squared, scaled to one day. If implied volatility is 16%, the breakeven is a daily move of about 1%, using the rule of 16. Days with 2% moves make money and days with 0.5% moves lose it. Direction does not enter, because the moves are squared. Two subtleties matter in interviews. Gamma is largest near the strike and close to expiry, so the same realised volatility can produce different P&amp;L depending on where the price travels, which makes the result path-dependent. And hedging less often adds noise to the outcome.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>Why does systematically selling volatility make steady profits most of the time, and what is the risk?</h2>
+    <div class="diagram"><svg id="dg-stvol-12" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-12 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-12 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-12 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-12 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-12 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-12 .on{fill:var(--contrast);}#dg-stvol-12 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Short volatility: steady gains, then a crash</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">Start</text>
+  <text x="87" y="164" text-anchor="middle" class="lbl">M1</text>
+  <text x="144" y="164" text-anchor="middle" class="lbl">M2</text>
+  <text x="201" y="164" text-anchor="middle" class="lbl">M3</text>
+  <text x="259" y="164" text-anchor="middle" class="lbl">M4</text>
+  <text x="316" y="164" text-anchor="middle" class="lbl">M5</text>
+  <text x="373" y="164" text-anchor="middle" class="lbl">M6</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">M7</text>
+  <polyline points="30,106 87,93 144,80 201,71 259,58 316,49 373,40 430,150" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="142" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Cumulative P&amp;L</text>
+</svg></div>
+    <p class="takeaway">Selling options harvests the variance risk premium in small steady amounts, but losses in a crash are sudden and can wipe out years of gains.</p>
+    <p class="answer">A seller of options, delta-hedged or not, collects the premium up front and wins if markets move less than implied. Because implied volatility usually exceeds realised, this works in most months, producing a smooth, rising P&amp;L that looks like a low-risk strategy. The danger is the shape of the payoff. The seller is short gamma, so the hedging works against them: they must sell after falls and buy after rises, locking in losses that grow with the square of the move. In a crash, realised volatility can be three or four times the implied level sold, implied volatility itself jumps, which hurts the mark-to-market value, and margin calls arrive just when liquidity is worst. In the illustrative chart, six months of steady gains totalling 15 are followed by a single month that takes the cumulative result to minus 10. Desks selling volatility manage this with strict vega and gamma limits, stress tests and by buying some cheap far-out-of-the-money protection, accepting a smaller premium in exchange for surviving the tail.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>A book is long £50,000 of vega in one-month options and short £50,000 in one-year options. In a sell-off, one-month vol rises 8 points and one-year vol 3. What is the P&amp;L?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£0, the book is flat</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>+£250,000</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>+£550,000</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>−£250,000</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stvol-13" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-13 .on{fill:var(--contrast);}#dg-stvol-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Vega P&amp;L by expiry bucket, £000</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="47" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="73" y="41" text-anchor="middle" class="val">400</text>
+  <text x="73" y="170" text-anchor="middle" class="lbl">1-month</text>
+  <text x="73" y="181" text-anchor="middle" class="lbl">leg</text>
+  <rect x="194" y="46" width="52" height="41" rx="3" fill="var(--amber)"/>
+  <text x="220" y="41" text-anchor="middle" class="val">−150</text>
+  <text x="220" y="170" text-anchor="middle" class="lbl">1-year</text>
+  <text x="220" y="181" text-anchor="middle" class="lbl">leg</text>
+  <rect x="341" y="87" width="52" height="69" rx="3" fill="var(--ink)"/>
+  <text x="367" y="82" text-anchor="middle" class="val">250</text>
+  <text x="367" y="170" text-anchor="middle" class="lbl">Net</text>
+  <text x="367" y="181" text-anchor="middle" class="lbl">P&amp;L</text>
+</svg></div>
+    <p class="takeaway">Net vega can be zero while the book is still exposed to the term structure, so desks bucket vega by expiry.</p>
+    <p class="answer">About £250,000 profit. Vega is the change in an option position&#x27;s value for a one-point move in implied volatility. The one-month leg gains £50,000 times 8, or £400,000. The one-year leg is short vega, so it loses £50,000 times 3, or £150,000. The net is a £250,000 gain. Adding up the vega and calling the book flat gives zero, which is why risk systems report vega by expiry bucket rather than as one number. Short-dated volatility moves much more than long-dated, so desks also scale exposures, for example scaling each bucket&#x27;s vega by one over the square root of its time to expiry, to compare like with like. Vega also grows with expiry: an at-the-money option&#x27;s vega is roughly proportional to the square root of time, so a one-year option has about twice the vega of a three-month option on the same notional. A book long short-dated and short long-dated vega is effectively a bet that the term structure will flatten or invert, which pays off in a crisis and bleeds in calm markets.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>What is a volatility index, and what does a reading of 16 tell you?</h2>
+    <p class="takeaway">A volatility index turns a strip of index option prices into the market&#x27;s expected volatility over the next 30 days; 16 implies roughly 1% daily moves.</p>
+    <p class="answer">Several exchanges publish volatility indices for major equity indices, often called fear gauges. Rather than use one option, they take a wide strip of out-of-the-money puts and calls expiring around 30 days ahead, weight them so the combination measures expected variance across all strikes, and take the square root to quote it as annualised volatility. Conceptually it is the fair strike of a 30-day variance swap. A reading of 16 means the options market is pricing about 16% annualised volatility, which by the rule of 16 is a typical daily move of about 1% for the index over the next month. A reading of 32 would mean moves of about 2% a day. The index tends to jump when equities fall, because of skew and spot-vol correlation, and to drift back towards a long-run average when markets calm, so it is mean-reverting rather than trending. You cannot buy the index itself, because there is nothing to hold; exposure comes through futures and options on it, which behave differently from the spot index.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>Why does a long position in volatility index futures tend to lose money over time?</h2>
+    <p class="takeaway">Futures usually trade above a calm spot index and drift down to it as they expire, so holders of long volatility futures pay a roll cost.</p>
+    <p class="answer">Volatility index futures settle on the index&#x27;s level at expiry. Because volatility is mean-reverting and investors pay a premium for protection, futures usually trade above the spot index in calm markets, an upward-sloping curve called contango. Say the spot index is 15, the one-month future 17 and the two-month future 18.5. If nothing changes, the one-month future drifts down to 15 by expiry, so a buyer loses 2 points. Products that hold a rolling long position, selling the expiring future and buying the next one, pay this roll cost month after month, which is why their long-run performance is poor even though they jump in a crisis. In a sell-off the curve inverts into backwardation, with futures below a spiking spot index, and short positions then suffer. The lesson for an interview is that a view on volatility needs a view on what is already priced into the futures curve, not just on whether the spot index will rise. Buying protection with futures costs a steady premium, like any insurance.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>A variance swap has a vega notional of £100,000 and a strike of 20. Realised volatility comes in at 25%. What does the buyer receive?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£500,000</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>£562,500</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£1,125,000</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£62,500</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stvol-16" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-16 .on{fill:var(--contrast);}#dg-stvol-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">£100k vega notional, strike 20</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Realised vol</text>
+  <text x="200" y="37" text-anchor="middle" class="lbl">Variance swap</text>
+  <text x="360" y="37" text-anchor="middle" class="lbl">Volatility swap</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">15%</text>
+  <text x="200" y="59" text-anchor="middle" class="val" style="font-size:10.5px">−£437,500</text>
+  <text x="360" y="59" text-anchor="middle" class="val" style="font-size:10.5px">−£500,000</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">20%</text>
+  <text x="200" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£0</text>
+  <text x="360" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£0</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">25%</text>
+  <text x="200" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+£562,500</text>
+  <text x="360" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+£500,000</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">30%</text>
+  <text x="200" y="125" text-anchor="middle" class="val" style="font-size:10.5px">+£1,250,000</text>
+  <text x="360" y="125" text-anchor="middle" class="val" style="font-size:10.5px">+£1,000,000</text>
+</svg></div>
+    <p class="takeaway">A variance swap pays on volatility squared, so the buyer gains more on a rise than they lose on an equal fall: here £562,500 against £500,000 for a volatility swap.</p>
+    <p class="answer">£562,500. A variance swap pays the difference between realised variance and the strike variance, where variance is volatility squared, quoted in volatility points. Size is usually agreed as a vega notional, the approximate gain per volatility point near the strike, and converted into a variance notional by dividing by twice the strike: £100,000 divided by 40 is £2,500 per variance point. Realised variance is 25 squared, 625, and the strike variance is 20 squared, 400, so the payoff is £2,500 times 225, or £562,500. A volatility swap with the same vega notional pays linearly: £100,000 times 5 points, £500,000. The table shows the difference: a variance swap gains more than a volatility swap when realised volatility is high and loses less when it is low, because squaring makes the payoff convex. Forgetting the factor of two gives £1,125,000, quoting the volatility swap gives £500,000 and squaring the 5-point difference instead of each volatility gives £62,500. That convexity is why variance swap strikes sit above volatility swap strikes.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>Why does a variance swap&#x27;s strike usually sit above at-the-money implied volatility, and why are short variance positions often capped?</h2>
+    <p class="takeaway">A variance swap is replicated with a strip of options weighted towards low strikes, so equity skew lifts its strike; selling it carries uncapped crash losses.</p>
+    <p class="answer">A dealer who sells a variance swap hedges it by buying a strip of out-of-the-money options across all strikes, weighted by one over the strike squared, plus a dynamic position in the underlying. That weighting makes the strip&#x27;s sensitivity to realised variance roughly constant wherever the price travels, which a single option cannot do. The weighting also gives low strikes the largest weights, and in equity indices those low-strike puts carry the highest implied volatility because of skew. So the fair variance strike is pulled above the at-the-money level, often by a few volatility points, and steeper skew means a bigger gap. The convexity of the payoff adds to this. For the seller, the problem is the tail: a crash can send realised volatility far above the strike, and because the payoff is squared, losses grow quickly. Single-stock variance swaps are therefore usually capped, for example at two and a half times the strike, and dealers watch how a strip of real options, which cannot extend to zero, leaves them exposed to the most extreme moves.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>Why is index implied volatility usually lower than the average implied volatility of its member stocks, and what is a dispersion trade?</h2>
+    <div class="diagram"><svg id="dg-stvol-18" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stvol-18 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stvol-18 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stvol-18 .val{font:700 12px Arial;fill:var(--ink);}#dg-stvol-18 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stvol-18 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stvol-18 .on{fill:var(--contrast);}#dg-stvol-18 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">Why index vol sits below stock vol</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Correlation</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">0.4</text>
+  <text x="139" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Stock variance</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">30² = 900</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Index vol</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">√360 ≈ 19%</text>
+</svg></div>
+    <p class="takeaway">Stocks do not move perfectly together, so index volatility depends on correlation; a dispersion trade sells index volatility and buys single-stock volatility.</p>
+    <p class="answer">An index diversifies: when one stock rises while another falls, the moves partly cancel, so the index moves less than its members. For a large index of equally weighted stocks with similar volatility, index variance is roughly the average correlation between the stocks times the average stock variance. If stocks have 30% volatility and average correlation of 0.4, index variance is about 0.4 times 900, or 360, and index volatility is the square root, about 19%. Turning this around, traders back out implied correlation from index and single-stock option prices. A dispersion trade sells index volatility and buys volatility on the members, usually in vega-matched or variance-matched amounts. It profits if stocks move a lot but independently, for example in an earnings season dominated by company-specific news, and loses if correlation rises. Correlation usually jumps in a crisis, when everything falls together, so the position is effectively short correlation and short a crash. Index implied correlation also tends to be priced high, because investors buy index puts for protection.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>If you thought implied volatility was too cheap, what trades could express the view, and how do they differ?</h2>
+    <p class="takeaway">Buy straddles and delta hedge for a simple but path-dependent bet, buy a variance swap for pure realised volatility, or pick expiries and strikes to target the mispricing.</p>
+    <p class="answer">Start by being precise about what is cheap. If you expect realised volatility to beat implied over the next three months, the classic trade is to buy an at-the-money straddle and delta hedge it, earning from gamma scalping; it is easy to execute, but the P&amp;L depends on where the price travels, since gamma fades once the price moves away from the strike. A variance swap gives cleaner exposure to realised volatility across all price paths, at the cost of paying for skew in its strike and taking on less liquid, over-the-counter risk. If instead you think implied volatility itself will rise, perhaps ahead of an event, you want vega rather than gamma, so longer-dated options do the job better. If only one part of the surface looks cheap, target it: a calendar spread for a term-structure view, a risk reversal if downside protection looks underpriced relative to upside, or a butterfly for tail risk. A good answer also sizes the position by vega, names the cost of carry through theta and says what would make you exit.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study these cards with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=stvol">Study Volatility trading</a>
+  </div>
+  <h2 class="track">More sales and trading decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/stdesk.html"><span class="deck-tag">Markets division</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">How a markets division works</span><span class="deck-desc">What sales, trading, structuring and research do, how a desk makes money, and how its risk is controlled.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmacro.html"><span class="deck-tag">Markets and economy</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Markets and the economy</span><span class="deck-desc">How central banks, inflation, growth and data surprises move rates, currencies, shares, credit and commodities.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stbonds.html"><span class="deck-tag">Bond maths</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Bond maths</span><span class="deck-desc">Pricing bonds, yields, clean and dirty prices, duration, DV01 and convexity, with worked numbers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/strates.html"><span class="deck-tag">Rates and curves</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Rates and the yield curve</span><span class="deck-desc">Gilts, curve shapes and drivers, forwards, breakevens and how rates desks size curve trades.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfx.html"><span class="deck-tag">FX</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">FX: spot, forwards and carry</span><span class="deck-desc">How currencies are quoted and priced, from spot and forward points to FX swaps, carry and hedging flows.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stequities.html"><span class="deck-tag">Equities</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Equities and equity derivatives</span><span class="deck-desc">Cash equities, block and program trades, index futures and fair value, delta one, ETFs and stock lending.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stoptions.html"><span class="deck-tag">Options and Greeks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Options and the Greeks</span><span class="deck-desc">Calls and puts, payoffs, put-call parity, the Greeks with numbers, delta hedging and the main strategies.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stcredit.html"><span class="deck-tag">Credit</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit trading</span><span class="deck-desc">Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stcommod.html"><span class="deck-tag">Commodities</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Commodities</span><span class="deck-desc">Energy, metals and agriculture: hedging, futures curves, roll yield, spreads and what moves prices.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stpitch.html"><span class="deck-tag">Pitching a trade</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Pitching a trade</span><span class="deck-desc">How to answer &#x27;pitch me a trade&#x27;: view, catalyst, instrument, levels, sizing, risks and handling pushback.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmaths.html"><span class="deck-tag">Mental maths</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Mental maths and estimation</span><span class="deck-desc">Quick methods for percentages, basis points, compounding, probability, dice games, market making and estimates.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Why sales, why trading</span><span class="deck-desc">Why markets, sales or trading, handling losses and pressure, following markets and the questions to ask.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stswaps.html"><span class="deck-tag">Swaps and repo</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Swaps, repo and funding</span><span class="deck-desc">Interest rate and cross-currency swaps, swap spreads, repo, haircuts, funding and central clearing.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it mean to trade volatility, and why do markets desks treat it as an asset in its own right?", "acceptedAnswer": {"@type": "Answer", "text": "Option prices depend on how much the market expects prices to move, so buying or selling options with the direction hedged away is a bet on volatility itself. Volatility measures how much a price moves, usually quoted as the annualised standard deviation of daily returns, a statistical measure of how widely returns are spread. An option's price depends heavily on it: the more a share or currency is expected to move, the more likely the option is to end up valuable, so the more it costs. That makes volatility tradable. If a trader buys an option and then hedges its sensitivity to the direction of the price, by buying or selling the underlying asset, what is left is mostly a position in volatility. The trader profits if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. Volatility desks run large books of such positions for clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. They also trade products such as variance swaps that pay out on volatility directly. Interviewers want to see that you understand volatility as a price with its own supply, demand and risk premium."}}, {"@type": "Question", "name": "What is the difference between implied volatility and realised volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Realised volatility is how much the price actually moved; implied volatility is the movement priced into options today, the market's forecast plus a premium. Realised volatility, sometimes called historical volatility, is calculated from past prices: take the daily percentage moves over, say, the last month, work out their standard deviation and annualise it. It tells you how turbulent the market has been. Implied volatility runs the other way. Take an option's market price, put it into a pricing model such as Black-Scholes, the standard formula that values an option from the share price, strike, time, interest rates and volatility, and solve for the volatility that makes the formula match the price. It is the market's view of future movement over the option's life, plus whatever extra sellers demand for bearing the risk. The two often differ. In the illustrative chart, implied volatility sits around 20% while realised runs mostly in the mid-teens, then briefly jumps above implied in a sell-off. Volatility traders spend much of their time comparing the two: buying options when implied looks low against the realised volatility they expect, and selling when it looks high."}}, {"@type": "Question", "name": "A share has an annualised volatility of 32%. Roughly how big is a typical daily move?", "acceptedAnswer": {"@type": "Answer", "text": "Divide annual volatility by 16, the square root of about 256 trading days, to get the typical daily move: 32% becomes about 2%. About 2%. Volatility scales with the square root of time, not with time itself, because daily moves are close to independent and their variances add up while standard deviations do not. A year has about 252 trading days, and the square root of 252 is about 15.9, so traders round it to 16 and call this the rule of 16. Dividing 32% by 16 gives a typical daily move, one standard deviation, of about 2%. On a £50 share that is about £1 a day, and roughly two days in three should see a move smaller than that. The rule works in reverse too: a market that is moving about 1% a day is realising about 16% annualised volatility. Dividing by 252 instead, which gives about 0.13%, is the classic mistake, because it treats volatility as if it grew in a straight line with time. The same square-root logic gives a monthly move of about 32% divided by the square root of 12, roughly 9%."}}, {"@type": "Question", "name": "Why is implied volatility usually higher than the volatility that is later realised?", "acceptedAnswer": {"@type": "Answer", "text": "Option sellers demand a premium for bearing crash risk, so implied volatility on average exceeds realised, which is the variance risk premium. Over long periods, implied volatility on major equity indices has more often than not been above the volatility that then occurred. The gap is called the volatility, or variance, risk premium, and it exists for the same reason insurance premiums exceed average claims. Investors with large portfolios want protection against crashes and are willing to overpay for put options, which pay out when prices fall. Sellers of those options take on the risk of rare but very large losses, so they demand compensation, and dealers who end up short options need paying for the capital and hedging costs. The premium is not free money. It is earned in small amounts most of the time and given back, often with interest, when markets fall sharply and realised volatility jumps far above what was implied. That is why systematic volatility selling looks excellent in calm years and can lose several years of gains in a few days. A trader quoting the premium should therefore always talk about it alongside the tail risk that pays for it."}}, {"@type": "Question", "name": "How can you read the size of move the options market expects from an upcoming event, such as an earnings announcement?", "acceptedAnswer": {"@type": "Answer", "text": "An at-the-money straddle's price is roughly the expected size of the move, so a £6 straddle on a £100 share implies a move of about 6% either way. A straddle is a call and a put with the same strike and expiry, usually struck at the money, meaning at the current price. It pays out the distance the price ends up from the strike in either direction, so its cost is roughly the market's estimate of the average size of the move, whichever way it goes. If a share trades at £100 and the straddle expiring just after results costs £6, the market is pricing a move of about 6% either way. A trader who expects a 10% move would buy the straddle; one who expects a non-event would sell it. Implied volatility on options covering an event typically climbs as it approaches, because one day carries an unusually large move, and then collapses once the news is out, which is often called volatility crush. So the buyer of a straddle needs the move to beat what was priced, not simply for a move to happen. Many buyers lose money on correct directional calls for exactly this reason."}}, {"@type": "Question", "name": "What is the volatility smile, and why does it exist?", "acceptedAnswer": {"@type": "Answer", "text": "Options with different strikes on the same asset and expiry trade at different implied volatilities, because real markets have fatter tails than the standard model assumes. Black-Scholes assumes a single constant volatility and normally distributed returns, so in its world every option on the same asset and expiry would have the same implied volatility. In practice, if you plot implied volatility against strike, the line curves upwards at both ends, like a smile: options far from the current price trade at higher implied volatility than those at the money. The reason is that real returns have fat tails. Big jumps, such as a sudden devaluation or a surprise election result, happen far more often than a normal distribution predicts, so options that only pay off after a big move are worth more than the model says. Traders keep using Black-Scholes as a quoting convention but put a different volatility into it for each strike, so implied volatility becomes a language for price rather than a forecast. The chart shows an illustrative, roughly symmetric smile of the kind seen in many currency pairs, with volatility of 10% at the money rising to 14% at strikes 20% away."}}, {"@type": "Question", "name": "Why do equity index options show a skew, with low-strike puts trading at much higher implied volatility than high-strike calls?", "acceptedAnswer": {"@type": "Answer", "text": "Equity markets fall faster than they rise, volatility jumps in sell-offs and investors pay up for crash protection, so downside strikes carry higher implied volatility. In equity indices the smile is lopsided: implied volatility is highest for low strikes and falls steadily as strikes rise, which is called skew. In the illustrative chart, a put struck 20% below the market trades at 30% volatility, the at-the-money option at 21% and a call 20% above at 17%. Three forces drive it. Markets tend to fall sharply and rise slowly, so large down moves are more likely than large up moves of the same size. Volatility itself rises when prices fall, partly because falling share prices raise companies' leverage, the proportion of debt relative to equity, and partly because selling begets selling; this negative link is called spot-vol correlation. And demand is one-sided: pension funds and asset managers buy downside puts to protect portfolios, while many investors sell upside calls against shares they own to earn income, which pushes call volatility down. Currencies and commodities can skew the other way, for example oil, where supply shocks drive sudden price spikes, so upside calls can trade richer than puts."}}, {"@type": "Question", "name": "The 25-delta put trades at 24% implied volatility, at the money at 20% and the 25-delta call at 18%. What is the 25-delta butterfly?", "acceptedAnswer": {"@type": "Answer", "text": "The risk reversal measures skew, call vol minus put vol; the butterfly measures curvature, the average of the wings minus at-the-money vol. The butterfly is 1 volatility point. Traders summarise the smile with three numbers. At-the-money volatility gives the level. The 25-delta risk reversal, the 25-delta call's volatility minus the 25-delta put's, gives the skew: 18% minus 24% is minus 6 points, meaning downside protection is much more expensive than upside. The 25-delta butterfly, the average of the two wing volatilities minus at-the-money volatility, gives the curvature, how much the wings sit above the middle: the average of 24% and 18% is 21%, and 21% minus 20% is 1 point. Delta here is the option's sensitivity to the underlying price, and a 25-delta option is moderately out of the money, so quoting by delta rather than strike lets traders compare smiles across assets and expiries. Quoting the minus 6 instead confuses the two measures, subtracting twice the at-the-money volatility from the sum of the wings without halving gives 2, and forgetting to subtract the at-the-money volatility gives 21. A trader who thinks crash fear is overdone might sell the risk reversal; one who expects fatter tails might buy the butterfly."}}, {"@type": "Question", "name": "What is the volatility term structure, and how does its shape change in a crisis?", "acceptedAnswer": {"@type": "Answer", "text": "Implied volatility normally rises with expiry, but in a sell-off short-dated volatility spikes above long-dated, inverting the curve. The term structure plots at-the-money implied volatility against expiry, from a week out to several years. In calm markets it usually slopes upwards: short-dated options price the quiet market in front of them, while longer-dated ones carry more uncertainty about what might happen and a bigger risk premium. In the illustrative calm curve, one-month volatility is 14% and two-year volatility 20%. When markets fall sharply, short-dated volatility jumps far more than long-dated, because the immediate turmoil dominates near-term options while traders expect conditions to calm down over a year or two. The curve inverts, here with one-month volatility at 40% and two-year at 26%. This tendency of volatility to mean revert, to drift back towards a long-run average, is why long-dated volatility moves less. Traders express views on the shape with calendar spreads, buying one expiry and selling another. A trader who thinks a panic will fade sells short-dated and buys long-dated volatility; one expecting a calm period to end might buy short-dated volatility while it is cheap."}}, {"@type": "Question", "name": "What is gamma scalping, and how does a trader long an option make money from it?", "acceptedAnswer": {"@type": "Answer", "text": "A delta-hedged long option forces you to buy after falls and sell after rises, locking in small profits each time the price swings. Gamma is how fast an option's delta, its sensitivity to the underlying price, changes as the price moves. A trader who owns options, say an at-the-money straddle, is long gamma. Suppose they start delta-neutral, with the option's directional exposure offset by a short position in the underlying. If the price falls, the position's delta turns negative, so to get back to neutral the trader buys some of the underlying at the lower price. If the price then rises, delta turns positive and the trader sells at the higher price. Each round trip buys low and sells high, and these small hedging profits are the scalp. The more the price swings back and forth, the more the trader earns. The catch is theta, the time decay of the options: the straddle loses value every day whether or not the price moves. Gamma scalping therefore makes money only if the price moves enough to pay for the decay, which is another way of saying realised volatility must beat the implied volatility paid."}}, {"@type": "Question", "name": "A delta-hedged position has gamma of 2,000 shares per £1 move and theta of −£4,000 a day. The share moves £3 today. What is the day's P&L?", "acceptedAnswer": {"@type": "Answer", "text": "Hedged P&L is about half times gamma times the move squared, minus the day's time decay: ½ × 2,000 × 3² − £4,000 = £5,000. About £5,000 profit. For a delta-hedged option position, the day's P&L is approximately half times gamma times the price move squared, plus theta, which is negative for a long option position. Gamma of 2,000 means the position's delta changes by 2,000 shares for each £1 the price moves. Half of 2,000 times £3 squared, which is 9, gives £9,000 from the move. Time decay costs £4,000, leaving £5,000. The move is squared, so direction does not matter: a £3 fall earns the same as a £3 rise. Leaving out the half gives £14,000, ignoring theta gives £9,000 and forgetting to square the move gives a £1,000 loss. The breakeven move is where the gamma gain equals the decay: half of 2,000 times the move squared equals £4,000, so the move must be £2. On a £100 share that is 2% a day, which by the rule of 16 is about 32% annualised, roughly the implied volatility the trader paid. Moves bigger than £2 make money; smaller ones lose it."}}, {"@type": "Question", "name": "Why does a delta-hedged option make money if realised volatility beats implied volatility, whichever way the price goes?", "acceptedAnswer": {"@type": "Answer", "text": "Theta charges you for the implied volatility you paid and gamma pays you for the realised volatility you get, so hedged P&L tracks realised minus implied. When an option is priced, its daily time decay is set by the implied volatility in the price: theta is, in effect, the rent for the moves the market expects. Gamma, meanwhile, pays the hedger according to the moves that actually happen, because each day's gain is proportional to the squared move. Put together, a delta-hedged long option earns, each day, roughly half times gamma times the square of the share price times the difference between realised variance and implied variance, where variance is volatility squared, scaled to one day. If implied volatility is 16%, the breakeven is a daily move of about 1%, using the rule of 16. Days with 2% moves make money and days with 0.5% moves lose it. Direction does not enter, because the moves are squared. Two subtleties matter in interviews. Gamma is largest near the strike and close to expiry, so the same realised volatility can produce different P&L depending on where the price travels, which makes the result path-dependent. And hedging less often adds noise to the outcome."}}, {"@type": "Question", "name": "Why does systematically selling volatility make steady profits most of the time, and what is the risk?", "acceptedAnswer": {"@type": "Answer", "text": "Selling options harvests the variance risk premium in small steady amounts, but losses in a crash are sudden and can wipe out years of gains. A seller of options, delta-hedged or not, collects the premium up front and wins if markets move less than implied. Because implied volatility usually exceeds realised, this works in most months, producing a smooth, rising P&L that looks like a low-risk strategy. The danger is the shape of the payoff. The seller is short gamma, so the hedging works against them: they must sell after falls and buy after rises, locking in losses that grow with the square of the move. In a crash, realised volatility can be three or four times the implied level sold, implied volatility itself jumps, which hurts the mark-to-market value, and margin calls arrive just when liquidity is worst. In the illustrative chart, six months of steady gains totalling 15 are followed by a single month that takes the cumulative result to minus 10. Desks selling volatility manage this with strict vega and gamma limits, stress tests and by buying some cheap far-out-of-the-money protection, accepting a smaller premium in exchange for surviving the tail."}}, {"@type": "Question", "name": "A book is long £50,000 of vega in one-month options and short £50,000 in one-year options. In a sell-off, one-month vol rises 8 points and one-year vol 3. What is the P&L?", "acceptedAnswer": {"@type": "Answer", "text": "Net vega can be zero while the book is still exposed to the term structure, so desks bucket vega by expiry. About £250,000 profit. Vega is the change in an option position's value for a one-point move in implied volatility. The one-month leg gains £50,000 times 8, or £400,000. The one-year leg is short vega, so it loses £50,000 times 3, or £150,000. The net is a £250,000 gain. Adding up the vega and calling the book flat gives zero, which is why risk systems report vega by expiry bucket rather than as one number. Short-dated volatility moves much more than long-dated, so desks also scale exposures, for example scaling each bucket's vega by one over the square root of its time to expiry, to compare like with like. Vega also grows with expiry: an at-the-money option's vega is roughly proportional to the square root of time, so a one-year option has about twice the vega of a three-month option on the same notional. A book long short-dated and short long-dated vega is effectively a bet that the term structure will flatten or invert, which pays off in a crisis and bleeds in calm markets."}}, {"@type": "Question", "name": "What is a volatility index, and what does a reading of 16 tell you?", "acceptedAnswer": {"@type": "Answer", "text": "A volatility index turns a strip of index option prices into the market's expected volatility over the next 30 days; 16 implies roughly 1% daily moves. Several exchanges publish volatility indices for major equity indices, often called fear gauges. Rather than use one option, they take a wide strip of out-of-the-money puts and calls expiring around 30 days ahead, weight them so the combination measures expected variance across all strikes, and take the square root to quote it as annualised volatility. Conceptually it is the fair strike of a 30-day variance swap. A reading of 16 means the options market is pricing about 16% annualised volatility, which by the rule of 16 is a typical daily move of about 1% for the index over the next month. A reading of 32 would mean moves of about 2% a day. The index tends to jump when equities fall, because of skew and spot-vol correlation, and to drift back towards a long-run average when markets calm, so it is mean-reverting rather than trending. You cannot buy the index itself, because there is nothing to hold; exposure comes through futures and options on it, which behave differently from the spot index."}}, {"@type": "Question", "name": "Why does a long position in volatility index futures tend to lose money over time?", "acceptedAnswer": {"@type": "Answer", "text": "Futures usually trade above a calm spot index and drift down to it as they expire, so holders of long volatility futures pay a roll cost. Volatility index futures settle on the index's level at expiry. Because volatility is mean-reverting and investors pay a premium for protection, futures usually trade above the spot index in calm markets, an upward-sloping curve called contango. Say the spot index is 15, the one-month future 17 and the two-month future 18.5. If nothing changes, the one-month future drifts down to 15 by expiry, so a buyer loses 2 points. Products that hold a rolling long position, selling the expiring future and buying the next one, pay this roll cost month after month, which is why their long-run performance is poor even though they jump in a crisis. In a sell-off the curve inverts into backwardation, with futures below a spiking spot index, and short positions then suffer. The lesson for an interview is that a view on volatility needs a view on what is already priced into the futures curve, not just on whether the spot index will rise. Buying protection with futures costs a steady premium, like any insurance."}}, {"@type": "Question", "name": "A variance swap has a vega notional of £100,000 and a strike of 20. Realised volatility comes in at 25%. What does the buyer receive?", "acceptedAnswer": {"@type": "Answer", "text": "A variance swap pays on volatility squared, so the buyer gains more on a rise than they lose on an equal fall: here £562,500 against £500,000 for a volatility swap. £562,500. A variance swap pays the difference between realised variance and the strike variance, where variance is volatility squared, quoted in volatility points. Size is usually agreed as a vega notional, the approximate gain per volatility point near the strike, and converted into a variance notional by dividing by twice the strike: £100,000 divided by 40 is £2,500 per variance point. Realised variance is 25 squared, 625, and the strike variance is 20 squared, 400, so the payoff is £2,500 times 225, or £562,500. A volatility swap with the same vega notional pays linearly: £100,000 times 5 points, £500,000. The table shows the difference: a variance swap gains more than a volatility swap when realised volatility is high and loses less when it is low, because squaring makes the payoff convex. Forgetting the factor of two gives £1,125,000, quoting the volatility swap gives £500,000 and squaring the 5-point difference instead of each volatility gives £62,500. That convexity is why variance swap strikes sit above volatility swap strikes."}}, {"@type": "Question", "name": "Why does a variance swap's strike usually sit above at-the-money implied volatility, and why are short variance positions often capped?", "acceptedAnswer": {"@type": "Answer", "text": "A variance swap is replicated with a strip of options weighted towards low strikes, so equity skew lifts its strike; selling it carries uncapped crash losses. A dealer who sells a variance swap hedges it by buying a strip of out-of-the-money options across all strikes, weighted by one over the strike squared, plus a dynamic position in the underlying. That weighting makes the strip's sensitivity to realised variance roughly constant wherever the price travels, which a single option cannot do. The weighting also gives low strikes the largest weights, and in equity indices those low-strike puts carry the highest implied volatility because of skew. So the fair variance strike is pulled above the at-the-money level, often by a few volatility points, and steeper skew means a bigger gap. The convexity of the payoff adds to this. For the seller, the problem is the tail: a crash can send realised volatility far above the strike, and because the payoff is squared, losses grow quickly. Single-stock variance swaps are therefore usually capped, for example at two and a half times the strike, and dealers watch how a strip of real options, which cannot extend to zero, leaves them exposed to the most extreme moves."}}, {"@type": "Question", "name": "Why is index implied volatility usually lower than the average implied volatility of its member stocks, and what is a dispersion trade?", "acceptedAnswer": {"@type": "Answer", "text": "Stocks do not move perfectly together, so index volatility depends on correlation; a dispersion trade sells index volatility and buys single-stock volatility. An index diversifies: when one stock rises while another falls, the moves partly cancel, so the index moves less than its members. For a large index of equally weighted stocks with similar volatility, index variance is roughly the average correlation between the stocks times the average stock variance. If stocks have 30% volatility and average correlation of 0.4, index variance is about 0.4 times 900, or 360, and index volatility is the square root, about 19%. Turning this around, traders back out implied correlation from index and single-stock option prices. A dispersion trade sells index volatility and buys volatility on the members, usually in vega-matched or variance-matched amounts. It profits if stocks move a lot but independently, for example in an earnings season dominated by company-specific news, and loses if correlation rises. Correlation usually jumps in a crisis, when everything falls together, so the position is effectively short correlation and short a crash. Index implied correlation also tends to be priced high, because investors buy index puts for protection."}}, {"@type": "Question", "name": "If you thought implied volatility was too cheap, what trades could express the view, and how do they differ?", "acceptedAnswer": {"@type": "Answer", "text": "Buy straddles and delta hedge for a simple but path-dependent bet, buy a variance swap for pure realised volatility, or pick expiries and strikes to target the mispricing. Start by being precise about what is cheap. If you expect realised volatility to beat implied over the next three months, the classic trade is to buy an at-the-money straddle and delta hedge it, earning from gamma scalping; it is easy to execute, but the P&L depends on where the price travels, since gamma fades once the price moves away from the strike. A variance swap gives cleaner exposure to realised volatility across all price paths, at the cost of paying for skew in its strike and taking on less liquid, over-the-counter risk. If instead you think implied volatility itself will rise, perhaps ahead of an event, you want vega rather than gamma, so longer-dated options do the job better. If only one part of the surface looks cheap, target it: a calendar spread for a term-structure view, a risk reversal if downside protection looks underpriced relative to upside, or a butterfly for tail risk. A good answer also sizes the position by vega, names the cost of carry through theta and says what would make you exit."}}]}</script>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=st">Sales and trading</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">Revise</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all topics</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
+  }
+  paint();
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
+  }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

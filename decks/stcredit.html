@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Credit trading flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets. 20 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/stcredit.html">
+<meta name="theme-color" content="#FFFFFF">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/stcredit.html">
+<meta property="og:title" content="Credit trading flashcards | ViewPrep">
+<meta property="og:description" content="Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets. 20 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Credit trading flashcards | ViewPrep">
+<meta name="twitter:description" content="Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets. 20 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
+
+   Rules worth keeping:
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
+
+  /* type */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.875rem;       /* 14 - secondary text */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
+
+  /* space: multiples of 4px */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
+
+  /* shape */
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
+  --rule:1px solid var(--line-soft);
+  --navy:#1E3A8A;          /* ViewPrep navy */
+  --acc:var(--navy);       /* the italic accent words and the V */
+  --serif:'Instrument Serif','Times New Roman',Times,serif;
+  --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
+  --rule-strong:1px solid var(--line);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. */
+:root[data-theme="dark"]{
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --acc:#3457C4;          /* navy, lifted just enough to read on black */
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:23px;margin-right:3px;overflow:visible;}
+.wm-v{fill:var(--acc);stroke:var(--acc);stroke-width:4;stroke-linejoin:round;}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:750;color:var(--ink-strong);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-label{margin:0;padding:var(--s-5) 0 var(--s-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-faint);}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+/* Desktop: the four destinations sit in the centre of the header, with the
+   logo on the left and the actions on the right. */
+@media (min-width:821px){
+  .site-header{display:grid;grid-template-columns:1fr auto 1fr;}
+  .site-header > .wordmark{justify-self:start;}
+  .site-header > .main-nav{justify-self:center;flex:0 0 auto;}
+  .site-header > .header-actions{justify-self:end;margin-left:0;}
+}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
+
+/* ---------- buttons ----------
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
+}
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
+}
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
+@media (max-width:359px){
+  .cta-mid{display:none;}
+  .header-actions{gap:0;}
+  .theme-btn,.icon-btn,.menu-btn{width:2.25rem;height:2.25rem;}
+}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
+
+/* ---------- section heading ----------
+   Sentence case and weight, no ornament. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- skip link: hidden until it receives keyboard focus ---------- */
+.skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
+.skip-link:focus{left:var(--gutter);}
+
+/* ---------- the band ----------
+   The header everywhere, and the top of each main section, sit on a full-width
+   band in the page colour (white in light mode, black in dark): a large centred headline with its key words in navy serif italic.
+   The band paints its background on a pseudo-element as wide as the window;
+   html and body clip sideways overflow, so it never adds a scrollbar. */
+.band{color:var(--ink);}
+.site-header::before,.band::before{
+  content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;background:var(--bg);pointer-events:none;
+}
+.band{position:relative;text-align:center;}
+.band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);-webkit-text-stroke:.018em currentColor;letter-spacing:-.01em;font-size:1.08em;padding-right:.03em;}
+html,body{overflow-x:clip;}
+/* static pages: the crumb, heading and standfirst sit in the band */
+.page > .page-band:not(.site-header):not(.site-footer){max-width:none;}
+.page-band{padding:var(--s-8) 0 var(--s-8);margin-bottom:var(--s-7);}
+.page-band .crumb,.page-band .prose p.crumb{margin:0 0 var(--s-5);color:var(--ink-faint);}
+.page-band h1{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.2vw,4.5rem);
+  line-height:1.03;letter-spacing:-.04em;max-width:20ch;margin:0 auto;color:var(--ink-strong);}
+.page-band .lede,.page-band .prose .lede{max-width:40rem;margin:var(--s-5) auto 0;color:var(--ink-soft);text-wrap:balance;}
+.page-band .ed-meta{margin:var(--s-4) 0 0 !important;}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+  .meta-line a{color:var(--link);text-underline-offset:3px;}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- the Resources menu (the app has the full track menus) ---------- */
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);}
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);padding-bottom:var(--s-2);}
+  .nav-cats{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);padding:var(--s-2);}
+  .nav-cat{display:flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);text-decoration:none;white-space:nowrap;}
+  .nav-cat:hover{background:var(--hover);}
+  .nav-cat:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  @media (min-width:721px){
+    .nav-panel{right:auto;background:none;padding-bottom:0;}
+    .nav-cats{width:17rem;}
+    .nav-cat{min-height:2.5rem;font-size:var(--fs-sm);}
+  }
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 47.22 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M23.65 64Q23.3 64 22.87 63.74Q22.43 63.47 22.25 62.6L8.4 7.01Q7.79 4.56 7.04 3.59Q6.3 2.63 4.54 2.28L3.23 2.02Q2 1.75 2 0.88Q2 0 3.32 0H18.31Q19.53 0 19.53 0.96Q19.53 1.93 18.04 2.02L16.38 2.19Q14.89 2.28 14.49 3.11Q14.1 3.95 14.54 5.87L24.71 48.04Q24.88 48.57 25.28 48.57Q25.67 48.57 25.76 48.04L35.84 7.72Q37.07 2.72 33.21 2.19L31.9 2.02Q30.41 1.75 30.41 0.96Q30.41 0 31.63 0H43.91Q45.22 0 45.22 0.88Q45.22 1.75 43.99 2.02L42.68 2.28Q41.01 2.63 40.09 3.99Q39.17 5.35 38.56 7.8L24.97 62.6Q24.79 63.47 24.4 63.74Q24.01 64 23.65 64Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">Revise<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="account-btn" href="https://viewprep.net/?deck=stcredit">Study<span class="cta-long">&nbsp;these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">Revise</a>
+      <p class="mm-label">Resources</p>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
+    </nav>
+  </header>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","stdesk","stmacro","stbonds","strates","stfx","stequities","stoptions","stcredit","stcommod","stpitch","stmaths","stfit","stvol","stswaps","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','Revise, '+n+' ready to review');}}catch(err){}})();</script>
+
+  <div class="band page-band"><p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Sales and trading</p>
+  <h1>Credit <em class="acc">trading</em></h1>
+  <p class="lede">Credit desks trade the risk that companies fail to pay their debts, through corporate bonds, credit default swaps and credit indices. Interviews test whether you understand what a spread pays for, can turn a spread into a default probability or a loss on a position, and know how a CDS works. This deck covers investment grade and high yield, what drives spreads, recovery, the credit triangle, spread duration and the main spread measures, then credit default swaps, upfront payments, credit events, indices and index defaults. It ends with fallen angels, bond liquidity, how desks make markets, the credit cycle, the CDS-bond basis, CDS curves and why a bond is like a short put.</p></div>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Sales and trading</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 20</div>
+    <h2>What does a credit trading desk trade, and what is a credit spread?</h2>
+    <div class="diagram"><svg id="dg-stcredit-0" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-0 .on{fill:var(--contrast);}#dg-stcredit-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHAT A CORPORATE BOND YIELD IS MADE OF</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">5-year gilt</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">yield 4.0%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Credit spread</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1.5% (150bp)</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Corporate bond</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">yield 5.5%</text>
+</svg></div>
+    <p class="takeaway">Credit desks trade the risk that borrowers fail to pay; the credit spread is the extra yield over a government bond that pays investors for that risk.</p>
+    <p class="answer">Credit trading covers corporate bonds, loans, credit default swaps and credit indices: instruments whose value depends on whether a borrower, usually a company, pays its debts. A corporate bond&#x27;s yield can be split into two parts. The first is the yield on a government bond of the same maturity, treated as free of default risk, which moves with interest rates. The second is the credit spread, the extra yield investors demand for lending to the company instead. If a five-year gilt, a UK government bond, yields 4.0% and the company&#x27;s five-year bond yields 5.5%, the spread is 1.5%, or 150 basis points, where a basis point is a hundredth of a percentage point. Credit traders focus mainly on the spread, because the interest-rate part is easy to hedge with government bonds or swaps. A widening spread means investors see more risk or want more pay for it, and bond prices fall; tightening means the opposite. Credit is a large business for banks because companies borrow heavily in bond markets and investors want to trade that debt.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 20</div>
+    <h2>What is the difference between investment grade and high yield, and why does the line between them matter?</h2>
+    <div class="diagram"><svg id="dg-stcredit-1" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-1 .on{fill:var(--contrast);}#dg-stcredit-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">TWO CREDIT MARKETS (ILLUSTRATIVE SPREADS)</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl"></text>
+  <text x="200" y="37" text-anchor="middle" class="lbl">Investment grade</text>
+  <text x="360" y="37" text-anchor="middle" class="lbl">High yield</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Ratings</text>
+  <text x="200" y="59" text-anchor="middle" class="val" style="font-size:10.5px">AAA to BBB−</text>
+  <text x="360" y="59" text-anchor="middle" class="val" style="font-size:10.5px">BB+ and below</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Typical spread</text>
+  <text x="200" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Around 1-2%</text>
+  <text x="360" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Often 3-6%+</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Quoted as</text>
+  <text x="200" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Spread over govts</text>
+  <text x="360" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Price, e.g. 92.5</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Key risk</text>
+  <text x="200" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Rates and spread</text>
+  <text x="360" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Default</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Main buyers</text>
+  <text x="200" y="147" text-anchor="middle" class="val" style="font-size:10.5px">Insurers, pensions</text>
+  <text x="360" y="147" text-anchor="middle" class="val" style="font-size:10.5px">HY and hedge funds</text>
+</svg></div>
+    <p class="takeaway">Ratings of BBB− and above are investment grade, below are high yield; many investors may only hold the former, so the boundary drives prices.</p>
+    <p class="answer">Credit rating agencies grade borrowers&#x27; ability to repay, from AAA, the strongest, through AA, A and BBB, then BB, B, CCC and below, with plus and minus notches. Ratings of BBB− and above are investment grade (IG); BB+ and below are high yield (HY), also called junk or sub-investment grade. The split matters because many investors, such as insurers, some pension funds and IG bond funds, are limited by their rules or capital requirements to investment grade, so the two markets have different buyers. IG spreads are lower, say around 1-2% in normal markets, IG bonds trade largely on spread and interest-rate moves, and default is rare. HY spreads are much wider, often 3-6% or more, default is a real risk, and HY bonds behave more like equity, moving with company results and stock markets. That is why HY bonds are often quoted in price, such as 92.5 per 100 of face value, while IG bonds are quoted as a spread over government bonds. HY bonds also often let the issuer repay early.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 20</div>
+    <h2>What makes up a credit spread, and what makes spreads widen or tighten?</h2>
+    <div class="diagram"><svg id="dg-stcredit-2" viewBox="0 0 440 190" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-2 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-2 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-2 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-2 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-2 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-2 .on{fill:var(--contrast);}#dg-stcredit-2 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">AN ILLUSTRATIVE 150BP SPREAD, BP</text>
+  <line x1="0" y1="156" x2="440" y2="156" class="axis"/>
+  <rect x="29" y="127" width="52" height="29" rx="3" fill="var(--ink)"/>
+  <text x="55" y="122" text-anchor="middle" class="val">40</text>
+  <text x="55" y="170" text-anchor="middle" class="lbl">Expected</text>
+  <text x="55" y="181" text-anchor="middle" class="lbl">loss</text>
+  <rect x="139" y="75" width="52" height="51" rx="3" fill="var(--blue)"/>
+  <text x="165" y="70" text-anchor="middle" class="val">+70</text>
+  <text x="165" y="170" text-anchor="middle" class="lbl">Risk</text>
+  <text x="165" y="181" text-anchor="middle" class="lbl">premium</text>
+  <rect x="249" y="46" width="52" height="29" rx="3" fill="var(--amber)"/>
+  <text x="275" y="41" text-anchor="middle" class="val">+40</text>
+  <text x="275" y="170" text-anchor="middle" class="lbl">Liquidity</text>
+  <text x="275" y="181" text-anchor="middle" class="lbl">premium</text>
+  <rect x="359" y="46" width="52" height="110" rx="3" fill="var(--ink)"/>
+  <text x="385" y="41" text-anchor="middle" class="val">150</text>
+  <text x="385" y="170" text-anchor="middle" class="lbl">Spread</text>
+</svg></div>
+    <p class="takeaway">A spread pays for expected default losses, a risk premium for bearing uncertainty and a liquidity premium; all three rise when the economy or sentiment turns.</p>
+    <p class="answer">Investors demand a spread for three reasons. The first is expected loss: the chance of default multiplied by the share of money lost if it happens. The second is a risk premium, because defaults bunch together in recessions, exactly when investors can least afford losses, so they want paying for bearing that uncertainty, not just the average loss. The third is a liquidity premium, because corporate bonds are harder to sell quickly than government bonds. In an illustrative 150 basis point spread, expected loss might be 40, the risk premium 70 and liquidity 40: most of a typical investment-grade spread is not expected default at all. Spreads widen when the economy weakens, when a company borrows more relative to its earnings, when results disappoint, when markets become fearful and when there is heavy new issuance or money leaving bond funds. They tighten when growth is solid, when investors have cash to put to work and when central banks buy corporate bonds. Interviewers like candidates who separate fundamentals from technicals, meaning supply and demand.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 20</div>
+    <h2>What determines how much investors recover when a company defaults?</h2>
+    <p class="takeaway">Recovery depends mostly on seniority and security: secured lenders are paid first from the assets, subordinated creditors later, and equity usually gets nothing.</p>
+    <p class="answer">When a company defaults, its creditors are repaid from whatever its assets and business are worth, in order of priority. Secured lenders, typically banks and loan investors with a claim on specific assets, come first and often recover most of their money. Senior unsecured bondholders come next, with recoveries that have historically averaged somewhere around 30-50%, across a very wide range. Subordinated bondholders, who agreed to be paid after senior creditors, recover less, and shareholders come last and are usually wiped out. Recovery also depends on the industry and the economy: companies with hard assets such as property or equipment tend to recover more than service or technology companies whose value lies in their people, and recoveries are lower in recessions, when many companies fail at once and buyers for their assets are scarce. In credit derivatives, 40% is the standard recovery assumption for senior unsecured debt, which is why that figure appears in so many interview questions.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 20</div>
+    <h2>A bond trades at a spread of 300bp and recovery on default is expected to be 40%. Roughly what annual default probability does that imply?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>7.5%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>5%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>1.8%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>3%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stcredit-4" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-4 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-4 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-4 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-4 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-4 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-4 .on{fill:var(--contrast);}#dg-stcredit-4 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">THE CREDIT TRIANGLE</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Spread</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">3.0%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Loss if default</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">1 − 40% = 60%</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Default prob.</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">≈ 5% a year</text>
+</svg></div>
+    <p class="takeaway">Spread ≈ default probability × loss given default, so default probability ≈ 3% ÷ 60% = 5% a year, ignoring risk and liquidity premiums.</p>
+    <p class="answer">About 5% a year. If a bond defaults, investors typically recover part of their money; with 40% recovery they lose 60%, the loss given default. The spread needs to cover expected losses: each year, probability of default × 60% must roughly equal the 3% spread. So default probability ≈ 3% ÷ 0.6 = 5%. This shortcut is called the credit triangle, and traders use it in both directions: a 2% default probability with 40% recovery implies a spread of about 1.2%, or 120bp. Dividing by the recovery rate instead of the loss gives 7.5%; ignoring recovery gives 3%; multiplying by 60% gives 1.8%. The answer is a risk-neutral probability, the one implied by market prices, which is higher than historical default rates would suggest because spreads also pay for risk and illiquidity. A BB-rated bond trading at 300bp does not mean one in twenty such companies will default each year; historically far fewer have.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 20</div>
+    <h2>You hold £10m of a bond with spread duration 5. If its spread widens by 40bp, roughly how much do you lose?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£20,000</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£2,000,000</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£5,000</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>£200,000</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stcredit-5" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-5 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-5 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-5 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-5 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-5 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-5 .on{fill:var(--contrast);}#dg-stcredit-5 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SPREAD DURATION IN PRACTICE</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">CS01: £10m × 5</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">× 0.01% = £5,000</text>
+  <text x="139" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Widening</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">40bp</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Loss</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">£200,000</text>
+</svg></div>
+    <p class="takeaway">Loss ≈ notional × spread duration × change in spread: £10m × 5 × 0.40% = £200,000. The CS01 is £5,000 per basis point.</p>
+    <p class="answer">About £200,000. Spread duration measures the percentage change in a bond&#x27;s price for a one percentage point change in its spread: with spread duration 5, a 1% widening cuts the price by about 5%. A 40 basis point widening is 0.40%, so the price falls about 5 × 0.40% = 2%, and 2% of £10m is £200,000. Traders usually think in CS01, the change in value for a one basis point move in spread: £10m × 5 × 0.01% = £5,000 per basis point, so 40bp costs 40 × £5,000 = £200,000. Reading 40bp as 4% gives £2m and as 0.04% gives £20,000; stopping at the CS01 gives £5,000. For a fixed-rate bond, spread duration is close to its ordinary interest-rate duration, which is why longer bonds lose more when spreads widen. A floating-rate note has almost no interest-rate duration but still has spread duration, because its fixed margin over the benchmark rate does not reset when market spreads change.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 20</div>
+    <h2>What are G-spread, Z-spread and asset swap spread, and why do credit traders use them?</h2>
+    <p class="takeaway">All measure a bond&#x27;s extra yield, against different benchmarks: government bonds for the G-spread, the swap curve for the Z-spread and asset swap spread.</p>
+    <p class="answer">A spread only means something against a benchmark, and credit desks use several. The G-spread is the bond&#x27;s yield minus the yield of a government bond of the same maturity: simple and intuitive, and the basis of sterling quotes against gilts. The Z-spread, or zero-volatility spread, is the constant amount that must be added to every point of the swap curve, the market&#x27;s curve of interest rate swap rates, for the bond&#x27;s discounted cash flows to equal its price; it uses the whole curve rather than one point. The asset swap spread is the margin over a floating rate that an investor earns by buying the bond and swapping its fixed coupons into floating payments through an interest rate swap. Banks and many hedge funds fund themselves at floating rates, so for them asset swap spreads are the natural measure, and they are the right comparison with CDS spreads. For bonds the issuer can repay early, traders use the option-adjusted spread, which strips out the value of that call option.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 20</div>
+    <h2>How does a credit default swap work?</h2>
+    <div class="diagram"><svg id="dg-stcredit-7" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-7 .on{fill:var(--contrast);}#dg-stcredit-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">Protection buyer</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Pays 100bp a year on £10m</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">= £25,000 a quarter</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">Is short the credit</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">Protection seller</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">Receives the premiums</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">On default pays 100% − recovery</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">At 40% recovery: £6m</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">Is long the credit</text>
+</svg></div>
+    <p class="takeaway">The protection buyer pays a regular premium; if the reference company defaults, the seller pays par minus recovery. It works like insurance on a company&#x27;s debt.</p>
+    <p class="answer">A credit default swap (CDS) is a contract in which one party, the protection buyer, pays a regular premium to the other, the protection seller, in return for compensation if a named borrower, the reference entity, suffers a credit event such as bankruptcy or failing to pay its debts. The premium is quoted as an annual spread on the notional and paid quarterly. Say the buyer takes £10m of five-year protection at 100 basis points: it pays £100,000 a year, £25,000 a quarter. If the company defaults and its bonds are worth 40% of face value, the seller pays the buyer £10m × (1 − 40%) = £6m, the loss on the bonds. If there is no default, the seller simply keeps the premiums. The buyer need not own the company&#x27;s bonds, which lets investors bet against a company&#x27;s credit, or hedge a loan, without trading the bonds. Contracts run to standard quarterly dates, and five years is the most traded maturity.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 20</div>
+    <h2>Why is selling CDS protection economically similar to owning the bond, and why might an investor prefer the CDS?</h2>
+    <p class="takeaway">Both earn a spread and lose par minus recovery on default; the CDS does it without cash, funding or having to find the bond.</p>
+    <p class="answer">An investor who buys a company&#x27;s bond for cash earns the credit spread on top of a risk-free rate and loses roughly par minus recovery if the company defaults. A protection seller earns the CDS premium and pays par minus recovery on default: the same credit exposure, without paying for the bond. So selling protection is being long credit, and buying protection is being short credit. CDS has practical advantages. It needs no cash up front beyond margin, so it is unfunded, which suits investors with high funding costs. It references the company rather than one bond, so a trader can take a view even when the bonds are scarce or illiquid. Shorting a bond requires borrowing it, which can be costly or impossible; buying protection is a cleaner way to bet against a company. Banks buy protection to hedge loans to clients. The two are not identical, though: different funding, contract terms and supply mean their spreads differ, a gap called the basis.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 20</div>
+    <h2>A company&#x27;s five-year CDS spread is 300bp, the contract&#x27;s fixed coupon is 100bp and its risky duration is 4.5. What upfront payment changes hands on £10m?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£900,000, seller pays</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£200,000, buyer pays</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>£900,000, buyer pays</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£1,350,000, buyer pays</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stcredit-9" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-9 .on{fill:var(--contrast);}#dg-stcredit-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CDS UPFRONT ON £10M</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Spread − coupon</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">300 − 100bp = 2%</text>
+  <text x="139" y="76" text-anchor="middle" class="op">×</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Risky duration</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">4.5</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Upfront 9%</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">= £900,000</text>
+</svg></div>
+    <p class="takeaway">Upfront ≈ (spread − coupon) × risky duration × notional = 2% × 4.5 × £10m = £900,000, paid by the protection buyer.</p>
+    <p class="answer">About £900,000, paid by the protection buyer. To make contracts interchangeable, CDS trade with standard coupons, mainly 100bp for investment-grade names and 500bp for high yield, rather than at each company&#x27;s market spread. The difference is settled as a single payment at the start. Here the market spread is 300bp but the buyer will pay only 100bp a year, so it is underpaying by 200bp a year and must compensate the seller up front. Premiums stop at default, so the value today of 1bp a year is captured by the risky duration, here 4.5. Upfront ≈ (3% − 1%) × 4.5 = 9% of notional, which on £10m is £900,000. Getting the direction wrong has the seller paying; forgetting the risky duration gives £200,000; using the whole 300bp gives £1.35m. If the spread were below the coupon, the seller would pay the buyer instead. Distressed names trade almost entirely on upfront, quoted in points, so traders talk about a name trading at, say, 30 points upfront.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 20</div>
+    <h2>What happens to a CDS when the reference company defaults?</h2>
+    <div class="diagram"><svg id="dg-stcredit-10" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-10 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-10 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-10 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-10 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-10 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-10 .on{fill:var(--contrast);}#dg-stcredit-10 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">SETTLING £10M OF CDS AFTER A DEFAULT</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="41" text-anchor="middle" class="lbl-strong" style="font-size:10px">Credit event</text>
+  <text x="47" y="53" text-anchor="middle" class="lbl-strong" style="font-size:10px">(e.g. failure</text>
+  <text x="47" y="65" text-anchor="middle" class="lbl-strong" style="font-size:10px">to pay)</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Committee</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">confirms</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Auction sets</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">recovery: 35</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="41" text-anchor="middle" class="lbl-strong" style="font-size:10px">Seller pays</text>
+  <text x="393" y="53" text-anchor="middle" class="lbl-strong" style="font-size:10px">£10m × 65%</text>
+  <text x="393" y="65" text-anchor="middle" class="lbl-strong" style="font-size:10px">= £6.5m</text>
+</svg></div>
+    <p class="takeaway">A committee confirms the credit event, an auction sets the recovery price, and protection sellers pay par minus that price, usually in cash.</p>
+    <p class="answer">Standard CDS contracts list the credit events that trigger a payout, chiefly bankruptcy, failure to pay and, for some contracts, restructuring of the debt on worse terms. When something happens, an industry committee of dealers and investors decides whether it counts, so buyers and sellers do not end up in court over each case. Once a credit event is confirmed, an auction is held in which dealers submit prices for the company&#x27;s bonds, establishing a single recovery price for all contracts. If the auction sets recovery at 35, a seller of £10m of protection pays the buyer £10m × (100% − 35%) = £6.5m, in cash. The auction replaced physical settlement, where buyers had to deliver actual bonds to receive par, which caused squeezes when outstanding CDS exceeded the bonds available. The buyer also pays the premium accrued since the last payment date. For a credit desk the period around a default is intense: positions in bonds, single-name CDS and indices all have to be settled against the final recovery.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 20</div>
+    <h2>What is a CDS index, and why is it the most liquid credit instrument?</h2>
+    <p class="takeaway">A CDS index bundles protection on a standard basket, such as 125 investment-grade names, into one contract: the quickest way to trade credit as a whole.</p>
+    <p class="answer">A CDS index is a single contract giving protection on an equally weighted basket of companies. The main investment-grade indices in Europe and North America each contain about 125 companies, and there are high-yield and crossover indices for weaker credits, crossover meaning names near the investment-grade boundary. Each index has a fixed coupon, and the market quotes a spread for the whole basket. New series are launched every six months with updated members, and trading moves to the newest, on-the-run series, an event called the roll. Because one trade covers a whole market, index CDS is far more liquid than single-name CDS or individual bonds, with tight bid/offer spreads and large sizes. Investors use it to hedge a bond portfolio quickly, to express a macro view on credit and to adjust exposure when bonds are hard to trade. Bank credit desks hedge their bond inventories with indices. If a member defaults, it is settled through the usual auction, and the index continues with one fewer name and a smaller notional.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 20</div>
+    <h2>You have sold £100m of protection on a 125-name index. One company defaults with 40% recovery. What do you pay?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£4,800,000</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£800,000</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£320,000</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>£480,000</span></li>
+    </ul>
+    <p class="takeaway">Each name is 1/125 of the notional, £800,000; the seller pays its 60% loss, £480,000, and the index notional falls to £99.2m.</p>
+    <p class="answer">You pay £480,000. In an equally weighted index each company is 1/125, or 0.8%, of the notional, so the defaulted name accounts for £100m ÷ 125 = £800,000. The protection seller pays par minus recovery on that slice: £800,000 × (1 − 40%) = £480,000. Afterwards the contract continues on the remaining 124 names with the notional reduced to £99.2m, and premiums are paid on the smaller amount. Paying the full £800,000 forgets recovery; £320,000 pays the recovered amount rather than the loss; £4.8m slips a decimal place. For comparison, a seller of £100m of single-name protection on that company would pay £60m. Diversification across 125 names limits the damage from any one default, which is why sellers of index protection worry more about many defaults at once in a recession than about any single company, and why index spreads move with the economic outlook.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 20</div>
+    <h2>What is a fallen angel, and why can its spread overshoot around the downgrade?</h2>
+    <div class="diagram"><svg id="dg-stcredit-13" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-13 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-13 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-13 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-13 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-13 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-13 .on{fill:var(--contrast);}#dg-stcredit-13 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FALLEN ANGEL SPREAD, BP (ILLUSTRATIVE)</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">−6m</text>
+  <text x="110" y="164" text-anchor="middle" class="lbl">−3m</text>
+  <text x="190" y="164" text-anchor="middle" class="lbl">−1m</text>
+  <text x="270" y="164" text-anchor="middle" class="lbl">Downgrade</text>
+  <text x="350" y="164" text-anchor="middle" class="lbl">+3m</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">+6m</text>
+  <polyline points="30,98 110,92 190,74 270,40 350,47 430,61" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="53" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--amber)">Spread, bp</text>
+</svg></div>
+    <p class="takeaway">A fallen angel is cut from investment grade to high yield; forced selling by investment-grade holders pushes spreads wider than fundamentals justify.</p>
+    <p class="answer">A fallen angel is a company whose rating falls from investment grade to high yield, for example from BBB− to BB+. That move matters far more than any other one-notch downgrade because of who owns the bonds. Many investment-grade funds, insurers and index trackers must sell, or are penalised for holding high-yield debt, and the bonds drop out of investment-grade indices. Meanwhile high-yield investors may lack room to absorb a large issuer quickly. Selling therefore runs ahead of buying: spreads typically start widening months before, as the market anticipates the downgrade, jump around the event, and then often partly recover as high-yield funds buy bonds that now look cheap for their rating. In an illustrative case the spread goes from 150bp six months before to 320bp at the downgrade, then back to 260bp six months later. Credit desks see big flows in fallen angels, and some investors specialise in buying them. A rising star, upgraded to investment grade, tends to tighten as a larger investor base becomes able to buy.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 20</div>
+    <h2>Why are corporate bonds less liquid than shares, and how has trading adapted?</h2>
+    <p class="takeaway">A company has one share but many bonds, most of which rarely trade, and dealers hold less inventory than before, so electronic and portfolio trading have grown.</p>
+    <p class="answer">A large company usually has one class of listed shares but may have dozens of bonds outstanding, with different maturities, currencies and terms. Most bonds are bought at issue by long-term investors and held, so many trade only a few times a month. There is no central exchange: bonds trade over the counter, with clients asking dealers for prices. Liquidity therefore depends on dealers&#x27; willingness to hold inventory, and since the 2008 financial crisis stricter capital rules have made that more expensive, so banks hold far fewer bonds relative to the size of the market. The market has adapted. Electronic platforms let clients send requests for quote, RFQs, to several dealers at once, and smaller trades are increasingly automated. Portfolio trading lets a client trade hundreds of bonds as one basket at a single price. Credit ETFs and index CDS give quick exposure when individual bonds are hard to trade. Even so, liquidity tends to vanish when it is most needed, in sell-offs, when bid/offer spreads can widen sharply.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 20</div>
+    <h2>How does a credit desk make markets in corporate bonds?</h2>
+    <p class="takeaway">The trader prices client requests off fair value, adjusts for inventory and axes, then hedges rates and broad credit risk while working out of the position.</p>
+    <p class="answer">A client typically sends a request for quote to several dealers at once, say to sell £5m of a seven-year bond. The trader estimates fair value from the bond&#x27;s recent trades, the issuer&#x27;s other bonds and comparable companies, and shows a bid as a spread, a few basis points wider than fair value to cover the cost of holding the position. Inventory matters: if the desk already owns a lot of the bond, it bids lower; if it knows of a buyer or is short, it bids higher. Desks publish axes, lists of bonds they would like to buy or sell, to sales teams and clients so that natural offsetting interest is found. Once the bond is on the book, the trader hedges interest-rate risk with government bonds or swaps and may hedge broad credit risk with index CDS, leaving mainly the issuer-specific risk. The bond is funded through repo, borrowing cash against it as collateral. Profit comes from the bid/offer and good inventory management; losses come from being left holding bonds when spreads widen.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 20</div>
+    <h2>How do credit spreads behave over the economic cycle?</h2>
+    <p class="takeaway">Spreads tighten slowly in expansions as defaults stay low and leverage builds, then widen fast in downturns, usually before default rates rise.</p>
+    <p class="answer">Credit follows a cycle. Early in a recovery, defaults are falling and companies are repairing their balance sheets, so spreads tighten quickly from wide levels. In a mature expansion spreads are tight, investors chase yield and companies borrow more, with weaker covenants, the promises lenders extract to protect themselves, and more aggressive deals such as debt-funded buyouts. When growth slows, spreads widen ahead of actual defaults, because markets anticipate them; by the time default rates peak, spreads have often already started to recover. High yield moves more than investment grade at each stage, and lower ratings more than higher ones. Spreads also tend to rise with equity market volatility, since both reflect fear about company values. For a trader, knowing where you are in the cycle often matters more than any single company&#x27;s news. Asked whether spreads are tight or wide, the right approach is to compare them with expected defaults and the pay for bearing risk, not just with past levels.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 20</div>
+    <h2>What is the CDS-bond basis, and how would you trade a negative basis?</h2>
+    <div class="diagram"><svg id="dg-stcredit-17" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-17 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-17 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-17 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-17 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-17 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-17 .on{fill:var(--contrast);}#dg-stcredit-17 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A NEGATIVE BASIS</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">CDS spread</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">150bp</text>
+  <text x="139" y="76" text-anchor="middle" class="op">−</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Bond spread</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">180bp</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">Basis</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">−30bp</text>
+</svg></div>
+    <p class="takeaway">Basis = CDS spread − bond spread. When negative, buy the bond and buy protection: credit risk is hedged and you earn the gap, if you can fund the bond cheaply.</p>
+    <p class="answer">In theory, owning a bond and buying CDS protection on the same company removes the credit risk, so the bond&#x27;s spread over a floating benchmark, usually its asset swap spread or Z-spread, should equal the CDS spread. The difference, CDS spread minus bond spread, is the basis. Suppose the bond&#x27;s spread is 180bp and the five-year CDS is 150bp: the basis is −30bp. A trader buys the bond, earning 180bp, and buys protection, paying 150bp, keeping 30bp a year with the default risk hedged. The catch is funding: the trade needs cash or repo to hold the bond, and if the trader&#x27;s funding costs 30bp above the benchmark rate, the profit disappears. That is why the basis goes deeply negative in crises, when funding is scarce and investors are forced to sell bonds. A positive basis can occur when protection is in heavy demand as a hedge, or because a CDS buyer effectively gets the cheapest bond in the auction, an option with value. Basis trades are a classic relative value strategy for hedge funds and bank desks.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 20</div>
+    <h2>What does the shape of a company&#x27;s CDS curve tell you?</h2>
+    <p class="takeaway">A normal CDS curve slopes upwards; an inverted curve, with short protection dearer than long, signals the market sees near-term default risk.</p>
+    <p class="answer">A CDS curve plots a company&#x27;s CDS spreads against maturity, from six months to ten years or more. For a healthy company it usually slopes upwards: default within a year is very unlikely, but over ten years much more can go wrong, so longer protection costs more per year. As a company gets into trouble, the short end rises fastest, because the risk is now that it fails soon, perhaps when a large bond falls due and cannot be refinanced. When one-year protection costs more per year than five-year, the curve is inverted, a classic sign of distress: buyers pay up for near-term protection, and if the company survives the danger period its outlook improves. At that stage CDS usually trades on upfront points rather than spread, and bonds trade on price, reflecting expected recovery more than coupons. Traders express views with curve trades, for example selling short-dated protection and buying long-dated if they think the company will survive its next refinancing, which profits if the curve steepens back.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 20</div>
+    <h2>Why is owning a corporate bond like selling a put option on the company?</h2>
+    <div class="diagram"><svg id="dg-stcredit-19" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stcredit-19 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stcredit-19 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stcredit-19 .val{font:700 12px Arial;fill:var(--ink);}#dg-stcredit-19 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stcredit-19 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stcredit-19 .on{fill:var(--contrast);}#dg-stcredit-19 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">BONDHOLDER PAYOFF BY ASSET VALUE, DEBT 100</text>
+  <line x1="30" y1="150" x2="430" y2="150" class="axis"/>
+  <line x1="30" y1="30" x2="30" y2="150" class="axis"/>
+  <text x="30" y="164" text-anchor="middle" class="lbl">0</text>
+  <text x="97" y="164" text-anchor="middle" class="lbl">25</text>
+  <text x="163" y="164" text-anchor="middle" class="lbl">50</text>
+  <text x="230" y="164" text-anchor="middle" class="lbl">75</text>
+  <text x="297" y="164" text-anchor="middle" class="lbl">100</text>
+  <text x="363" y="164" text-anchor="middle" class="lbl">125</text>
+  <text x="438" y="164" text-anchor="end" class="lbl">150</text>
+  <polyline points="30,150 97,122 163,95 230,68 297,40 363,40 430,40" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="430" y="32" text-anchor="end" class="lbl-strong" style="font-size:10px;fill:var(--blue)">Bondholder payoff</text>
+</svg></div>
+    <p class="takeaway">Bondholders get at most their coupons and principal but lose if the company&#x27;s value falls below its debt: limited upside, large downside, like a put seller.</p>
+    <p class="answer">Think of a company with assets worth 150 and debt of 100 due in one year. If the assets are still worth more than 100 at maturity, bondholders are repaid in full and get no more however well the company does; shareholders keep the rest. If the assets fall to 60, the company defaults and bondholders take the assets, recovering 60. So the bondholder&#x27;s payoff equals a risk-free 100 minus a put on the company&#x27;s assets with a strike of 100: in effect the bondholder has sold the shareholders the right to hand over the company instead of paying in full. This view, the basis of structural credit models, explains several things. Spreads widen when the company&#x27;s value falls or its leverage rises, since the put moves closer to the money. They widen when volatility rises, because puts are worth more, which is why credit spreads and equity volatility move together. And credit has negative skew: small gains most of the time, occasional large losses. It is also why credit and equity desks watch each other&#x27;s markets closely.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study these cards with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=stcredit">Study Credit trading</a>
+  </div>
+  <h2 class="track">More sales and trading decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/stdesk.html"><span class="deck-tag">Markets division</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">How a markets division works</span><span class="deck-desc">What sales, trading, structuring and research do, how a desk makes money, and how its risk is controlled.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmacro.html"><span class="deck-tag">Markets and economy</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Markets and the economy</span><span class="deck-desc">How central banks, inflation, growth and data surprises move rates, currencies, shares, credit and commodities.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stbonds.html"><span class="deck-tag">Bond maths</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Bond maths</span><span class="deck-desc">Pricing bonds, yields, clean and dirty prices, duration, DV01 and convexity, with worked numbers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/strates.html"><span class="deck-tag">Rates and curves</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Rates and the yield curve</span><span class="deck-desc">Gilts, curve shapes and drivers, forwards, breakevens and how rates desks size curve trades.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfx.html"><span class="deck-tag">FX</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">FX: spot, forwards and carry</span><span class="deck-desc">How currencies are quoted and priced, from spot and forward points to FX swaps, carry and hedging flows.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stequities.html"><span class="deck-tag">Equities</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Equities and equity derivatives</span><span class="deck-desc">Cash equities, block and program trades, index futures and fair value, delta one, ETFs and stock lending.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stoptions.html"><span class="deck-tag">Options and Greeks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Options and the Greeks</span><span class="deck-desc">Calls and puts, payoffs, put-call parity, the Greeks with numbers, delta hedging and the main strategies.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stcommod.html"><span class="deck-tag">Commodities</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Commodities</span><span class="deck-desc">Energy, metals and agriculture: hedging, futures curves, roll yield, spreads and what moves prices.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stpitch.html"><span class="deck-tag">Pitching a trade</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Pitching a trade</span><span class="deck-desc">How to answer &#x27;pitch me a trade&#x27;: view, catalyst, instrument, levels, sizing, risks and handling pushback.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmaths.html"><span class="deck-tag">Mental maths</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Mental maths and estimation</span><span class="deck-desc">Quick methods for percentages, basis points, compounding, probability, dice games, market making and estimates.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Why sales, why trading</span><span class="deck-desc">Why markets, sales or trading, handling losses and pressure, following markets and the questions to ask.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stvol.html"><span class="deck-tag">Volatility trading</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Volatility trading</span><span class="deck-desc">Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stswaps.html"><span class="deck-tag">Swaps and repo</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Swaps, repo and funding</span><span class="deck-desc">Interest rate and cross-currency swaps, swap spreads, repo, haircuts, funding and central clearing.</span><span class="deck-count">20 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a credit trading desk trade, and what is a credit spread?", "acceptedAnswer": {"@type": "Answer", "text": "Credit desks trade the risk that borrowers fail to pay; the credit spread is the extra yield over a government bond that pays investors for that risk. Credit trading covers corporate bonds, loans, credit default swaps and credit indices: instruments whose value depends on whether a borrower, usually a company, pays its debts. A corporate bond's yield can be split into two parts. The first is the yield on a government bond of the same maturity, treated as free of default risk, which moves with interest rates. The second is the credit spread, the extra yield investors demand for lending to the company instead. If a five-year gilt, a UK government bond, yields 4.0% and the company's five-year bond yields 5.5%, the spread is 1.5%, or 150 basis points, where a basis point is a hundredth of a percentage point. Credit traders focus mainly on the spread, because the interest-rate part is easy to hedge with government bonds or swaps. A widening spread means investors see more risk or want more pay for it, and bond prices fall; tightening means the opposite. Credit is a large business for banks because companies borrow heavily in bond markets and investors want to trade that debt."}}, {"@type": "Question", "name": "What is the difference between investment grade and high yield, and why does the line between them matter?", "acceptedAnswer": {"@type": "Answer", "text": "Ratings of BBB− and above are investment grade, below are high yield; many investors may only hold the former, so the boundary drives prices. Credit rating agencies grade borrowers' ability to repay, from AAA, the strongest, through AA, A and BBB, then BB, B, CCC and below, with plus and minus notches. Ratings of BBB− and above are investment grade (IG); BB+ and below are high yield (HY), also called junk or sub-investment grade. The split matters because many investors, such as insurers, some pension funds and IG bond funds, are limited by their rules or capital requirements to investment grade, so the two markets have different buyers. IG spreads are lower, say around 1-2% in normal markets, IG bonds trade largely on spread and interest-rate moves, and default is rare. HY spreads are much wider, often 3-6% or more, default is a real risk, and HY bonds behave more like equity, moving with company results and stock markets. That is why HY bonds are often quoted in price, such as 92.5 per 100 of face value, while IG bonds are quoted as a spread over government bonds. HY bonds also often let the issuer repay early."}}, {"@type": "Question", "name": "What makes up a credit spread, and what makes spreads widen or tighten?", "acceptedAnswer": {"@type": "Answer", "text": "A spread pays for expected default losses, a risk premium for bearing uncertainty and a liquidity premium; all three rise when the economy or sentiment turns. Investors demand a spread for three reasons. The first is expected loss: the chance of default multiplied by the share of money lost if it happens. The second is a risk premium, because defaults bunch together in recessions, exactly when investors can least afford losses, so they want paying for bearing that uncertainty, not just the average loss. The third is a liquidity premium, because corporate bonds are harder to sell quickly than government bonds. In an illustrative 150 basis point spread, expected loss might be 40, the risk premium 70 and liquidity 40: most of a typical investment-grade spread is not expected default at all. Spreads widen when the economy weakens, when a company borrows more relative to its earnings, when results disappoint, when markets become fearful and when there is heavy new issuance or money leaving bond funds. They tighten when growth is solid, when investors have cash to put to work and when central banks buy corporate bonds. Interviewers like candidates who separate fundamentals from technicals, meaning supply and demand."}}, {"@type": "Question", "name": "What determines how much investors recover when a company defaults?", "acceptedAnswer": {"@type": "Answer", "text": "Recovery depends mostly on seniority and security: secured lenders are paid first from the assets, subordinated creditors later, and equity usually gets nothing. When a company defaults, its creditors are repaid from whatever its assets and business are worth, in order of priority. Secured lenders, typically banks and loan investors with a claim on specific assets, come first and often recover most of their money. Senior unsecured bondholders come next, with recoveries that have historically averaged somewhere around 30-50%, across a very wide range. Subordinated bondholders, who agreed to be paid after senior creditors, recover less, and shareholders come last and are usually wiped out. Recovery also depends on the industry and the economy: companies with hard assets such as property or equipment tend to recover more than service or technology companies whose value lies in their people, and recoveries are lower in recessions, when many companies fail at once and buyers for their assets are scarce. In credit derivatives, 40% is the standard recovery assumption for senior unsecured debt, which is why that figure appears in so many interview questions."}}, {"@type": "Question", "name": "A bond trades at a spread of 300bp and recovery on default is expected to be 40%. Roughly what annual default probability does that imply?", "acceptedAnswer": {"@type": "Answer", "text": "Spread ≈ default probability × loss given default, so default probability ≈ 3% ÷ 60% = 5% a year, ignoring risk and liquidity premiums. About 5% a year. If a bond defaults, investors typically recover part of their money; with 40% recovery they lose 60%, the loss given default. The spread needs to cover expected losses: each year, probability of default × 60% must roughly equal the 3% spread. So default probability ≈ 3% ÷ 0.6 = 5%. This shortcut is called the credit triangle, and traders use it in both directions: a 2% default probability with 40% recovery implies a spread of about 1.2%, or 120bp. Dividing by the recovery rate instead of the loss gives 7.5%; ignoring recovery gives 3%; multiplying by 60% gives 1.8%. The answer is a risk-neutral probability, the one implied by market prices, which is higher than historical default rates would suggest because spreads also pay for risk and illiquidity. A BB-rated bond trading at 300bp does not mean one in twenty such companies will default each year; historically far fewer have."}}, {"@type": "Question", "name": "You hold £10m of a bond with spread duration 5. If its spread widens by 40bp, roughly how much do you lose?", "acceptedAnswer": {"@type": "Answer", "text": "Loss ≈ notional × spread duration × change in spread: £10m × 5 × 0.40% = £200,000. The CS01 is £5,000 per basis point. About £200,000. Spread duration measures the percentage change in a bond's price for a one percentage point change in its spread: with spread duration 5, a 1% widening cuts the price by about 5%. A 40 basis point widening is 0.40%, so the price falls about 5 × 0.40% = 2%, and 2% of £10m is £200,000. Traders usually think in CS01, the change in value for a one basis point move in spread: £10m × 5 × 0.01% = £5,000 per basis point, so 40bp costs 40 × £5,000 = £200,000. Reading 40bp as 4% gives £2m and as 0.04% gives £20,000; stopping at the CS01 gives £5,000. For a fixed-rate bond, spread duration is close to its ordinary interest-rate duration, which is why longer bonds lose more when spreads widen. A floating-rate note has almost no interest-rate duration but still has spread duration, because its fixed margin over the benchmark rate does not reset when market spreads change."}}, {"@type": "Question", "name": "What are G-spread, Z-spread and asset swap spread, and why do credit traders use them?", "acceptedAnswer": {"@type": "Answer", "text": "All measure a bond's extra yield, against different benchmarks: government bonds for the G-spread, the swap curve for the Z-spread and asset swap spread. A spread only means something against a benchmark, and credit desks use several. The G-spread is the bond's yield minus the yield of a government bond of the same maturity: simple and intuitive, and the basis of sterling quotes against gilts. The Z-spread, or zero-volatility spread, is the constant amount that must be added to every point of the swap curve, the market's curve of interest rate swap rates, for the bond's discounted cash flows to equal its price; it uses the whole curve rather than one point. The asset swap spread is the margin over a floating rate that an investor earns by buying the bond and swapping its fixed coupons into floating payments through an interest rate swap. Banks and many hedge funds fund themselves at floating rates, so for them asset swap spreads are the natural measure, and they are the right comparison with CDS spreads. For bonds the issuer can repay early, traders use the option-adjusted spread, which strips out the value of that call option."}}, {"@type": "Question", "name": "How does a credit default swap work?", "acceptedAnswer": {"@type": "Answer", "text": "The protection buyer pays a regular premium; if the reference company defaults, the seller pays par minus recovery. It works like insurance on a company's debt. A credit default swap (CDS) is a contract in which one party, the protection buyer, pays a regular premium to the other, the protection seller, in return for compensation if a named borrower, the reference entity, suffers a credit event such as bankruptcy or failing to pay its debts. The premium is quoted as an annual spread on the notional and paid quarterly. Say the buyer takes £10m of five-year protection at 100 basis points: it pays £100,000 a year, £25,000 a quarter. If the company defaults and its bonds are worth 40% of face value, the seller pays the buyer £10m × (1 − 40%) = £6m, the loss on the bonds. If there is no default, the seller simply keeps the premiums. The buyer need not own the company's bonds, which lets investors bet against a company's credit, or hedge a loan, without trading the bonds. Contracts run to standard quarterly dates, and five years is the most traded maturity."}}, {"@type": "Question", "name": "Why is selling CDS protection economically similar to owning the bond, and why might an investor prefer the CDS?", "acceptedAnswer": {"@type": "Answer", "text": "Both earn a spread and lose par minus recovery on default; the CDS does it without cash, funding or having to find the bond. An investor who buys a company's bond for cash earns the credit spread on top of a risk-free rate and loses roughly par minus recovery if the company defaults. A protection seller earns the CDS premium and pays par minus recovery on default: the same credit exposure, without paying for the bond. So selling protection is being long credit, and buying protection is being short credit. CDS has practical advantages. It needs no cash up front beyond margin, so it is unfunded, which suits investors with high funding costs. It references the company rather than one bond, so a trader can take a view even when the bonds are scarce or illiquid. Shorting a bond requires borrowing it, which can be costly or impossible; buying protection is a cleaner way to bet against a company. Banks buy protection to hedge loans to clients. The two are not identical, though: different funding, contract terms and supply mean their spreads differ, a gap called the basis."}}, {"@type": "Question", "name": "A company's five-year CDS spread is 300bp, the contract's fixed coupon is 100bp and its risky duration is 4.5. What upfront payment changes hands on £10m?", "acceptedAnswer": {"@type": "Answer", "text": "Upfront ≈ (spread − coupon) × risky duration × notional = 2% × 4.5 × £10m = £900,000, paid by the protection buyer. About £900,000, paid by the protection buyer. To make contracts interchangeable, CDS trade with standard coupons, mainly 100bp for investment-grade names and 500bp for high yield, rather than at each company's market spread. The difference is settled as a single payment at the start. Here the market spread is 300bp but the buyer will pay only 100bp a year, so it is underpaying by 200bp a year and must compensate the seller up front. Premiums stop at default, so the value today of 1bp a year is captured by the risky duration, here 4.5. Upfront ≈ (3% − 1%) × 4.5 = 9% of notional, which on £10m is £900,000. Getting the direction wrong has the seller paying; forgetting the risky duration gives £200,000; using the whole 300bp gives £1.35m. If the spread were below the coupon, the seller would pay the buyer instead. Distressed names trade almost entirely on upfront, quoted in points, so traders talk about a name trading at, say, 30 points upfront."}}, {"@type": "Question", "name": "What happens to a CDS when the reference company defaults?", "acceptedAnswer": {"@type": "Answer", "text": "A committee confirms the credit event, an auction sets the recovery price, and protection sellers pay par minus that price, usually in cash. Standard CDS contracts list the credit events that trigger a payout, chiefly bankruptcy, failure to pay and, for some contracts, restructuring of the debt on worse terms. When something happens, an industry committee of dealers and investors decides whether it counts, so buyers and sellers do not end up in court over each case. Once a credit event is confirmed, an auction is held in which dealers submit prices for the company's bonds, establishing a single recovery price for all contracts. If the auction sets recovery at 35, a seller of £10m of protection pays the buyer £10m × (100% − 35%) = £6.5m, in cash. The auction replaced physical settlement, where buyers had to deliver actual bonds to receive par, which caused squeezes when outstanding CDS exceeded the bonds available. The buyer also pays the premium accrued since the last payment date. For a credit desk the period around a default is intense: positions in bonds, single-name CDS and indices all have to be settled against the final recovery."}}, {"@type": "Question", "name": "What is a CDS index, and why is it the most liquid credit instrument?", "acceptedAnswer": {"@type": "Answer", "text": "A CDS index bundles protection on a standard basket, such as 125 investment-grade names, into one contract: the quickest way to trade credit as a whole. A CDS index is a single contract giving protection on an equally weighted basket of companies. The main investment-grade indices in Europe and North America each contain about 125 companies, and there are high-yield and crossover indices for weaker credits, crossover meaning names near the investment-grade boundary. Each index has a fixed coupon, and the market quotes a spread for the whole basket. New series are launched every six months with updated members, and trading moves to the newest, on-the-run series, an event called the roll. Because one trade covers a whole market, index CDS is far more liquid than single-name CDS or individual bonds, with tight bid/offer spreads and large sizes. Investors use it to hedge a bond portfolio quickly, to express a macro view on credit and to adjust exposure when bonds are hard to trade. Bank credit desks hedge their bond inventories with indices. If a member defaults, it is settled through the usual auction, and the index continues with one fewer name and a smaller notional."}}, {"@type": "Question", "name": "You have sold £100m of protection on a 125-name index. One company defaults with 40% recovery. What do you pay?", "acceptedAnswer": {"@type": "Answer", "text": "Each name is 1/125 of the notional, £800,000; the seller pays its 60% loss, £480,000, and the index notional falls to £99.2m. You pay £480,000. In an equally weighted index each company is 1/125, or 0.8%, of the notional, so the defaulted name accounts for £100m ÷ 125 = £800,000. The protection seller pays par minus recovery on that slice: £800,000 × (1 − 40%) = £480,000. Afterwards the contract continues on the remaining 124 names with the notional reduced to £99.2m, and premiums are paid on the smaller amount. Paying the full £800,000 forgets recovery; £320,000 pays the recovered amount rather than the loss; £4.8m slips a decimal place. For comparison, a seller of £100m of single-name protection on that company would pay £60m. Diversification across 125 names limits the damage from any one default, which is why sellers of index protection worry more about many defaults at once in a recession than about any single company, and why index spreads move with the economic outlook."}}, {"@type": "Question", "name": "What is a fallen angel, and why can its spread overshoot around the downgrade?", "acceptedAnswer": {"@type": "Answer", "text": "A fallen angel is cut from investment grade to high yield; forced selling by investment-grade holders pushes spreads wider than fundamentals justify. A fallen angel is a company whose rating falls from investment grade to high yield, for example from BBB− to BB+. That move matters far more than any other one-notch downgrade because of who owns the bonds. Many investment-grade funds, insurers and index trackers must sell, or are penalised for holding high-yield debt, and the bonds drop out of investment-grade indices. Meanwhile high-yield investors may lack room to absorb a large issuer quickly. Selling therefore runs ahead of buying: spreads typically start widening months before, as the market anticipates the downgrade, jump around the event, and then often partly recover as high-yield funds buy bonds that now look cheap for their rating. In an illustrative case the spread goes from 150bp six months before to 320bp at the downgrade, then back to 260bp six months later. Credit desks see big flows in fallen angels, and some investors specialise in buying them. A rising star, upgraded to investment grade, tends to tighten as a larger investor base becomes able to buy."}}, {"@type": "Question", "name": "Why are corporate bonds less liquid than shares, and how has trading adapted?", "acceptedAnswer": {"@type": "Answer", "text": "A company has one share but many bonds, most of which rarely trade, and dealers hold less inventory than before, so electronic and portfolio trading have grown. A large company usually has one class of listed shares but may have dozens of bonds outstanding, with different maturities, currencies and terms. Most bonds are bought at issue by long-term investors and held, so many trade only a few times a month. There is no central exchange: bonds trade over the counter, with clients asking dealers for prices. Liquidity therefore depends on dealers' willingness to hold inventory, and since the 2008 financial crisis stricter capital rules have made that more expensive, so banks hold far fewer bonds relative to the size of the market. The market has adapted. Electronic platforms let clients send requests for quote, RFQs, to several dealers at once, and smaller trades are increasingly automated. Portfolio trading lets a client trade hundreds of bonds as one basket at a single price. Credit ETFs and index CDS give quick exposure when individual bonds are hard to trade. Even so, liquidity tends to vanish when it is most needed, in sell-offs, when bid/offer spreads can widen sharply."}}, {"@type": "Question", "name": "How does a credit desk make markets in corporate bonds?", "acceptedAnswer": {"@type": "Answer", "text": "The trader prices client requests off fair value, adjusts for inventory and axes, then hedges rates and broad credit risk while working out of the position. A client typically sends a request for quote to several dealers at once, say to sell £5m of a seven-year bond. The trader estimates fair value from the bond's recent trades, the issuer's other bonds and comparable companies, and shows a bid as a spread, a few basis points wider than fair value to cover the cost of holding the position. Inventory matters: if the desk already owns a lot of the bond, it bids lower; if it knows of a buyer or is short, it bids higher. Desks publish axes, lists of bonds they would like to buy or sell, to sales teams and clients so that natural offsetting interest is found. Once the bond is on the book, the trader hedges interest-rate risk with government bonds or swaps and may hedge broad credit risk with index CDS, leaving mainly the issuer-specific risk. The bond is funded through repo, borrowing cash against it as collateral. Profit comes from the bid/offer and good inventory management; losses come from being left holding bonds when spreads widen."}}, {"@type": "Question", "name": "How do credit spreads behave over the economic cycle?", "acceptedAnswer": {"@type": "Answer", "text": "Spreads tighten slowly in expansions as defaults stay low and leverage builds, then widen fast in downturns, usually before default rates rise. Credit follows a cycle. Early in a recovery, defaults are falling and companies are repairing their balance sheets, so spreads tighten quickly from wide levels. In a mature expansion spreads are tight, investors chase yield and companies borrow more, with weaker covenants, the promises lenders extract to protect themselves, and more aggressive deals such as debt-funded buyouts. When growth slows, spreads widen ahead of actual defaults, because markets anticipate them; by the time default rates peak, spreads have often already started to recover. High yield moves more than investment grade at each stage, and lower ratings more than higher ones. Spreads also tend to rise with equity market volatility, since both reflect fear about company values. For a trader, knowing where you are in the cycle often matters more than any single company's news. Asked whether spreads are tight or wide, the right approach is to compare them with expected defaults and the pay for bearing risk, not just with past levels."}}, {"@type": "Question", "name": "What is the CDS-bond basis, and how would you trade a negative basis?", "acceptedAnswer": {"@type": "Answer", "text": "Basis = CDS spread − bond spread. When negative, buy the bond and buy protection: credit risk is hedged and you earn the gap, if you can fund the bond cheaply. In theory, owning a bond and buying CDS protection on the same company removes the credit risk, so the bond's spread over a floating benchmark, usually its asset swap spread or Z-spread, should equal the CDS spread. The difference, CDS spread minus bond spread, is the basis. Suppose the bond's spread is 180bp and the five-year CDS is 150bp: the basis is −30bp. A trader buys the bond, earning 180bp, and buys protection, paying 150bp, keeping 30bp a year with the default risk hedged. The catch is funding: the trade needs cash or repo to hold the bond, and if the trader's funding costs 30bp above the benchmark rate, the profit disappears. That is why the basis goes deeply negative in crises, when funding is scarce and investors are forced to sell bonds. A positive basis can occur when protection is in heavy demand as a hedge, or because a CDS buyer effectively gets the cheapest bond in the auction, an option with value. Basis trades are a classic relative value strategy for hedge funds and bank desks."}}, {"@type": "Question", "name": "What does the shape of a company's CDS curve tell you?", "acceptedAnswer": {"@type": "Answer", "text": "A normal CDS curve slopes upwards; an inverted curve, with short protection dearer than long, signals the market sees near-term default risk. A CDS curve plots a company's CDS spreads against maturity, from six months to ten years or more. For a healthy company it usually slopes upwards: default within a year is very unlikely, but over ten years much more can go wrong, so longer protection costs more per year. As a company gets into trouble, the short end rises fastest, because the risk is now that it fails soon, perhaps when a large bond falls due and cannot be refinanced. When one-year protection costs more per year than five-year, the curve is inverted, a classic sign of distress: buyers pay up for near-term protection, and if the company survives the danger period its outlook improves. At that stage CDS usually trades on upfront points rather than spread, and bonds trade on price, reflecting expected recovery more than coupons. Traders express views with curve trades, for example selling short-dated protection and buying long-dated if they think the company will survive its next refinancing, which profits if the curve steepens back."}}, {"@type": "Question", "name": "Why is owning a corporate bond like selling a put option on the company?", "acceptedAnswer": {"@type": "Answer", "text": "Bondholders get at most their coupons and principal but lose if the company's value falls below its debt: limited upside, large downside, like a put seller. Think of a company with assets worth 150 and debt of 100 due in one year. If the assets are still worth more than 100 at maturity, bondholders are repaid in full and get no more however well the company does; shareholders keep the rest. If the assets fall to 60, the company defaults and bondholders take the assets, recovering 60. So the bondholder's payoff equals a risk-free 100 minus a put on the company's assets with a strike of 100: in effect the bondholder has sold the shareholders the right to hand over the company instead of paying in full. This view, the basis of structural credit models, explains several things. Spreads widen when the company's value falls or its leverage rises, since the put moves closer to the money. They widen when volatility rises, because puts are worth more, which is why credit spreads and equity volatility move together. And credit has negative skew: small gains most of the time, occasional large losses. It is also why credit and equity desks watch each other's markets closely."}}]}</script>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=st">Sales and trading</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">Revise</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all topics</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
+  }
+  paint();
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
+  }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>
