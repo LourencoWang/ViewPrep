@@ -17,6 +17,7 @@ Re-run after any decks.json change.
 import json
 import re
 import legal_pages
+import calculators
 import os
 import html
 import datetime
@@ -79,6 +80,7 @@ STYLE = """
     border-top:var(--rule);border-bottom:var(--rule);
   }
   .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+  .meta-line a{color:var(--link);text-underline-offset:3px;}
 
   /* ---------- a deck, read as a list of index cards ---------- */
   .card{
@@ -253,7 +255,7 @@ def level_tag(deck):
 ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex, follow">'
 
 
-def head(title, desc, canonical, deck_id=None, section="cards", track=None, noindex=False):
+def head(title, desc, canonical, deck_id=None, section="cards", track=None, noindex=False, extra_css=""):
     nav_tracks = "\n".join(
         f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{esc(NAV_LABEL[t])}</a>'
         for t in TRACK_ORDER)
@@ -283,7 +285,7 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/ogimage.png">
 {FONTS}
-<style>{VP_CSS}{STYLE}</style>
+<style>{VP_CSS}{STYLE}{extra_css}</style>
 </head>
 <body>
 <div class="page">
@@ -292,6 +294,7 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
     <nav class="main-nav" aria-label="Sections">
 {nav_tracks}
       <a class="nav-item{' is-active' if section == 'glossary' else ''}" href="{SITE}/glossary.html">Glossary</a>
+      <a class="nav-item nav-calc{' is-active' if section == 'calculators' else ''}" href="{SITE}/calculators.html">Calculators</a>
       <a class="nav-item" href="{SITE}/#test">Test yourself</a>
     </nav>
     <nav class="header-nav">
@@ -320,6 +323,7 @@ def footer(deck_id=None):
     <p><a href="{SITE}/{('?deck=' + deck_id) if deck_id else ''}">Study these cards interactively</a> &middot;
        <a href="{SITE}/decks/">All decks</a> &middot;
        <a href="{SITE}/glossary.html">Glossary</a> &middot;
+       <a href="{SITE}/calculators.html">Calculators</a> &middot;
        <a href="{SITE}/commercial-awareness.html">Commercial awareness</a> &middot;
        <a href="{SITE}/faq.html">FAQ</a> &middot;
        <a href="{SITE}/privacy.html">Privacy</a> &middot;
@@ -350,6 +354,16 @@ def footer(deck_id=None):
 """
 
 
+# Decks whose sums have a calculator on calculators.html: (anchor, name).
+CALC_LINKS = {
+    "ibdcf": [("tv", "terminal value"), ("wacc", "WACC")],
+    "iblbo": [("lbo", "paper LBO")], "pelbo": [("lbo", "paper LBO")], "peirr": [("lbo", "paper LBO")],
+    "ibmna": [("ad", "accretion and dilution")],
+    "pccovenants": [("cov", "covenant headroom")], "pcratios": [("cov", "covenant headroom")],
+    "awmfixedincome": [("bond", "bond price and duration")],
+}
+
+
 def deck_page(deck, all_decks, archived=False):
     cards = deck["cards"]
     title = f"{deck['name']} flashcards | ViewPrep"
@@ -373,6 +387,11 @@ def deck_page(deck, all_decks, archived=False):
                f'<span>{len(cards)} cards</span>'
                f'<span>{esc(TRACK_NAME[deck["track"]])}</span>'
                '<span>Free, no signup</span></div>')
+    calc = CALC_LINKS.get(deck["id"]) if not archived else None
+    if calc:
+        links = " and ".join(f'<a href="{SITE}/calculators.html#{a}">{esc(t)}</a>' for a, t in calc)
+        out.append(f'  <p class="meta-line">Work the numbers yourself with the {links} '
+                   f'calculator{"s" if len(calc) > 1 else ""}.</p>')
 
     for i, c in enumerate(cards):
         out.append('  <article class="card">')
@@ -497,7 +516,7 @@ def simple_page(slug, title, desc, body, jsonld=None):
 def sitemap(decks):
     today = datetime.date.today().isoformat()
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/{OUT_DIR}/", "0.9"),
-            (f"{SITE}/glossary.html", "0.8")]
+            (f"{SITE}/glossary.html", "0.8"), (f"{SITE}/{calculators.SLUG}", "0.8")]
     urls += [(f"{SITE}/{OUT_DIR}/{d['id']}.html", "0.8") for d in decks]
     # A 404 page carries priority None so it is generated but kept out of the sitemap.
     urls += [(f"{SITE}/{slug}", pri)
@@ -590,6 +609,8 @@ _GLOSSARY_EXTRA = [
 def glossary_terms(decks):
     out = {}
     for d in decks:
+        if d["tag"] == "Fit & motivation":   # interview advice, not terms to define
+            continue
         for c in d["cards"]:
             tk = c["takeaway"].strip()
             if "choices" in c or _WORKED.search(tk): continue
@@ -721,6 +742,12 @@ def main():
 
     open("glossary.html", "w", encoding="utf-8").write(glossary_page(decks))
     written.append("glossary.html")
+
+    calc = [head(calculators.TITLE, calculators.DESC, f"{SITE}/{calculators.SLUG}",
+                 section="calculators", extra_css=calculators.CSS),
+            calculators.body(esc, SITE), footer()]
+    open(calculators.SLUG, "w", encoding="utf-8").write("\n".join(calc))
+    written.append(calculators.SLUG)
 
     open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))  # archived pages are noindex
     written.append("sitemap.xml")

@@ -8,7 +8,7 @@
 
 <title>ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free flashcards for finance interviews: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management. 1,214 cards across 60 topics, written so anyone can follow them.">
+<meta name="description" content="Free flashcards for finance interviews: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management. 1,334 cards across 66 topics, written so anyone can follow them.">
 <link rel="canonical" href="https://viewprep.net/">
 <meta name="theme-color" content="#F4F6FA">
 <script>
@@ -31,7 +31,7 @@
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="https://viewprep.net/">
 <meta property="og:title" content="ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth">
-<meta property="og:description" content="1,214 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
+<meta property="og:description" content="1,334 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -39,12 +39,12 @@
 <meta property="og:image:alt" content="ViewPrep: flip the card, know the numbers. Free finance interview flashcards.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ViewPrep: Finance interview flashcards for IB, PE, credit, hedge funds, research &amp; wealth">
-<meta name="twitter:description" content="1,214 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
+<meta name="twitter:description" content="1,334 flashcards across six finance careers. Every card makes sense with no prior finance background. Free.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://viewprep.net/#website","name":"ViewPrep","url":"https://viewprep.net/",
-  "description":"Free flashcards for finance interviews across six careers: investment banking, private equity, private credit, hedge funds, equity research and asset & wealth management. 1,214 cards across 60 topics, with spaced review and written-answer practice.",
+  "description":"Free flashcards for finance interviews across six careers: investment banking, private equity, private credit, hedge funds, equity research and asset & wealth management. 1,334 cards across 66 topics, with spaced review and written-answer practice.",
   "inLanguage":"en-GB","publisher":{"@id":"https://viewprep.net/#org"}},
  {"@type":"Organization","@id":"https://viewprep.net/#org","name":"ViewPrep","url":"https://viewprep.net/",
   "logo":"https://viewprep.net/favicon192.png"},
@@ -397,6 +397,11 @@ a{color:inherit;}
    a tablet keeps the base spacing so the whole row fits a 1024px screen. */
 @media (min-width:1100px){
   .main-nav{column-gap:var(--s-2);}
+}
+/* Calculators makes the row too long for a 1024px tablet, so it steps out
+   there (the catalog and footer link to it); a phone scrolls the row anyway. */
+@media (min-width:641px) and (max-width:1099px){
+  .nav-calc{display:none;}
 }/* On a phone the logo, the theme switch and one action must share a line. */
 @media (max-width:640px){
   .site-header{column-gap:var(--s-3);}
@@ -656,6 +661,8 @@ a{color:inherit;}
   .progress-fill{height:100%;background:var(--ink);transition:width .25s ease;}
 
   .study-desk{display:flex;flex-direction:column;align-items:center;gap:var(--s-5);}
+  .drill-why{width:100%;max-width:42rem;margin:0 0 calc(-1 * var(--s-2));font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);}
+  .drill-why b{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--accent);margin:0 0 var(--s-1);}
   .card-stage{perspective:1800px;width:100%;max-width:42rem;}
 
   /* ---------- the flashcard ----------
@@ -765,6 +772,26 @@ a{color:inherit;}
   .q-results-n{font-size:var(--fs-xs);color:var(--ink-faint);margin:0 0 var(--s-2);}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
   .rv-sets{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0 0;}
+  /* Interview date: the plan that turns open-ended reviews into a countdown. */
+  .rv-iv{border:1px solid var(--accent);border-radius:var(--r-2);background:var(--surface);padding:var(--s-5);margin:0 0 var(--s-6);}
+  .rv-iv .rv-iv-k{font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);margin:0 0 var(--s-2);}
+  .rv-iv .rv-iv-h{font-family:var(--display);font-weight:800;font-size:clamp(1.375rem,1.1rem + 1vw,1.75rem);letter-spacing:var(--tr-heading);margin:0 0 var(--s-3);color:var(--ink);}
+  .rv-iv p{margin:0 0 var(--s-3);font-size:var(--fs-md);line-height:1.6;color:var(--ink-soft);max-width:62ch;}
+  .rv-iv-form{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:flex-end;margin-top:var(--s-4);}
+  .rv-iv-form label{display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--fs-xs);color:var(--ink-soft);}
+  .rv-iv-form input,.rv-iv-form select{min-height:var(--control-h);padding:0 var(--s-3);font-family:var(--body);font-size:var(--fs-md);
+    color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-1);}
+  .rv-iv-form input:focus,.rv-iv-form select:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  .rv-iv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4);margin-top:var(--s-4);}
+  .rv-iv-link{background:none;border:0;padding:0;color:var(--link);font-family:var(--body);font-size:var(--fs-sm);cursor:pointer;}
+  .rv-iv-link:hover{text-decoration:underline;text-underline-offset:3px;}
+  .rv-iv-err{color:var(--red);font-size:var(--fs-sm);margin:var(--s-2) 0 0;}
+  .iv-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);width:100%;
+    margin:0 0 var(--s-5);padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);font-family:var(--body);font-size:var(--fs-sm);line-height:1.5;text-align:left;cursor:pointer;}
+  .iv-banner b{font-weight:700;}
+  .iv-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .iv-banner:hover .iv-banner-go{text-decoration:underline;} }
   .face-diagram{margin:0 0 var(--s-5);}
   .face-diagram svg{display:block;width:100%;height:auto;}
   .tap-hint{flex-shrink:0;margin-top:var(--s-4);}
@@ -1304,6 +1331,7 @@ a{color:inherit;}
         </div>
       </div>
       <a class="nav-item" id="nav-glossary" href="/glossary.html" data-nav="glossary">Glossary</a>
+      <a class="nav-item nav-calc" id="nav-calculators" href="/calculators.html">Calculators</a>
       <button class="nav-item" id="nav-test" type="button" data-nav="test">Test yourself</button>
     </nav>
     <div class="header-actions">
@@ -1351,10 +1379,10 @@ a{color:inherit;}
           <span class="hero-note">Free &middot; No account needed</span>
         </div>
         <dl class="hero-stats">
-          <div class="hero-stat"><dt>Flashcards</dt><dd>1,214</dd></div>
+          <div class="hero-stat"><dt>Flashcards</dt><dd>1,334</dd></div>
           <div class="hero-stat"><dt>Finance careers</dt><dd>6</dd></div>
-          <div class="hero-stat"><dt>Topics</dt><dd>60</dd></div>
-          <div class="hero-stat"><dt>Written questions</dt><dd>300</dd></div>
+          <div class="hero-stat"><dt>Topics</dt><dd>66</dd></div>
+          <div class="hero-stat"><dt>Written questions</dt><dd>330</dd></div>
         </dl>
       </div>
     </section>
@@ -1362,6 +1390,7 @@ a{color:inherit;}
     <section class="catalog" id="catalog">
       <h2 class="section-title">The catalog</h2>
       <p class="section-sub">No affiliation with any course, employer or prep provider. Pick your track to see decks built for it.</p>
+      <button class="iv-banner" id="iv-banner" type="button" hidden></button>
       <div class="test-cta" id="test-cta">
         <div class="test-cta-copy">
           <p class="test-cta-title">Think you know it?</p>
@@ -1375,7 +1404,7 @@ a{color:inherit;}
       <div class="q-search">
         <label class="sr-only" for="q-search-input">Search every question</label>
         <input id="q-search-input" type="search" autocomplete="off" spellcheck="false"
-          placeholder="Search all 1,214 questions, e.g. WACC, covenant, IRR">
+          placeholder="Search all 1,334 questions, e.g. WACC, covenant, IRR">
         <div class="q-results" id="q-results" hidden>
           <p class="q-results-n" id="q-results-n"></p>
           <ol class="test-q-list" id="q-results-list"></ol>
@@ -1393,6 +1422,14 @@ a{color:inherit;}
         </span>
         <span class="guide-arrow" aria-hidden="true">&#8594;</span>
       </button>
+      <a class="guide-cta" id="calc-cta" href="/calculators.html">
+        <span class="guide-kicker">Tools</span>
+        <span class="guide-copy">
+          <span class="guide-title">Interview calculators</span>
+          <span class="guide-sub">Terminal value, WACC, a paper LBO, accretion and dilution, covenant headroom, and bond price and duration. Change a number and watch the working update.</span>
+        </span>
+        <span class="guide-arrow" aria-hidden="true">&#8594;</span>
+      </a>
       <!-- Commercial awareness is a habit, not a set of facts, so it is a written
            guide rather than a deck. It applies to both tracks. -->
       <a class="guide-cta" id="guide-cta" href="/commercial-awareness.html">
@@ -1499,6 +1536,7 @@ a{color:inherit;}
       <p class="test-lede">Every card you have answered comes back on its own schedule. Each time you
         know it, the gap grows: a day, then three, then about a week, up to three weeks. Each time you
         miss it, it comes back today and grows more slowly from then on.</p>
+      <div class="rv-iv" id="rv-iv"></div>
       <div class="rv-tiles" id="rv-tiles"></div>
       <div class="rv-action" id="rv-action"></div>
       <p class="test-group-lbl">Practice sets</p>
@@ -1523,6 +1561,7 @@ a{color:inherit;}
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
     <div class="study-desk">
+      <p class="drill-why" id="drill-why" hidden></p>
       <div class="card-stage" id="card-stage">
         <button class="flashcard" id="flashcard" aria-pressed="false">
           <div class="flashcard-inner" id="flashcard-inner">
@@ -1618,7 +1657,7 @@ a{color:inherit;}
 
   <footer class="site-footer">
     <p class="footer-disclaimer">ViewPrep is an independent study resource. It is not affiliated with, endorsed by, or sourced from any university, employer, or prep platform.</p>
-    <p class="footer-browse"><a href="/decks/">Browse every deck and read all 1,214 cards &#8594;</a></p>
+    <p class="footer-browse"><a href="/decks/">Browse every deck and read all 1,334 cards &#8594;</a></p>
     <p class="footer-links">
       <a href="/commercial-awareness.html">Commercial awareness</a> &middot;
       <a href="/faq.html">FAQ</a> &middot;
@@ -1858,6 +1897,9 @@ a{color:inherit;}
       ef += 0.15;
     }
     interval = Math.min(MAX_INTERVAL, interval);
+    // With an interview booked, nothing is pushed past the day before it.
+    var cap = interviewCap();
+    if (cap !== null && interval > cap) { interval = cap; }
     // reps counts successful answers in a row, and resets on Again.
     var reps = quality === QUALITY_AGAIN ? 0 : card.reps + 1;
     return { reps: reps, ef: Math.round(ef * 100) / 100, interval: interval };
@@ -2152,6 +2194,7 @@ a{color:inherit;}
       act.appendChild(p);
     }
 
+    renderInterview();
     renderSets();
     renderWrittenDue();
 
@@ -2728,6 +2771,7 @@ a{color:inherit;}
       { id: 'valuation', name: 'Valuation', decks: ['ibcomps', 'ibprecedents', 'ibdcf'] },
       { id: 'deals', name: 'Deals', decks: ['iblbo', 'ibmna', 'ibdealprocess'] },
       { id: 'craft', name: 'Craft', decks: ['ibexcel'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['ibfit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'quickmaths', decks: [] },
       GUIDES
     ],
@@ -2735,6 +2779,7 @@ a{color:inherit;}
       { id: 'buyout', name: 'The buyout', decks: ['pelbo', 'peirr', 'pevaluation', 'pedebt'] },
       { id: 'deal', name: 'Doing the deal', decks: ['pesourcing', 'pediligence', 'pethesis'] },
       { id: 'owning', name: 'Owning and selling', decks: ['pevalue', 'pemonitoring', 'peexits'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['pefit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'pequickmaths', decks: [] },
       GUIDES
     ],
@@ -2743,6 +2788,7 @@ a{color:inherit;}
       { id: 'docs', name: 'Documentation', decks: ['pccovenants', 'pcterms'] },
       { id: 'market', name: 'The market and the downside', decks: ['pcdirect', 'pcrecovery'] },
       { id: 'case', name: 'Making the case', decks: ['pcdiligence', 'pcmemos'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['pcfit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'pcquickmaths', decks: [] },
       GUIDES
     ],
@@ -2750,6 +2796,7 @@ a{color:inherit;}
       { id: 'business', name: 'The business', decks: ['hfstrategies', 'hfperformance'] },
       { id: 'ideas', name: 'Finding ideas', decks: ['hfmodelling', 'hfvaluation', 'hfpitch', 'hfcatalysts', 'hfshort'] },
       { id: 'risk', name: 'Markets and risk', decks: ['hfmacro', 'hfrisk', 'hfsizing'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['hffit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'hfquickmaths', decks: [] },
       GUIDES
     ],
@@ -2757,6 +2804,7 @@ a{color:inherit;}
       { id: 'model', name: 'The sector and the model', decks: ['erindustry', 'ermodelling', 'erforecast'] },
       { id: 'results', name: 'Results and valuation', decks: ['erearnings', 'ermultiples', 'erquality'] },
       { id: 'job', name: 'The job', decks: ['ercalls', 'erwriting', 'erratings', 'erpitch'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['erfit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'erquickmaths', decks: [] },
       GUIDES
     ],
@@ -2764,6 +2812,7 @@ a{color:inherit;}
       { id: 'markets', name: 'Markets', decks: ['awmassets', 'awmfixedincome'] },
       { id: 'portfolios', name: 'Portfolios', decks: ['awmallocation', 'awmportfolio', 'awmperformance', 'awmfunds'] },
       { id: 'clients', name: 'Clients and advice', decks: ['awmplanning', 'awmretirement', 'awmclients', 'awmregulation'] },
+      { id: 'fit', name: 'Fit & motivation', decks: ['awmfit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'awmquickmaths', decks: [] },
       GUIDES
     ]
@@ -2978,6 +3027,7 @@ a{color:inherit;}
   // order as the header menu so the page and the menu never disagree.
   function renderCatalog(){
     updateReviewsBadge();
+    renderIvBanner();
     els.deckGrid.innerHTML = '';
     if (!decks.length) { return; }
     var groups = DECK_GROUPS[state.track] || [];
@@ -3002,6 +3052,76 @@ a{color:inherit;}
         renderDeckCard(decks[i], i, row);
       });
     });
+    renderDrills();
+  }
+
+  // ---- interview drills -----------------------------------------------------
+  // Interviewers turn one question into a chain of follow-ups. Each drill is a
+  // fixed run of existing cards, from recall to working to judgement, played in
+  // order. chains.json is small and loads once, after the catalog.
+  var CHAINS = null;
+  function loadChains(){
+    fetch('chains.json').then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(data){ CHAINS = data || {}; if (!els.mainView.hidden) { renderDrills(); } })
+      .catch(function(err){ CHAINS = {}; console.error('Interview drills:', err); });
+  }
+  function drillQueue(ch){
+    var q = [];
+    for (var k = 0; k < ch.steps.length; k++){
+      var st = ch.steps[k], idx = -1;
+      for (var i = 0; i < decks.length; i++){ if (decks[i].id === st.deck) { idx = i; break; } }
+      if (idx === -1 || !decks[idx].cards[st.card] || decks[idx].cards[st.card].q !== st.q) { return null; }
+      q.push({ d: idx, c: st.card });
+    }
+    return q;
+  }
+  function openDrill(ch){
+    var q = drillQueue(ch);
+    if (!q) { return; }
+    state.mixed = true;
+    state.mixedLabel = 'Drill';
+    state.queue = q;
+    state.queuePos = 0;
+    state.deckIndex = q[0].d;
+    sessionEnded = false;
+    track('drill_open', { id: ch.id, track: state.track, n: q.length });
+    startSession(ch);
+  }
+  function renderDrills(){
+    var old = document.getElementById('drill-group');
+    if (old) { old.parentNode.removeChild(old); }
+    if (!CHAINS || !decks.length) { return; }
+    var list = (CHAINS[state.track] || []).filter(function(ch){ return drillQueue(ch); });
+    if (!list.length) { return; }
+    var wrap = document.createElement('div');
+    wrap.id = 'drill-group';
+    var ch = document.createElement('div');
+    ch.className = 'cat-head';
+    ch.innerHTML = '<span class="cat-head-name">Interview drills</span><span class="cat-head-n">' + list.length + '</span>';
+    wrap.appendChild(ch);
+    var row = document.createElement('div');
+    row.className = 'deck-grid';
+    list.forEach(function(c){
+      var card = document.createElement('div');
+      card.className = 'deck-card';
+      var open = document.createElement('button');
+      open.className = 'deck-open';
+      open.type = 'button';
+      open.innerHTML = '<span class="deck-open-top"><span class="deck-tag">Follow-up chain</span>' +
+        '<span class="deck-open-arrow">&#8594;</span></span>' +
+        '<span class="deck-info"><span class="deck-name">' + escHtml(c.title) + '</span>' +
+        '<span class="deck-desc">' + escHtml(c.intro) + '</span></span>';
+      open.addEventListener('click', function(){ openDrill(c); });
+      card.appendChild(open);
+      var pr = document.createElement('div');
+      pr.className = 'deck-progress';
+      pr.innerHTML = '<div class="deck-progress-row"><span class="deck-progress-label">' + c.steps.length +
+        ' questions</span></div>';
+      card.appendChild(pr);
+      row.appendChild(card);
+    });
+    wrap.appendChild(row);
+    els.deckGrid.appendChild(wrap);
   }
 
   function renderDeckCard(deck, i, grid){
@@ -3157,6 +3277,7 @@ a{color:inherit;}
       }
     });
     state.mixed = true;
+    state.mixedLabel = 'All due';
     state.queue = q;
     state.queuePos = 0;
     state.deckIndex = q.length ? q[0].d : 0;
@@ -3232,6 +3353,7 @@ a{color:inherit;}
     }
     if (kind === 'mixed') { q = q.slice(0, 20); }
     state.mixed = true;
+    state.mixedLabel = { starred: 'Starred', missed: 'Missed last time', mixed: 'Mixed practice' }[kind];
     state.queue = q;
     state.queuePos = 0;
     state.deckIndex = q.length ? q[0].d : 0;
@@ -3266,16 +3388,246 @@ a{color:inherit;}
     });
   }
 
-  function startSession(){
-    els.backBtn.innerHTML = state.mixed ? '&larr; Back to my reviews' : '&larr; Back to catalog';
-    els.catalogBtn.textContent = state.mixed ? 'Back to my reviews' : 'Back to catalog';
+
+  // --- Interview date and cram ----------------------------------------------------
+  // A date turns the open-ended schedule into a plan: the chosen track's unseen
+  // cards are spread over the days before the last two, no review is scheduled
+  // past the day before the interview, and the final 48 hours switch to a short
+  // cram of the cards most likely to trip someone up. Saved on this device.
+  var IV_KEY = 'vp-interview-v1', NEW_KEY = 'vp-newtoday-v1', CRAM_DAYS = 2, CRAM_MAX = 40;
+  var ivEditing = false;
+  function getInterview(){
+    try {
+      var v = JSON.parse(localStorage.getItem(IV_KEY) || 'null');
+      return v && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && DECK_GROUPS[v.track] ? v : null;
+    } catch(e){ return null; }
+  }
+  function setInterview(v){
+    try { if (v) { localStorage.setItem(IV_KEY, JSON.stringify(v)); } else { localStorage.removeItem(IV_KEY); } } catch(e){}
+  }
+  function ivDay(str){ var p = str.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dayStart(){ var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  function daysToInterview(){
+    var v = getInterview();
+    return v ? Math.round((ivDay(v.date) - dayStart()) / 86400000) : null;
+  }
+  // The longest gap a card may now be given: back by the day before the interview.
+  function interviewCap(){
+    var d = daysToInterview();
+    return d !== null && d >= 2 ? d - 1 : null;
+  }
+  function longDate(d){ return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function todayKey(){ var t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
+  function newToday(){
+    try { var v = JSON.parse(localStorage.getItem(NEW_KEY) || 'null'); return v && v.day === todayKey() ? v.n : 0; }
+    catch(e){ return 0; }
+  }
+  function bumpNewToday(){
+    try { localStorage.setItem(NEW_KEY, JSON.stringify({ day: todayKey(), n: newToday() + 1 })); } catch(e){}
+  }
+  // A track's decks in catalog order, as indices into decks.
+  function trackDeckIdx(trk){
+    var out = [];
+    (DECK_GROUPS[trk] || []).forEach(function(g){
+      g.decks.forEach(function(id){
+        for (var k = 0; k < decks.length; k++){ if (decks[k].id === id) { out.push(k); } }
+      });
+    });
+    return out;
+  }
+  function ivPlan(){
+    var v = getInterview();
+    if (!v || !decks.length) { return null; }
+    var days = daysToInterview(), now = Date.now(), unseen = [], due = [];
+    trackDeckIdx(v.track).forEach(function(i){
+      for (var c = 0; c < decks[i].cards.length; c++){
+        if (!getCardState(decks[i].id, c)) { unseen.push({ d: i, c: c }); }
+      }
+    });
+    decks.forEach(function(deck, i){
+      for (var c = 0; c < deck.cards.length; c++){
+        var cs = getCardState(deck.id, c);
+        if (cs && isCardDue(cs, now)) { due.push({ d: i, c: c }); }
+      }
+    });
+    var cram = days >= 0 && days <= CRAM_DAYS;
+    // Today counts as a learning day, so an interview in 10 days leaves 8 for
+    // new cards and 2 for the cram.
+    var learnDays = Math.max(1, days - CRAM_DAYS);
+    var done = newToday();
+    var perDay = unseen.length ? Math.ceil((unseen.length + done) / learnDays) : 0;
+    var newLeft = cram ? 0 : Math.max(0, Math.min(unseen.length, perDay - done));
+    return { v: v, days: days, unseen: unseen, due: due, perDay: perDay, newLeft: newLeft, cram: cram,
+             cramN: cramQueue(v).length };
+  }
+  // Missed last time, then shaky (a lapse, or known only once), then starred,
+  // then the first two cards of each topic not yet opened: the core of each.
+  function cramQueue(v){
+    var seen = {}, q = [], lists = [[], [], [], []];
+    trackDeckIdx(v.track).forEach(function(i){
+      var deck = decks[i], fresh = 0;
+      for (var c = 0; c < deck.cards.length; c++){
+        var cs = getCardState(deck.id, c);
+        if (cs && cs.last && cs.reps === 0) { lists[0].push([i, c]); }
+        else if (cs && cs.last && (cs.ef < START_EASE || cs.reps <= 1)) { lists[1].push([i, c]); }
+        if (isStarred(deck.id, c)) { lists[2].push([i, c]); }
+        if (!cs && fresh < 2) { lists[3].push([i, c]); fresh++; }
+      }
+    });
+    lists.forEach(function(list){
+      list.forEach(function(r){
+        var k = r[0] + ':' + r[1];
+        if (!seen[k]) { seen[k] = 1; q.push({ d: r[0], c: r[1] }); }
+      });
+    });
+    return q.slice(0, CRAM_MAX);
+  }
+  function openInterviewSession(kind){
+    var p = ivPlan();
+    if (!p) { return; }
+    var q = kind === 'cram' ? cramQueue(p.v) : p.due.concat(p.unseen.slice(0, p.newLeft));
+    state.mixed = true;
+    state.mixedLabel = kind === 'cram' ? 'Cram' : 'Interview plan';
+    state.queue = q;
+    state.queuePos = 0;
+    state.deckIndex = q.length ? q[0].d : 0;
+    sessionEnded = false;
+    track('interview_session_open', { kind: kind, n: q.length, days: p.days, track: p.v.track });
+    startSession();
+  }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function renderInterview(){
+    var box = document.getElementById('rv-iv');
+    if (!box) { return; }
+    var p = ivPlan(), esc = escHtml;
+    box.innerHTML = '';
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } box.appendChild(e); return e; }
+    function link(text, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'rv-iv-link'; b.textContent = text; b.addEventListener('click', fn); return b; }
+
+    if (!p || ivEditing) {
+      el('p', 'rv-iv-k', 'Interview date');
+      el('p', null, 'Got an interview booked? Add the date and the track. Your reviews will be planned so every card in ' +
+        'that track is seen before the day and nothing is scheduled after it, then the last 48 hours switch to a short cram.');
+      var form = document.createElement('form');
+      form.className = 'rv-iv-form';
+      var t = dayStart(), iso = function(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      var cur = getInterview();
+      form.innerHTML = '<label>Date<input type="date" name="date" required min="' + iso(t) + '" value="' + (cur ? cur.date : '') + '"></label>' +
+        '<label>Track<select name="track">' + TRACKS.map(function(tr){
+          var sel = (cur ? cur.track : state.track) === tr.id ? ' selected' : '';
+          return '<option value="' + tr.id + '"' + sel + '>' + esc(tr.name) + '</option>';
+        }).join('') + '</select></label>' +
+        '<button class="btn-solid" type="submit">Plan my revision</button>';
+      box.appendChild(form);
+      var err = el('p', 'rv-iv-err', '');
+      err.hidden = true;
+      if (cur) {
+        var acts = el('div', 'rv-iv-acts');
+        acts.appendChild(link('Cancel', function(){ ivEditing = false; renderReviews(); }));
+      }
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var d = form.elements.date.value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || ivDay(d) < t) {
+          err.textContent = 'Choose today or a date in the future.';
+          err.hidden = false;
+          return;
+        }
+        setInterview({ date: d, track: form.elements.track.value });
+        ivEditing = false;
+        track('interview_date_set', { days: Math.round((ivDay(d) - t) / 86400000), track: form.elements.track.value });
+        renderReviews();
+      });
+      return;
+    }
+
+    var trk = trackById(p.v.track), when = longDate(ivDay(p.v.date));
+    if (p.days < 0) {
+      el('p', 'rv-iv-k', trk.name + ' interview');
+      el('p', 'rv-iv-h', 'That was ' + when);
+      el('p', null, 'Hope it went well. Your cards are back on their normal schedule. Set a new date when the next one is booked.');
+      var a0 = el('div', 'rv-iv-acts');
+      a0.appendChild(link('Set a new date', function(){ ivEditing = true; renderInterview(); }));
+      a0.appendChild(link('Remove', function(){ setInterview(null); renderReviews(); }));
+      return;
+    }
+    el('p', 'rv-iv-k', trk.name + ' interview · ' + when);
+    el('p', 'rv-iv-h', p.days === 0 ? 'Today. Good luck.' : p.days === 1 ? 'Tomorrow' : 'In ' + p.days + ' days');
+    var planN = p.due.length + p.newLeft;
+    var msg;
+    if (p.cram) {
+      msg = p.days === 0
+        ? 'No new topics now. If you have ten minutes, run through the cram: the cards you missed, the shaky ones and your starred cards, short answers only.'
+        : 'The last 48 hours. Skip new topics and cram instead: the cards you missed, the shaky ones, your starred cards, then the core of any topic you have not opened. Read the short answer, say it out loud, move on.';
+    } else if (!p.unseen.length) {
+      var cramFrom = ivDay(p.v.date); cramFrom.setDate(cramFrom.getDate() - CRAM_DAYS);
+      msg = 'You have seen every ' + trk.name + ' card. Keep the due cards at zero, and from ' + longDate(cramFrom) + ' switch to the cram.';
+    } else {
+      var lastNew = ivDay(p.v.date); lastNew.setDate(lastNew.getDate() - CRAM_DAYS - 1);
+      msg = 'Today: ' + plural(p.due.length, 'card') + ' due for review and ' + plural(p.newLeft, 'new card') + '. ' +
+        'At ' + p.perDay + ' new cards a day you will have seen all ' + p.unseen.length + ' remaining ' + trk.name +
+        ' cards by ' + longDate(lastNew) + ', leaving the last two days for a cram.' +
+        (p.newLeft === 0 ? ' Today’s new cards are done.' : '');
+    }
+    el('p', null, msg);
+    var acts2 = el('div', 'rv-iv-acts');
+    var go = document.createElement('button');
+    go.type = 'button';
+    if (p.cram) {
+      go.className = 'btn-solid';
+      go.textContent = 'Start the cram · ' + p.cramN;
+      go.disabled = !p.cramN;
+      go.addEventListener('click', function(){ openInterviewSession('cram'); });
+      acts2.appendChild(go);
+      if (p.due.length) {
+        var dueBtn = document.createElement('button');
+        dueBtn.type = 'button'; dueBtn.className = 'btn-ghost';
+        dueBtn.textContent = 'Due cards · ' + p.due.length;
+        dueBtn.addEventListener('click', function(){ openInterviewSession('plan'); });
+        acts2.appendChild(dueBtn);
+      }
+    } else {
+      go.className = 'btn-solid';
+      go.textContent = planN ? 'Start today’s plan · ' + planN : 'Today’s plan is done';
+      go.disabled = !planN;
+      go.addEventListener('click', function(){ openInterviewSession('plan'); });
+      acts2.appendChild(go);
+      var cr = document.createElement('button');
+      cr.type = 'button'; cr.className = 'btn-ghost';
+      cr.textContent = 'Cram now · ' + p.cramN;
+      cr.disabled = !p.cramN;
+      cr.addEventListener('click', function(){ openInterviewSession('cram'); });
+      acts2.appendChild(cr);
+    }
+    acts2.appendChild(link('Change', function(){ ivEditing = true; renderInterview(); }));
+    acts2.appendChild(link('Remove', function(){ setInterview(null); ivEditing = false; renderReviews(); }));
+  }
+  // A one-line reminder above the catalog while an interview is coming up.
+  function renderIvBanner(){
+    var b = document.getElementById('iv-banner');
+    if (!b) { return; }
+    var p = ivPlan();
+    if (!p || p.days < 0) { b.hidden = true; return; }
+    var trk = trackById(p.v.track);
+    var lead = p.days === 0 ? 'Interview today' : p.days === 1 ? 'Interview tomorrow' : trk.name + ' interview in ' + p.days + ' days';
+    var tail = p.cram ? 'Cram: ' + plural(p.cramN, 'card') : (p.due.length + p.newLeft ? 'Today’s plan: ' + plural(p.due.length + p.newLeft, 'card') : 'Today’s plan is done');
+    b.innerHTML = '<span><b>' + escHtml(lead) + '</b> · ' + escHtml(tail) + '</span><span class="iv-banner-go">Open my plan →</span>';
+    b.hidden = false;
+  }
+
+  function startSession(drill){
+    // A drill is a mixed queue started from the catalog, so it goes back there.
+    state.drill = drill || null;
+    var toReviews = state.mixed && !state.drill;
+    els.backBtn.innerHTML = toReviews ? '&larr; Back to my reviews' : '&larr; Back to catalog';
+    els.catalogBtn.textContent = toReviews ? 'Back to my reviews' : 'Back to catalog';
     state.cardIndex = state.queue.length ? state.queue[0].c : 0;
     state.tally = {again:0, good:0, easy:0};
     els.introSection.hidden = true;
     els.mainView.hidden = true;
     els.reviewsView.hidden = true;
     els.study.hidden = false;
-    setNav(state.mixed ? 'reviews' : 'decks');
+    setNav(toReviews ? 'reviews' : 'decks');
     els.complete.hidden = true;
     els.cardStage.hidden = false;
     els.flipBtn.hidden = false;
@@ -3981,7 +4333,7 @@ a{color:inherit;}
   }
 
   function backToCatalog(){
-    if (state.mixed) {
+    if (state.mixed && !state.drill) {
       var done = state.tally.again + state.tally.good + state.tally.easy;
       if (!currentUser && !savePromptSeenThisVisit && done >= SAVE_PROMPT_MIN_CARDS) { pendingSavePrompt = true; }
       endSession('left');
@@ -4202,8 +4554,18 @@ a{color:inherit;}
     state.cardIndex = entry.c;
     var deck = currentDeck();
     var card = deck.cards[state.cardIndex];
-    els.deckName.textContent = state.mixed ? 'All due · ' + deck.name : deck.name;
-    els.progressText.textContent = (state.queuePos + 1) + ' of ' + state.queue.length + ' due';
+    els.deckName.textContent = state.mixed ? (state.mixedLabel || 'All due') + ' · ' + deck.name : deck.name;
+    els.progressText.textContent = state.drill
+      ? 'Question ' + (state.queuePos + 1) + ' of ' + state.queue.length
+      : (state.queuePos + 1) + ' of ' + state.queue.length + ' due';
+    var dw = document.getElementById('drill-why');
+    if (state.drill) {
+      var stp = state.drill.steps[state.queuePos];
+      dw.innerHTML = '<b>' + escHtml(state.drill.title) + '</b>' + escHtml(state.queuePos === 0
+        ? 'The opening question. ' + state.drill.intro
+        : 'Follow-up ' + state.queuePos + ': ' + (stp ? stp.why : ''));
+      dw.hidden = false;
+    } else { dw.hidden = true; }
     els.progressFill.style.width =
       (state.queue.length ? (state.queuePos / state.queue.length * 100) : 0) + '%';
     els.front.textContent = card.q;
@@ -4245,8 +4607,10 @@ a{color:inherit;}
     if (!state.flipped) { return; } // can't rate a card you haven't looked at
     var deck = currentDeck();
     var cardIdx = state.cardIndex;
+    var wasNew = !getCardState(deck.id, cardIdx);
     var current = getCardState(deck.id, cardIdx) || newCardState();
     var result = schedule(current, quality);
+    if (wasNew) { bumpNewToday(); }
     var now = new Date();
     var newState = {
       reps: result.reps,
@@ -4268,8 +4632,11 @@ a{color:inherit;}
       state.tally.again++;
       // Requeue a few cards later in this same session rather than immediately next,
       // so it gets another attempt before the session ends but isn't just repeated.
-      var insertAt = Math.min(state.queue.length, state.queuePos + 4);
-      state.queue.splice(insertAt, 0, { d: state.deckIndex, c: cardIdx });
+      // A drill keeps its order: it is a conversation, so a missed step is not repeated.
+      if (!state.drill) {
+        var insertAt = Math.min(state.queue.length, state.queuePos + 4);
+        state.queue.splice(insertAt, 0, { d: state.deckIndex, c: cardIdx });
+      }
     } else if (quality === QUALITY_GOOD) { state.tally.good++; }
     else { state.tally.easy++; }
 
@@ -4344,6 +4711,11 @@ a{color:inherit;}
       els.completeNext.textContent = st.nextDueMs
         ? 'Next review ' + formatWhenDue(st.nextDueMs) + '. Cards you found hard will come back sooner.'
         : 'Cards you found hard will come back sooner than the ones you knew.';
+    }
+    if (state.drill && reviewed > 0) {
+      els.completeHeading.textContent = 'Drill complete.';
+      els.completeNext.textContent = 'Now try the whole chain out loud without the cards, as you would in the room: ' +
+        'start from \u201c' + state.drill.title + '\u201d and let each answer lead into the next.';
     }
     els.complete.hidden = false;
     els.completeHeading.focus();
@@ -4425,6 +4797,7 @@ a{color:inherit;}
   });
   els.resetBtn.addEventListener('click', resetProgress);
   document.getElementById('reviews-btn').addEventListener('click', showReviews);
+  document.getElementById('iv-banner').addEventListener('click', function(){ track('interview_banner_click', {}); showReviews(); });
   document.getElementById('reviews-exit-btn').addEventListener('click', exitReviews);
   function startTrack(t){
     setTrack(t);
@@ -4571,6 +4944,7 @@ a{color:inherit;}
         setTrack('ib');
         track('catalog_view', { decks: decks.length });
         initHeroCard();
+        loadChains();
         if (!openFromQuery()) { openFromHash(); }
       })
       .catch(function(err){

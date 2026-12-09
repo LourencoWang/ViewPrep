@@ -202,7 +202,7 @@ def terms_body():
 # ------------------------------------------------------------------------------- faq
 FAQ = [
     ("Is ViewPrep really free?",
-     "Yes, completely. All 1,214 cards across all 60 topics are free, there is no paid tier, no "
+     "Yes, completely. All 1,334 cards across all 66 topics are free, there is no paid tier, no "
      "trial, and no card is held back behind an account."),
     ("Do I need an account?",
      "No. You can study every card signed out, and your progress is saved in your browser. An "
@@ -218,15 +218,19 @@ FAQ = [
      "day, then after three days, then about a week, up to three weeks; Easy stretches the gap "
      "further. Again brings a card back the same day and makes its gaps grow more slowly from "
      "then on. Gaps stop at three weeks because you are preparing over weeks, not years. "
-     "My reviews, the button beside Sign in, shows what is due now and what is coming up."),
+     "My reviews, the button beside Sign in, shows what is due now and what is coming up. "
+     "Add your interview date there and no card is scheduled after the day before it, your "
+     "unseen cards are spread over the days you have left, and the final 48 hours switch to "
+     "a short cram of the cards you are least sure of."),
     ("What is on the cards?",
-     "Six finance careers, ten topics each. Investment banking: accounting, the three "
+     "Six finance careers, eleven topics each: ten technical topics plus a Fit &amp; Motivation deck for the 'why this career' questions. Investment banking: accounting, the three "
      "statements, valuation, LBOs, M&amp;A and the deal process. Private equity: paper LBOs, "
      "returns, due diligence, value creation and exits. Private credit: credit analysis, "
      "covenants, loan terms and recovery. Hedge funds: strategies, stock pitches, shorting, "
      "macro and risk. Equity research: forecasting, earnings, multiples and report writing. "
      "Asset and wealth management: asset allocation, fixed income, funds, financial planning, "
-     "clients and UK regulation."),
+     "clients and UK regulation. Each track also has interview drills: chains of follow-up "
+     "questions asked in order, as an interviewer would."),
     ("Is this for UK spring weeks and internships?",
      "It suits any early finance interview. It was built during a UK spring week "
      "cycle, so the coverage leans towards the technical questions asked at first-year insight "
@@ -234,7 +238,7 @@ FAQ = [
     ("Can I use it on my phone?",
      "Yes. The site is built to work on a phone, which is where most people actually revise."),
     ("How is this different from Anki?",
-     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,214 cards already "
+     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,334 cards already "
      "written and ordered, so there is nothing to build before you can start. If you already have "
      "a deck you like, Anki is excellent."),
     ("Will you add more cards?",
@@ -295,7 +299,7 @@ def notfound_body():
                 "moved. Nothing is broken; this address just has nothing behind it."))
     o.append(_h("Try one of these instead"))
     o.append(_ul([
-        '<a href="/">Start studying</a> &ndash; 1,214 free cards, no account needed',
+        '<a href="/">Start studying</a> &ndash; 1,334 free cards, no account needed',
         '<a href="/decks/">Every topic</a> &ndash; browse all 60 and read the cards as text',
         '<a href="/faq.html">FAQ</a> &ndash; what this is and how the review scheduling works',
     ]))
@@ -403,7 +407,7 @@ PAGES = [
      "What ViewPrep stores, where it goes, which third parties see anything, and how to have "
      "your data deleted.", privacy_body, None, "0.3"),
     ("404.html", "Page not found | ViewPrep",
-     "That page does not exist. Browse the topics or start studying 1,214 free finance "
+     "That page does not exist. Browse the topics or start studying 1,334 free finance "
      "interview flashcards.", notfound_body, None, None),
     ("commercial-awareness.html", "Commercial awareness for finance interviews | ViewPrep",
      "How to build commercial awareness for a banking, private equity or investment interview: the "
