@@ -230,10 +230,12 @@ FAQ = [
      "maths adds a small share. It is a guide to where to spend your next hour. It cannot "
      "predict how an interview will go."),
     ("What is on the cards?",
-     "Seven finance careers, 81 topics in all, each track ending with a Fit &amp; Motivation deck for "
+     "Eight finance careers, 81 topics in all, each track ending with a Fit &amp; Motivation deck for "
      "the 'why this career' questions. Investment banking: accounting, the three statements, "
      "valuation, LBOs, M&amp;A, equity and debt capital markets, restructuring, banks and insurers, "
-     "sector valuation and takeovers. Private equity: paper LBOs, returns, due diligence, value "
+     "sector valuation and takeovers. Sales and trading: how a markets desk works, bond maths, "
+     "rates and the yield curve, FX, equities, options and the Greeks, credit, commodities, "
+     "volatility, swaps and funding, pitching a trade and mental maths. Private equity: paper LBOs, returns, due diligence, value "
      "creation and exits. Private credit: credit analysis, covenants, loan terms and recovery. "
      "Hedge funds: strategies, stock pitches, shorting, macro and risk. Equity research: "
      "forecasting, earnings, multiples and report writing. Asset management: asset allocation, "
@@ -415,7 +417,7 @@ def about_body():
     o.append('  <p class="crumb"><a href="/">ViewPrep</a> / About</p>')
     o.append("  <h1>About ViewPrep</h1>")
     o.append('  <p class="lede">ViewPrep is a free, independent study resource for finance interviews: '
-             "flashcards, written questions, follow-up drills and timed case studies across seven career paths.</p>")
+             "flashcards, written questions, follow-up drills and timed case studies across eight career paths.</p>")
     o.append(_h("Why it exists"))
     o.append(_p("Most interview preparation assumes you already speak the language. ViewPrep starts from the "
                 "foundations and works upwards, one concept per card, so someone without a finance background "

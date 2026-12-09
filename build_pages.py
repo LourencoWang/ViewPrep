@@ -26,11 +26,11 @@ import datetime
 SITE = "https://viewprep.net"
 OUT_DIR = "decks"
 
-TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private credit",
+TRACK_NAME = {"ib": "Investment banking", "st": "Sales and trading", "pe": "Private equity", "pc": "Private credit",
               "hf": "Hedge funds", "er": "Equity research", "awm": "Asset management", "wm": "Wealth management",
               "consulting": "Consulting"}
-TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm", "wm"]
-# The seven tracks as they appear across the header bar (short, to fit one line).
+TRACK_ORDER = ["ib", "st", "pe", "pc", "hf", "er", "awm", "wm"]
+# The eight tracks as they appear across the header bar (short, to fit one line).
 # Live deck ids, so a static page can count the cards due in this browser for
 # the Reviews button without counting progress left on retired decks.
 LIVE_IDS = [d["id"] for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decks.json"), encoding="utf-8"))]
@@ -363,7 +363,7 @@ def site_header(section="cards", deck_id=None):
 FOOTER_COLS = (
     '    <div class="footer-cols">\n'
     '      <div><h2>Learn</h2><ul>'
-    + "".join(f'<li><a href="{{SITE}}/?track={t}">{{name_{t}}}</a></li>' for t in ["ib", "pe", "pc", "hf", "er", "awm", "wm"])
+    + "".join(f'<li><a href="{{SITE}}/?track={t}">{{name_{t}}}</a></li>' for t in ["ib", "st", "pe", "pc", "hf", "er", "awm", "wm"])
     + '</ul></div>\n'
     '      <div><h2>Practice</h2><ul><li><a href="{SITE}/#test">Interview questions</a></li>'
     '<li><a href="{SITE}/cases/">Case studies</a></li><li><a href="{SITE}/calculators.html">Calculators</a></li>'
@@ -378,7 +378,7 @@ FOOTER_COLS = (
 
 def footer_cols(site):
     out = FOOTER_COLS.replace("{SITE}", site)
-    for t in ["ib", "pe", "pc", "hf", "er", "awm", "wm"]:
+    for t in ["ib", "st", "pe", "pc", "hf", "er", "awm", "wm"]:
         out = out.replace("{name_" + t + "}", esc(TRACK_NAME[t]))
     return out
 
@@ -530,7 +530,7 @@ def deck_page(deck, all_decks, archived=False):
 
     out.append('  <div class="cta-band">')
     if archived:
-        out.append('    <p>This topic is no longer updated. The current topics cover seven finance careers, '
+        out.append('    <p>This topic is no longer updated. The current topics cover eight finance careers, '
                    'with scheduled review so the cards come back before you forget them.</p>')
         out.append(f'    <a class="btn" href="{SITE}/#catalog">Explore career paths</a>')
     else:
