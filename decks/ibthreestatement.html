@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Three Statements flashcards | ViewPrep</title>
+<title>Three statements flashcards | ViewPrep</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How the statements link, walking changes through all three, and building and balancing a model. 20 free flashcards with answers, written for people with no finance background.">
 <link rel="canonical" href="https://viewprep.net/decks/ibthreestatement.html">
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){try{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -16,16 +16,16 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="https://viewprep.net/decks/ibthreestatement.html">
-<meta property="og:title" content="Three Statements flashcards | ViewPrep">
+<meta property="og:title" content="Three statements flashcards | ViewPrep">
 <meta property="og:description" content="How the statements link, walking changes through all three, and building and balancing a model. 20 free flashcards with answers, written for people with no finance background.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Three Statements flashcards | ViewPrep">
+<meta name="twitter:title" content="Three statements flashcards | ViewPrep">
 <meta name="twitter:description" content="How the statements link, walking changes through all three, and building and balancing a model. 20 free flashcards with answers, written for people with no finance background.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -35,124 +35,149 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
    Page-specific layout lives with each page; anything that should look the
    same everywhere lives here.
 
-   The idea is a ledger, not a dashboard: structure comes from hairline rules,
-   alignment and numbering rather than floating boxes, soft shadows and glows.
-   Surfaces are reserved for things you actually handle, like the flashcard.
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
 
    Rules worth keeping:
-   - Sizes come from the scales below. A new value means the scale is wrong, not
-     that the component is special.
-   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
-   - Navy (--accent) is the brand and marks structure: indexes, section rules.
-     Blue (--link) means "this is interactive". Green and red mean right and wrong
-     and nothing else.
-   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
 
 :root{
   /* colour: light */
-  --bg:#F4F6FA;
-  --ink:#0C0C0D;
-  --ink-soft:#4E535C;
-  --ink-faint:#646A76;
-  --line:rgba(12,12,13,.18);
-  --line-soft:rgba(28,36,60,.11);
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
   --surface:#FFFFFF;
-  --surface-strong:#FFFFFF;
-  --hover:rgba(28,36,60,.045);
-  --blue:#2F5FE0;
-  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
-  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
-  --red:#C63A2C;
-  --contrast:#FFFFFF;
-  --ink-hover:#2A2A2E;
-  --shadow:rgba(12,12,13,.10);
-  --focus:#2F5FE0;
-  --accent:var(--amber);
-  --link:var(--blue);
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
 
   /* type */
-  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
   --fs-xs:.8125rem;      /* 13 - fine print */
-  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-sm:.875rem;       /* 14 - secondary text */
   --fs-md:1rem;          /* 16 - body */
-  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
-  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
-  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
-  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
-  --tr-label:.08em;
-  --tr-display:-.025em;
-  --tr-heading:-.012em;
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
 
-  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  /* space: multiples of 4px */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
 
   /* shape */
-  --r-1:3px;
-  --r-2:6px;
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
   --rule:1px solid var(--line-soft);
   --rule-strong:1px solid var(--line);
-  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
-  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
-  --scroll-shade:rgba(12,12,13,.14);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
 
   /* motion */
   --t-fast:.12s ease;
-  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
   --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
 }
 
-/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
-   near-white, which turns the solid buttons white; --contrast flips the other way
-   so their labels stay readable. Blue, green and red are lifted because the
-   light-mode values do not carry enough contrast on a dark surface. */
+/* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --bg:#0E1117;
-  --ink:#F1F3F8;
-  --ink-soft:#AEB4C2;
-  --ink-faint:#868D9C;
-  --line:rgba(241,243,248,.24);
-  --line-soft:rgba(241,243,248,.12);
-  --surface:#161A23;
-  --surface-strong:#1E2330;
-  --hover:rgba(241,243,248,.05);
-  --blue:#7BA3FF;
-  --amber:#93B2FF; --amber-ink:#93B2FF;
-  --green:#4FCB8E;
-  --red:#FF7F6E;
-  --contrast:#0E1117;
-  --ink-hover:#DDE0E8;
-  --shadow:rgba(0,0,0,.7);
-  --focus:#7BA3FF;
-  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
   --scroll-shade:rgba(0,0,0,.6);
 }
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 h1,h2,h3,p{margin:0;}
-button{font:inherit;color:inherit;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--blue);color:#fff;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
 }
 
-/* ---------- labels ----------
-   One recipe for every piece of uppercase metadata on the site. It used to exist
-   as a dozen near-identical variants; these selectors now share it. */
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
 .vp-label,
 .crumb,.meta-row,.card-n,.deck-count,.gl-count,
 .hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
@@ -160,22 +185,20 @@ a{color:inherit;}
 .test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
 .test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
 .auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- difficulty ----------
-   Three rising bars filled up to the deck's level, then the word. Not green,
-   amber and red: on this site those colours mean right and wrong. The bars are
-   gradients, so the marker needs no images and no extra markup. */
-:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
-[data-level="intermediate"]{--l2:var(--accent);}
-[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
 .deck-level{
   display:inline-flex;align-items:center;gap:var(--s-2);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
 }
 .deck-level::before{
   content:'';flex:0 0 auto;width:14px;height:10px;
@@ -185,197 +208,173 @@ a{color:inherit;}
     linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
 }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
 .site-header{
-  display:flex;align-items:center;gap:var(--s-5);
-  min-height:4.5rem;padding:var(--s-3) 0;
-  border-bottom:var(--rule);
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
 }
 .wordmark{
   display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
-  text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
-.wm-sq{fill:var(--ink);}
-.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
+.wm-sq{fill:var(--ink-strong);}
+.wm-v{fill:var(--contrast);}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
-.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
   all:unset;box-sizing:border-box;cursor:pointer;position:relative;
   display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-3);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
-  color:var(--ink-soft);text-decoration:none;
-  transition:color var(--t-fast);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
 }
-/* The active section is marked with a rule, the way a tab is, rather than a
-   pill: it reads as position in the site, not as a button. */
-.nav-item::after{
-  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
-  background:var(--ink);transform:scaleX(0);transform-origin:left center;
-  transition:transform var(--t-med);
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
-.nav-item:hover{color:var(--ink);}
-.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
-.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
-.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+.reviews-n[hidden]{display:none;}
 
-.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
-.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
 
-/* secondary controls are quiet on purpose: the page content is the point */
-.theme-btn{
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
   all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
   border-radius:var(--r-1);color:var(--ink-soft);
   transition:color var(--t-fast),background-color var(--t-fast);
 }
-.theme-btn:hover{color:var(--ink);background:var(--hover);}
-.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
-.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
 .theme-btn .ic-moon{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
 
 /* ---------- buttons ----------
-   Solid ink for the one action that matters on a screen; an outline for
-   everything secondary. Square-cornered, label type, 44px tall. */
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
 .btn,.btn-primary,.btn-solid,
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
   all:unset;box-sizing:border-box;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
   min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
-  background:transparent;color:var(--ink);border:1px solid var(--line);
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
-.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
-.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
-.prev-btn[disabled]{opacity:.35;cursor:default;}
-/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
-   number of cards due now in the accent ink when there are any. On a phone the
-   word goes and the icon and count stay, so the top row still fits. */
-.reviews-btn{
-  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
-  transition:background-color var(--t-fast),border-color var(--t-fast);
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
 }
-.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
-.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.reviews-btn.is-active{border-color:var(--ink);}
-.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
-.reviews-n{
-  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
-  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
-}
-.reviews-n[hidden]{display:none;}
-@media (max-width:640px){
-  .reviews-btn{padding:0 var(--s-3);}
-  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
-/* A small phone: logo, theme, Reviews and one action on one line. The topic
-   pages' "Study these cards" becomes "Study". */
-@media (max-width:480px){
-  .reviews-btn{padding:0 var(--s-2);}
-  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
-  .cta-long{display:none;}
-}
-@media (max-width:400px){
-  .wordmark{font-size:1.0625rem;gap:.375rem;}
-  .wordmark-mark{width:24px;height:24px;}
-  .site-header{column-gap:var(--s-2);}
-}
-/* The smallest phones (320px): when there is a count, the count is the button. */
-@media (max-width:340px){
-  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
-  .header-actions,.header-nav{gap:2px;}
-}
-.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
 .prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
 
 .link-back{
   appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
 }
-.link-back:hover{color:var(--ink);}
-.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
 
 /* ---------- section heading ----------
-   A short navy rule above the heading, the brand mark, instead of the heavy
-   left bar: it sits on the text's own left edge, so headings and body align. */
+   Sentence case and weight, no ornament. */
 .section-title,h2.track,.gl-letter,.test-group-lbl{
-  position:relative;padding-top:var(--s-4);
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:var(--tr-heading);color:var(--ink);
-}
-.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
-  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
 }
 
 /* ---------- footer ---------- */
 .site-footer{
-  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
-  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
 }
 .site-footer a{color:var(--ink-soft);text-decoration:none;}
-.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
 .site-footer p{max-width:62ch;}
 .site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .footer-reset{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
   color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
 }
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
-
-/* ---------- header rows ----------
-   Seven tracks plus Test yourself and Resources are too many to sit beside the
-   logo, so the section nav always has its own row under it. On a screen too
-   narrow for the whole row, it scrolls sideways instead of pushing the page
-   wider than the screen. */
-.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-.main-nav{
-  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.main-nav::-webkit-scrollbar{display:none;}
-/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-   the nav would also hide the dropdown menus that open from it. */
-.main-nav::after{
-  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-}
-.header-actions,.header-nav{margin-left:auto;}
-/* A little more air between items where the row has room for it (a laptop);
-   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
-@media (min-width:1100px){
-  .main-nav{column-gap:var(--s-2);}
-}
-/* Seven tracks: below 1180px the two longest names shorten so the whole row,
-   Resources included, still fits a 1024px screen. */
-.nav-short{display:none;}
-@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
-@media (max-width:640px){
-  .site-header{column-gap:var(--s-3);}
-  .header-actions,.header-nav{gap:var(--s-1);}
-  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
-}
 
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
@@ -538,45 +537,57 @@ a{color:inherit;}
 </head>
 <body>
 <div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item is-active" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
-      <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
-      <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
-      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
-          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
-          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
-          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">My reviews<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
-      <a class="header-cta" href="https://viewprep.net/?deck=ibthreestatement">Study<span class="cta-long"> these cards</span></a>
+      <a class="account-btn" href="https://viewprep.net/?deck=ibthreestatement">Study<span class="cta-long"> these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">My reviews</a>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
     </nav>
   </header>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
   <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Investment banking</p>
-  <h1>Three Statements</h1>
+  <h1>Three statements</h1>
   <p class="lede">The classic technical question in a banking interview is some version of: depreciation goes up by £10, walk me through the three statements. It tests whether you understand how profit, cash and the balance sheet connect, which is the foundation of every model a junior banker builds. This deck covers the links between the income statement, cash flow statement and balance sheet, then drills the standard walk-throughs one at a time: operating costs, depreciation, inventory, credit sales, capex, interest, dividends and buybacks, accruals, deferred revenue, share-based pay, gains on sale, impairments and deferred tax. It finishes with building a three-statement model: the order of construction, forecasting working capital, finding balance errors and handling circular references.</p>
   <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Investment banking</span><span>Free, no signup</span></div>
   <article class="card">
@@ -936,43 +947,40 @@ a{color:inherit;}
   </article>
   <div class="cta-band">
     <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
-    <a class="btn" href="https://viewprep.net/?deck=ibthreestatement">Study Three Statements</a>
+    <a class="btn" href="https://viewprep.net/?deck=ibthreestatement">Study Three statements</a>
   </div>
   <h2 class="track">More investment banking decks</h2>
   <div class="deck-list">
     <a class="deck-item" href="https://viewprep.net/decks/ibaccounting.html"><span class="deck-tag">Accounting</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Accounting</span><span class="deck-desc">Double entry, accruals, revenue recognition, depreciation, working capital and goodwill from first principles.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibevbridge.html"><span class="deck-tag">EV bridge</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Enterprise &amp; Equity Value</span><span class="deck-desc">Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibcomps.html"><span class="deck-tag">Trading comps</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Comparable Companies</span><span class="deck-desc">Choosing peers, spreading comps, LTM and calendarisation, the main multiples and why multiples differ.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibprecedents.html"><span class="deck-tag">Precedents</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Precedent Transactions</span><span class="deck-desc">Choosing past deals, control premiums, synergies in the price, and the limits of old and patchy deal data.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibevbridge.html"><span class="deck-tag">EV bridge</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Enterprise and equity value</span><span class="deck-desc">Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibcomps.html"><span class="deck-tag">Trading comps</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Comparable companies</span><span class="deck-desc">Choosing peers, spreading comps, LTM and calendarisation, the main multiples and why multiples differ.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibprecedents.html"><span class="deck-tag">Precedents</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Precedent transactions</span><span class="deck-desc">Choosing past deals, control premiums, synergies in the price, and the limits of old and patchy deal data.</span><span class="deck-count">20 cards</span></a>
     <a class="deck-item" href="https://viewprep.net/decks/ibdcf.html"><span class="deck-tag">DCF</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">DCF</span><span class="deck-desc">Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest.</span><span class="deck-count">22 cards</span></a>
     <a class="deck-item" href="https://viewprep.net/decks/iblbo.html"><span class="deck-tag">LBO</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">LBO</span><span class="deck-desc">Why leveraged buyouts work, how they are financed, and the paper LBO maths behind sponsor returns.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibmna.html"><span class="deck-tag">M&amp;A</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">M&amp;A &amp; Accretion/Dilution</span><span class="deck-desc">Why companies buy, how buyers value synergies, and the maths of accretion, dilution and goodwill.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibdealprocess.html"><span class="deck-tag">Deal process</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal Process &amp; Capital Markets</span><span class="deck-desc">How M&amp;A sales run from teaser to completion, plus IPOs, follow-ons, bonds and how bank teams work.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibexcel.html"><span class="deck-tag">Pitch books/Excel</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Pitch Books, Excel &amp; PowerPoint</span><span class="deck-desc">What goes in a pitch book, how banking models are built and checked, and how to make every number tie.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibecm.html"><span class="deck-tag">Equity markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Equity Capital Markets</span><span class="deck-desc">How companies raise equity: UK IPOs in depth, rights issues, placings, block trades and convertibles.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibdcm.html"><span class="deck-tag">Debt markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt Capital Markets &amp; Leveraged Finance</span><span class="deck-desc">How bonds and leveraged loans are rated, priced, underwritten and sold, and what lenders look for.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibrx.html"><span class="deck-tag">Restructuring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Restructuring &amp; Distressed Debt</span><span class="deck-desc">Why companies fall into distress, the UK tools to fix them, recovery waterfalls and distressed valuation.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibadvacc.html"><span class="deck-tag">Advanced accounting</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Advanced Accounting</span><span class="deck-desc">Leases, deferred tax, pensions, PPA and impairment, share-based pay, provisions and the quality of earnings.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibfig.html"><span class="deck-tag">FIG</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Banks &amp; Insurers (FIG)</span><span class="deck-desc">Why banks and insurers are valued on equity: P/B and ROE, dividend models, capital, NIM and combined ratios.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibsectors.html"><span class="deck-tag">Sectors</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Sector Valuation</span><span class="deck-desc">Why sectors need their own metrics: NAV and yields, reserves, ARR and NRR, LFL, RAB and risk-adjusted NPV.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibspecial.html"><span class="deck-tag">Special situations</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Sum-of-the-Parts, Carve-outs &amp; Takeovers</span><span class="deck-desc">Sum-of-the-parts, demergers, carve-outs, minority stakes, UK takeover rules, hostile bids and activists.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibmarkets.html"><span class="deck-tag">Markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Markets &amp; the Economy for Bankers</span><span class="deck-desc">How rates, inflation, credit, volatility and currencies drive valuations, financing and deal activity.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/ibfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit &amp; Motivation</span><span class="deck-desc">Why banking, why this bank, your CV story and the competency questions that decide offers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibmna.html"><span class="deck-tag">M&amp;A</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">M&amp;A, accretion and dilution</span><span class="deck-desc">Why companies buy, how buyers value synergies, and the maths of accretion, dilution and goodwill.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibdealprocess.html"><span class="deck-tag">Deal process</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Deal process and capital markets</span><span class="deck-desc">How M&amp;A sales run from teaser to completion, plus IPOs, follow-ons, bonds and how bank teams work.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibexcel.html"><span class="deck-tag">Pitch books/Excel</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Pitch books, Excel and PowerPoint</span><span class="deck-desc">What goes in a pitch book, how banking models are built and checked, and how to make every number tie.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibecm.html"><span class="deck-tag">Equity markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Equity capital markets</span><span class="deck-desc">How companies raise equity: UK IPOs in depth, rights issues, placings, block trades and convertibles.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibdcm.html"><span class="deck-tag">Debt markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Debt capital markets and leveraged finance</span><span class="deck-desc">How bonds and leveraged loans are rated, priced, underwritten and sold, and what lenders look for.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibrx.html"><span class="deck-tag">Restructuring</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Restructuring and distressed debt</span><span class="deck-desc">Why companies fall into distress, the UK tools to fix them, recovery waterfalls and distressed valuation.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibadvacc.html"><span class="deck-tag">Advanced accounting</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Advanced accounting</span><span class="deck-desc">Leases, deferred tax, pensions, PPA and impairment, share-based pay, provisions and the quality of earnings.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibfig.html"><span class="deck-tag">FIG</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Banks and insurers (FIG)</span><span class="deck-desc">Why banks and insurers are valued on equity: P/B and ROE, dividend models, capital, NIM and combined ratios.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibsectors.html"><span class="deck-tag">Sectors</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Sector valuation</span><span class="deck-desc">Why sectors need their own metrics: NAV and yields, reserves, ARR and NRR, LFL, RAB and risk-adjusted NPV.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibspecial.html"><span class="deck-tag">Special situations</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Sum-of-the-parts, carve-outs and takeovers</span><span class="deck-desc">Sum-of-the-parts, demergers, carve-outs, minority stakes, UK takeover rules, hostile bids and activists.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibmarkets.html"><span class="deck-tag">Markets</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Markets and the economy for bankers</span><span class="deck-desc">How rates, inflation, credit, volatility and currencies drive valuations, financing and deal activity.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/ibfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit and motivation</span><span class="deck-desc">Why banking, why this bank, your CV story and the competency questions that decide offers.</span><span class="deck-count">20 cards</span></a>
   </div>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do the three financial statements link together?", "acceptedAnswer": {"@type": "Answer", "text": "Net income flows into the cash flow statement and retained earnings, and closing cash from the cash flow statement becomes balance sheet cash. There are three main links. First, net income at the bottom of the income statement is the starting line of the cash flow statement, which adjusts it for non-cash items and working capital to show how much cash the profit really produced. Second, net income less any dividends is added to retained earnings, the running total of profits kept in the business, which sits in equity on the balance sheet. Third, the cash flow statement's net change in cash, added to last year's cash, gives this year's cash on the balance sheet. Beyond those, almost every balance sheet movement appears somewhere on the cash flow statement: capex raises fixed assets, depreciation lowers them, new borrowing raises debt. If every link is wired correctly, the balance sheet balances by itself, which is why interviewers use these links to test whether you understand a model rather than just its outputs."}}, {"@type": "Question", "name": "Why does the cash flow statement start from net income, and what goes in each of its three sections?", "acceptedAnswer": {"@type": "Answer", "text": "Start with profit, strip out what was not cash, then add the investing and financing flows to explain the change in cash. Most companies use the indirect method: begin with net income and adjust it into cash. Operating activities add back non-cash charges such as depreciation, amortisation and impairments, remove non-cash gains, and adjust for working capital, subtracting increases in receivables and inventory and adding increases in payables. Investing activities hold cash spent on or received from long-term assets: capex, acquisitions, and sales of businesses or equipment. Financing activities cover flows with the providers of capital: borrowing and repaying debt, issuing or buying back shares, and paying dividends. The three subtotals add up to the net change in cash. Starting from net income is useful because it shows exactly why profit and cash differ. One wrinkle: IFRS has let a company show interest paid in either operating or financing, a choice IFRS 18 removes for most companies from 2027 by putting it in financing, while US GAAP puts it in operating, so check before comparing peers."}}, {"@type": "Question", "name": "Operating expenses rise by £40 with tax at 25%. Walk it through the statements, and show the check that proves it balances.", "acceptedAnswer": {"@type": "Answer", "text": "Income statement, then cash flow, then balance sheet; the change in assets must equal the change in liabilities plus equity. Always take the same route, because each statement hands the next the number it needs. Income statement: pre-tax profit falls £40, tax falls £10, so net income falls £30. Cash flow statement: start at minus £30; the cost was paid in cash, so there is nothing to adjust, and cash falls £30. Balance sheet: cash is down £30 on the asset side; on the other side retained earnings, part of equity, is down £30 because net income fell. The check is that the change in assets equals the change in liabilities plus equity: minus 30 equals 0 plus minus 30. Equity moves by net income unless shares are issued or bought back or a dividend is paid, so the equity side is usually quick to work out. If the two sides differ, you have most often forgotten the tax effect or misstated the cash figure."}}, {"@type": "Question", "name": "Depreciation rises by £10 and the tax rate is 25%. What happens to the company's cash balance?", "acceptedAnswer": {"@type": "Answer", "text": "Net income falls £7.50, the £10 is added back as non-cash, so cash rises £2.50, the tax saved. Income statement: operating profit falls £10, so pre-tax profit falls £10, tax falls £2.50 and net income falls £7.50. Cash flow statement: start at minus £7.50, then add back the £10 of depreciation because no cash left the business, so operating cash flow and the cash balance rise by £2.50. Balance sheet: cash is up £2.50 and property, plant and equipment (PP&E) is down £10, so total assets fall £7.50; retained earnings falls by the £7.50 drop in net income, so both sides move by minus £7.50 and it balances. The £2.50 is the tax shield, real cash saved because a deductible expense reduced the tax bill. Saying cash is unchanged forgets tax; saying it falls £7.50 forgets the add-back. In the UK tax relief actually comes through capital allowances, but the drill assumes depreciation is deductible."}}, {"@type": "Question", "name": "A retailer buys £30 of inventory for cash. What happens on each statement?", "acceptedAnswer": {"@type": "Answer", "text": "Buying stock swaps one asset for another; nothing reaches the income statement until the goods are sold. Income statement: nothing. Inventory is an asset, goods held for sale, and it only becomes an expense, cost of goods sold, when it is sold. Pre-tax profit, tax and net income are all unchanged. Cash flow statement: net income is zero, but the £30 rise in inventory is cash tied up in working capital, so it is subtracted in operating activities and cash falls £30. Balance sheet: cash is down £30 and inventory is up £30, both assets, so total assets are flat and nothing on the liabilities and equity side moves. If the retailer later sells the goods for £50 on credit, revenue rises £50, cost of goods sold £30, pre-tax profit £20 and net income £15 at 25% tax. Assuming the tax is paid in the year, cash then falls by just the £5 of tax until the customer pays."}}, {"@type": "Question", "name": "Revenue of £40 is booked on credit and the customer has not paid by year end. Tax is 25%. Walk me through it.", "acceptedAnswer": {"@type": "Answer", "text": "Profit rises £30, but cash falls £10, because the company pays tax on a sale it has not yet collected. Income statement: revenue up £40, and assuming no extra costs, pre-tax profit up £40, tax up £10 and net income up £30. Cash flow statement: start at plus £30, then subtract the £40 increase in accounts receivable, because the customer owes the money rather than having paid it. Cash falls £10, which is the tax on profit not yet collected. Balance sheet: cash minus £10 and receivables plus £40, so assets are up £30; liabilities are unchanged and retained earnings rises £30, so it balances. When the customer pays next year, nothing touches the income statement: receivables fall £40 and cash rises £40. Across both years profit and cash each total £30. That is the point of accrual accounting: it changes the timing of profit relative to cash, not the totals."}}, {"@type": "Question", "name": "A company buys a £100 machine for cash and depreciates it over five years. Tax is 25%. What happens at purchase and over year one?", "acceptedAnswer": {"@type": "Answer", "text": "Capex goes through investing cash flow and the balance sheet, then depreciation feeds slowly through profit. On purchase nothing hits the income statement, because the machine will be used for years. Cash flow: £100 out under investing activities. Balance sheet: cash minus £100, PP&E plus £100, balanced. Year one depreciation is £100 over five years, £20. Income statement: pre-tax profit falls £20, tax £5, on the usual drill assumption that depreciation is tax-deductible, and net income £15. Cash flow: start at minus £15 and add back £20 of depreciation, so operating cash rises £5. Balance sheet: cash plus £5, machine minus £20, assets minus £15, retained earnings minus £15, balanced. Combining both, by the end of the year cash is down £95, the machine stands at £80 and equity is down £15. The common error is to expense the full £100 in year one, which understates profit now and overstates it in every later year."}}, {"@type": "Question", "name": "A company pays £10 of interest on a loan, with tax at 25%. By how much do net income and cash fall, and why does the loan itself not hit profit?", "acceptedAnswer": {"@type": "Answer", "text": "Interest is tax-deductible, so £10 of interest costs £7.50 after tax; borrowing and repaying the principal never touch profit. Borrowing is not income and repaying is not an expense, so drawing a £100 loan only moves the balance sheet and financing cash flow: cash up £100, debt up £100. Interest is different, because it is the price of using the money. Income statement: interest expense of £10 cuts pre-tax profit £10, tax falls £2.50, net income falls £7.50. Cash flow statement: start at minus £7.50; the interest was paid in cash and the tax saving is real, so nothing needs adjusting and cash falls £7.50. Balance sheet: cash minus £7.50, retained earnings minus £7.50, balanced. The after-tax cost of debt is the interest times one minus the tax rate, £10 times 75%. Answering £10 for both forgets the tax shield; answering £10 for cash forgets that the tax saving is real cash. It is a large part of why debt is cheaper than equity."}}, {"@type": "Question", "name": "A company has £20 of spare cash. Compare paying it out as a dividend with using it to buy back shares.", "acceptedAnswer": {"@type": "Answer", "text": "Neither touches the income statement; both cut cash and equity by £20, but a buyback also reduces the share count. Both are returns of cash to owners, not costs of running the business, so the income statement is untouched and there is no tax deduction for the company. Cash flow: £20 out under financing activities in either case. Balance sheet: cash down £20 and equity down £20. The differences are inside equity and in the share count. A dividend reduces retained earnings. A buyback reduces equity through a treasury shares line, or through share capital and reserves if the shares are cancelled. Because a buyback leaves fewer shares in issue, earnings per share, net income divided by shares, rises even though net income is unchanged, ignoring the interest the cash would have earned. That rise is mechanical, not value creation: the shareholders who sold took the cash, and those who stayed own a larger slice of a company with £20 less in the bank."}}, {"@type": "Question", "name": "A £20 staff bonus is earned this year but paid next February. Tax is 25%. Walk me through the year-end statements.", "acceptedAnswer": {"@type": "Answer", "text": "An accrued expense cuts profit now and sits as a liability, so cash actually rises by the tax saved. Accrual accounting books the cost in the year the bonus was earned. Income statement: expense £20, pre-tax profit down £20, tax down £5, net income down £15. Cash flow statement: start at minus £15, then add the £20 increase in accrued liabilities, because the bonus has not been paid; a rising operating liability is a source of cash within working capital. Cash rises £5, the tax saved; in the UK an accrued bonus is deductible this year only if it is paid within nine months of the year end, as it is here. Balance sheet: cash plus £5, so assets up £5; accrued liabilities up £20 and retained earnings down £15, so liabilities plus equity are up £5 and it balances. In February the bonus is paid: cash and the accrual both fall £20, with no income statement effect. Profit fell while cash rose, a useful reminder that the two move separately."}}, {"@type": "Question", "name": "A customer pays £120 up front for a year's software subscription. Tax is 25%. Walk me through the receipt and then the full year.", "acceptedAnswer": {"@type": "Answer", "text": "Cash in advance is deferred revenue, a liability; recognising it later lifts profit while cash only moves by the tax. On receipt nothing reaches the income statement, because nothing has been delivered. The company owes a year of service, so deferred revenue, a liability, rises £120. Cash flow: the increase in deferred revenue is a working capital source, so cash rises £120. Balance sheet: cash plus £120, liabilities plus £120. Over the year £10 a month is recognised, £120 in total. Income statement: revenue £120 and, assuming no costs, tax £30 and net income £90. Cash flow: start at £90 and subtract the £120 fall in deferred revenue, since that cash came in earlier, so cash falls £30, the tax. Balance sheet: cash minus £30, deferred revenue minus £120, retained earnings plus £90, and minus 30 equals minus 120 plus 90. Over the whole cycle cash is up £90 and so is profit."}}, {"@type": "Question", "name": "A company pays employees £12 in shares rather than cash, deductible for tax at 25%. Walk me through the stock-based compensation.", "acceptedAnswer": {"@type": "Answer", "text": "Share-based pay is a real expense that cuts profit, but no cash leaves, so it is added back and equity is topped up. Income statement: the £12 is a compensation expense, so pre-tax profit falls £12, tax falls £3 and net income falls £9. Cash flow: start at minus £9 and add back the full £12 as a non-cash charge, because staff were paid in shares, so cash rises £3, the tax saving. Balance sheet: cash plus £3, so assets up £3. On the other side, retained earnings falls £9 while a share-based payment reserve, or share capital and premium, rises £12, so equity is up £3 and it balances. Here staff receive the shares straight away, so a UK deduction would come now. With options or awards that vest later, UK relief arrives only when employees acquire the shares, based on their value then rather than the accounting charge. Bankers argue about stock-based compensation because adding it back flatters cash flow and adjusted EBITDA, while existing shareholders bear the real cost through dilution."}}, {"@type": "Question", "name": "A machine with a book value of £40 is sold for £50 in cash. Tax is 25%. By how much does the cash balance rise?", "acceptedAnswer": {"@type": "Answer", "text": "The gain lifts profit, but it is removed from operating cash flow because the full proceeds sit in investing. Income statement: the gain is proceeds less book value, £50 less £40, so pre-tax profit rises £10, tax rises £2.50 and net income rises £7.50. Cash flow statement: start at plus £7.50, subtract the £10 gain in operating activities, because it is not operating cash, then show the full £50 of proceeds under investing activities. Cash rises 7.50 minus 10 plus 50, or £47.50, which is simply the £50 received less the £2.50 of tax. Balance sheet: cash plus £47.50, machine minus £40, so assets plus £7.50; retained earnings plus £7.50, balanced. £57.50 counts the gain twice, once in net income and again inside the proceeds; £50 forgets the tax on the gain; £7.50 forgets that the proceeds come in under investing."}}, {"@type": "Question", "name": "A company writes off £50 of goodwill, and the charge is not tax-deductible. Walk me through the three statements.", "acceptedAnswer": {"@type": "Answer", "text": "An impairment is a non-cash charge: profit falls, it is added back, cash is unchanged, and goodwill and equity both shrink. Income statement: a £50 impairment charge cuts operating profit and pre-tax profit by £50. Goodwill impairments are generally not deductible for tax, so tax is unchanged and net income falls the full £50. Cash flow statement: start at minus £50 and add back the £50 as a non-cash charge, so cash does not move. Balance sheet: goodwill falls £50, so assets fall £50, and retained earnings falls £50, so it balances. Compare a deductible write-down, such as £20 of damaged inventory at 25% tax: net income falls £15 and cash rises £5 through lower tax. The tax treatment decides whether a non-cash charge leaves cash unchanged or slightly higher, so state your assumption out loud. Analysts usually strip impairments out of adjusted earnings because they reflect a past purchase price, not this year's trading."}}, {"@type": "Question", "name": "Book depreciation is £20 but tax allowances let the company deduct £40 this year. Tax is 25%. Walk me through it, including deferred tax.", "acceptedAnswer": {"@type": "Answer", "text": "Faster tax relief cuts cash tax now; the gap becomes a deferred tax liability that reverses when the relief runs out. The income statement uses book depreciation: £20 of expense, so the tax expense falls £5 and net income falls £15. But the tax return deducts £40, through capital allowances in the UK, so the tax actually paid falls £10. The £5 difference is a deferred tax liability: tax charged in the accounts that will only be paid later, when book depreciation catches up and the tax deductions run out. Cash flow: start at minus £15, add back £20 of depreciation, and add the £5 increase in the deferred tax liability, because that part of the tax expense was not paid, so cash rises £10. Balance sheet: cash plus £10 and equipment minus £20, so assets minus £10; deferred tax liability plus £5 and retained earnings minus £15, so the other side is also minus £10. It balances."}}, {"@type": "Question", "name": "Name something that reduces cash without touching the income statement, and something that cuts profit without any cash leaving.", "acceptedAnswer": {"@type": "Answer", "text": "Balance sheet swaps move cash without touching profit; non-cash charges move profit without moving cash, apart from their tax effect. Buying a machine is the classic first answer: cash falls, equipment rises, and profit is unaffected until depreciation starts. The whole family is transactions that only rearrange the balance sheet: swapping cash for another asset (inventory, a prepayment, capex), using cash to shrink a liability (repaying debt, paying a supplier), and returning cash to owners (dividends, buybacks). The mirror family cuts profit with no cash paid: depreciation and amortisation, impairments, stock-based compensation, and expenses accrued but not yet paid. These do move cash slightly through tax, because a deductible charge lowers the tax bill. Interviewers ask for the pair because it shows whether you have truly separated profit from cash. A candidate who can sort any transaction into one family or the other can walk any change through the statements without memorising each case."}}, {"@type": "Question", "name": "In what order do you build a three-statement model, and why that order?", "acceptedAnswer": {"@type": "Answer", "text": "Assumptions, income statement, supporting schedules, balance sheet, then the cash flow statement, with cash closing the loop. Start with the historical statements, laid out consistently, and the assumptions that drive the forecast: revenue growth, margins, working capital days, capex as a share of revenue, the tax rate. Build the income statement down to operating profit first, since most other items depend on revenue and costs. Next come the supporting schedules: working capital, fixed assets (opening balance plus capex less depreciation), and debt, with its repayments and interest. Interest then completes the income statement down to net income. The schedules feed every balance sheet line except cash. Then build the cash flow statement from net income and the change in each balance sheet line, and its closing cash becomes the balance sheet cash. Building in this order means every number has a single source, so when something breaks you can trace it back."}}, {"@type": "Question", "name": "Revenue is forecast at £365m and receivable days at 40. What receivables balance goes on the forecast balance sheet?", "acceptedAnswer": {"@type": "Answer", "text": "Forecast working capital in days: receivables are revenue times days over 365, so the balance grows with sales. Working capital items are forecast as a number of days of the line that drives them, which keeps the balance sheet growing in step with the business. Receivable days, how long customers take to pay, is applied to revenue: £365m times 40 over 365 gives £40m. Inventory days and payable days are applied to cost of goods sold, since stock and supplier bills are measured at cost. If revenue rises to £438m next year with days unchanged, receivables rise to £48m, and the £8m increase is subtracted in the cash flow statement as cash tied up. Using 360 days gives £40.6m, a convention some firms use but one never to mix with 365. Dividing 365 by 40 gives 9.1, a turnover ratio, the number of times a year receivables are collected, not a balance. Forgetting to divide by 365 at all gives £14,600m."}}, {"@type": "Question", "name": "Your three-statement model does not balance. How do you find the error?", "acceptedAnswer": {"@type": "Answer", "text": "Find the first year it breaks, read the size of the gap for clues, then trace every balance sheet line to the cash flow statement. Build a balance check row, total assets minus total liabilities and equity, for every year, and find the first year it is not zero; the bug lives there, and later years simply inherit it. Look at the size of the difference. If it equals a number elsewhere in the model, that item is probably missing or double counted; if it is twice a number, a sign is likely wrong, added where it should be subtracted. Then work line by line: every balance sheet item other than cash and retained earnings should change by exactly the amount its cash flow line shows, with the right sign. Common culprits are a working capital line with the wrong sign, capex not added to fixed assets, a dividend missing from retained earnings, or a new item put on the balance sheet but not into the cash flow statement. Never hard-code a plug to force it to balance."}}, {"@type": "Question", "name": "Why do interest and cash create a circular reference in a model, and how do bankers handle it?", "acceptedAnswer": {"@type": "Answer", "text": "Interest depends on debt and cash, which depend on net income, which depends on interest; break the loop or iterate with a switch. If interest is calculated on the average of opening and closing debt or cash, a loop appears. Interest affects net income, net income affects cash flow, cash flow decides how much debt is repaid or how much the revolver is drawn, and those closing balances feed back into interest. A revolver, or revolving credit facility, is the flexible loan a model draws when cash would fall below a minimum and repays when there is surplus, so it is usually where the loop closes. There are two standard fixes. One is to calculate interest on opening balances only, which removes the loop at the cost of a small inaccuracy. The other is to switch on iterative calculation in Excel and add a circuit breaker, a switch that sets interest to zero, so that if an error spreads round the loop you can reset it. Whichever you choose, label it clearly."}}]}</script>
 
   <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/?deck=ibthreestatement">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
-       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -982,26 +990,26 @@ a{color:inherit;}
   function paint(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
   }
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
-    trig.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){close();return;}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }
-    });
-    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
   }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Direct Lending &amp; Unitranche flashcards | ViewPrep</title>
+<title>Direct lending and unitranche flashcards | ViewPrep</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What private credit is, why it grew, how direct lending and unitranche work, and how returns compare. 20 free flashcards with answers, written for people with no finance background.">
 <link rel="canonical" href="https://viewprep.net/decks/pcdirect.html">
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){try{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -16,16 +16,16 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="https://viewprep.net/decks/pcdirect.html">
-<meta property="og:title" content="Direct Lending &amp; Unitranche flashcards | ViewPrep">
+<meta property="og:title" content="Direct lending and unitranche flashcards | ViewPrep">
 <meta property="og:description" content="What private credit is, why it grew, how direct lending and unitranche work, and how returns compare. 20 free flashcards with answers, written for people with no finance background.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Direct Lending &amp; Unitranche flashcards | ViewPrep">
+<meta name="twitter:title" content="Direct lending and unitranche flashcards | ViewPrep">
 <meta name="twitter:description" content="What private credit is, why it grew, how direct lending and unitranche work, and how returns compare. 20 free flashcards with answers, written for people with no finance background.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -35,124 +35,149 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
    Page-specific layout lives with each page; anything that should look the
    same everywhere lives here.
 
-   The idea is a ledger, not a dashboard: structure comes from hairline rules,
-   alignment and numbering rather than floating boxes, soft shadows and glows.
-   Surfaces are reserved for things you actually handle, like the flashcard.
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
 
    Rules worth keeping:
-   - Sizes come from the scales below. A new value means the scale is wrong, not
-     that the component is special.
-   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
-   - Navy (--accent) is the brand and marks structure: indexes, section rules.
-     Blue (--link) means "this is interactive". Green and red mean right and wrong
-     and nothing else.
-   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
 
 :root{
   /* colour: light */
-  --bg:#F4F6FA;
-  --ink:#0C0C0D;
-  --ink-soft:#4E535C;
-  --ink-faint:#646A76;
-  --line:rgba(12,12,13,.18);
-  --line-soft:rgba(28,36,60,.11);
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
   --surface:#FFFFFF;
-  --surface-strong:#FFFFFF;
-  --hover:rgba(28,36,60,.045);
-  --blue:#2F5FE0;
-  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
-  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
-  --red:#C63A2C;
-  --contrast:#FFFFFF;
-  --ink-hover:#2A2A2E;
-  --shadow:rgba(12,12,13,.10);
-  --focus:#2F5FE0;
-  --accent:var(--amber);
-  --link:var(--blue);
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
 
   /* type */
-  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
   --fs-xs:.8125rem;      /* 13 - fine print */
-  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-sm:.875rem;       /* 14 - secondary text */
   --fs-md:1rem;          /* 16 - body */
-  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
-  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
-  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
-  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
-  --tr-label:.08em;
-  --tr-display:-.025em;
-  --tr-heading:-.012em;
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
 
-  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  /* space: multiples of 4px */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
 
   /* shape */
-  --r-1:3px;
-  --r-2:6px;
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
   --rule:1px solid var(--line-soft);
   --rule-strong:1px solid var(--line);
-  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
-  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
-  --scroll-shade:rgba(12,12,13,.14);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
 
   /* motion */
   --t-fast:.12s ease;
-  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
   --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
 }
 
-/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
-   near-white, which turns the solid buttons white; --contrast flips the other way
-   so their labels stay readable. Blue, green and red are lifted because the
-   light-mode values do not carry enough contrast on a dark surface. */
+/* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --bg:#0E1117;
-  --ink:#F1F3F8;
-  --ink-soft:#AEB4C2;
-  --ink-faint:#868D9C;
-  --line:rgba(241,243,248,.24);
-  --line-soft:rgba(241,243,248,.12);
-  --surface:#161A23;
-  --surface-strong:#1E2330;
-  --hover:rgba(241,243,248,.05);
-  --blue:#7BA3FF;
-  --amber:#93B2FF; --amber-ink:#93B2FF;
-  --green:#4FCB8E;
-  --red:#FF7F6E;
-  --contrast:#0E1117;
-  --ink-hover:#DDE0E8;
-  --shadow:rgba(0,0,0,.7);
-  --focus:#7BA3FF;
-  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
   --scroll-shade:rgba(0,0,0,.6);
 }
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 h1,h2,h3,p{margin:0;}
-button{font:inherit;color:inherit;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--blue);color:#fff;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
 }
 
-/* ---------- labels ----------
-   One recipe for every piece of uppercase metadata on the site. It used to exist
-   as a dozen near-identical variants; these selectors now share it. */
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
 .vp-label,
 .crumb,.meta-row,.card-n,.deck-count,.gl-count,
 .hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
@@ -160,22 +185,20 @@ a{color:inherit;}
 .test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
 .test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
 .auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- difficulty ----------
-   Three rising bars filled up to the deck's level, then the word. Not green,
-   amber and red: on this site those colours mean right and wrong. The bars are
-   gradients, so the marker needs no images and no extra markup. */
-:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
-[data-level="intermediate"]{--l2:var(--accent);}
-[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
 .deck-level{
   display:inline-flex;align-items:center;gap:var(--s-2);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
 }
 .deck-level::before{
   content:'';flex:0 0 auto;width:14px;height:10px;
@@ -185,197 +208,173 @@ a{color:inherit;}
     linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
 }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
 .site-header{
-  display:flex;align-items:center;gap:var(--s-5);
-  min-height:4.5rem;padding:var(--s-3) 0;
-  border-bottom:var(--rule);
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
 }
 .wordmark{
   display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
-  text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
-.wm-sq{fill:var(--ink);}
-.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
+.wm-sq{fill:var(--ink-strong);}
+.wm-v{fill:var(--contrast);}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
-.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
   all:unset;box-sizing:border-box;cursor:pointer;position:relative;
   display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-3);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
-  color:var(--ink-soft);text-decoration:none;
-  transition:color var(--t-fast);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
 }
-/* The active section is marked with a rule, the way a tab is, rather than a
-   pill: it reads as position in the site, not as a button. */
-.nav-item::after{
-  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
-  background:var(--ink);transform:scaleX(0);transform-origin:left center;
-  transition:transform var(--t-med);
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
-.nav-item:hover{color:var(--ink);}
-.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
-.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
-.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+.reviews-n[hidden]{display:none;}
 
-.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
-.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
 
-/* secondary controls are quiet on purpose: the page content is the point */
-.theme-btn{
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
   all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
   border-radius:var(--r-1);color:var(--ink-soft);
   transition:color var(--t-fast),background-color var(--t-fast);
 }
-.theme-btn:hover{color:var(--ink);background:var(--hover);}
-.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
-.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
 .theme-btn .ic-moon{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
 
 /* ---------- buttons ----------
-   Solid ink for the one action that matters on a screen; an outline for
-   everything secondary. Square-cornered, label type, 44px tall. */
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
 .btn,.btn-primary,.btn-solid,
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
   all:unset;box-sizing:border-box;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
   min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
-  background:transparent;color:var(--ink);border:1px solid var(--line);
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
-.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
-.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
-.prev-btn[disabled]{opacity:.35;cursor:default;}
-/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
-   number of cards due now in the accent ink when there are any. On a phone the
-   word goes and the icon and count stay, so the top row still fits. */
-.reviews-btn{
-  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
-  transition:background-color var(--t-fast),border-color var(--t-fast);
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
 }
-.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
-.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.reviews-btn.is-active{border-color:var(--ink);}
-.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
-.reviews-n{
-  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
-  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
-}
-.reviews-n[hidden]{display:none;}
-@media (max-width:640px){
-  .reviews-btn{padding:0 var(--s-3);}
-  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
-/* A small phone: logo, theme, Reviews and one action on one line. The topic
-   pages' "Study these cards" becomes "Study". */
-@media (max-width:480px){
-  .reviews-btn{padding:0 var(--s-2);}
-  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
-  .cta-long{display:none;}
-}
-@media (max-width:400px){
-  .wordmark{font-size:1.0625rem;gap:.375rem;}
-  .wordmark-mark{width:24px;height:24px;}
-  .site-header{column-gap:var(--s-2);}
-}
-/* The smallest phones (320px): when there is a count, the count is the button. */
-@media (max-width:340px){
-  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
-  .header-actions,.header-nav{gap:2px;}
-}
-.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
 .prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
 
 .link-back{
   appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
 }
-.link-back:hover{color:var(--ink);}
-.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
 
 /* ---------- section heading ----------
-   A short navy rule above the heading, the brand mark, instead of the heavy
-   left bar: it sits on the text's own left edge, so headings and body align. */
+   Sentence case and weight, no ornament. */
 .section-title,h2.track,.gl-letter,.test-group-lbl{
-  position:relative;padding-top:var(--s-4);
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:var(--tr-heading);color:var(--ink);
-}
-.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
-  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
 }
 
 /* ---------- footer ---------- */
 .site-footer{
-  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
-  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
 }
 .site-footer a{color:var(--ink-soft);text-decoration:none;}
-.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
 .site-footer p{max-width:62ch;}
 .site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .footer-reset{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
   color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
 }
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
-
-/* ---------- header rows ----------
-   Seven tracks plus Test yourself and Resources are too many to sit beside the
-   logo, so the section nav always has its own row under it. On a screen too
-   narrow for the whole row, it scrolls sideways instead of pushing the page
-   wider than the screen. */
-.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-.main-nav{
-  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.main-nav::-webkit-scrollbar{display:none;}
-/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-   the nav would also hide the dropdown menus that open from it. */
-.main-nav::after{
-  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-}
-.header-actions,.header-nav{margin-left:auto;}
-/* A little more air between items where the row has room for it (a laptop);
-   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
-@media (min-width:1100px){
-  .main-nav{column-gap:var(--s-2);}
-}
-/* Seven tracks: below 1180px the two longest names shorten so the whole row,
-   Resources included, still fits a 1024px screen. */
-.nav-short{display:none;}
-@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
-@media (max-width:640px){
-  .site-header{column-gap:var(--s-3);}
-  .header-actions,.header-nav{gap:var(--s-1);}
-  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
-}
 
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
@@ -538,45 +537,57 @@ a{color:inherit;}
 </head>
 <body>
 <div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
-      <a class="nav-item is-active" href="https://viewprep.net/?track=pc">Credit</a>
-      <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
-      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
-          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
-          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
-          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">My reviews<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
-      <a class="header-cta" href="https://viewprep.net/?deck=pcdirect">Study<span class="cta-long"> these cards</span></a>
+      <a class="account-btn" href="https://viewprep.net/?deck=pcdirect">Study<span class="cta-long"> these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">My reviews</a>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
     </nav>
   </header>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
   <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Private credit</p>
-  <h1>Direct Lending &amp; Unitranche</h1>
+  <h1>Direct lending and unitranche</h1>
   <p class="lede">Private credit has moved from a niche to one of the main ways that private-equity-owned companies borrow, and direct lending is its core. Interviewers at credit funds expect you to explain what the industry is, why it took share from banks, and why a sponsor would choose a more expensive direct loan over the syndicated market. This deck covers the wider private credit universe, direct versus syndicated loans, sponsored and non-sponsored borrowers, fund structures and investors, where the extra return comes from, unitranche and first-out/last-out splits, how banks and funds work together, sponsor relationships and club deals, loss-adjusted and levered returns, and the main criticisms of the asset class.</p>
   <div class="meta-row"><span class="deck-level" data-level="beginner">Beginner</span><span>20 cards</span><span>Private credit</span><span>Free, no signup</span></div>
   <article class="card">
@@ -944,35 +955,32 @@ a{color:inherit;}
   </article>
   <div class="cta-band">
     <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
-    <a class="btn" href="https://viewprep.net/?deck=pcdirect">Study Direct Lending &amp; Unitranche</a>
+    <a class="btn" href="https://viewprep.net/?deck=pcdirect">Study Direct lending and unitranche</a>
   </div>
   <h2 class="track">More private credit decks</h2>
   <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/pcanalysis.html"><span class="deck-tag">Credit analysis</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Credit Analysis</span><span class="deck-desc">How lenders think, the five Cs, business versus financial risk and what makes a good credit.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pccashflow.html"><span class="deck-tag">Debt capacity</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Cash Flow &amp; Debt Capacity</span><span class="deck-desc">From EBITDA to cash for lenders, cash conversion, sizing debt, repayment profiles and stress cases.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcratios.html"><span class="deck-tag">Credit ratios</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Leverage &amp; Coverage Ratios</span><span class="deck-desc">Total and net leverage, interest and fixed charge cover, DSCR and LTV: how to calculate and read them.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcstructure.html"><span class="deck-tag">Seniority</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Capital Structure &amp; Seniority</span><span class="deck-desc">Secured and unsecured, senior and subordinated, holdco and opco, and how value flows down the stack.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcanalysis.html"><span class="deck-tag">Credit analysis</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Credit analysis</span><span class="deck-desc">How lenders think, the five Cs, business versus financial risk and what makes a good credit.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pccashflow.html"><span class="deck-tag">Debt capacity</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Cash flow and debt capacity</span><span class="deck-desc">From EBITDA to cash for lenders, cash conversion, sizing debt, repayment profiles and stress cases.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcratios.html"><span class="deck-tag">Credit ratios</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Leverage and coverage ratios</span><span class="deck-desc">Total and net leverage, interest and fixed charge cover, DSCR and LTV: how to calculate and read them.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcstructure.html"><span class="deck-tag">Seniority</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Capital structure and seniority</span><span class="deck-desc">Secured and unsecured, senior and subordinated, holdco and opco, and how value flows down the stack.</span><span class="deck-count">20 cards</span></a>
     <a class="deck-item" href="https://viewprep.net/decks/pccovenants.html"><span class="deck-tag">Covenants</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Covenants</span><span class="deck-desc">Maintenance and incurrence tests, headroom, add-backs, cov-lite, breaches, cures, waivers and amendments.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcterms.html"><span class="deck-tag">Loan terms</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Loan Terms &amp; Documentation</span><span class="deck-desc">How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcrecovery.html"><span class="deck-tag">Recovery</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Downside &amp; Recovery Analysis</span><span class="deck-desc">How lenders stress a business, value it in distress and work out what each tranche gets back.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcdiligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due Diligence</span><span class="deck-desc">What lenders check before lending: earnings quality, cash, customers, management, sponsor, legal and security.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcmemos.html"><span class="deck-tag">Credit memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit Memos</span><span class="deck-desc">How a credit memo is built and defended, and how to answer a credit case study in an interview.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/pcfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit &amp; Motivation</span><span class="deck-desc">Why credit, why this firm, your CV, competency answers and how to discuss a business you would lend to.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcterms.html"><span class="deck-tag">Loan terms</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Loan terms and documentation</span><span class="deck-desc">How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcrecovery.html"><span class="deck-tag">Recovery</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Downside and recovery analysis</span><span class="deck-desc">How lenders stress a business, value it in distress and work out what each tranche gets back.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcdiligence.html"><span class="deck-tag">Due diligence</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Due diligence</span><span class="deck-desc">What lenders check before lending: earnings quality, cash, customers, management, sponsor, legal and security.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcmemos.html"><span class="deck-tag">Credit memos</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit memos</span><span class="deck-desc">How a credit memo is built and defended, and how to answer a credit case study in an interview.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/pcfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit and motivation</span><span class="deck-desc">Why credit, why this firm, your CV, competency answers and how to discuss a business you would lend to.</span><span class="deck-count">20 cards</span></a>
   </div>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is private credit, and why has it become such an important part of finance?", "acceptedAnswer": {"@type": "Answer", "text": "Private credit is lending by non-bank funds directly to companies, negotiated privately and usually held until repaid. Private credit means loans made to companies by investment funds and other non-bank lenders, negotiated privately and usually held until they are repaid, rather than arranged by a bank and sold to many investors, or issued as bonds on public markets. The money comes from institutions such as pension funds and insurers, which invest in a fund; the fund's managers find, analyse and negotiate the loans, mostly to mid-sized companies owned by private equity firms. Direct lending, senior loans to these companies, is the largest part, but the term also covers riskier strategies such as mezzanine and distressed debt, and lending secured on specific assets. It matters because it has become one of the main ways leveraged buyouts, acquisitions funded largely with debt, are financed, competing directly with banks and the bond market. For a candidate, the job combines credit analysis with negotiating terms and, unlike most bank roles, living with each loan for years."}}, {"@type": "Question", "name": "Why did private credit grow so quickly after the 2008 financial crisis?", "acceptedAnswer": {"@type": "Answer", "text": "Banks pulled back under tougher capital rules just as investors wanted yield and private equity needed more debt. Several forces met. After 2008 regulators required banks to hold far more capital against risky loans, through the Basel III rules, and US regulators issued guidance discouraging banks from lending at high leverage. Holding a leveraged loan to a mid-sized company became expensive for a bank, so many retreated or kept only the revolving credit facilities that win them other business. At the same time, years of near-zero interest rates pushed pension funds and insurers to look for higher income, and private credit offered floating-rate returns well above government bonds with little day-to-day price movement. Private equity firms, raising ever larger funds, needed lenders who could commit quickly and confidentially. Funds also suit illiquid loans better than banks: they lend investors' locked-up capital rather than customer deposits that can be withdrawn, so they face no bank capital charges and no risk of a run. The result was a structural shift of mid-market lending from banks to funds, which then moved up into larger deals."}}, {"@type": "Question", "name": "Where does direct lending sit within the wider private credit universe?", "acceptedAnswer": {"@type": "Answer", "text": "Direct lending is the senior, lowest-risk core; mezzanine, special situations and distressed sit further out on risk and return. Private credit is a family of strategies that can be ranked by risk. Direct lending, senior secured loans to mid-sized companies, mostly owned by private equity, is the largest and lowest-risk: the aim is steady income and very few losses. Mezzanine and other junior capital sit below senior debt, often paying PIK interest, meaning interest added to the loan rather than paid in cash, and sometimes with warrants, rights to buy equity, so they target higher returns and accept bigger losses when things go wrong. Special situations lending provides money in unusual circumstances, such as a rescue financing or a complex carve-out from a larger group, and is paid for complexity. Distressed investing buys the debt of struggling companies at a discount, often aiming to own the business after a restructuring, and behaves more like equity. Alongside sit asset-based finance, lending against receivables, equipment or loan portfolios, and real estate and infrastructure debt. Interviewers expect you to place a fund on this spectrum."}}, {"@type": "Question", "name": "What is the difference between a direct loan and a syndicated loan?", "acceptedAnswer": {"@type": "Answer", "text": "A syndicated loan is arranged by banks and sold to many investors; a direct loan is negotiated and held by one or a few lenders. In a syndicated leveraged loan, investment banks arrange the financing, agree terms with the borrower and then sell pieces to many investors, mostly collateralised loan obligations, funds that pool loans and issue bonds against them, plus loan funds. The loan is usually rated by credit rating agencies, trades in a secondary market and is typically covenant-lite, with no regular ratio tests. Because the banks must sell it, terms can change before closing through flex, where pricing or structure moves if investor demand is weak. In a direct loan, one lender or a small club negotiates privately with the borrower and holds the loan, so there is no rating, no flex and little trading. Direct loans usually pay a higher margin, often include a maintenance covenant and give the lender direct access to management. The trade-off for the lender is illiquidity: it cannot easily sell, so it has to get the credit decision right at the start."}}, {"@type": "Question", "name": "Why would a private equity buyer pay a higher margin to borrow from a direct lender than from the syndicated market?", "acceptedAnswer": {"@type": "Answer", "text": "Sponsors pay for certainty, speed, confidentiality and a small lender group that can agree changes quickly. The extra margin buys several things. Certainty of execution: a direct lender commits to fixed terms at signing, with no flex and no risk that a nervous market fails to take up the loan, which matters when the private equity buyer, the sponsor, is bidding in a competitive auction. Speed and confidentiality: there is no rating process, investor marketing or public disclosure, so a deal can be done in weeks with only one or two parties seeing the information. Flexibility: direct lenders will provide delayed draw facilities for future acquisitions, partial PIK interest added to the loan instead of paid in cash, or lend to businesses too small or unusual for rated markets. And a small, known lender group: if the business later needs a covenant reset or an acquisition approved, the sponsor negotiates with one or two counterparties rather than hundreds of anonymous holders. Say the extra margin is 1.5% a year on £200m: £3m a year can be cheap insurance on a deal worth several hundred million."}}, {"@type": "Question", "name": "Who borrows from direct lenders, and what is the difference between sponsored and non-sponsored lending?", "acceptedAnswer": {"@type": "Answer", "text": "Most direct lending goes to private-equity-owned mid-market companies; non-sponsored loans go to founder- or family-owned firms. The core borrower is a mid-market company, typically with EBITDA, earnings before interest, tax, depreciation and amortisation, ranging from a few million to the low hundreds of millions of pounds: too small or too complex for the bond market and often for syndicated loans. Most of these loans are sponsored, meaning the borrower is owned by a private equity firm, the sponsor, which uses the loan to fund a buyout or acquisitions. Lenders like sponsored deals because the sponsor has done its own diligence, has put in a large equity cheque that absorbs losses first, brings professional governance and reporting, and has a reputation with lenders to protect, so it will often support the company in trouble. Non-sponsored lending goes to companies owned by founders, families or management. These deals need more work, since there is no sponsor diligence to lean on, and offer less support in a crisis, but competition is thinner, so lenders can usually secure higher pricing, lower leverage and tighter terms."}}, {"@type": "Question", "name": "Who invests in private credit funds, and what are they looking for?", "acceptedAnswer": {"@type": "Answer", "text": "Pensions, insurers and wealth clients buy private credit for steady floating-rate income above what public credit pays. The main investors, called limited partners, are pension funds, insurance companies, sovereign wealth funds, endowments and, increasingly, wealthy individuals through semi-liquid funds and listed vehicles. They want three things. First, income: direct loans pay a floating base rate plus a margin, so returns rise with interest rates and are mostly paid in cash each quarter. Second, a premium over public credit for giving up liquidity, since money is locked up for years. Third, diversification and stability: loans are valued by models and periodic appraisals rather than daily market prices, so reported returns move far less than listed bonds. That smoothness is partly real, because lenders hold to maturity and have covenants, and partly an artefact of not being priced daily by a market. Insurers also like matching long-dated liabilities with predictable cash flows. Each investor type has its own constraints, such as regulatory capital for insurers or access to cash for wealth clients, and those shape how funds are built."}}, {"@type": "Question", "name": "How is a typical closed-end private credit fund structured, and how is the manager paid?", "acceptedAnswer": {"@type": "Answer", "text": "Investors commit capital that the manager draws as it lends; the manager earns fees on invested capital and a share of returns above a hurdle. Most direct lending funds are limited partnerships with a fixed life. Investors, the limited partners, commit a sum, say £100m, which the manager, the general partner, draws down as it makes loans during an investment period of a few years; the fund then collects interest and repayments and returns cash, with a total life often of seven to ten years. Because loans tend to repay early, managers can usually recycle repaid capital into new loans during the investment period. The manager earns a management fee, for example around 1% to 1.5% a year, often charged on invested rather than committed capital, plus carried interest, a share of profits, for example 10% to 15%, paid only once investors have earned a hurdle rate, a minimum return. Many funds also borrow at fund level, using subscription lines secured on investors' undrawn commitments to smooth drawdowns, or leverage secured on the loan portfolio to lift returns. Evergreen funds, which take new money continuously, are a growing alternative."}}, {"@type": "Question", "name": "Where does the extra return in direct lending come from, compared with syndicated loans?", "acceptedAnswer": {"@type": "Answer", "text": "The premium pays for illiquidity, complexity, origination and smaller borrowers, not only for higher default risk. Say a syndicated loan to a broadly similar company pays a margin of 3.5% and a direct loan pays 5.5%. The 2% gap is not simply compensation for higher default risk. Part is an illiquidity premium: the lender cannot sell easily, so investors demand more for having money locked up. Part is a complexity and size premium: borrowers are smaller, unrated and less diversified, needing more analysis per pound lent and carrying more risk from any single company. Part pays for origination, the sourcing, diligence and negotiation done in-house rather than bought in a market. And part is the price of what sponsors value, such as certainty, speed and flexibility. The lender also gets things public lenders lack, such as maintenance covenants, detailed information rights and a seat at the table early in any trouble, which should reduce losses. Whether the premium is fair depends on whether losses stay low through a full credit cycle, which is the central debate about the asset class."}}, {"@type": "Question", "name": "What is a unitranche loan, and why do borrowers like it?", "acceptedAnswer": {"@type": "Answer", "text": "Unitranche combines senior and junior debt into one loan with one price, one set of documents and one lender group. Traditionally a leveraged buyout might be financed with senior debt, say 4.0x EBITDA at a low margin, plus a second-lien or mezzanine loan, say a further 1.5x at a much higher margin, each with its own lenders, documents and a negotiated intercreditor agreement setting who ranks first. A unitranche replaces both with a single term loan, here 5.5x EBITDA, at one blended margin, with one set of documents and usually one lender or a small club. The borrower gets simplicity, speed and certainty, a single counterparty to deal with, and often lighter amortisation and covenants. The lender gets a larger loan and a higher margin than plain senior debt, but carries more leverage, and in a default its recovery depends on the value of the whole business rather than a protected senior slice. A unitranche is usually paired with a small super senior revolver that ranks ahead of it. It is the workhorse product of mid-market direct lending in Europe and the US."}}, {"@type": "Question", "name": "Senior debt of 4.0x EBITDA pays a 4% margin and second lien of 1.5x pays 8%. What blended margin would a unitranche be compared with?", "acceptedAnswer": {"@type": "Answer", "text": "Weight each margin by the size of its tranche: (4.0 × 4% + 1.5 × 8%) ÷ 5.5 is about 5.1%. A blended margin must be weighted by how much debt sits in each tranche. Senior is 4.0 turns at 4%, contributing 16; second lien is 1.5 turns at 8%, contributing 12. Together that is 28 across 5.5 turns, so the blended margin is 28 divided by 5.5, about 5.1%. The simple average of 4% and 8%, 6%, is the classic error because it treats the small second-lien slice as if it were as large as the senior. Swapping the weights gives 6.9%. In practice a sponsor will often accept a unitranche priced a little above the blend, say 5.5%, because it saves arrangement fees, legal costs and the time spent negotiating between two lender groups, and because certainty is worth paying for. A lender competing hard for the deal may price close to the blend. Interviewers like this calculation because it tests whether you understand that the price of debt depends on its position in the structure."}}, {"@type": "Question", "name": "In a £100m first-out/last-out unitranche paying 6%, a bank takes a £25m first-out piece at 3%. What does the £75m last-out piece earn?", "acceptedAnswer": {"@type": "Answer", "text": "First-out lenders take priority and a lower margin; last-out lenders take first loss and earn the excess interest. In a first-out/last-out unitranche the borrower sees one loan at one price, 6% here, but the lenders split it privately in an agreement among lenders. The first-out lender, often a bank, is repaid first from any enforcement proceeds, so it accepts a lower margin. The last-out lender, usually a fund, absorbs losses first and is paid the rest of the interest. Total interest is 6% of £100m, or £6m. The first-out piece takes 3% of £25m, or £0.75m. That leaves £5.25m for the £75m last-out piece, a margin of 7%. A common slip is to weight the 3% saving across the whole £100m and get 6.75%; another is to add the full 3% saving to the last-out piece and get 9%. The structure suits both sides: the bank gets a small, very safe asset and a relationship, and the fund lifts its yield, while the borrower deals with one document and one price."}}, {"@type": "Question", "name": "Why do banks and private credit funds increasingly work together rather than only compete?", "acceptedAnswer": {"@type": "Answer", "text": "Banks bring clients, revolvers and cheap senior funding; funds bring capital that can hold risky loans. Each needs the other. Banks lost much of their mid-market lending to funds, but they still have what funds lack: relationships with thousands of companies, payment and hedging services, cheap deposit funding and the ability to provide revolving credit facilities. Funds have what banks lack: patient capital that can hold illiquid, higher-risk loans without heavy regulatory capital charges. So they cooperate in several ways. Banks provide the super senior revolver alongside a fund's unitranche, or take a first-out slice of the loan. Banks lend to the funds themselves, through subscription lines secured on investors' undrawn commitments and leverage facilities secured on loan portfolios, earning a return on a diversified, senior exposure. Some banks refer clients to fund partners, or set up joint lending programmes in which the bank originates the loan and a fund provides most of the capital. The relationship has tensions, since the same institutions still compete for the largest deals, and regulators watch how far bank lending to funds links the two systems together."}}, {"@type": "Question", "name": "Why do relationships with private equity sponsors matter so much to a direct lender?", "acceptedAnswer": {"@type": "Answer", "text": "Sponsors are repeat borrowers, so deal flow, incumbency and behaviour in workouts all run through the relationship. Private equity firms do many deals a year across their portfolios and return to lenders they trust, so most direct lending deal flow comes through sponsor relationships. Being the incumbent lender brings follow-on business: funding for acquisitions, refinancings and the next buyout when the company is sold. Sponsors judge lenders on certainty, speed, sensible terms and, above all, how they behave when a company struggles; a lender known for being constructive in a workout gets shown more deals. The relationship also informs credit risk. A sponsor's history tells the lender whether it has injected equity to support companies before, how aggressively it adjusts EBITDA and how it treats lenders in negotiations. The repeat game cuts both ways, because a sponsor that mistreats lenders on one deal pays for it on the next. The danger is that relationship pressure erodes discipline: lenders accept looser terms to stay on a sponsor's list, which is why credit committees push back on deals justified mainly by the relationship."}}, {"@type": "Question", "name": "What is a club deal, and how does a direct lender decide how much of a loan to hold?", "acceptedAnswer": {"@type": "Answer", "text": "Hold size is set by fund concentration limits; bigger deals are shared in clubs, and the ability to hold large tickets wins mandates. A club deal is a loan shared by a small group of direct lenders, each negotiating and holding its own piece under one set of documents. Clubs exist because no fund wants too much exposure to a single borrower. Fund documents and internal risk rules set concentration limits, such as no more than 5% of the fund in one company, so a £5bn fund could hold at most £250m. A £600m loan would then need at least three lenders. Within that limit the lender sets its hold by conviction in the credit, sector exposure, the diversification of the portfolio and how much it can sell down to partners. Size is also a competitive weapon: a lender that can hold the whole loan offers the sponsor one counterparty, faster execution and simpler amendments, which is why large platforms advertise their ability to write big tickets. The downside of a club is coordination: in trouble, lenders with different views and hold sizes must agree before anything can change."}}, {"@type": "Question", "name": "How does direct lending compare with syndicated loans and high-yield bonds on risk and return?", "acceptedAnswer": {"@type": "Answer", "text": "Direct lending trades liquidity for a higher floating spread, senior security, tighter terms and closer control. Direct loans and syndicated loans both pay a floating rate, a base rate plus a margin, so they carry little interest rate risk, while high-yield bonds, issued by companies rated below investment grade, usually pay a fixed coupon and lose value when rates rise. Direct and syndicated loans are normally senior secured; high-yield bonds are often unsecured or rank behind loans. Direct loans frequently carry a maintenance covenant, a ratio tested every quarter, whereas syndicated loans are usually covenant-lite and bonds have only incurrence tests, which bite only when the borrower takes an action such as raising debt. Liquidity runs the other way: bonds trade daily, syndicated loans trade reasonably, direct loans rarely. Direct lending borrowers are smaller and less diversified, so they are individually more fragile, but lenders have better information and act earlier. The higher margin is meant to pay for illiquidity and smaller borrowers, and the tighter terms aim to keep losses lower than the borrower size alone would suggest."}}, {"@type": "Question", "name": "A direct lending portfolio yields 10%. If 2% of loans default each year and recover 60% of their value, what is the loss-adjusted yield?", "acceptedAnswer": {"@type": "Answer", "text": "Losses equal the default rate times the share not recovered: 2% × 40% = 0.8%, so 10% becomes 9.2%. A default is not the same as a loss, because lenders recover part of what they are owed. The annual credit loss is the default rate multiplied by the loss given default, the share not recovered. Here that is 2% multiplied by 40%, or 0.8% of the portfolio a year, so a 10% yield becomes roughly 9.2% after losses, before fees. The common mistakes are to subtract the whole 2% default rate, giving 8%, or to multiply by the recovery rate instead of the loss rate, giving 8.8%. The calculation is simplified, since defaulted loans also stop paying interest and recoveries arrive late, but it shows why senior secured lenders care as much about recovery as about default. A senior lender recovering 60% loses only half as much per default as a junior lender recovering 20%, which is how senior strategies can accept lower margins and still deliver similar returns after losses."}}, {"@type": "Question", "name": "Loans yield 9%. A fund borrows £1 for every £1 of equity at 6%. Before fees and losses, what return does the equity earn?", "acceptedAnswer": {"@type": "Answer", "text": "Leverage adds the spread between asset yield and borrowing cost: 9% plus 1 × (9% − 6%) gives 12%, and it magnifies losses too. With £1 of equity and £1 of borrowing the fund holds £2 of loans. Those earn 9%, or 18p. Interest on the borrowed £1 at 6% costs 6p, leaving 12p on £1 of equity, a 12% return. Another way to see it: the equity earns the 9% asset yield plus the 3% spread over the borrowing cost on each £1 borrowed. Dividing the 12p by the £2 of loans rather than the £1 of equity gives 6%, ignoring the borrowing leaves the unlevered 9%, and forgetting the interest cost gives 18%. Fund leverage is common in direct lending, through facilities secured on the loan portfolio, because senior loans have low and stable yields that investors want lifted. The catch is that leverage magnifies losses in the same way. A 2% loss on the £2 of loans costs 4p, or 4% of equity, and if the lender to the fund can demand more collateral when loan values fall, the fund may be forced to sell or inject capital at the worst moment."}}, {"@type": "Question", "name": "Why do private credit and the syndicated loan market now compete for the same large deals, and how does a borrower choose between them?", "acceptedAnswer": {"@type": "Answer", "text": "The two markets have become substitutes: borrowers pick on cost and certainty, and refinance between them as conditions change. As private credit funds grew, they became able to provide loans of a size once reserved for the syndicated market, sometimes over a billion pounds through a club. The two markets now compete for the same large buyouts. The choice depends on conditions. When syndicated markets are open and investor demand is strong, a large, well-known borrower can usually borrow more cheaply there, with looser terms, so cost wins. When markets are volatile, a bank arranging a syndicated loan may only commit with wide flex or not at all, and the certainty of a direct lender's fixed commitment becomes decisive. This creates a cycle: in stressed periods direct lenders win large deals, and when public markets recover some of those borrowers refinance into cheaper syndicated loans, often paying the call protection premium to do so. For direct lenders this means larger deals face more pricing pressure, which is why many emphasise the mid-market, where the syndicated alternative is weaker."}}, {"@type": "Question", "name": "What are the main criticisms of private credit as an asset class, and how would you answer them?", "acceptedAnswer": {"@type": "Answer", "text": "Critics cite opaque valuations, loosening terms and an untested scale; defenders point to seniority, equity cushions and locked-up capital. Critics make several points. Valuations are set by managers and appraisers rather than markets, so marks may lag reality and flatter reported returns. Competition for deals has loosened terms, with more covenant-lite loans, generous EBITDA add-backs and rising use of PIK interest, which can disguise borrowers that cannot pay in cash. The market has grown enormously and has not been tested at its current size through a long recession combined with high interest rates. Leverage also sits at several layers, inside borrowers, inside funds and in bank loans to funds, and retail investors are being offered semi-liquid products backed by illiquid loans. A balanced answer acknowledges these and then gives the defence: loans are mostly senior secured, sponsors typically contribute a large equity cushion that absorbs losses first, maintenance covenants and small lender groups allow earlier, faster workouts, and closed-end funds with locked-up capital are not forced sellers in a panic. Interviewers want to see that you can hold both views and know what to watch."}}]}</script>
 
   <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/?deck=pcdirect">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
-       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -982,26 +990,26 @@ a{color:inherit;}
   function paint(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
   }
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
-    trig.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){close();return;}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }
-    });
-    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
   }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}

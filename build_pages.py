@@ -34,12 +34,8 @@ TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm", "wm"]
 # Live deck ids, so a static page can count the cards due in this browser for
 # the Reviews button without counting progress left on retired decks.
 LIVE_IDS = [d["id"] for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decks.json"), encoding="utf-8"))]
-REVIEWS_BTN = (
-    '<a class="reviews-btn" href="' + "{SITE}" + '/#reviews" aria-label="My reviews">'
-    '<svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/>'
-    '<path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span>'
-    '<span class="reviews-n" id="reviews-n" hidden></span></a>')
+REVIEWS_BTN = ('<a class="nav-item" href="{SITE}/#reviews">My reviews'
+               '<span class="reviews-n" id="reviews-n" hidden></span></a>')
 # Same rule as the app: answered before and due now. Read-only, and silent if
 # storage is unavailable.
 REVIEWS_COUNT_JS = (
@@ -48,18 +44,7 @@ REVIEWS_COUNT_JS = (
     "ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];"
     "if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});"
     "var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;"
-    "e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>")
-NAV_LABEL = {"ib": "Investment Banking", "pe": "Private Equity", "pc": "Credit",
-             "hf": "Hedge Funds", "er": "Research", "awm": "Asset Management", "wm": "Wealth"}
-NAV_SHORT = {"ib": "Banking", "awm": "Assets"}   # shown below 1180px so seven tracks fit
-
-
-def nav_label(t):
-    if t not in NAV_SHORT:
-        return esc(NAV_LABEL[t])
-    return f'<span class="nav-full">{esc(NAV_LABEL[t])}</span><span class="nav-short">{esc(NAV_SHORT[t])}</span>'
-
-
+    "e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>")
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -229,7 +214,7 @@ STYLE = """
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-         'family=Archivo:wght@400;600;700;800&display=swap">')
+         'family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">')
 
 # The shared design system. It is inlined into every page rather than linked, so
 # a page can never load without it (a missing /assets folder once left the whole
@@ -280,10 +265,91 @@ def level_tag(deck):
 ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex, follow">'
 
 
+RESOURCES = [
+    ("cases", "/cases/", "Case studies", "Timed cases with exhibits and worked answers"),
+    ("calculators", "/calculators.html", "Calculators", "Check the arithmetic behind common questions"),
+    ("glossary", "/glossary.html", "Glossary", "Plain definitions of the terms on the cards"),
+    ("guide", "/commercial-awareness.html", "Commercial awareness", "How to follow markets and talk about a deal"),
+    ("about", "/about.html", "About ViewPrep", "Who writes the cards and how they are checked"),
+]
+RESOURCE_SECTIONS = {r[0] for r in RESOURCES}
+
+
+def site_header(section="cards", deck_id=None):
+    """The same header as the app: four destinations, then the one action that
+    matters on this page. Learn, Practice and My reviews live in the app, so
+    here they are plain links to it."""
+    def cur(on):
+        return ' is-active" aria-current="page' if on else ''
+    res = "\n".join(
+        f'            <a class="nav-link{cur(section == k)}" href="{SITE}{href}">{esc(name)}<small>{esc(sub)}</small></a>'
+        for k, href, name, sub in RESOURCES)
+    mm = "\n".join(f'      <a class="mm-sub" href="{SITE}{href}">{esc(name)}</a>' for k, href, name, sub in RESOURCES)
+    cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long"> these cards</span></a>'
+           if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start learning</a>')
+    return f"""  <header class="site-header">
+    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item{cur(section == 'cards')}" href="{SITE}/#learn">Learn</a>
+      <a class="nav-item" href="{SITE}/#practice">Practice</a>
+      {REVIEWS_BTN.replace("{SITE}", SITE)}
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger{' is-active' if section in RESOURCE_SECTIONS else ''}" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+{res}
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      {cta}
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="{SITE}/#learn">Learn</a>
+      <a href="{SITE}/#practice">Practice</a>
+      <a href="{SITE}/#reviews">My reviews</a>
+{mm}
+    </nav>
+  </header>"""
+
+
+FOOTER_COLS = (
+    '    <div class="footer-cols">\n'
+    '      <div><h2>Learn</h2><ul>'
+    + "".join(f'<li><a href="{{SITE}}/?track={t}">{{name_{t}}}</a></li>' for t in ["ib", "pe", "pc", "hf", "er", "awm", "wm"])
+    + '</ul></div>\n'
+    '      <div><h2>Practice</h2><ul><li><a href="{SITE}/#test">Interview questions</a></li>'
+    '<li><a href="{SITE}/cases/">Case studies</a></li><li><a href="{SITE}/calculators.html">Calculators</a></li>'
+    '<li><a href="{SITE}/#reviews">My reviews</a></li></ul></div>\n'
+    '      <div><h2>Resources</h2><ul><li><a href="{SITE}/decks/">Browse all cards</a></li>'
+    '<li><a href="{SITE}/glossary.html">Glossary</a></li><li><a href="{SITE}/commercial-awareness.html">Commercial awareness</a></li>'
+    '<li><a href="{SITE}/faq.html">FAQ</a></li></ul></div>\n'
+    '      <div><h2>ViewPrep</h2><ul><li><a href="{SITE}/about.html">About and editorial standards</a></li>'
+    '<li><a href="{SITE}/privacy.html">Privacy</a></li><li><a href="{SITE}/terms.html">Terms</a></li></ul></div>\n'
+    '    </div>\n')
+
+
+def footer_cols(site):
+    out = FOOTER_COLS.replace("{SITE}", site)
+    for t in ["ib", "pe", "pc", "hf", "er", "awm", "wm"]:
+        out = out.replace("{name_" + t + "}", esc(TRACK_NAME[t]))
+    return out
+
+
 def head(title, desc, canonical, deck_id=None, section="cards", track=None, noindex=False, extra_css=""):
-    nav_tracks = "\n".join(
-        f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{nav_label(t)}</a>'
-        for t in TRACK_ORDER)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -292,7 +358,7 @@ def head(title, desc, canonical, deck_id=None, section="cards", track=None, noin
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">{ROBOTS_NOINDEX if noindex else ""}
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){{try{{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{}}}})();</script>
@@ -314,35 +380,9 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
 </head>
 <body>
 <div class="page">
-  <header class="site-header">
-    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-{nav_tracks}
-      <a class="nav-item" href="{SITE}/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger{' is-active' if section in ('glossary', 'calculators', 'cases') else ''}" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="{SITE}/cases/">Case studies</a>
-          <a class="nav-cat" href="{SITE}/calculators.html">Calculators</a>
-          <a class="nav-cat" href="{SITE}/glossary.html">Glossary</a>
-          <a class="nav-cat" href="{SITE}/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
-      </div>
-    </nav>
-    <nav class="header-nav">
-      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
-              title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
-      {REVIEWS_BTN.replace("{SITE}", SITE)}
-      <a class="header-cta" href="{SITE}/{('?deck=' + deck_id) if deck_id else ''}">Study<span class="cta-long"> these cards</span></a>
-    </nav>
-  </header>
+  <a class="skip-link" href="#content">Skip to content</a>
+{site_header(section, deck_id)}
+  <div id="content" tabindex="-1"></div>
   {REVIEWS_COUNT_JS}
 """
 
@@ -350,17 +390,8 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
 def footer(deck_id=None):
     return f"""
   <footer class="site-footer">
-    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+{footer_cols(SITE)}    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="{SITE}/{('?deck=' + deck_id) if deck_id else ''}">Study these cards interactively</a> &middot;
-       <a href="{SITE}/decks/">All decks</a> &middot;
-       <a href="{SITE}/glossary.html">Glossary</a> &middot;
-       <a href="{SITE}/calculators.html">Calculators</a> &middot;
-       <a href="{SITE}/cases/">Case studies</a> &middot;
-       <a href="{SITE}/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="{SITE}/faq.html">FAQ</a> &middot;
-       <a href="{SITE}/privacy.html">Privacy</a> &middot;
-       <a href="{SITE}/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -370,26 +401,26 @@ def footer(deck_id=None):
   function paint(){{
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){{btn.setAttribute('aria-pressed',String(d));}}
-    if(meta){{meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}}
+    if(meta){{meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}}
   }}
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){{
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){{drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}};
-    trig.addEventListener('click',function(e){{
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){{close();return;}}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){{
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }}
-    }});
-    document.addEventListener('click',function(e){{if(!drop.contains(e.target)){{close();}}}});
-    document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{close();}}}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){{
+    if(drop){{drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}}
+    if(mm){{mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}}
   }}
+  if(drop){{trig.addEventListener('click',function(e){{
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){{drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}}
+  }});}}
+  if(mb){{mb.addEventListener('click',function(e){{
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){{var f=mm.querySelector('a');if(f){{f.focus();}}}}
+  }});}}
+  document.addEventListener('click',function(e){{if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){{close();}}}});
+  document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{var m=mm&&!mm.hidden;close();if(m){{mb.focus();}}}}}});
   if(btn){{btn.addEventListener('click',function(){{
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){{document.documentElement.removeAttribute('data-theme');}}
@@ -552,7 +583,8 @@ def simple_page(slug, title, desc, body, jsonld=None):
     """A standalone prose page (privacy, terms, FAQ). Uses the same head() and
     footer() as every deck page so these cannot drift out of style."""
     canonical = f"{SITE}/{slug}"
-    out = [head(title, desc, canonical)]
+    section = {"commercial-awareness.html": "guide", "about.html": "about"}.get(slug, "page")
+    out = [head(title, desc, canonical, section=section)]
     out.append('  <div class="prose">')
     out.append(body)
     out.append("  </div>")

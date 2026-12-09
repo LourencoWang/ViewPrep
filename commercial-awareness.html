@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How to build commercial awareness for a banking, private equity or investment interview: the weekly habit, how to talk about a deal, and how rates feed through to valuations.">
 <link rel="canonical" href="https://viewprep.net/commercial-awareness.html">
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){try{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -25,7 +25,7 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -35,124 +35,149 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
    Page-specific layout lives with each page; anything that should look the
    same everywhere lives here.
 
-   The idea is a ledger, not a dashboard: structure comes from hairline rules,
-   alignment and numbering rather than floating boxes, soft shadows and glows.
-   Surfaces are reserved for things you actually handle, like the flashcard.
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
 
    Rules worth keeping:
-   - Sizes come from the scales below. A new value means the scale is wrong, not
-     that the component is special.
-   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
-   - Navy (--accent) is the brand and marks structure: indexes, section rules.
-     Blue (--link) means "this is interactive". Green and red mean right and wrong
-     and nothing else.
-   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
 
 :root{
   /* colour: light */
-  --bg:#F4F6FA;
-  --ink:#0C0C0D;
-  --ink-soft:#4E535C;
-  --ink-faint:#646A76;
-  --line:rgba(12,12,13,.18);
-  --line-soft:rgba(28,36,60,.11);
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
   --surface:#FFFFFF;
-  --surface-strong:#FFFFFF;
-  --hover:rgba(28,36,60,.045);
-  --blue:#2F5FE0;
-  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
-  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
-  --red:#C63A2C;
-  --contrast:#FFFFFF;
-  --ink-hover:#2A2A2E;
-  --shadow:rgba(12,12,13,.10);
-  --focus:#2F5FE0;
-  --accent:var(--amber);
-  --link:var(--blue);
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
 
   /* type */
-  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
   --fs-xs:.8125rem;      /* 13 - fine print */
-  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-sm:.875rem;       /* 14 - secondary text */
   --fs-md:1rem;          /* 16 - body */
-  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
-  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
-  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
-  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
-  --tr-label:.08em;
-  --tr-display:-.025em;
-  --tr-heading:-.012em;
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
 
-  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  /* space: multiples of 4px */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
 
   /* shape */
-  --r-1:3px;
-  --r-2:6px;
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
   --rule:1px solid var(--line-soft);
   --rule-strong:1px solid var(--line);
-  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
-  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
-  --scroll-shade:rgba(12,12,13,.14);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
 
   /* motion */
   --t-fast:.12s ease;
-  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
   --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
 }
 
-/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
-   near-white, which turns the solid buttons white; --contrast flips the other way
-   so their labels stay readable. Blue, green and red are lifted because the
-   light-mode values do not carry enough contrast on a dark surface. */
+/* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --bg:#0E1117;
-  --ink:#F1F3F8;
-  --ink-soft:#AEB4C2;
-  --ink-faint:#868D9C;
-  --line:rgba(241,243,248,.24);
-  --line-soft:rgba(241,243,248,.12);
-  --surface:#161A23;
-  --surface-strong:#1E2330;
-  --hover:rgba(241,243,248,.05);
-  --blue:#7BA3FF;
-  --amber:#93B2FF; --amber-ink:#93B2FF;
-  --green:#4FCB8E;
-  --red:#FF7F6E;
-  --contrast:#0E1117;
-  --ink-hover:#DDE0E8;
-  --shadow:rgba(0,0,0,.7);
-  --focus:#7BA3FF;
-  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
   --scroll-shade:rgba(0,0,0,.6);
 }
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 h1,h2,h3,p{margin:0;}
-button{font:inherit;color:inherit;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--blue);color:#fff;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
 }
 
-/* ---------- labels ----------
-   One recipe for every piece of uppercase metadata on the site. It used to exist
-   as a dozen near-identical variants; these selectors now share it. */
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
 .vp-label,
 .crumb,.meta-row,.card-n,.deck-count,.gl-count,
 .hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
@@ -160,22 +185,20 @@ a{color:inherit;}
 .test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
 .test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
 .auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- difficulty ----------
-   Three rising bars filled up to the deck's level, then the word. Not green,
-   amber and red: on this site those colours mean right and wrong. The bars are
-   gradients, so the marker needs no images and no extra markup. */
-:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
-[data-level="intermediate"]{--l2:var(--accent);}
-[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
 .deck-level{
   display:inline-flex;align-items:center;gap:var(--s-2);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
 }
 .deck-level::before{
   content:'';flex:0 0 auto;width:14px;height:10px;
@@ -185,197 +208,173 @@ a{color:inherit;}
     linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
 }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
 .site-header{
-  display:flex;align-items:center;gap:var(--s-5);
-  min-height:4.5rem;padding:var(--s-3) 0;
-  border-bottom:var(--rule);
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
 }
 .wordmark{
   display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
-  text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
-.wm-sq{fill:var(--ink);}
-.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
+.wm-sq{fill:var(--ink-strong);}
+.wm-v{fill:var(--contrast);}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
-.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
   all:unset;box-sizing:border-box;cursor:pointer;position:relative;
   display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-3);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
-  color:var(--ink-soft);text-decoration:none;
-  transition:color var(--t-fast);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
 }
-/* The active section is marked with a rule, the way a tab is, rather than a
-   pill: it reads as position in the site, not as a button. */
-.nav-item::after{
-  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
-  background:var(--ink);transform:scaleX(0);transform-origin:left center;
-  transition:transform var(--t-med);
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
-.nav-item:hover{color:var(--ink);}
-.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
-.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
-.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+.reviews-n[hidden]{display:none;}
 
-.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
-.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
 
-/* secondary controls are quiet on purpose: the page content is the point */
-.theme-btn{
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
   all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
   border-radius:var(--r-1);color:var(--ink-soft);
   transition:color var(--t-fast),background-color var(--t-fast);
 }
-.theme-btn:hover{color:var(--ink);background:var(--hover);}
-.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
-.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
 .theme-btn .ic-moon{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
 
 /* ---------- buttons ----------
-   Solid ink for the one action that matters on a screen; an outline for
-   everything secondary. Square-cornered, label type, 44px tall. */
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
 .btn,.btn-primary,.btn-solid,
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
   all:unset;box-sizing:border-box;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
   min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
-  background:transparent;color:var(--ink);border:1px solid var(--line);
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
-.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
-.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
-.prev-btn[disabled]{opacity:.35;cursor:default;}
-/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
-   number of cards due now in the accent ink when there are any. On a phone the
-   word goes and the icon and count stay, so the top row still fits. */
-.reviews-btn{
-  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
-  transition:background-color var(--t-fast),border-color var(--t-fast);
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
 }
-.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
-.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.reviews-btn.is-active{border-color:var(--ink);}
-.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
-.reviews-n{
-  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
-  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
-}
-.reviews-n[hidden]{display:none;}
-@media (max-width:640px){
-  .reviews-btn{padding:0 var(--s-3);}
-  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
-/* A small phone: logo, theme, Reviews and one action on one line. The topic
-   pages' "Study these cards" becomes "Study". */
-@media (max-width:480px){
-  .reviews-btn{padding:0 var(--s-2);}
-  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
-  .cta-long{display:none;}
-}
-@media (max-width:400px){
-  .wordmark{font-size:1.0625rem;gap:.375rem;}
-  .wordmark-mark{width:24px;height:24px;}
-  .site-header{column-gap:var(--s-2);}
-}
-/* The smallest phones (320px): when there is a count, the count is the button. */
-@media (max-width:340px){
-  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
-  .header-actions,.header-nav{gap:2px;}
-}
-.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
 .prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
 
 .link-back{
   appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
 }
-.link-back:hover{color:var(--ink);}
-.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
 
 /* ---------- section heading ----------
-   A short navy rule above the heading, the brand mark, instead of the heavy
-   left bar: it sits on the text's own left edge, so headings and body align. */
+   Sentence case and weight, no ornament. */
 .section-title,h2.track,.gl-letter,.test-group-lbl{
-  position:relative;padding-top:var(--s-4);
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:var(--tr-heading);color:var(--ink);
-}
-.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
-  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
 }
 
 /* ---------- footer ---------- */
 .site-footer{
-  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
-  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
 }
 .site-footer a{color:var(--ink-soft);text-decoration:none;}
-.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
 .site-footer p{max-width:62ch;}
 .site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .footer-reset{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
   color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
 }
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
-
-/* ---------- header rows ----------
-   Seven tracks plus Test yourself and Resources are too many to sit beside the
-   logo, so the section nav always has its own row under it. On a screen too
-   narrow for the whole row, it scrolls sideways instead of pushing the page
-   wider than the screen. */
-.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-.main-nav{
-  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.main-nav::-webkit-scrollbar{display:none;}
-/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-   the nav would also hide the dropdown menus that open from it. */
-.main-nav::after{
-  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-}
-.header-actions,.header-nav{margin-left:auto;}
-/* A little more air between items where the row has room for it (a laptop);
-   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
-@media (min-width:1100px){
-  .main-nav{column-gap:var(--s-2);}
-}
-/* Seven tracks: below 1180px the two longest names shorten so the whole row,
-   Resources included, still fits a 1024px screen. */
-.nav-short{display:none;}
-@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
-@media (max-width:640px){
-  .site-header{column-gap:var(--s-3);}
-  .header-actions,.header-nav{gap:var(--s-1);}
-  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
-}
 
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
@@ -538,42 +537,54 @@ a{color:inherit;}
 </head>
 <body>
 <div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
-      <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
-      <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
-      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
-          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
-          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
-          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">My reviews<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger is-active" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link is-active" aria-current="page" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
-      <a class="header-cta" href="https://viewprep.net/">Study<span class="cta-long"> these cards</span></a>
+      <a class="account-btn" href="https://viewprep.net/#learn">Start learning</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">My reviews</a>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
     </nav>
   </header>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
   <div class="prose">
   <p class="crumb"><a href="/">ViewPrep</a> / Commercial awareness</p>
@@ -610,17 +621,14 @@ a{color:inherit;}
   </div>
 
   <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
-       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -630,26 +638,26 @@ a{color:inherit;}
   function paint(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
   }
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
-    trig.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){close();return;}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }
-    });
-    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
   }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}

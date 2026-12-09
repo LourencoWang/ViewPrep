@@ -218,12 +218,12 @@ FAQ = [
      "day, then after three days, then about a week, up to three weeks; Easy stretches the gap "
      "further. Again brings a card back the same day and makes its gaps grow more slowly from "
      "then on. Gaps stop at three weeks because you are preparing over weeks, not years. "
-     "My reviews, the button beside Sign in, shows what is due now and what is coming up. "
+     "My reviews, in the main menu, shows what is ready to review now and what is coming up. "
      "Add your interview date there and no card is scheduled after the day before it, your "
      "unseen cards are spread over the days you have left, and the final 48 hours switch to "
      "a short cram of the cards you are least sure of."),
-    ("What does the readiness score show?",
-     "My reviews shows a score out of 100 for each topic. Most of it comes from your own ratings: "
+    ("What does topic performance show?",
+     "My reviews shows a score out of 100 for each topic you have practised enough to assess. Most of it comes from your own ratings: "
      "a card you have reviewed and pushed out to a gap of a week or more counts in full, a card "
      "seen once counts a little, and an unseen card counts nothing. The rest comes from your "
      "written answers, by how many of the key ideas each one covered, and each track's quick "
@@ -408,6 +408,55 @@ def commercial_body():
     return "\n".join(o)
 
 
+# ------------------------------------------------------------------------------ about
+def about_body():
+    o = []
+    o.append('  <p class="crumb"><a href="/">ViewPrep</a> / About</p>')
+    o.append("  <h1>About ViewPrep</h1>")
+    o.append('  <p class="lede">ViewPrep is a free, independent study resource for finance interviews: '
+             "flashcards, written questions, follow-up drills and timed case studies across seven career paths.</p>")
+    o.append(_h("Why it exists"))
+    o.append(_p("Most interview preparation assumes you already speak the language. ViewPrep starts from the "
+                "foundations and works upwards, one concept per card, so someone without a finance background "
+                "can reach the questions asked in a first-round technical interview. Everything is free, and "
+                "nothing is held back behind an account."))
+    o.append(_h("How the cards are written"))
+    o.append(_ul([
+        "Each card asks one question, phrased the way an interviewer would ask it.",
+        "The short answer comes first: the version you would give out loud. Key interview points and a "
+        "full explanation follow for when you need the reasoning.",
+        "Topics run from the basics to the specialist material, and each career path is ordered in four "
+        "stages: foundations, essential technicals, interview preparation, and advanced and specialist topics.",
+        "Worked examples show every step, so each figure can be followed and checked.",
+    ]))
+    o.append(_h("Editorial standards"))
+    o.append(_ul([
+        "<b>Accuracy first.</b> A confidently wrong answer in an interview is worse than no answer, so "
+        "corrections take priority over new material.",
+        "<b>UK conventions.</b> British English, pounds sterling, and UK tax and regulation where a topic "
+        "depends on them. Where UK and US practice differ, the card says so.",
+        "<b>No real companies.</b> Examples use invented companies and illustrative figures, so nothing "
+        "on the site is a view on a real business or a real security.",
+        "<b>Plain language.</b> Jargon is defined the first time it is used, and the glossary collects the "
+        "definitions in one place.",
+        "<b>Honest marking.</b> Written answers are compared with hand-written marking points. The site "
+        "says which ideas it found in your answer; it does not claim to judge whether you expressed them correctly.",
+    ]))
+    o.append(_h("Corrections"))
+    o.append(_p("Every card has a report option on the study screen, and reports go straight to the person "
+                f'who writes the cards. You can also email <a href="mailto:{CONTACT}">{CONTACT}</a> with the '
+                "topic and the card. Errors are fixed in the next update."))
+    o.append(_h("Independence"))
+    o.append(_p("ViewPrep is not affiliated with, endorsed by, or sourced from any university, employer or "
+                "prep platform. There is no sponsored content and no advertising."))
+    o.append(_h("What ViewPrep is not"))
+    o.append(_p("It is an educational resource, not financial, tax or investment advice. Rules and thresholds "
+                "change, particularly in tax and pensions, so check current figures before relying on them. "
+                "No study resource can promise an interview outcome."))
+    o.append('  <p><a class="btn" href="/#learn">Start learning</a></p>')
+    return "\n".join(o)
+
+
 PAGES = [
     # slug, title, description, body fn, jsonld fn or None, sitemap priority
     ("faq.html", "Frequently asked questions | ViewPrep",
@@ -423,6 +472,9 @@ PAGES = [
      "How to build commercial awareness for a banking, private equity or investment interview: the "
      "weekly habit, how to talk about a deal, and how rates feed through to valuations.",
      commercial_body, None, "0.7"),
+    ("about.html", "About ViewPrep and its editorial standards | ViewPrep",
+     "Who ViewPrep is for, how the flashcards are written and checked, the editorial standards they "
+     "follow, and how to report a correction.", about_body, None, "0.5"),
     ("terms.html", "Terms of use | ViewPrep",
      "Terms of use for ViewPrep, including the educational content disclaimer and acceptable "
      "use.", terms_body, None, "0.3"),

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Portfolio Management flashcards | ViewPrep</title>
+<title>Portfolio management flashcards | ViewPrep</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Active and passive, benchmarks, investment styles, portfolio construction, rebalancing and turnover. 20 free flashcards with answers, written for people with no finance background.">
 <link rel="canonical" href="https://viewprep.net/decks/awmportfolio.html">
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){try{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -16,16 +16,16 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="https://viewprep.net/decks/awmportfolio.html">
-<meta property="og:title" content="Portfolio Management flashcards | ViewPrep">
+<meta property="og:title" content="Portfolio management flashcards | ViewPrep">
 <meta property="og:description" content="Active and passive, benchmarks, investment styles, portfolio construction, rebalancing and turnover. 20 free flashcards with answers, written for people with no finance background.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfolio Management flashcards | ViewPrep">
+<meta name="twitter:title" content="Portfolio management flashcards | ViewPrep">
 <meta name="twitter:description" content="Active and passive, benchmarks, investment styles, portfolio construction, rebalancing and turnover. 20 free flashcards with answers, written for people with no finance background.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -35,124 +35,149 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
    Page-specific layout lives with each page; anything that should look the
    same everywhere lives here.
 
-   The idea is a ledger, not a dashboard: structure comes from hairline rules,
-   alignment and numbering rather than floating boxes, soft shadows and glows.
-   Surfaces are reserved for things you actually handle, like the flashcard.
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
 
    Rules worth keeping:
-   - Sizes come from the scales below. A new value means the scale is wrong, not
-     that the component is special.
-   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
-   - Navy (--accent) is the brand and marks structure: indexes, section rules.
-     Blue (--link) means "this is interactive". Green and red mean right and wrong
-     and nothing else.
-   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
 
 :root{
   /* colour: light */
-  --bg:#F4F6FA;
-  --ink:#0C0C0D;
-  --ink-soft:#4E535C;
-  --ink-faint:#646A76;
-  --line:rgba(12,12,13,.18);
-  --line-soft:rgba(28,36,60,.11);
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
   --surface:#FFFFFF;
-  --surface-strong:#FFFFFF;
-  --hover:rgba(28,36,60,.045);
-  --blue:#2F5FE0;
-  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
-  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
-  --red:#C63A2C;
-  --contrast:#FFFFFF;
-  --ink-hover:#2A2A2E;
-  --shadow:rgba(12,12,13,.10);
-  --focus:#2F5FE0;
-  --accent:var(--amber);
-  --link:var(--blue);
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
 
   /* type */
-  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
   --fs-xs:.8125rem;      /* 13 - fine print */
-  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-sm:.875rem;       /* 14 - secondary text */
   --fs-md:1rem;          /* 16 - body */
-  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
-  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
-  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
-  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
-  --tr-label:.08em;
-  --tr-display:-.025em;
-  --tr-heading:-.012em;
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
 
-  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  /* space: multiples of 4px */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
 
   /* shape */
-  --r-1:3px;
-  --r-2:6px;
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
   --rule:1px solid var(--line-soft);
   --rule-strong:1px solid var(--line);
-  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
-  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
-  --scroll-shade:rgba(12,12,13,.14);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
 
   /* motion */
   --t-fast:.12s ease;
-  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
   --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
 }
 
-/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
-   near-white, which turns the solid buttons white; --contrast flips the other way
-   so their labels stay readable. Blue, green and red are lifted because the
-   light-mode values do not carry enough contrast on a dark surface. */
+/* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --bg:#0E1117;
-  --ink:#F1F3F8;
-  --ink-soft:#AEB4C2;
-  --ink-faint:#868D9C;
-  --line:rgba(241,243,248,.24);
-  --line-soft:rgba(241,243,248,.12);
-  --surface:#161A23;
-  --surface-strong:#1E2330;
-  --hover:rgba(241,243,248,.05);
-  --blue:#7BA3FF;
-  --amber:#93B2FF; --amber-ink:#93B2FF;
-  --green:#4FCB8E;
-  --red:#FF7F6E;
-  --contrast:#0E1117;
-  --ink-hover:#DDE0E8;
-  --shadow:rgba(0,0,0,.7);
-  --focus:#7BA3FF;
-  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
   --scroll-shade:rgba(0,0,0,.6);
 }
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 h1,h2,h3,p{margin:0;}
-button{font:inherit;color:inherit;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--blue);color:#fff;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
 }
 
-/* ---------- labels ----------
-   One recipe for every piece of uppercase metadata on the site. It used to exist
-   as a dozen near-identical variants; these selectors now share it. */
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
 .vp-label,
 .crumb,.meta-row,.card-n,.deck-count,.gl-count,
 .hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
@@ -160,22 +185,20 @@ a{color:inherit;}
 .test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
 .test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
 .auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- difficulty ----------
-   Three rising bars filled up to the deck's level, then the word. Not green,
-   amber and red: on this site those colours mean right and wrong. The bars are
-   gradients, so the marker needs no images and no extra markup. */
-:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
-[data-level="intermediate"]{--l2:var(--accent);}
-[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
 .deck-level{
   display:inline-flex;align-items:center;gap:var(--s-2);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
 }
 .deck-level::before{
   content:'';flex:0 0 auto;width:14px;height:10px;
@@ -185,197 +208,173 @@ a{color:inherit;}
     linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
 }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
 .site-header{
-  display:flex;align-items:center;gap:var(--s-5);
-  min-height:4.5rem;padding:var(--s-3) 0;
-  border-bottom:var(--rule);
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
 }
 .wordmark{
   display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
-  text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
-.wm-sq{fill:var(--ink);}
-.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
+.wm-sq{fill:var(--ink-strong);}
+.wm-v{fill:var(--contrast);}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
-.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
   all:unset;box-sizing:border-box;cursor:pointer;position:relative;
   display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-3);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
-  color:var(--ink-soft);text-decoration:none;
-  transition:color var(--t-fast);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
 }
-/* The active section is marked with a rule, the way a tab is, rather than a
-   pill: it reads as position in the site, not as a button. */
-.nav-item::after{
-  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
-  background:var(--ink);transform:scaleX(0);transform-origin:left center;
-  transition:transform var(--t-med);
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
-.nav-item:hover{color:var(--ink);}
-.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
-.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
-.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+.reviews-n[hidden]{display:none;}
 
-.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
-.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
 
-/* secondary controls are quiet on purpose: the page content is the point */
-.theme-btn{
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
   all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
   border-radius:var(--r-1);color:var(--ink-soft);
   transition:color var(--t-fast),background-color var(--t-fast);
 }
-.theme-btn:hover{color:var(--ink);background:var(--hover);}
-.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
-.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
 .theme-btn .ic-moon{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
 
 /* ---------- buttons ----------
-   Solid ink for the one action that matters on a screen; an outline for
-   everything secondary. Square-cornered, label type, 44px tall. */
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
 .btn,.btn-primary,.btn-solid,
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
   all:unset;box-sizing:border-box;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
   min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
-  background:transparent;color:var(--ink);border:1px solid var(--line);
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
-.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
-.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
-.prev-btn[disabled]{opacity:.35;cursor:default;}
-/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
-   number of cards due now in the accent ink when there are any. On a phone the
-   word goes and the icon and count stay, so the top row still fits. */
-.reviews-btn{
-  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
-  transition:background-color var(--t-fast),border-color var(--t-fast);
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
 }
-.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
-.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.reviews-btn.is-active{border-color:var(--ink);}
-.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
-.reviews-n{
-  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
-  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
-}
-.reviews-n[hidden]{display:none;}
-@media (max-width:640px){
-  .reviews-btn{padding:0 var(--s-3);}
-  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
-/* A small phone: logo, theme, Reviews and one action on one line. The topic
-   pages' "Study these cards" becomes "Study". */
-@media (max-width:480px){
-  .reviews-btn{padding:0 var(--s-2);}
-  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
-  .cta-long{display:none;}
-}
-@media (max-width:400px){
-  .wordmark{font-size:1.0625rem;gap:.375rem;}
-  .wordmark-mark{width:24px;height:24px;}
-  .site-header{column-gap:var(--s-2);}
-}
-/* The smallest phones (320px): when there is a count, the count is the button. */
-@media (max-width:340px){
-  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
-  .header-actions,.header-nav{gap:2px;}
-}
-.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
 .prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
 
 .link-back{
   appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
 }
-.link-back:hover{color:var(--ink);}
-.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
 
 /* ---------- section heading ----------
-   A short navy rule above the heading, the brand mark, instead of the heavy
-   left bar: it sits on the text's own left edge, so headings and body align. */
+   Sentence case and weight, no ornament. */
 .section-title,h2.track,.gl-letter,.test-group-lbl{
-  position:relative;padding-top:var(--s-4);
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:var(--tr-heading);color:var(--ink);
-}
-.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
-  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
 }
 
 /* ---------- footer ---------- */
 .site-footer{
-  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
-  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
 }
 .site-footer a{color:var(--ink-soft);text-decoration:none;}
-.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
 .site-footer p{max-width:62ch;}
 .site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .footer-reset{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
   color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
 }
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
-
-/* ---------- header rows ----------
-   Seven tracks plus Test yourself and Resources are too many to sit beside the
-   logo, so the section nav always has its own row under it. On a screen too
-   narrow for the whole row, it scrolls sideways instead of pushing the page
-   wider than the screen. */
-.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-.main-nav{
-  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.main-nav::-webkit-scrollbar{display:none;}
-/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-   the nav would also hide the dropdown menus that open from it. */
-.main-nav::after{
-  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-}
-.header-actions,.header-nav{margin-left:auto;}
-/* A little more air between items where the row has room for it (a laptop);
-   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
-@media (min-width:1100px){
-  .main-nav{column-gap:var(--s-2);}
-}
-/* Seven tracks: below 1180px the two longest names shorten so the whole row,
-   Resources included, still fits a 1024px screen. */
-.nav-short{display:none;}
-@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
-@media (max-width:640px){
-  .site-header{column-gap:var(--s-3);}
-  .header-actions,.header-nav{gap:var(--s-1);}
-  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
-}
 
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
@@ -538,45 +537,57 @@ a{color:inherit;}
 </head>
 <body>
 <div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
-      <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
-      <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
-      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item is-active" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
-          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
-          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
-          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">My reviews<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
-      <a class="header-cta" href="https://viewprep.net/?deck=awmportfolio">Study<span class="cta-long"> these cards</span></a>
+      <a class="account-btn" href="https://viewprep.net/?deck=awmportfolio">Study<span class="cta-long"> these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">My reviews</a>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
     </nav>
   </header>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
   <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Asset management</p>
-  <h1>Portfolio Management</h1>
+  <h1>Portfolio management</h1>
   <p class="lede">Once the asset allocation is set, someone has to run the portfolio: choose between active and passive, pick a benchmark, decide how many holdings to own and in what size, keep the mix on target and control trading costs. Interviewers for asset and wealth management roles test these day-to-day decisions to see whether you understand how portfolios are actually managed. This deck covers the portfolio manager&#x27;s role, mandates and benchmarks, the case for active and passive, the arithmetic of active management, active share, top-down and bottom-up investing, growth, value and other factors, and style drift. It ends with position sizing, core-satellite portfolios, rebalancing, turnover and trading costs, model portfolios at wealth managers, and how ESG shapes construction.</p>
   <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>20 cards</span><span>Asset management</span><span>Free, no signup</span></div>
   <article class="card">
@@ -963,34 +974,31 @@ a{color:inherit;}
   </article>
   <div class="cta-band">
     <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
-    <a class="btn" href="https://viewprep.net/?deck=awmportfolio">Study Portfolio Management</a>
+    <a class="btn" href="https://viewprep.net/?deck=awmportfolio">Study Portfolio management</a>
   </div>
   <h2 class="track">More asset management decks</h2>
   <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/awmassets.html"><span class="deck-tag">Asset classes</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Asset Classes</span><span class="deck-desc">Equities, bonds, cash, property and alternatives: how each earns a return and what it does in a portfolio.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmallocation.html"><span class="deck-tag">Asset allocation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio Theory &amp; Asset Allocation</span><span class="deck-desc">Diversification, the efficient frontier, strategic and tactical allocation, risk profiles and the 60/40 mix.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmperformance.html"><span class="deck-tag">Performance &amp; risk</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance &amp; Risk</span><span class="deck-desc">Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution.</span><span class="deck-count">19 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmfixedincome.html"><span class="deck-tag">Fixed income</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Fixed Income</span><span class="deck-desc">Bond prices and yields, duration and convexity, credit spreads, gilts and index-linked bonds.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmfunds.html"><span class="deck-tag">Funds</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Funds &amp; Products</span><span class="deck-desc">Unit trusts, OEICs, investment trusts and ETFs: how they work, how they are priced and what they cost.</span><span class="deck-count">21 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmstyles.html"><span class="deck-tag">Investment styles</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Styles &amp; Factors</span><span class="deck-desc">How value, growth, quality, income and momentum investors think, style cycles, factors and active risk.</span><span class="deck-count">23 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmstewardship.html"><span class="deck-tag">Stewardship</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Stewardship &amp; Responsible Investing</span><span class="deck-desc">Voting, engagement, ESG approaches and data, greenwashing rules, SDR labels, climate risk and fiduciary duty.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmbusiness.html"><span class="deck-tag">The business</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">The Asset Management Business</span><span class="deck-desc">How asset managers earn fees on AUM, why fees are falling, flows versus markets, roles, capacity and scale.</span><span class="deck-count">22 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/awmfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit &amp; Motivation</span><span class="deck-desc">Why asset or wealth management, why this firm, your CV story, competency answers and client scenarios.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmassets.html"><span class="deck-tag">Asset classes</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Asset classes</span><span class="deck-desc">Equities, bonds, cash, property and alternatives: how each earns a return and what it does in a portfolio.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmallocation.html"><span class="deck-tag">Asset allocation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Portfolio theory and asset allocation</span><span class="deck-desc">Diversification, the efficient frontier, strategic and tactical allocation, risk profiles and the 60/40 mix.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmperformance.html"><span class="deck-tag">Performance &amp; risk</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance and risk</span><span class="deck-desc">Measuring and explaining returns and risk: volatility, Sharpe, tracking error, drawdown and attribution.</span><span class="deck-count">19 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmfixedincome.html"><span class="deck-tag">Fixed income</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Fixed income</span><span class="deck-desc">Bond prices and yields, duration and convexity, credit spreads, gilts and index-linked bonds.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmfunds.html"><span class="deck-tag">Funds</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Funds and products</span><span class="deck-desc">Unit trusts, OEICs, investment trusts and ETFs: how they work, how they are priced and what they cost.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmstyles.html"><span class="deck-tag">Investment styles</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment styles and factors</span><span class="deck-desc">How value, growth, quality, income and momentum investors think, style cycles, factors and active risk.</span><span class="deck-count">23 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmstewardship.html"><span class="deck-tag">Stewardship</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Stewardship and responsible investing</span><span class="deck-desc">Voting, engagement, ESG approaches and data, greenwashing rules, SDR labels, climate risk and fiduciary duty.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmbusiness.html"><span class="deck-tag">The business</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">The asset management business</span><span class="deck-desc">How asset managers earn fees on AUM, why fees are falling, flows versus markets, roles, capacity and scale.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/awmfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit and motivation</span><span class="deck-desc">Why asset or wealth management, why this firm, your CV story, competency answers and client scenarios.</span><span class="deck-count">20 cards</span></a>
   </div>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a portfolio manager actually do at an asset or wealth manager?", "acceptedAnswer": {"@type": "Answer", "text": "A portfolio manager turns a client's objectives into a portfolio, then keeps it on track: research, construction, trading, risk monitoring and reporting. A portfolio manager is responsible for the investment decisions in one or more portfolios, whether a fund with thousands of investors or the accounts of individual private clients. The job starts with the mandate, the agreed objectives and rules. Within that, the manager forms views using research from analysts, economists and their own work, decides what to own and in what size, and passes orders to a dealing desk, whose traders execute them to get the best price. The work is then continuous: monitoring risk and performance against the benchmark, rebalancing as markets move, investing new money or raising cash for withdrawals, and checking every position stays within limits. Finally, the manager explains results to clients or to the firm's sales and relationship teams, which matters as much as the decisions themselves. At an asset manager the focus is usually one strategy, such as UK equities. At a wealth manager the portfolio manager often looks after a book of client relationships, applying the firm's central investment views to each client's circumstances."}}, {"@type": "Question", "name": "What is an investment mandate, and what does it typically contain?", "acceptedAnswer": {"@type": "Answer", "text": "The mandate is the rulebook for a portfolio: objective, benchmark, risk limits and restrictions. Breaching it is serious, whatever the returns. An investment mandate is the agreement that sets out what a portfolio is for and how it may be managed. For a fund it lives in the prospectus and fund documents; for an institutional client, in an investment management agreement; for a private client, in the agreed risk profile and investment objectives. It usually covers five things. The objective, such as growth, income or capital preservation, and the time horizon. The benchmark against which performance will be judged, sometimes with a target such as beating it by 2% a year over rolling five-year periods. Risk limits, such as a maximum tracking error, a cap on any single holding or ranges for each asset class. Restrictions, such as no tobacco shares, no derivatives except for hedging, or a minimum credit rating for bonds. And practical terms: liquidity, reporting and fees. The mandate protects both sides. A manager who breaches it, even profitably, has taken risks the client did not agree to, which is a compliance failure and a quick way to lose a client."}}, {"@type": "Question", "name": "What is a benchmark, and what makes a good one?", "acceptedAnswer": {"@type": "Answer", "text": "A benchmark is the yardstick a portfolio is judged against; a good one is set in advance, investable, measurable and matched to the strategy. A benchmark is a reference portfolio, usually an index, against which a manager's results are judged. It answers the question every client should ask: did my portfolio beat a simple alternative I could have bought cheaply? A UK equity fund returning 8% sounds good until you learn that the UK market returned 11%. A good benchmark has four properties. It is specified in advance, so the manager cannot choose a flattering one after the event. It is investable, meaning the client could actually hold it, for example through an index fund. It is measurable, with returns published regularly. And it is appropriate, covering the same universe and style as the portfolio: judging a smaller-companies fund against a large-company index, or a global fund against a UK one, makes the comparison meaningless. Benchmarks also shape behaviour. Managers judged closely against an index tend to hug it, because straying far risks a run of bad relative numbers, which is one reason some funds become closet trackers, charging active fees while holding something close to the index."}}, {"@type": "Question", "name": "What kinds of benchmark do asset and wealth managers use, and when does each suit?", "acceptedAnswer": {"@type": "Answer", "text": "Single-asset funds use market indices, multi-asset portfolios use composites, and absolute-return or wealth mandates often use cash- or inflation-plus targets. Market indices are the standard for single-asset funds: a UK equity fund against a broad UK share index, a gilt fund against a gilt index. Composite benchmarks blend indices in the proportions of the strategic allocation, say 60% a global equity index and 40% a sterling bond index, which suits multi-asset and wealth portfolios. Peer-group comparisons rank a fund against similar funds; in the UK, industry sectors group funds with similar mandates, and a fund in the top quarter of its sector is called first quartile. Peer groups are useful but not investable, and they mix funds with quite different approaches. Cash-plus and inflation-plus targets, such as inflation plus 3% a year over rolling five years, suit absolute return funds and many wealth clients, because they link to the real goal of growing purchasing power. Their weakness is that they say nothing about the risk taken: a manager can beat inflation plus 3% in a strong market simply by holding lots of equities. Many wealth managers therefore report against two or more of these at once."}}, {"@type": "Question", "name": "What is the case for active management, and what is the case for passive?", "acceptedAnswer": {"@type": "Answer", "text": "Passive gives the market return cheaply and reliably; active offers the chance to beat it or manage risk, at a higher fee that most fail to earn over time. A passive fund aims to match an index by holding its constituents, for a low annual fee. An active fund pays a manager to choose holdings in the hope of beating the index, and charges more, often several times as much. The case for passive is cost and reliability. Fees compound: on a 6% gross return, paying 0.1% rather than 0.9% a year leaves about 16% more money after twenty years. Most active funds have lagged their index after fees over long periods, and it is hard to identify in advance the ones that will not. Passive funds are also transparent and trade little. The case for active is that markets are not perfectly efficient, especially in less-researched areas such as smaller companies, some bond markets and emerging markets; that a manager can avoid overvalued shares or companies with poor governance; and that some clients want risk management, income targets or ethical screens an index does not offer. Many portfolios combine the two, using passive where markets are efficient and active where skill is more likely to pay."}}, {"@type": "Question", "name": "Why must the average active manager underperform the market after costs?", "acceptedAnswer": {"@type": "Answer", "text": "Before costs, active investors as a group hold the market and earn its return; after their higher costs, the average active pound must lag. The argument is simple arithmetic. Every share in the market is owned by someone, either a passive investor holding it in proportion to the index or an active investor. Passive investors earn the market return before their small costs. Since passive and active holdings together make up the whole market, active investors as a group must also earn the market return before costs: the winners' gains are matched by the losers' shortfalls. Active management costs more in fees and trading, so after costs the average actively managed pound must lag the market. If the market returns 8% and active costs average 1%, the average active investor earns about 7%. This does not mean no manager can win, only that winners are offset by losers, and that a fund must beat the market by more than its costs just to break even. Real-world details, such as how the market is defined and who the active investors are, blur the picture slightly, but the conclusion explains why fees and evidence of skill matter so much when choosing active funds."}}, {"@type": "Question", "name": "Is a market-cap-weighted index fund a neutral, low-risk choice?", "acceptedAnswer": {"@type": "Answer", "text": "A cap-weighted index is cheap and efficient, but it puts most money in whatever has risen most, so it carries sector, country and valuation bets of its own. Most indices are weighted by market capitalisation, share price times shares in issue, so a company worth twice as much gets twice the weight. This has real advantages: an index fund trades little, because weights adjust automatically as prices move, and it can absorb huge sums. But it is not free of bets. Money is allocated by past success: the companies and sectors that have risen most become the largest holdings, so the index has no valuation discipline and grows more concentrated during bubbles. In recent years the US has made up the majority of a global equity index, and a handful of large technology companies a big slice of that. A UK investor buying a global tracker is therefore making large bets on one country, one sector and the dollar. Alternatives include equal weighting, weighting by fundamentals such as sales or dividends, and capping individual weights, each trading lower concentration for higher turnover or a different set of tilts. The point for clients is that passive does not mean riskless."}}, {"@type": "Question", "name": "An index holds shares A, B and C at 40%, 30% and 30%. A fund holds A and B at 50% each. What is the fund's active share?", "acceptedAnswer": {"@type": "Answer", "text": "Active share is half the sum of the absolute differences between portfolio and index weights: here (10 + 20 + 30) ÷ 2 = 30%. Active share is 30%. It measures how much of a portfolio differs from its benchmark, from 0% for an exact copy of the index to 100% for a portfolio with no holdings in common. Take each holding's portfolio weight minus its index weight, ignore the sign, add them up and halve the result. The fund is 10 points overweight A, 20 points overweight B and 30 points underweight C, which it does not own, so the total is 60 and half of that is 30%. Halving is needed because every overweight is funded by an equal underweight, so the raw sum counts each difference twice; forgetting to halve gives 60%. The measure is used to spot closet trackers, and a widely quoted rule of thumb from research treats funds below about 60% as closet indexers. Active share shows how different a fund is, not how risky the differences are: a fund swapping one bank for a similar bank has high active share but little extra risk, which is why it is read alongside tracking error."}}, {"@type": "Question", "name": "What is the difference between top-down and bottom-up investing?", "acceptedAnswer": {"@type": "Answer", "text": "Top-down starts with the economy and works down to sectors and stocks; bottom-up starts with individual companies and lets the portfolio emerge. A top-down manager starts with the big picture: growth, inflation, interest rates and currencies. From that view they decide which regions, asset classes and sectors to favour, then pick securities to fill those positions. If they expect rising rates, they might cut long-dated bonds and favour banks, whose lending margins tend to widen. Multi-asset and wealth portfolios are largely run this way, because the allocation decisions dominate their returns. A bottom-up manager starts with individual companies: the quality of the business, its management, balance sheet and valuation. The portfolio is the sum of the best ideas, and its sector and country weights are an outcome rather than a target, which can leave it heavily exposed to one sector without anyone having decided that. Many equity fund managers are mainly bottom-up. In practice most firms blend the two: stock pickers check that their overall exposures make sense against the economic backdrop, and top-down allocators rely on bottom-up research to choose holdings. In an interview, saying which you lean towards, and why, shows you have thought about process."}}, {"@type": "Question", "name": "What is the difference between growth and value investing, and why do the two styles take turns to lead?", "acceptedAnswer": {"@type": "Answer", "text": "Value buys shares that look cheap on current profits; growth pays up for fast-rising profits. Interest rates and the economic cycle shift which one wins. Value investors buy shares that look cheap relative to current earnings, assets or dividends, shown by a low price-to-earnings ratio, share price divided by earnings per share, or a low price-to-book ratio, price relative to the accounting value of net assets. These are often mature or out-of-favour companies such as banks, energy and industrials, and the bet is that the market is too pessimistic. Growth investors buy companies whose sales and profits are expected to rise quickly, such as technology and healthcare firms, accepting high valuations because most of the value lies in profits years ahead. Leadership swings between the two for long periods. Because growth companies' value sits far in the future, it is more sensitive to the discount rate: falling interest rates help growth, rising ones hurt it. Value tends to do better when economies recover and rates rise. Growth led for most of the decade after the financial crisis as rates stayed near zero, then value rebounded strongly when rates rose in 2022. In any given year, a fund's style can matter more to its returns than its manager's skill."}}, {"@type": "Question", "name": "Beyond growth and value, what other investment styles or factors do managers tilt towards?", "acceptedAnswer": {"@type": "Answer", "text": "Common factors are value, momentum, quality, size and low volatility; each has a reason it has earned a premium, and each has long spells when it lags. A factor is a characteristic shared by many shares that helps explain why groups of them move together and why some groups have earned more than the market over long periods. Value, already covered, favours cheap shares. Momentum favours shares that have risen most over the past year, on the evidence that trends persist for a while, perhaps because investors react slowly to news. Quality favours companies with high, stable profitability and strong balance sheets, which have tended to hold up better in downturns. Size favours smaller companies, which have historically earned more as compensation for risk and illiquidity, though the effect has been patchy. Low volatility favours steadier shares, which have delivered surprisingly good risk-adjusted returns, possibly because many investors overpay for exciting, volatile ones. Smart beta funds offer these tilts cheaply, using rules rather than a manager's judgement. For a portfolio manager, factors matter in two ways: as sources of return, and as hidden risks, because a portfolio of individually chosen shares can turn out to be one large bet on a single factor."}}, {"@type": "Question", "name": "What is style drift, and why do clients and fund selectors care about it?", "acceptedAnswer": {"@type": "Answer", "text": "Style drift is a fund moving away from the style it was hired for; it upsets the client's overall allocation and often signals a manager chasing performance. Style drift happens when a fund's holdings move away from the style or market segment it promises. A value fund that has lagged for three years starts buying fashionable growth shares; a smaller-companies fund keeps its winners long after they have grown into large companies; a cautious multi-asset fund quietly raises its equity exposure. Each move might help short-term returns, but it creates problems. Fund selectors at wealth managers build portfolios from several funds chosen for distinct roles, perhaps a value fund to balance a growth fund. If the value fund drifts, the client ends up with a doubled bet on growth and less diversification than intended. The fund's benchmark also becomes misleading, so its relative performance is harder to interpret. And drift often signals a weak or abandoned process, a manager reacting to recent performance rather than sticking to the approach that won the mandate. Selectors detect drift by analysing holdings for valuation, size and sector characteristics, and by returns-based analysis, which tests which style indices a fund's returns most resemble."}}, {"@type": "Question", "name": "How does a portfolio manager decide how many holdings to own and how large each position should be?", "acceptedAnswer": {"@type": "Answer", "text": "Construction balances conviction against diversification: size positions by confidence, risk and liquidity, within limits on holdings, sectors and issuers. Fewer holdings let the best ideas matter; more holdings reduce the damage any one mistake can do. Many active equity funds settle somewhere between 30 and 80 shares, enough to diversify away most company-specific risk while keeping each position meaningful. Position sizes then reflect several things. Conviction: the stronger the case and the bigger the expected upside, the larger the weight. Risk: a volatile share contributes more risk per pound, so it may be held smaller than a stable one with similar conviction. Liquidity: the manager should be able to sell a position in a few days without moving the price, which caps holdings in smaller companies. And benchmark weight: active managers often think in over- and underweights relative to the index rather than absolute weights. Limits sit on top, such as a maximum of 5% in any share, or index weight plus 3 points, and ranges for sectors. Retail funds run under the UCITS rules, used in the UK and EU, also face legal diversification limits, notably the 5/10/40 rule: no more than 10% in one issuer, and holdings above 5% may not together exceed 40% of the fund."}}, {"@type": "Question", "name": "What is a core-satellite approach to building a portfolio?", "acceptedAnswer": {"@type": "Answer", "text": "Core-satellite puts most of the money in low-cost index funds and spends the fee and risk budget on a few active or specialist holdings around it. Core-satellite divides a portfolio into two parts. The core, say 70%, holds low-cost index funds covering the main markets, giving reliable market returns, low fees and low tracking error, the variability of the gap between the portfolio's return and its benchmark's. The satellites, the remaining 30%, hold active funds, specialist themes, smaller companies, emerging markets or alternatives, where the manager believes there is a better chance of adding value. The logic is to spend money where it is most likely to be rewarded. Paying active fees for a large-company US equity fund, in one of the most efficient and heavily researched markets, is a poor bet if few managers beat it; paying them in a less-researched area may be worthwhile. Fees across the whole portfolio fall, and overall risk relative to the benchmark is contained because the satellites are small. The trade-off is that the core will never beat the market, so any outperformance depends entirely on the satellites. Many wealth managers use some version of this structure in their model portfolios."}}, {"@type": "Question", "name": "A £100,000 portfolio starts at 60% equities and 40% bonds. Equities rise 20% and bonds are flat. How much equity must be sold to restore 60/40?", "acceptedAnswer": {"@type": "Answer", "text": "After the rise the portfolio is £112,000 with 64.3% in equities; selling £4,800 brings equities back to £67,200, which is 60%. You need to sell £4,800 of equities. Equities grow from £60,000 to £72,000 while bonds stay at £40,000, so the portfolio is worth £112,000 and equities are 64.3% of it. The target is 60% of the new total, not the old one: 60% of £112,000 is £67,200. Selling £72,000 minus £67,200, or £4,800, and putting it into bonds leaves bonds at £44,800, exactly 40%. Selling the whole £12,000 gain overshoots, because it ignores that the portfolio is now larger. Rebalancing like this is about risk rather than return. Left alone, a portfolio drifts towards whatever has risen most, so after a long bull market a 60/40 client could find themselves at 75/25 and far more exposed to a crash than they agreed. Rebalancing also imposes a mild discipline of selling what has become expensive and buying what has become cheap. Its costs are trading charges and, in taxable accounts, potential capital gains tax, so managers choose carefully how often and how precisely to do it."}}, {"@type": "Question", "name": "How often should a portfolio be rebalanced, and what are the trade-offs?", "acceptedAnswer": {"@type": "Answer", "text": "Calendar rebalancing is simple, threshold bands react to big moves; either way, costs and tax argue against rebalancing too often or too precisely. There are two main approaches. Calendar rebalancing resets the portfolio at fixed intervals, say every quarter or year, whatever has happened. It is simple to run and explain, but it may trade when weights have barely moved and ignore a large drift between dates. Threshold rebalancing acts only when an asset class moves outside a tolerance band, for example when equities stray more than 5 percentage points from a 60% target. That trades only when it matters and responds quickly to big market moves. Many firms combine the two, checking on a calendar but trading only outside the bands. The trade-offs are cost, tax and momentum. Each trade costs money, and in a general investment account, a taxable account outside ISAs and pensions, selling winners can trigger capital gains tax, so managers prefer to rebalance using new contributions, withdrawals and income, or inside tax wrappers. Rebalancing very often also fights trends: in a market that keeps rising, it keeps selling the winner. Research generally finds that having a sensible, moderate rule matters far more than its exact form."}}, {"@type": "Question", "name": "Over a year, a fund with average assets of £200m buys £60m and sells £50m of securities. What is its portfolio turnover?", "acceptedAnswer": {"@type": "Answer", "text": "Turnover is usually the lesser of purchases and sales divided by average assets: £50m ÷ £200m = 25%, implying an average holding period of about four years. Turnover is 25%. The usual measure takes the smaller of total purchases and total sales over the year and divides it by the fund's average assets: £50m divided by £200m. Using the smaller figure strips out trading that simply reflects money coming in or going out; here the extra £10m of purchases probably invested new subscriptions rather than swapping holdings. Adding purchases and sales gives 55%, and using purchases alone gives 30%, both common slips, though some firms publish other definitions, so check before comparing funds. Turnover of 25% implies each holding is kept for about four years on average, one divided by 0.25, which suggests a patient approach; a fund with 200% turnover replaces its holdings every six months. Turnover matters because every trade has costs: commission, the bid-ask spread, market impact and, on UK share purchases, stamp duty. These come out of the fund's return but are not part of the headline ongoing charge, although UK funds must disclose them separately, so a high-turnover fund can cost noticeably more than its stated fee suggests."}}, {"@type": "Question", "name": "What does it really cost to trade a portfolio, and why do hidden costs matter as much as fees?", "acceptedAnswer": {"@type": "Answer", "text": "Trading costs include commission, spread, market impact and taxes such as stamp duty; at high turnover they can rival the management fee. Explicit costs are visible: broker commission and, on purchases of most UK shares, stamp duty. Electronic trades pay its paperless form, Stamp Duty Reserve Tax, at the time of writing 0.5% of the amount bought; shares on AIM, the junior market, are exempt. Implicit costs are harder to see but often larger. The bid-ask spread is the gap between the price you can buy at and the price you can sell at, so buying and later selling loses roughly the whole spread. Market impact is the price moving against you as you trade: buying a large block pushes the price up before the order is complete, especially in smaller companies. Take an illustrative UK equity fund that replaces its entire portfolio once a year, 100% turnover. If stamp duty costs 0.5% on every purchase, spread and commission 0.15% and market impact 0.15%, the drag is 0.8% a year, turning a 7% gross return into 6.2%, comparable to a typical active management fee. That is why managers work large orders patiently and trade less where they can, and why low turnover is part of the case for index funds."}}, {"@type": "Question", "name": "How do wealth managers run portfolios consistently for thousands of clients?", "acceptedAnswer": {"@type": "Answer", "text": "A central investment committee sets a house view and model portfolios; managers apply them to each client and tailor within agreed limits. Most wealth managers centralise investment decisions. An investment committee, often led by a chief investment officer, sets the house view on markets and the strategic and tactical allocation for each risk profile, and a research team chooses the approved funds, shares and bonds. These become model portfolios, one for each risk level. Each client account is linked to the right model, and portfolio managers or software rebalance accounts towards it when the model changes or the account drifts. This brings consistency, so two clients with the same profile get similar outcomes, along with efficient bulk trading and easier compliance oversight. Individual circumstances are handled by tailoring within limits: excluding certain sectors, keeping a legacy holding that would trigger a large capital gains tax bill if sold, targeting more income, or holding extra cash. Firms monitor dispersion, the spread of returns between clients in the same model, because wide dispersion can mean clients are being treated inconsistently. Under discretionary management the manager trades without asking each time; under advisory management the client approves each change."}}, {"@type": "Question", "name": "How do ESG considerations change the way a portfolio is constructed?", "acceptedAnswer": {"@type": "Answer", "text": "ESG can mean excluding sectors, weighing material risks in analysis, tilting towards better scorers or engaging with companies; each changes risk against the benchmark. ESG stands for environmental, social and governance factors, and it enters portfolios in several distinct ways that should not be confused. Exclusions, or negative screening, remove whole sectors or companies, such as tobacco, weapons or thermal coal. Integration means analysts weigh financially material ESG risks, such as carbon regulation for a utility or weak governance at a family-controlled company, alongside other factors, without necessarily excluding anything. Tilting overweights companies with better ESG ratings within each sector. Thematic and impact funds target specific outcomes such as renewable energy. Stewardship means voting and engaging with companies to change their behaviour. For construction, the key consequence is benchmark risk. Excluding a sector creates tracking error: a fund without oil and gas shares will lag the index when energy prices surge, as many did in 2022, and lead when they fall. Ratings from different data providers often disagree, so the choice of data matters. In the UK, the FCA's sustainability labelling and anti-greenwashing rules require any sustainability claim a fund makes to be clear and backed by its process."}}]}</script>
 
   <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/?deck=awmportfolio">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
-       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -1000,26 +1008,26 @@ a{color:inherit;}
   function paint(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
   }
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
-    trig.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){close();return;}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }
-    });
-    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
   }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}

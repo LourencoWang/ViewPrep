@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fund Strategies flashcards | ViewPrep</title>
+<title>Fund strategies flashcards | ViewPrep</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How the main hedge fund strategies make money, what makes each lose it, and how funds charge. 22 free flashcards with answers, written for people with no finance background.">
 <link rel="canonical" href="https://viewprep.net/decks/hfstrategies.html">
-<meta name="theme-color" content="#F2F1EC">
+<meta name="theme-color" content="#FFFFFF">
 <script>(function(){try{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
@@ -16,16 +16,16 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="https://viewprep.net/decks/hfstrategies.html">
-<meta property="og:title" content="Fund Strategies flashcards | ViewPrep">
+<meta property="og:title" content="Fund strategies flashcards | ViewPrep">
 <meta property="og:description" content="How the main hedge fund strategies make money, what makes each lose it, and how funds charge. 22 free flashcards with answers, written for people with no finance background.">
 <meta property="og:image" content="https://viewprep.net/ogimage.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fund Strategies flashcards | ViewPrep">
+<meta name="twitter:title" content="Fund strategies flashcards | ViewPrep">
 <meta name="twitter:description" content="How the main hedge fund strategies make money, what makes each lose it, and how funds charge. 22 free flashcards with answers, written for people with no finance background.">
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -35,124 +35,149 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
    Page-specific layout lives with each page; anything that should look the
    same everywhere lives here.
 
-   The idea is a ledger, not a dashboard: structure comes from hairline rules,
-   alignment and numbering rather than floating boxes, soft shadows and glows.
-   Surfaces are reserved for things you actually handle, like the flashcard.
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
 
    Rules worth keeping:
-   - Sizes come from the scales below. A new value means the scale is wrong, not
-     that the component is special.
-   - Three radii only: 0 for structure, 3px for controls, 6px for objects.
-   - Navy (--accent) is the brand and marks structure: indexes, section rules.
-     Blue (--link) means "this is interactive". Green and red mean right and wrong
-     and nothing else.
-   - Motion is for state changes (hover, focus, the flip), never for decoration. */
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
 
 :root{
   /* colour: light */
-  --bg:#F4F6FA;
-  --ink:#0C0C0D;
-  --ink-soft:#4E535C;
-  --ink-faint:#646A76;
-  --line:rgba(12,12,13,.18);
-  --line-soft:rgba(28,36,60,.11);
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
   --surface:#FFFFFF;
-  --surface-strong:#FFFFFF;
-  --hover:rgba(28,36,60,.045);
-  --blue:#2F5FE0;
-  --amber:#2C4E92; --amber-ink:#2C4E92;   /* historical name for the brand navy */
-  --green:#1B7E50;   /* was #1D8A57, which fell short of 4.5:1 for small text */
-  --red:#C63A2C;
-  --contrast:#FFFFFF;
-  --ink-hover:#2A2A2E;
-  --shadow:rgba(12,12,13,.10);
-  --focus:#2F5FE0;
-  --accent:var(--amber);
-  --link:var(--blue);
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
 
   /* type */
-  --display:'Archivo',ui-sans-serif,-apple-system,'Segoe UI',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --fs-label:.6875rem;   /* 11 - uppercase labels, metadata, indexes */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
   --fs-xs:.8125rem;      /* 13 - fine print */
-  --fs-sm:.9375rem;      /* 15 - secondary text, descriptions */
+  --fs-sm:.875rem;       /* 14 - secondary text */
   --fs-md:1rem;          /* 16 - body */
-  --fs-lg:1.125rem;      /* 18 - lead text, the answer's takeaway */
-  --fs-xl:clamp(1.25rem,1.05rem + .9vw,1.5rem);        /* 20-24 - the question */
-  --fs-2xl:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);      /* 28-44 - page titles */
-  --fs-display:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);  /* 44-100 - the hero */
-  --tr-label:.08em;
-  --tr-display:-.025em;
-  --tr-heading:-.012em;
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
 
-  /* space: 4px steps up to 16, then each step roughly 1.5x */
+  /* space: multiples of 4px */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
-  --gutter:clamp(1rem,.6rem + 2vw,2rem);
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
 
   /* shape */
-  --r-1:3px;
-  --r-2:6px;
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
   --rule:1px solid var(--line-soft);
   --rule-strong:1px solid var(--line);
-  --shadow-card:0 1px 2px rgba(12,12,13,.04),0 18px 36px -22px var(--shadow);
-  --shadow-pop:0 18px 44px -20px rgba(12,12,13,.28);
-  --scroll-shade:rgba(12,12,13,.14);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
 
   /* motion */
   --t-fast:.12s ease;
-  --t-med:.2s cubic-bezier(.2,.8,.2,1);
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
   --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
 }
 
-/* Dark is a token swap, so nothing below has to be restyled for it. Ink flips to
-   near-white, which turns the solid buttons white; --contrast flips the other way
-   so their labels stay readable. Blue, green and red are lifted because the
-   light-mode values do not carry enough contrast on a dark surface. */
+/* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --bg:#0E1117;
-  --ink:#F1F3F8;
-  --ink-soft:#AEB4C2;
-  --ink-faint:#868D9C;
-  --line:rgba(241,243,248,.24);
-  --line-soft:rgba(241,243,248,.12);
-  --surface:#161A23;
-  --surface-strong:#1E2330;
-  --hover:rgba(241,243,248,.05);
-  --blue:#7BA3FF;
-  --amber:#93B2FF; --amber-ink:#93B2FF;
-  --green:#4FCB8E;
-  --red:#FF7F6E;
-  --contrast:#0E1117;
-  --ink-hover:#DDE0E8;
-  --shadow:rgba(0,0,0,.7);
-  --focus:#7BA3FF;
-  --shadow-pop:0 18px 44px -18px rgba(0,0,0,.8);
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
   --scroll-shade:rgba(0,0,0,.6);
 }
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
 
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--body);font-size:var(--fs-md);line-height:1.55;
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 h1,h2,h3,p{margin:0;}
-button{font:inherit;color:inherit;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--blue);color:#fff;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
 }
 
-/* ---------- labels ----------
-   One recipe for every piece of uppercase metadata on the site. It used to exist
-   as a dozen near-identical variants; these selectors now share it. */
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
 .vp-label,
 .crumb,.meta-row,.card-n,.deck-count,.gl-count,
 .hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
@@ -160,22 +185,20 @@ a{color:inherit;}
 .test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
 .test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
 .auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- difficulty ----------
-   Three rising bars filled up to the deck's level, then the word. Not green,
-   amber and red: on this site those colours mean right and wrong. The bars are
-   gradients, so the marker needs no images and no extra markup. */
-:where(.deck-level,.intro-meta[data-level]){--l1:var(--accent);--l2:var(--line);--l3:var(--line);}   /* zero weight, so the level rules below always win */
-[data-level="intermediate"]{--l2:var(--accent);}
-[data-level="advanced"]{--l2:var(--accent);--l3:var(--accent);}
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
 .deck-level{
   display:inline-flex;align-items:center;gap:var(--s-2);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;line-height:1.35;
-  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-soft);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
 }
 .deck-level::before{
   content:'';flex:0 0 auto;width:14px;height:10px;
@@ -185,197 +208,173 @@ a{color:inherit;}
     linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
 }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
 .site-header{
-  display:flex;align-items:center;gap:var(--s-5);
-  min-height:4.5rem;padding:var(--s-3) 0;
-  border-bottom:var(--rule);
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
 }
 .wordmark{
   display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--display);font-size:1.1875rem;line-height:1;letter-spacing:-.005em;
-  text-decoration:none;color:var(--ink);
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:var(--r-1);}
-.wm-sq{fill:var(--ink);}
-.wordmark-primary,.wordmark b{font-weight:800;color:var(--ink);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-faint);}
+.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
+.wm-sq{fill:var(--ink-strong);}
+.wm-v{fill:var(--contrast);}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
-.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;justify-content:center;min-width:0;}
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
   all:unset;box-sizing:border-box;cursor:pointer;position:relative;
   display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-3);
-  font-family:var(--body);font-size:var(--fs-label);font-weight:600;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
-  color:var(--ink-soft);text-decoration:none;
-  transition:color var(--t-fast);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
 }
-/* The active section is marked with a rule, the way a tab is, rather than a
-   pill: it reads as position in the site, not as a button. */
-.nav-item::after{
-  content:'';position:absolute;left:var(--s-3);right:var(--s-3);bottom:.55rem;height:2px;
-  background:var(--ink);transform:scaleX(0);transform-origin:left center;
-  transition:transform var(--t-med);
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
-.nav-item:hover{color:var(--ink);}
-.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink);}
-.nav-item.is-active::after,.nav-drop.is-open > .nav-trigger::after{transform:scaleX(1);}
-.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-1);}
+.reviews-n[hidden]{display:none;}
 
-.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-2);flex:0 0 auto;position:relative;}
-.header-arrow{display:none;}   /* duplicated the catalog link; the nav already carries it */
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
 
-/* secondary controls are quiet on purpose: the page content is the point */
-.theme-btn{
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
   all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
   border-radius:var(--r-1);color:var(--ink-soft);
   transition:color var(--t-fast),background-color var(--t-fast);
 }
-.theme-btn:hover{color:var(--ink);background:var(--hover);}
-.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
-.theme-btn svg{width:1.05rem;height:1.05rem;display:block;}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
 .theme-btn .ic-moon{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
 
 /* ---------- buttons ----------
-   Solid ink for the one action that matters on a screen; an outline for
-   everything secondary. Square-cornered, label type, 44px tall. */
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
 .btn,.btn-primary,.btn-solid,
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
   all:unset;box-sizing:border-box;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
   min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink);color:var(--contrast);border:1px solid var(--ink);}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
-.btn-ghost,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
-  background:transparent;color:var(--ink);border:1px solid var(--line);
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
-.btn-ghost:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
-.header-cta:hover,.account-btn:hover{border-color:var(--ink);background:var(--hover);}
-.prev-btn[disabled]{opacity:.35;cursor:default;}
-/* My reviews, beside Sign in on every page: a quiet outline like it, plus the
-   number of cards due now in the accent ink when there are any. On a phone the
-   word goes and the icon and count stay, so the top row still fits. */
-.reviews-btn{
-  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
-  display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:var(--control-h);padding:0 var(--s-4);border-radius:var(--r-1);border:1px solid var(--line);
-  font-family:var(--body);font-size:.75rem;font-weight:700;line-height:1;
-  letter-spacing:var(--tr-label);text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;
-  transition:background-color var(--t-fast),border-color var(--t-fast);
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
 }
-.reviews-btn:hover{border-color:var(--ink);background:var(--hover);}
-.reviews-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.reviews-btn.is-active{border-color:var(--ink);}
-.reviews-ic{width:1rem;height:1rem;display:block;flex:0 0 auto;}
-.reviews-n{
-  display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 .375rem;border-radius:999px;
-  background:var(--accent);color:var(--contrast);font-size:.6875rem;letter-spacing:0;font-variant-numeric:tabular-nums;
-}
-.reviews-n[hidden]{display:none;}
-@media (max-width:640px){
-  .reviews-btn{padding:0 var(--s-3);}
-  .reviews-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
-/* A small phone: logo, theme, Reviews and one action on one line. The topic
-   pages' "Study these cards" becomes "Study". */
-@media (max-width:480px){
-  .reviews-btn{padding:0 var(--s-2);}
-  .header-actions .theme-btn,.header-nav .theme-btn{width:2.25rem;}
-  .cta-long{display:none;}
-}
-@media (max-width:400px){
-  .wordmark{font-size:1.0625rem;gap:.375rem;}
-  .wordmark-mark{width:24px;height:24px;}
-  .site-header{column-gap:var(--s-2);}
-}
-/* The smallest phones (320px): when there is a count, the count is the button. */
-@media (max-width:340px){
-  .reviews-btn:has(.reviews-n:not([hidden])) .reviews-ic{display:none;}
-  .header-actions,.header-nav{gap:2px;}
-}
-.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
 .flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
 .account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.flip-btn:active,
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
 .prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
 
 .link-back{
   appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
-  min-height:2rem;color:var(--ink-soft);transition:color var(--t-fast);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
 }
-.link-back:hover{color:var(--ink);}
-.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r-1);}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
 
 /* ---------- section heading ----------
-   A short navy rule above the heading, the brand mark, instead of the heavy
-   left bar: it sits on the text's own left edge, so headings and body align. */
+   Sentence case and weight, no ornament. */
 .section-title,h2.track,.gl-letter,.test-group-lbl{
-  position:relative;padding-top:var(--s-4);
-  font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:var(--tr-heading);color:var(--ink);
-}
-.section-title::before,h2.track::before,.gl-letter::before,.test-group-lbl::before{
-  content:'';position:absolute;left:0;top:0;width:var(--s-6);height:3px;background:var(--accent);
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
 }
 
 /* ---------- footer ---------- */
 .site-footer{
-  margin-top:var(--s-8);padding:var(--s-6) 0 var(--s-7);border-top:var(--rule);
-  font-size:var(--fs-xs);line-height:1.6;color:var(--ink-faint);
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
 }
 .site-footer a{color:var(--ink-soft);text-decoration:none;}
-.site-footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
 .site-footer p{max-width:62ch;}
 .site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .footer-reset{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
   color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
 }
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
-
-/* ---------- header rows ----------
-   Seven tracks plus Test yourself and Resources are too many to sit beside the
-   logo, so the section nav always has its own row under it. On a screen too
-   narrow for the whole row, it scrolls sideways instead of pushing the page
-   wider than the screen. */
-.site-header{flex-wrap:wrap;row-gap:0;padding-bottom:0;position:relative;}
-.main-nav{
-  order:3;flex:1 0 100%;justify-content:flex-start;gap:0;
-  margin:0 calc(-1 * var(--s-3));overflow-x:auto;overscroll-behavior-x:contain;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
-.main-nav::-webkit-scrollbar{display:none;}
-/* Fade the strip's right edge with a painted gradient, not a mask: a mask on
-   the nav would also hide the dropdown menus that open from it. */
-.main-nav::after{
-  content:'';flex:0 0 2rem;align-self:stretch;position:sticky;right:0;margin-left:-.5rem;
-  background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none;
-}
-.header-actions,.header-nav{margin-left:auto;}
-/* A little more air between items where the row has room for it (a laptop);
-   a tablet keeps the base spacing so the whole row fits a 1024px screen. */
-@media (min-width:1100px){
-  .main-nav{column-gap:var(--s-2);}
-}
-/* Seven tracks: below 1180px the two longest names shorten so the whole row,
-   Resources included, still fits a 1024px screen. */
-.nav-short{display:none;}
-@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
-@media (max-width:640px){
-  .site-header{column-gap:var(--s-3);}
-  .header-actions,.header-nav{gap:var(--s-1);}
-  .header-cta,.account-btn{padding:0 var(--s-3);font-size:.6875rem;letter-spacing:.06em;}
-}
 
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
@@ -538,45 +537,57 @@ a{color:inherit;}
 </head>
 <body>
 <div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
-    <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
-      <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
-      <a class="nav-item is-active" href="https://viewprep.net/?track=hf">Hedge Funds</a>
-      <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
-      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
-      <div class="nav-drop">
-        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
-        <div class="nav-panel" hidden><div class="nav-cats">
-          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
-          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
-          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
-          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
-        </div></div>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">My reviews<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <nav class="header-nav">
+    <div class="header-actions">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
               title="Switch between light and dark" aria-label="Switch between light and dark">
-        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="reviews-btn" href="https://viewprep.net/#reviews" aria-label="My reviews"><svg class="reviews-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="reviews-lbl">Reviews</span><span class="reviews-n" id="reviews-n" hidden></span></a>
-      <a class="header-cta" href="https://viewprep.net/?deck=hfstrategies">Study<span class="cta-long"> these cards</span></a>
+      <a class="account-btn" href="https://viewprep.net/?deck=hfstrategies">Study<span class="cta-long"> these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">My reviews</a>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
     </nav>
   </header>
-  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
   <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Hedge funds</p>
-  <h1>Fund Strategies</h1>
+  <h1>Fund strategies</h1>
   <p class="lede">Hedge funds are not one thing. A long/short equity fund, a global macro fund and a merger arbitrage fund make money in completely different ways, need different skills and blow up for different reasons. Interviewers start here because a candidate who cannot explain what the fund in front of them actually does is unlikely to get further. This deck covers what separates a hedge fund from an ordinary fund, absolute return, each major strategy family with a worked example where it helps, the specific ways each one goes wrong, multi-strategy platforms, leverage and liquidity terms, the 2 and 20 fee model and hurdles, behaviour in a crash, and how to answer which strategy interests you.</p>
   <div class="meta-row"><span class="deck-level" data-level="beginner">Beginner</span><span>22 cards</span><span>Hedge funds</span><span>Free, no signup</span></div>
   <article class="card">
@@ -974,35 +985,32 @@ a{color:inherit;}
   </article>
   <div class="cta-band">
     <p>Reading is not the same as remembering. Study this deck with scheduled review so the cards come back before you forget them.</p>
-    <a class="btn" href="https://viewprep.net/?deck=hfstrategies">Study Fund Strategies</a>
+    <a class="btn" href="https://viewprep.net/?deck=hfstrategies">Study Fund strategies</a>
   </div>
   <h2 class="track">More hedge funds decks</h2>
   <div class="deck-list">
-    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial Modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmodelling.html"><span class="deck-tag">Modelling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Financial modelling</span><span class="deck-desc">How investors build driver-based models, test scenarios and turn forecasts into trading decisions.</span><span class="deck-count">20 cards</span></a>
     <a class="deck-item" href="https://viewprep.net/decks/hfvaluation.html"><span class="deck-tag">Valuation</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Valuation</span><span class="deck-desc">How public-market investors value shares: multiples, cash yields, sum of the parts, implied expectations and cyclicals.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment Thesis &amp; Stock Pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfpitch.html"><span class="deck-tag">Stock pitch</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Investment thesis and stock pitch</span><span class="deck-desc">How to build and deliver a stock pitch: variant view, thesis, valuation, catalysts, risks and handling pushback.</span><span class="deck-count">20 cards</span></a>
     <a class="deck-item" href="https://viewprep.net/decks/hfcatalysts.html"><span class="deck-tag">Catalysts</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Catalysts</span><span class="deck-desc">Hard and soft catalysts, results, corporate actions, takeovers, regulation, timing a thesis and event-driven setups.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfshort.html"><span class="deck-tag">Short selling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Short Selling</span><span class="deck-desc">How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro &amp; Rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk Management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfsizing.html"><span class="deck-tag">Position sizing</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Position Sizing</span><span class="deck-desc">How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance Metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
-    <a class="deck-item" href="https://viewprep.net/decks/hffit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit &amp; Motivation</span><span class="deck-desc">Why hedge funds, why this fund, your CV, following markets, ideas that went wrong and behavioural questions.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfshort.html"><span class="deck-tag">Short selling</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Short selling</span><span class="deck-desc">How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfmacro.html"><span class="deck-tag">Macro and rates</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Macro and rates</span><span class="deck-desc">How rates, inflation, central banks, the yield curve and currencies move asset prices, and how to reason it through.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfrisk.html"><span class="deck-tag">Risk management</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Risk management</span><span class="deck-desc">How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfsizing.html"><span class="deck-tag">Position sizing</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Position sizing</span><span class="deck-desc">How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hfperformance.html"><span class="deck-tag">Performance</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Performance metrics</span><span class="deck-desc">How hedge fund returns are measured and judged: alpha, beta, Sharpe, Sortino, hit rate and fees.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/hffit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Fit and motivation</span><span class="deck-desc">Why hedge funds, why this fund, your CV, following markets, ideas that went wrong and behavioural questions.</span><span class="deck-count">20 cards</span></a>
   </div>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a hedge fund, and how does it differ from an ordinary long-only fund?", "acceptedAnswer": {"@type": "Answer", "text": "A hedge fund is a lightly restricted private fund that can short, borrow and use derivatives, and is paid largely on performance. A hedge fund is a pooled investment fund, open only to professional and wealthy investors, that is free to use tools an ordinary fund mostly cannot. A long-only fund, the kind sold to the public, buys assets and holds them; it can only make money if what it owns rises. A hedge fund can also short, selling borrowed shares to profit if they fall; use leverage, borrowed money that magnifies gains and losses; trade derivatives, contracts whose value depends on another asset; and hold concentrated positions. Because its investors are pension funds, endowments, family offices and wealthy individuals rather than the public, the fund faces fewer rules on what it holds, although in the UK the manager itself is authorised and supervised by the FCA. The other defining feature is pay: alongside a management fee, the manager takes a share of the profits, so it earns most when it makes its investors money."}}, {"@type": "Question", "name": "What does absolute return mean, and why do investors want it from a hedge fund?", "acceptedAnswer": {"@type": "Answer", "text": "A hedge fund is judged on whether it made money, not on whether it beat an index, and investors want returns that do not just track the market. A long-only fund is judged on relative return: how it did against a benchmark index. If the market falls 20% and the fund falls 15%, it has done its job. A hedge fund is usually judged on absolute return: did it make money, whatever the market did? In that same year, losing 15% would be a failure. Investors pay hedge fund fees because they can already buy market exposure cheaply through an index fund, which tracks the market for a tiny fee. What they cannot buy cheaply is a return that comes from the manager's skill and has little correlation with the stock market, meaning it does not rise and fall with it. A pension fund that adds a stream of returns uncorrelated with its shares and bonds lowers the swings of its whole portfolio. That is why a fund that simply goes up and down with the market, however profitably, struggles to justify charging hedge fund fees."}}, {"@type": "Question", "name": "What are the main hedge fund strategy families, and how does each one make money?", "acceptedAnswer": {"@type": "Answer", "text": "Each strategy is a different source of return: stock picking, macro views, corporate events, credit, small price gaps, or systematic signals. Interviewers expect you to know the map. Long/short equity buys shares expected to do well and shorts shares expected to do badly, so it profits from picking stocks in both directions. Global macro takes views on whole economies through interest rates, currencies, commodities and stock indices. Event-driven funds trade around corporate events, such as takeovers, spin-offs and restructurings. Credit funds invest in corporate debt, earning interest and betting on whether borrowers improve or deteriorate. Relative value funds exploit small price gaps between closely related securities, usually with heavy leverage. Quantitative, or quant, funds let computer models trade on statistical patterns. Each has its own typical risk, and the way to sound informed is to pair every strategy with what makes it lose money. Many large firms are now multi-strategy, running several of these side by side under one risk framework."}}, {"@type": "Question", "name": "How does a long/short equity fund make money, and how can you split its return into market and stock-picking parts?", "acceptedAnswer": {"@type": "Answer", "text": "A long/short fund earns its net exposure times the market move, plus alpha from longs beating the market and shorts lagging it. A long/short equity fund buys shares it expects to outperform and shorts, sells borrowed shares in, companies it expects to underperform. Its return has two sources. Net exposure, longs minus shorts, is its leftover bet on the market; the rest is alpha, return from stock selection. Say a £100m fund holds £100m of longs and £60m of shorts, so net exposure is £40m, and assume each stock would normally move one for one with the market. The market rises 10%, the longs rise 14% and the shorts rise only 7%. The longs make £14m and the shorts lose £4.2m, a total of £9.8m. Split it up: the net exposure earns 10% of £40m, £4.0m, from the market alone; the longs beat the market by 4 points on £100m, £4.0m of alpha; and the shorts lagged it by 3 points on £60m, £1.8m of alpha. Investors pay hedge fund fees for the £5.8m of alpha, since market exposure is cheap to buy elsewhere. Well-chosen shorts are also what let a long/short fund make money when the market falls."}}, {"@type": "Question", "name": "A fund is long £10m of one retailer and short £10m of another. The market falls 10%; the first retailer falls 5% and the second falls 15%. What is the profit or loss?", "acceptedAnswer": {"@type": "Answer", "text": "On a pair trade the short gains when its stock falls, so a good pair can make money in a falling market. Take each leg separately. The long position loses 5% of £10m, which is £0.5m. The short position gains when the stock falls, because the fund sold borrowed shares at the higher price and can buy them back cheaper: 15% of £10m is a £1.5m gain. Net, the pair makes £1.5m minus £0.5m, a profit of £1.0m, even though the market fell 10%. This is a pair trade: a long and a short of similar size in two companies in the same industry, so that most of the market and sector movement cancels out and what is left is the relative performance of the two businesses. The common mistakes are to treat the short as losing money when its price falls, which gives a £2.0m loss, or to forget that the long leg lost anything. The trade's risk is that the view is wrong: if the first retailer had fallen 15% and the second 5%, the pair would have lost £1.0m."}}, {"@type": "Question", "name": "What can go wrong in long/short equity, even when the fund's stock picks are sensible?", "acceptedAnswer": {"@type": "Answer", "text": "Crowded positions, short squeezes and hidden factor bets can lose money in a way that has nothing to do with the merits of each stock. Three things catch funds out. The first is crowding: when many funds own the same longs and short the same names, one large fund cutting its positions pushes those prices against everyone else, and the selling feeds on itself. The second is the short squeeze: a heavily shorted stock rises sharply, forcing short sellers to buy back, which pushes it higher still; since a share price can rise without limit, losses on a short are open-ended. The third is unintended factor exposure. A factor is a shared trait that drives many stocks together, such as cheapness, size or recent momentum. A fund long cheap, slow-growing shares and short expensive, fast-growing ones is partly making one big bet on cheap stocks beating expensive ones; if that reverses, both sides lose at once even if every company analysis was right. Good funds measure these exposures and size them deliberately rather than discovering them in a bad month."}}, {"@type": "Question", "name": "How does a global macro fund make money, and what tends to go wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Macro funds bet on how economies and policy will move, through rates, currencies, commodities and indices; being right too early is as costly as being wrong. A global macro fund forms top-down views, starting from the economy rather than individual companies, and expresses them in the most liquid markets: government bonds, interest rate futures, currencies, commodities and stock indices. Say a manager believes inflation will fall faster than the market expects, so the central bank will cut interest rates more than is priced in. The fund buys two-year government bonds or the equivalent futures; if cuts arrive, yields fall and bond prices rise. The edge is seeing a change in policy or growth before prices reflect it, and positions are often expressed through futures and options, which give large exposure for little cash. The risks are timing, since a correct view can lose money for months before it pays; sudden policy surprises, such as an unexpected central bank decision or government intervention; crowded consensus trades that unwind together; and the leverage inherent in futures, which turns a modest price move into a large loss."}}, {"@type": "Question", "name": "What is event-driven investing, and what are its main sub-strategies?", "acceptedAnswer": {"@type": "Answer", "text": "Event-driven funds trade the price gap created by a specific corporate event, such as a takeover, spin-off, restructuring or activist campaign. Event-driven investing looks for situations where a specific corporate event will change a security's value, and where the market is pricing that event wrongly. Merger arbitrage, the biggest sub-strategy, trades announced takeovers, buying the target's shares below the offer price and collecting the gap if the deal completes. Special situations covers other events: a spin-off, where a company separates a division into a newly listed business that some shareholders sell regardless of price; a share being added to or removed from an index, which forces index funds to trade; a large buyback or asset sale. Distressed investing buys the debt of companies in or near default, betting on what creditors will recover. Activism buys a stake and pushes the board for change, such as selling a division, returning cash or replacing management. What unites them is that the return depends on the event and its timing more than on the stock market."}}, {"@type": "Question", "name": "A target agrees a cash takeover at £10.00 a share. Its shares trade at £9.60 and completion is expected in four months. What is the spread, and the rough annualised return?", "acceptedAnswer": {"@type": "Answer", "text": "The merger arbitrage spread is the gap to the offer divided by today's price, then scaled up for how long the deal takes to close. The gross spread is the offer price minus the current price: £10.00 minus £9.60, or £0.40. As a return on the money invested, divide by what you pay today, not by the offer: £0.40 ÷ £9.60 is about 4.2%. If the deal closes in four months, that return is earned three times a year on a simple basis, so the annualised return is about 4.2% × 3, roughly 12.5%. That is the number merger arbitrage funds compare across deals, because a 4% spread over one month is far more attractive than 4% over two years. The spread exists because the deal might fail: regulators can block it, the buyer's financing can collapse, or shareholders can vote it down. Dividing by the offer price, which gives 4.0%, is the common slip; forgetting to annualise makes long, slow deals look as good as quick ones."}}, {"@type": "Question", "name": "Before the bid the target traded at £7.50. The cash offer is £10.00 and the shares now trade at £9.60. What chance of completion is the market implying?", "acceptedAnswer": {"@type": "Answer", "text": "Today's price is a probability-weighted blend of the offer price and the fallback price if the deal breaks. If the deal completes, the shares are worth the offer, £10.00. If it breaks, assume they fall back to roughly where they traded before the bid, £7.50. The current price should sit between the two, weighted by the probability of completion, p. So £9.60 = p × £10.00 + (1 − p) × £7.50, which rearranges to p = (£9.60 − £7.50) ÷ (£10.00 − £7.50) = £2.10 ÷ £2.50 = 84%. This ignores the time value of money and any dividends, so it is a rough guide. It also shows the shape of the trade: the arbitrageur stands to make £0.40 if the deal closes and lose about £2.10 if it breaks, which is why merger arbitrage is described as collecting small, frequent gains against occasional large losses. A fund buys only if it thinks completion is clearly more likely than 84%. The mistake of dividing £9.60 by £10.00 gives 96% and ignores the downside entirely."}}, {"@type": "Question", "name": "How does merger arbitrage work when the buyer pays in its own shares rather than cash?", "acceptedAnswer": {"@type": "Answer", "text": "In a share deal the arbitrageur buys the target and shorts the buyer at the exchange ratio, locking in the spread whatever the buyer's shares do. In a share deal the target's holders receive a fixed number of the buyer's shares for each of theirs, the exchange ratio. Say it is 0.5, the buyer's shares are £20.00, so each target share is worth £10.00 on completion, and the target trades at £9.50. If the arbitrageur only bought the target, it would also be betting on the buyer's share price, which could fall before completion. So it buys 1,000 target shares for £9,500 and shorts 500 buyer shares for £10,000. On completion the 1,000 target shares turn into 500 buyer shares, which are handed back to close the short. The profit is the £500 gap, about 5.3% of the £9,500 invested, regardless of where the buyer's shares end up. The remaining risks are the deal failing, which leaves a long target and short buyer position that can lose on both legs, the cost of borrowing the buyer's shares, and any dividends the short must pay."}}, {"@type": "Question", "name": "How does a credit hedge fund make money, and how is that different from simply holding bonds?", "acceptedAnswer": {"@type": "Answer", "text": "Credit funds earn interest and profit from spreads tightening on improving borrowers, and can short weak credits rather than only owning them. A credit fund invests in corporate debt: bonds, loans and credit derivatives. Its return has two parts. Carry is the interest it earns while holding the debt. Spread change is the price move as the market reassesses a borrower; the credit spread is the extra yield over a government bond that a borrower pays for its default risk, and when it narrows the bond's price rises. A long-only bond fund mostly collects carry and hopes defaults are few. A credit hedge fund also shorts, usually through credit default swaps, contracts that pay out if a borrower defaults and rise in value as its credit worsens, so it can profit from a deteriorating company. It may run capital structure trades, such as owning a company's senior bonds while shorting its shares, betting that the shareholders, who are paid last, will suffer more if trouble comes. The risks are defaults, liquidity drying up so positions cannot be sold, and spreads widening across the whole market at once."}}, {"@type": "Question", "name": "In distressed investing, what is the fulcrum security, and why do funds focus on it?", "acceptedAnswer": {"@type": "Answer", "text": "The fulcrum is the most junior claim that is only partly covered by the company's value, so it usually receives the equity in a restructuring. Distressed funds buy the debt of companies in or near default, often far below face value, betting on what they will recover in a restructuring. Claims are repaid in order of seniority: secured lenders first, then unsecured bonds, then shareholders. Say the business is worth £500m as a going concern and has a £300m senior loan and £400m of bonds. The senior loan is covered in full. That leaves £200m for £400m of bonds, a recovery of 50p in the pound, and nothing for shareholders. The bonds are the fulcrum security: the first class whose value is impaired, and so the class that is typically converted into the new equity of the restructured company. Funds focus on it because it controls the outcome and carries the upside. If the bonds can be bought at 35p and the business recovers, the new equity can be worth well over 50p. The work is valuing the business accurately, since a small change in enterprise value moves the recovery a lot."}}, {"@type": "Question", "name": "What is relative value investing, and why does it usually involve a lot of leverage?", "acceptedAnswer": {"@type": "Answer", "text": "Relative value funds bet that small gaps between closely related prices will close; the gaps are so small that leverage is needed to make them worthwhile. Relative value funds look for two securities whose prices should be closely linked but have drifted apart, then buy the cheap one and sell the expensive one, betting on convergence, the gap closing. Classic examples are a government bond and the futures contract on it, two bonds of almost identical maturity, or the same company's shares listed in two markets. Because the two legs offset each other, market direction barely matters, but the mispricings are tiny. If a trade is expected to earn 0.3% on the position, that is not worth doing on unborrowed capital, so the fund runs, say, 10 times leverage, turning 0.3% into 3% on its own money before funding costs. The danger runs the other way too: a 1% move against the position at 10 times leverage is a 10% loss of capital. Gaps can also widen before they close, and if lenders raise collateral demands at that moment the fund may be forced to sell at the worst price."}}, {"@type": "Question", "name": "What is convertible arbitrage, and where does its profit come from?", "acceptedAnswer": {"@type": "Answer", "text": "Buy a convertible bond, short the shares against it, and earn the coupon plus trading gains from rebalancing the hedge, while the bond's floor limits the downside. A convertible bond is a bond the holder can swap for a fixed number of the issuer's shares, so it combines a bond with an option on the shares. Convertible arbitrage buys the convertible and shorts the company's shares in proportion to delta, how much the bond's price moves for a small move in the share price. If the shares fall, the bond falls less, cushioned by its value as a plain bond, and the short gains; if they rise, the bond gains and the short loses less than the bond makes. Each time the price moves, the fund rebalances the hedge, effectively selling shares after rises and buying after falls, so a volatile share generates trading profit. Add the bond's coupon and the fund is effectively long volatility, bought cheaply through the option inside the convertible. It goes wrong when the issuer's credit worsens, so the bond floor falls away, when the borrowed shares are recalled, or when many arbitrageurs sell convertibles at once and prices drop sharply."}}, {"@type": "Question", "name": "How do quant funds make money, and what risks are specific to them?", "acceptedAnswer": {"@type": "Answer", "text": "Quant funds trade rules found in historical data; their risks are rules that only worked by chance, crowding, and markets changing behaviour. A quantitative fund trades according to models rather than individual judgement. Researchers test ideas on historical data and turn the ones that hold up into rules applied across thousands of securities. Common signals include momentum, the tendency of recent winners to keep winning for a while; value, cheap assets beating expensive ones; carry, earning the yield gap between assets; and short-term statistical patterns such as related stocks drifting apart and back. Each trade has only a small edge, so the profit comes from making many of them with tight cost control. Trend-following funds apply a similar approach to futures markets. Three risks are specific. Overfitting is finding a pattern that fitted past data by chance and fails in live trading. Crowding arises when many funds hold similar signals, so one forced seller hurts the rest; there have been episodes in which quant funds lost heavily within days as they unwound the same positions together. Regime change is a shift in how markets behave, which can switch off a signal that worked for years."}}, {"@type": "Question", "name": "How does a multi-strategy platform fund work, and why has the model grown?", "acceptedAnswer": {"@type": "Answer", "text": "A multi-strategy platform runs many independent teams under central risk control, cutting capital fast from teams that lose and so smoothing the fund's returns. A multi-strategy platform hires many separate investment teams, often called pods, each led by a portfolio manager running a slice of the fund's capital in one strategy or sector. A central risk team sets tight limits: pods are usually expected to be close to market-neutral, holding offsetting longs and shorts so the market's direction matters little, and a pod that loses a set amount, say 5% of its capital, has its allocation cut, with a larger loss leading to it being closed. Capital moves towards teams that are making money. Because many uncorrelated pods are combined and losers are cut quickly, the fund's overall returns are smoother than any single team's, and the platform can use leverage on that steadier stream. Investors like the consistency. The costs are high: many platforms pass expenses such as pay and data straight to investors instead of charging a fixed management fee, and competition for proven portfolio managers is intense. For a candidate, it means a culture of strict risk limits and little tolerance for drawdowns."}}, {"@type": "Question", "name": "Which hedge fund strategies use the most leverage, and why can leverage turn a sound trade into a forced loss?", "acceptedAnswer": {"@type": "Answer", "text": "Leverage is highest where expected price moves are smallest, and the danger is being forced to sell before a correct trade pays off. Leverage tends to be inversely related to how much each trade is expected to move. Relative value and fixed income arbitrage trades target tiny price gaps, so they may run gross exposure many times capital. Market-neutral platforms and quant funds use moderate leverage on diversified books. Long/short equity funds typically run gross exposure of about one and a half to two and a half times capital, and distressed funds use little, since their positions are already risky and hard to sell. Leverage itself does not change whether a trade is right; it changes whether the fund survives the path. Borrowed money comes with margin, collateral the lender can demand more of when prices move against the fund. Suppose a fund has £100m of capital and £1bn of positions, and the spread it bet on widens so the positions lose 3%, £30m. Lenders ask for more collateral, the fund sells to raise it, and if others hold the same trade, its selling widens the gap further. A trade that would have converged months later becomes a realised loss now."}}, {"@type": "Question", "name": "A fund returns 15% after its management fee and charges 20% of profits above a 6% hurdle. What is the performance fee under a hard hurdle and under a soft hurdle?", "acceptedAnswer": {"@type": "Answer", "text": "A hard hurdle charges the performance fee only on returns above the hurdle; a soft hurdle charges it on the whole gain once the hurdle is cleared. Hedge funds charge a management fee, a yearly percentage of assets paid whatever happens, and a performance fee, a share of profits; the traditional level is 2 and 20, 2% and 20%. A hurdle is a minimum return the fund must beat before any performance fee is due, often set at a cash interest rate so the manager is not paid for returns investors could earn on deposit. Under a hard hurdle the fee applies only to the return above it: 15% minus 6% is 9%, and 20% of 9% is 1.8%, so investors keep 13.2%. Under a soft hurdle, once the fund clears 6% the fee applies to the whole gain: 20% of 15% is 3.0%, leaving investors 12.0%. Had the fund returned 5%, neither version would charge a performance fee. The common slips are to treat a soft hurdle like a hard one, giving 1.8% for both, or to ignore the hurdle altogether, giving 3.0% for both. A hard hurdle is the better term for investors, and either kind usually sits alongside a high-water mark, which stops fees being charged twice on the same gains."}}, {"@type": "Question", "name": "Why do hedge funds restrict how quickly investors can withdraw money, and how should those terms match the strategy?", "acceptedAnswer": {"@type": "Answer", "text": "A fund's redemption terms must match how fast it can sell its assets; promising quick exits on illiquid assets invites a fire sale. Investors can usually withdraw only at set intervals, such as monthly or quarterly, after a notice period, and new money may face a lock-up, an initial period during which it cannot be withdrawn at all. Many funds can also impose a gate, a cap on how much can be withdrawn on any one date. These terms exist to stop a mismatch between what investors are promised and what the fund can sell. A long/short fund trading large, liquid shares can sell a quarter of its book in days, so monthly or quarterly liquidity is reasonable. A distressed fund holding bonds that trade rarely might need months to sell without crushing the price, so it needs a long lock-up and infrequent redemptions. If the terms are too generous, a wave of withdrawals forces the manager to sell the easiest assets first, leaving remaining investors with the hardest-to-sell ones, and the fire sale itself drives prices down. Matching liquidity terms to the assets protects the investors who stay."}}, {"@type": "Question", "name": "In a sharp market sell-off, which hedge fund strategies tend to suffer and which can benefit?", "acceptedAnswer": {"@type": "Answer", "text": "In a crash, strategies relying on liquidity and deals completing usually suffer; trend-following and some macro funds can profit. In a sudden sell-off, correlations between assets rise, meaning things that normally move independently fall together, and liquidity, the ability to trade without moving the price, dries up. Long/short equity funds that are net long lose on their market exposure, and crowded positions unwind. Merger arbitrage suffers as deals look riskier, buyers' financing becomes uncertain and spreads widen, even on deals that eventually complete. Convertible arbitrage, credit and relative value strategies lose as spreads widen and leveraged holders are forced to sell. Trend-following funds, which go short as prices fall, often profit if the decline lasts long enough for trends to form, though a sharp reversal can hurt them. Some macro funds gain from positions such as long government bonds or short risky currencies. This is why investors value strategies that hold up in a crisis: the diversification a hedge fund promises matters most in exactly the months when ordinary portfolios are falling."}}, {"@type": "Question", "name": "Which hedge fund strategy interests you most, and how should you answer that question in an interview?", "acceptedAnswer": {"@type": "Answer", "text": "Pick one strategy, explain how it makes money and loses it, show you already think like its investors, and tie it to the fund in front of you. The question tests whether your interest is real, so a vague answer such as macro, because I follow the news, is weak. A strong answer has four parts. Name one strategy and explain in a sentence how it makes money. Explain what skill it rewards: long/short equity rewards deep company research, merger arbitrage rewards legal and regulatory judgement, macro rewards linking economic data to prices. Show evidence that you already do the work, such as a current takeover you have followed, with the spread, the main risk to completion and whether you would own it, or a stock you have researched with a view the market does not share. Finally, connect it to the fund you are talking to: if it runs long/short equity, an answer centred on macro trading invites the question of why you applied. Knowing what makes the strategy lose money, and saying so, signals maturity more than enthusiasm does."}}]}</script>
 
   <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
     by, or sourced from any university, employer, or prep platform.</p>
-    <p><a href="https://viewprep.net/?deck=hfstrategies">Study these cards interactively</a> &middot;
-       <a href="https://viewprep.net/decks/">All decks</a> &middot;
-       <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
-       <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
-       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
-       <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
-       <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
-       <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
-       <a href="https://viewprep.net/terms.html">Terms</a></p>
   </footer>
 </div>
 <script>
@@ -1012,26 +1020,26 @@ a{color:inherit;}
   function paint(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(btn){btn.setAttribute('aria-pressed',String(d));}
-    if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
   }
   paint();
-  var drop=document.querySelector('.nav-drop');
-  if(drop){
-    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
-    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
-    trig.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(drop.classList.contains('is-open')){close();return;}
-      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
-      panel.style.left='';
-      if(window.innerWidth>720){
-        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
-        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
-      }
-    });
-    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
   }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}
