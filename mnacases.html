@@ -289,7 +289,8 @@ a{color:inherit;}
   all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
   min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
 }
-.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu .mm-label{margin:0;padding:var(--s-5) 0 var(--s-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-faint);}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink);}
 .mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
 @media (max-width:820px){
   .site-header{gap:var(--s-3);}
@@ -318,7 +319,7 @@ a{color:inherit;}
 .btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
 .prev-btn[disabled]{opacity:.4;cursor:default;}
-.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .account-btn:hover{background:var(--ink-hover);}
 .btn-text{
   all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
@@ -336,6 +337,11 @@ a{color:inherit;}
 @media (max-width:480px){
   .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
   .cta-long{display:none;}
+}
+@media (max-width:359px){
+  .cta-mid{display:none;}
+  .header-actions{gap:0;}
+  .theme-btn,.icon-btn,.menu-btn{width:2.25rem;height:2.25rem;}
 }
 
 .link-back{
@@ -377,6 +383,10 @@ a{color:inherit;}
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
+/* ---------- skip link: hidden until it receives keyboard focus ---------- */
+.skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
+.skip-link:focus{left:var(--gutter);}
+
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
      the header does not jump when you move between them; the reading column
@@ -384,13 +394,13 @@ a{color:inherit;}
   .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
   .page > :not(.site-header):not(.site-footer){max-width:48rem;}
 
-  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
   .crumb a{color:inherit;text-decoration:none;}
   .crumb a:hover{color:var(--ink);}
   h1{
-    font-family:var(--display);font-weight:800;text-transform:uppercase;
-    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
-    margin:0 0 var(--s-5);text-wrap:balance;
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
   }
   .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
   .meta-row{
@@ -410,14 +420,13 @@ a{color:inherit;}
     margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
     color:var(--ink-soft);
   }
-  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
   .card h2{
     font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
     letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
   }
   .takeaway{
     font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
-    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+    margin:0 0 var(--s-4);
   }
   .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
   .diagram{margin:0 0 var(--s-5);}
@@ -445,7 +454,7 @@ a{color:inherit;}
   .deck-item:first-child{border-top:var(--rule-strong);}
   .deck-item::before{
     content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
-    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
   }
   .deck-item .deck-tag{display:none;}
   .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
@@ -513,10 +522,16 @@ a{color:inherit;}
   .prose li{margin:0 0 var(--s-2);line-height:1.7;}
   .prose a{color:var(--link);text-underline-offset:3px;}
   .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
 
   /* calls to action are ruled bands, not boxes */
   .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
-    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
     background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
   .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
   @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
@@ -568,7 +583,7 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="account-btn" href="https://viewprep.net/#learn">Start learning</a>
+      <a class="account-btn" href="https://viewprep.net/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -577,6 +592,7 @@ a{color:inherit;}
       <a href="https://viewprep.net/#learn">Learn</a>
       <a href="https://viewprep.net/#practice">Practice</a>
       <a href="https://viewprep.net/#reviews">My reviews</a>
+      <p class="mm-label">Resources</p>
       <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
       <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
       <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
@@ -587,8 +603,8 @@ a{color:inherit;}
   <div id="content" tabindex="-1"></div>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>
 
-  <a class="archive-banner" href="https://viewprep.net/#catalog"><span>ViewPrep now focuses on finance careers: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management.</span><span class="archive-banner-go">Explore the tracks &#8594;</span></a>
-  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Decks</a> / Consulting</p>
+  <a class="archive-banner" href="https://viewprep.net/#catalog"><span>ViewPrep now focuses on finance careers: investment banking, private equity, private credit, hedge funds, equity research and asset &amp; wealth management.</span><span class="archive-banner-go">Explore career paths &#8594;</span></a>
+  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Consulting</p>
   <h1>M&amp;A &amp; Due Diligence Cases</h1>
   <p class="lede">Companies buy other companies all the time, and somebody has to tell them whether it is a good idea. That somebody is often a consultant, which is why acquisition cases turn up so heavily in interviews. This deck sits on the client’s side of the table: why buy at all, whether the target is really the business it claims to be, what it is genuinely worth to this particular buyer, and whether the two can be put together without breaking either one. You will lean on the structuring, market, profitability and strategy work you have already done, now applied to a decision with a price tag attached. No finance background assumed.</p>
   <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>15 cards</span><span>Consulting</span><span>Free, no signup</span></div>
@@ -883,8 +899,8 @@ a{color:inherit;}
     <p class="answer">Land on a conditional yes: proceed, but only at or below the walk-away price, and only with retention packages agreed for the two managers and a multi-year commitment from the largest customer before signing. Then give the two facts driving it, the market growth and the defensible cost synergies, and name the risk you are knowingly accepting. Conditions are not hedging, they convert your two open risks into things the client can act on while it still has leverage. A findings list with no decision in it is unfinished work.</p>
   </article>
   <div class="cta-band">
-    <p>This deck is no longer updated. The current decks cover seven finance careers, with scheduled review so the cards come back before you forget them.</p>
-    <a class="btn" href="https://viewprep.net/#catalog">Explore the tracks</a>
+    <p>This topic is no longer updated. The current topics cover seven finance careers, with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/#catalog">Explore career paths</a>
   </div>
   <h2 class="track">More consulting decks</h2>
   <div class="deck-list">
@@ -912,7 +928,7 @@ a{color:inherit;}
     <div class="footer-cols">
       <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
       <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all topics</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
       <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
     </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed

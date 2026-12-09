@@ -67,49 +67,64 @@ UNIT_PRE = {"m": "&pound;", "p": "&pound;"}
 UNIT_POST = {"m": "m", "%": "%", "x": "x", "yrs": "years"}
 
 CSS = """
-  .calc-index{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-7);padding:0;list-style:none;}
-  .calc-index a{display:inline-flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-4);
-    border:1px solid var(--line);border-radius:var(--r-1);color:var(--ink);text-decoration:none;
-    font-size:var(--fs-sm);font-weight:600;background:var(--surface);}
-  .calc-index a:hover{border-color:var(--ink);}
-  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
-    padding:0 var(--s-6) var(--s-6);margin:0 0 var(--s-6);box-shadow:var(--shadow-card);scroll-margin-top:var(--s-6);}
-  .calc-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4);
-    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);}
-  .calc-head h2{font-family:var(--display);font-weight:700;font-size:var(--fs-xl);letter-spacing:var(--tr-heading);margin:0;}
-  .calc-head a{font-size:var(--fs-sm);color:var(--link);text-decoration:none;white-space:nowrap;}
-  .calc-head a:hover{text-decoration:underline;text-underline-offset:3px;}
-  .calc-intro{color:var(--ink-soft);font-size:var(--fs-md);line-height:1.6;margin:0 0 var(--s-5);}
-  .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--s-4);margin:0 0 var(--s-5);}
+  /* the directory: every calculator, one line on what it answers */
+  .page > .calc-index:not(.site-header):not(.site-footer),
+  .page > .calc:not(.site-header):not(.site-footer){max-width:66rem;}
+  .calc-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));column-gap:var(--s-6);
+    margin:0 0 var(--s-7);padding:0;list-style:none;border-top:1px solid var(--line);}
+  .calc-index li{border-bottom:1px solid var(--line-soft);}
+  .calc-index a{display:flex;flex-direction:column;gap:2px;padding:var(--s-3) 0;color:inherit;text-decoration:none;}
+  .calc-index b{font-size:var(--fs-md);font-weight:600;color:var(--ink-strong);}
+  .calc-index span{font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.45;}
+  @media (hover:hover){ .calc-index a:hover b{text-decoration:underline;text-underline-offset:3px;} }
+  .calc-index a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  .calc{border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);
+    padding:var(--s-5) var(--s-6) var(--s-6);margin:0 0 var(--s-6);scroll-margin-top:var(--s-6);}
+  .calc-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-4);margin:0 0 var(--s-1);}
+  .calc-head h2{font-family:var(--display);font-weight:650;font-size:1.375rem;letter-spacing:-.02em;margin:0;color:var(--ink-strong);}
+  .calc-head a{font-size:var(--fs-sm);color:var(--link);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;white-space:nowrap;}
+  .calc-head a:hover{text-decoration-color:currentColor;}
+  .calc-intro{color:var(--ink-soft);font-size:var(--fs-md);line-height:1.6;margin:0 0 var(--s-5);max-width:62ch;}
+  .calc-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);}
+  .calc-inputs,.calc-out{min-width:0;}
+  @media (min-width:900px){
+    .calc-body{grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);gap:var(--s-7);}
+    .calc-out{border-left:1px solid var(--line-soft);padding-left:var(--s-6);}
+  }
+  @media (max-width:899px){ .calc-out{border-top:1px solid var(--line-soft);padding-top:var(--s-5);} }
+  .calc-inputs{display:flex;flex-direction:column;gap:var(--s-4);}
   .calc-field{display:flex;flex-direction:column;gap:var(--s-1);}
-  .calc-field label{font-size:var(--fs-xs);color:var(--ink-soft);line-height:1.35;}
-  .calc-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-1);background:var(--bg);
+  .calc-field label{font-size:var(--fs-sm);color:var(--ink);line-height:1.35;}
+  .calc-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-input,8px);background:var(--bg);
     min-height:var(--control-h);padding:0 var(--s-3);gap:var(--s-1);}
   .calc-in:focus-within{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  .calc-in:has(input[aria-invalid="true"]){border-color:var(--red);}
   .calc-in input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--ink);
-    font-family:var(--body);font-size:var(--fs-md);font-variant-numeric:tabular-nums;padding:0;outline:none;}
+    font-family:var(--mono);font-size:var(--fs-md);font-variant-numeric:tabular-nums;padding:0;outline:none;}
   .calc-u{color:var(--ink-faint);font-size:var(--fs-sm);}
-  .calc-out{border-top:var(--rule-strong);padding-top:var(--s-4);}
-  .calc-main{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-7);margin:0 0 var(--s-4);}
-  .calc-kpi dt{font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-faint);margin:0 0 var(--s-1);}
-  .calc-kpi dd{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);
-    font-variant-numeric:tabular-nums;color:var(--ink);}
-  .calc-work{list-style:none;margin:0 0 var(--s-4);padding:0;font-size:var(--fs-sm);line-height:1.6;color:var(--ink-soft);
-    font-variant-numeric:tabular-nums;}
-  .calc-work li{padding:var(--s-1) 0;border-bottom:var(--rule);}
+  .calc-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--s-4) var(--s-5);margin:0 0 var(--s-5);}
+  .calc-kpi dt{font-size:var(--fs-sm);font-weight:500;color:var(--ink-soft);margin:0 0 var(--s-1);line-height:1.35;}
+  .calc-kpi dd{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(1.25rem,1.05rem + .8vw,1.625rem);
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink-strong);}
+  .calc-work{list-style:none;margin:0 0 var(--s-5);padding:0;font-size:var(--fs-sm);line-height:1.6;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;border-top:1px solid var(--line-soft);}
+  .calc-work li{padding:var(--s-2) 0;border-bottom:1px solid var(--line-soft);}
   .calc-work b{color:var(--ink);font-weight:600;}
-  .calc-note{margin:0;padding-left:var(--s-4);border-left:2px solid var(--accent);color:var(--ink);font-size:var(--fs-md);line-height:1.6;}
-  .calc-err{color:var(--red);font-size:var(--fs-sm);margin:0 0 var(--s-3);}
-  .calc-sens{border-collapse:collapse;margin:0 0 var(--s-4);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
-  .calc-sens th,.calc-sens td{padding:var(--s-1) var(--s-3);border:var(--rule);text-align:right;}
-  .calc-sens th{color:var(--ink-faint);font-weight:600;}
-  .calc-sens .is-base{color:var(--ink);font-weight:700;background:var(--hover);}
-  .calc-reset{margin-top:var(--s-4);background:none;border:0;padding:0;color:var(--link);font-size:var(--fs-sm);cursor:pointer;}
-  .calc-reset:hover{text-decoration:underline;text-underline-offset:3px;}
-  @media (max-width:640px){
-    .calc{padding:0 var(--s-4) var(--s-5);}
-    .calc-head{margin:0 calc(-1 * var(--s-4)) var(--s-4);padding:var(--s-3) var(--s-4);}
-  }
+  .calc-note-h{font-size:var(--fs-sm);font-weight:600;color:var(--ink-strong);margin:0 0 var(--s-1);}
+  .calc-note{margin:0;color:var(--ink);font-size:var(--fs-md);line-height:1.6;}
+  .calc-err{color:var(--red);font-size:var(--fs-sm);line-height:1.5;margin:0;}
+  .calc-sens-wrap{overflow-x:auto;margin:0 0 var(--s-5);}
+  .calc-sens{border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
+  .calc-sens caption{text-align:left;font-size:var(--fs-sm);font-weight:600;color:var(--ink-strong);padding:0 0 var(--s-2);}
+  .calc-sens th,.calc-sens td{padding:var(--s-1) var(--s-3);border:1px solid var(--line-soft);text-align:right;white-space:nowrap;}
+  .calc-sens th{color:var(--ink-soft);font-weight:500;}
+  .calc-sens .is-base{color:var(--ink-strong);font-weight:700;background:var(--selected);}
+  .calc-reset{all:unset;align-self:flex-start;cursor:pointer;font-size:var(--fs-sm);font-weight:600;color:var(--ink-strong);
+    text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;min-height:2.25rem;}
+  .calc-reset:hover{text-decoration-color:currentColor;}
+  .calc-reset:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px;}
+  @media (max-width:640px){ .calc{padding:var(--s-4) var(--s-4) var(--s-5);} .calc-head{flex-direction:column;gap:var(--s-1);} }
 """
 
 JS = r"""
@@ -124,17 +139,19 @@ JS = r"""
   var CALC = {
     tv: function(i){
       var r = i.r / 100, g = i.g / 100;
+      if (i.n < 0 || i.n > 100) { return { err: 'Enter a forecast of between 0 and 100 years.' }; }
+      if (i.r <= -100 || i.g <= -100) { return { err: 'Rates must be above −100%.' }; }
       if (g >= r) { return { err: 'The growth rate must be below the discount rate, or the formula gives an infinite (or negative) value.' }; }
       var tv = i.fcf * (1 + g) / (r - g), pv = tv / Math.pow(1 + r, i.n);
       var rows = [], gs = [i.g - 1, i.g, i.g + 1], rs = [i.r - 1, i.r, i.r + 1];
-      var sens = '<table class="calc-sens"><tr><th>WACC ↓ / growth →</th>' +
+      var sens = '<div class="calc-sens-wrap"><table class="calc-sens"><caption>Terminal value at other rates</caption><tr><th scope="col">WACC ↓ / growth →</th>' +
         gs.map(function(x){ return '<th>' + pc(x) + '</th>'; }).join('') + '</tr>' +
         rs.map(function(rr){
-          return '<tr><th>' + pc(rr) + '</th>' + gs.map(function(gg){
+          return '<tr><th scope="row">' + pc(rr) + '</th>' + gs.map(function(gg){
             var val = gg / 100 >= rr / 100 ? 'n/a' : m(i.fcf * (1 + gg / 100) / (rr / 100 - gg / 100));
             return '<td' + (rr === i.r && gg === i.g ? ' class="is-base"' : '') + '>' + val + '</td>';
           }).join('') + '</tr>';
-        }).join('') + '</table>';
+        }).join('') + '</table></div>';
       var hi = i.fcf * (1 + g + 0.01) / (r - g - 0.01);
       return {
         kpis: [['Terminal value', m(tv)], ['Worth today', m(pv)], ['Implied multiple of final cash flow', mx(tv / i.fcf)]],
@@ -151,6 +168,8 @@ JS = r"""
     },
     wacc: function(i){
       var tot = i.e + i.d;
+      if (i.e < 0 || i.d < 0) { return { err: 'Equity value and debt cannot be negative.' }; }
+      if (i.t < 0 || i.t > 100) { return { err: 'Enter a tax rate between 0% and 100%.' }; }
       if (tot <= 0) { return { err: 'Enter a positive equity value or debt.' }; }
       var we = i.e / tot, wd = i.d / tot, kdat = i.kd * (1 - i.t / 100), w = we * i.ke + wd * kdat;
       return {
@@ -164,6 +183,9 @@ JS = r"""
       };
     },
     lbo: function(i){
+      if (i.ebitda <= 0 || i.em <= 0 || i.xm <= 0) { return { err: 'Enter a positive EBITDA, entry multiple and exit multiple.' }; }
+      if (i.lev < 0 || i.repay < 0) { return { err: 'Debt and debt repaid cannot be negative.' }; }
+      if (i.g <= -100) { return { err: 'Growth must be above −100% a year.' }; }
       var ev = i.ebitda * i.em, debt = i.ebitda * i.lev, eq = ev - debt;
       if (eq <= 0) { return { err: 'Debt is larger than the price paid, so the sponsor puts in no equity. Lower the debt multiple.' }; }
       if (i.yrs <= 0) { return { err: 'Enter a holding period of at least one year.' }; }
@@ -184,6 +206,10 @@ JS = r"""
     },
     ad: function(i){
       if (i.ash <= 0 || i.px <= 0) { return { err: 'Enter a positive share count and share price.' }; }
+      if (i.ani === 0) { return { err: 'The buyer’s net income cannot be zero: there would be no EPS to compare against.' }; }
+      if (i.price < 0) { return { err: 'The price paid cannot be negative.' }; }
+      if (i.stock < 0 || i.stock > 100) { return { err: 'The share of the price paid in new shares must be between 0% and 100%.' }; }
+      if (i.t < 0 || i.t > 100) { return { err: 'Enter a tax rate between 0% and 100%.' }; }
       var eps0 = i.ani / i.ash, sv = i.price * i.stock / 100, dv = i.price - sv, ns = sv / i.px;
       var intx = dv * i.kd / 100 * (1 - i.t / 100), syn = i.syn * (1 - i.t / 100);
       var ni = i.ani + i.tni + syn - intx, eps1 = ni / (i.ash + ns), chg = (eps1 / eps0 - 1) * 100;
@@ -204,6 +230,8 @@ JS = r"""
     },
     cov: function(i){
       if (i.ebitda <= 0) { return { err: 'Enter a positive EBITDA.' }; }
+      if (i.maxlev <= 0 || i.mincov < 0) { return { err: 'Enter a positive maximum leverage and a minimum interest cover of zero or more.' }; }
+      if (i.int < 0) { return { err: 'Interest paid cannot be negative.' }; }
       var lev = i.nd / i.ebitda, cover = i.int > 0 ? i.ebitda / i.int : Infinity;
       var floorLev = i.maxlev > 0 ? i.nd / i.maxlev : 0, hLev = (1 - floorLev / i.ebitda) * 100;
       var floorCov = i.int * i.mincov, hCov = (1 - floorCov / i.ebitda) * 100;
@@ -222,6 +250,8 @@ JS = r"""
     },
     bond: function(i){
       if (i.yrs < 1 || i.yrs > 100 || Math.round(i.yrs) !== i.yrs) { return { err: 'Enter a whole number of years from 1 to 100.' }; }
+      if (i.face <= 0) { return { err: 'Enter a positive face value.' }; }
+      if (i.y <= -100) { return { err: 'The yield must be above −100%.' }; }
       function price(y){ var p = 0, cpn = i.face * i.c / 100; for (var t = 1; t <= i.yrs; t++){ p += (cpn + (t === i.yrs ? i.face : 0)) / Math.pow(1 + y, t); } return p; }
       var y = i.y / 100, p = price(y), cpn = i.face * i.c / 100, wsum = 0;
       for (var t = 1; t <= i.yrs; t++){ wsum += t * (cpn + (t === i.yrs ? i.face : 0)) / Math.pow(1 + y, t); }
@@ -243,18 +273,26 @@ JS = r"""
 
   Array.prototype.forEach.call(document.querySelectorAll('form.calc-form'), function(form){
     var id = form.getAttribute('data-calc'), out = form.querySelector('.calc-out');
+    function label(el){ var l = form.querySelector('label[for="' + el.id + '"]'); return l ? l.textContent : el.name; }
+    function fail(msg){ out.innerHTML = '<p class="calc-err" role="alert">' + msg + '</p>'; }
     function run(){
-      var inp = {}, bad = false;
+      var inp = {}, missing = [];
       Array.prototype.forEach.call(form.querySelectorAll('input'), function(el){
-        var n = v(form, el.name); inp[el.name] = n; if (!isFinite(n)) { bad = true; }
+        var n = v(form, el.name); inp[el.name] = n;
+        var ok = isFinite(n) && Math.abs(n) < 1e9;
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok) { missing.push(label(el)); }
       });
-      if (bad) { out.innerHTML = '<p class="calc-err">Fill in every box with a number.</p>'; return; }
+      if (missing.length) { fail('Enter a realistic number in every box. Check: ' + missing.join('; ') + '.'); return; }
       var r = CALC[id](inp);
-      if (r.err) { out.innerHTML = '<p class="calc-err">' + r.err + '</p>'; return; }
-      out.innerHTML = '<dl class="calc-main">' + r.kpis.map(function(k){
+      if (r.err) { fail(r.err); return; }
+      var html = '<dl class="calc-main">' + r.kpis.map(function(k){
           return '<div class="calc-kpi"><dt>' + k[0] + '</dt><dd>' + k[1] + '</dd></div>'; }).join('') + '</dl>' +
-        '<ol class="calc-work">' + r.work.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ol>' +
-        (r.extra || '') + '<p class="calc-note">' + r.note + '</p>';
+        '<ol class="calc-work" aria-label="Working">' + r.work.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ol>' +
+        (r.extra || '') + '<p class="calc-note-h">What to notice</p><p class="calc-note">' + r.note + '</p>';
+      // A last check: never show a result the arithmetic could not produce.
+      if (/NaN|Infinity|∞/.test(html)) { fail('These numbers do not give a meaningful result. Check that each value is realistic.'); return; }
+      out.innerHTML = html;
     }
     form.addEventListener('input', run);
     form.addEventListener('submit', function(e){ e.preventDefault(); run(); });
@@ -276,29 +314,31 @@ def body(esc, site):
     out.append('  <p class="lede">The six formulas interviewers most often ask you to work through out loud. '
                "Change any number and the answer, the working and what to notice all update. The starting "
                "numbers match the worked examples on the cards, so you can check one against the other.</p>")
-    out.append('  <ul class="calc-index">' + "".join(
-        f'<li><a href="#{cid}">{esc(t)}</a></li>' for cid, t, *_ in CALCS) + "</ul>")
+    out.append('  <ul class="calc-index" aria-label="Calculators on this page">' + "".join(
+        f'<li><a href="#{cid}"><b>{esc(t)}</b><span>{esc(intro)}</span></a></li>'
+        for cid, t, _d, _n, intro, _i in CALCS) + "</ul>")
     for cid, title, deck, deck_name, intro, inputs in CALCS:
         out.append(f'  <section class="calc" id="{cid}" aria-labelledby="{cid}-h">')
         out.append(f'    <div class="calc-head"><h2 id="{cid}-h">{esc(title)}</h2>'
-                   f'<a href="{site}/?deck={deck}">Practise the {esc(deck_name)} cards &rarr;</a></div>')
+                   f'<a href="{site}/?deck={deck}">Practise the {esc(deck_name)} cards</a></div>')
         out.append(f'    <p class="calc-intro">{esc(intro)}</p>')
         out.append(f'    <form class="calc-form" data-calc="{cid}" novalidate>')
-        out.append('      <div class="calc-grid">')
+        out.append('      <div class="calc-body">')
+        out.append('        <div class="calc-inputs">')
         for key, label, default, unit in inputs:
             fid = f"{cid}-{key}"
             pre = UNIT_PRE.get(unit, "")
             post = UNIT_POST.get(unit, "")
-            step = "any"
-            pre_h = f'<span class="calc-u">{pre}</span>' if pre else ""
-            post_h = f'<span class="calc-u">{post}</span>' if post else ""
-            out.append(f'        <div class="calc-field"><label for="{fid}">{esc(label)}</label>'
+            pre_h = f'<span class="calc-u" aria-hidden="true">{pre}</span>' if pre else ""
+            post_h = f'<span class="calc-u" aria-hidden="true">{post}</span>' if post else ""
+            out.append(f'          <div class="calc-field"><label for="{fid}">{esc(label)}</label>'
                        f'<div class="calc-in">{pre_h}'
-                       f'<input id="{fid}" name="{key}" type="number" inputmode="decimal" step="{step}" '
+                       f'<input id="{fid}" name="{key}" type="number" inputmode="decimal" step="any" '
                        f'value="{_num(default)}">{post_h}</div></div>')
+        out.append('          <button class="calc-reset" type="reset">Back to the example numbers</button>')
+        out.append("        </div>")
+        out.append('        <div class="calc-out" aria-live="polite"></div>')
         out.append("      </div>")
-        out.append('      <div class="calc-out" aria-live="polite"></div>')
-        out.append('      <button class="calc-reset" type="reset">Back to the example numbers</button>')
         out.append("    </form>")
         out.append("  </section>")
     out.append("  <script>" + JS + "</script>")

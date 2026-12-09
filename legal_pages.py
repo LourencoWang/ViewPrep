@@ -329,6 +329,7 @@ def commercial_body():
     o = []
     o.append('  <p class="crumb"><a href="/">ViewPrep</a> / Commercial awareness</p>')
     o.append("  <h1>Commercial awareness, without the panic</h1>")
+    o.append('  <p class="ed-meta">A guide &middot; {READ_MIN}-minute read</p>')
     o.append(_p("Every finance interview contains a version of the same "
                 "question: what is going on out there, and why do you care. It is the part most "
                 "candidates prepare last and lose points on first. This is a guide rather than a "

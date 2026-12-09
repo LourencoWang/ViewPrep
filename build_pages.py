@@ -59,13 +59,13 @@ STYLE = """
   .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
   .page > :not(.site-header):not(.site-footer){max-width:48rem;}
 
-  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
   .crumb a{color:inherit;text-decoration:none;}
   .crumb a:hover{color:var(--ink);}
   h1{
-    font-family:var(--display);font-weight:800;text-transform:uppercase;
-    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
-    margin:0 0 var(--s-5);text-wrap:balance;
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
   }
   .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
   .meta-row{
@@ -85,14 +85,13 @@ STYLE = """
     margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
     color:var(--ink-soft);
   }
-  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
   .card h2{
     font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
     letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
   }
   .takeaway{
     font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
-    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+    margin:0 0 var(--s-4);
   }
   .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
   .diagram{margin:0 0 var(--s-5);}
@@ -120,7 +119,7 @@ STYLE = """
   .deck-item:first-child{border-top:var(--rule-strong);}
   .deck-item::before{
     content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
-    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
   }
   .deck-item .deck-tag{display:none;}
   .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
@@ -188,10 +187,16 @@ STYLE = """
   .prose li{margin:0 0 var(--s-2);line-height:1.7;}
   .prose a{color:var(--link);text-underline-offset:3px;}
   .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
 
   /* calls to action are ruled bands, not boxes */
   .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
-    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
     background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
   .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
   @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
@@ -285,8 +290,8 @@ def site_header(section="cards", deck_id=None):
         f'            <a class="nav-link{cur(section == k)}" href="{SITE}{href}">{esc(name)}<small>{esc(sub)}</small></a>'
         for k, href, name, sub in RESOURCES)
     mm = "\n".join(f'      <a class="mm-sub" href="{SITE}{href}">{esc(name)}</a>' for k, href, name, sub in RESOURCES)
-    cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long"> these cards</span></a>'
-           if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start learning</a>')
+    cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long">&nbsp;these cards</span></a>'
+           if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>')
     return f"""  <header class="site-header">
     <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Main">
@@ -321,6 +326,7 @@ def site_header(section="cards", deck_id=None):
       <a href="{SITE}/#learn">Learn</a>
       <a href="{SITE}/#practice">Practice</a>
       <a href="{SITE}/#reviews">My reviews</a>
+      <p class="mm-label">Resources</p>
 {mm}
     </nav>
   </header>"""
@@ -334,7 +340,7 @@ FOOTER_COLS = (
     '      <div><h2>Practice</h2><ul><li><a href="{SITE}/#test">Interview questions</a></li>'
     '<li><a href="{SITE}/cases/">Case studies</a></li><li><a href="{SITE}/calculators.html">Calculators</a></li>'
     '<li><a href="{SITE}/#reviews">My reviews</a></li></ul></div>\n'
-    '      <div><h2>Resources</h2><ul><li><a href="{SITE}/decks/">Browse all cards</a></li>'
+    '      <div><h2>Resources</h2><ul><li><a href="{SITE}/decks/">Browse all topics</a></li>'
     '<li><a href="{SITE}/glossary.html">Glossary</a></li><li><a href="{SITE}/commercial-awareness.html">Commercial awareness</a></li>'
     '<li><a href="{SITE}/faq.html">FAQ</a></li></ul></div>\n'
     '      <div><h2>ViewPrep</h2><ul><li><a href="{SITE}/about.html">About and editorial standards</a></li>'
@@ -454,13 +460,12 @@ def deck_page(deck, all_decks, archived=False):
     out = [head(title, desc, canonical, None if archived else deck["id"],
                 track=None if archived else deck.get("track"), noindex=archived)]
     if archived:
-        out[0] = out[0].replace(f'href="{SITE}/">Study these cards</a>', f'href="{SITE}/#catalog">Explore the tracks</a>')
         out.append('  <a class="archive-banner" href="' + SITE + '/#catalog">'
                    '<span>ViewPrep now focuses on finance careers: investment banking, private equity, '
                    'private credit, hedge funds, equity research and asset &amp; wealth management.</span>'
-                   '<span class="archive-banner-go">Explore the tracks &#8594;</span></a>')
+                   '<span class="archive-banner-go">Explore career paths &#8594;</span></a>')
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / '
-               f'<a href="{SITE}/{OUT_DIR}/">Decks</a> / {esc(TRACK_NAME[deck["track"]])}</p>')
+               f'<a href="{SITE}/{OUT_DIR}/">Topics</a> / {esc(TRACK_NAME[deck["track"]])}</p>')
     out.append(f"  <h1>{esc(deck['name'])}</h1>")
     out.append(f'  <p class="lede">{esc(deck["intro"])}</p>')
     out.append('  <div class="meta-row">'
@@ -497,11 +502,11 @@ def deck_page(deck, all_decks, archived=False):
 
     out.append('  <div class="cta-band">')
     if archived:
-        out.append('    <p>This deck is no longer updated. The current decks cover seven finance careers, '
+        out.append('    <p>This topic is no longer updated. The current topics cover seven finance careers, '
                    'with scheduled review so the cards come back before you forget them.</p>')
-        out.append(f'    <a class="btn" href="{SITE}/#catalog">Explore the tracks</a>')
+        out.append(f'    <a class="btn" href="{SITE}/#catalog">Explore career paths</a>')
     else:
-        out.append('    <p>Reading is not the same as remembering. Study this deck with '
+        out.append('    <p>Reading is not the same as remembering. Study these cards with '
                    'scheduled review so the cards come back before you forget them.</p>')
         out.append(f'    <a class="btn" href="{SITE}/?deck={deck["id"]}">Study {esc(deck["name"])}</a>')
     out.append('  </div>')
@@ -546,14 +551,14 @@ def hub_page(decks):
     canonical = f"{SITE}/{OUT_DIR}/"
 
     out = [head(title, desc, canonical)]
-    out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / Decks</p>')
-    out.append("  <h1>Every deck</h1>")
+    out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / Topics</p>')
+    out.append("  <h1>Browse all topics</h1>")
     out.append(f'  <p class="lede">All {total} cards, ordered so each '
-               'deck starts with the plainest concepts and builds toward the harder, multi-step '
+               'topic starts with the plainest concepts and builds toward the harder, multi-step '
                'questions interviewers use to separate candidates. Every card below shows its '
                'full answer.</p>')
     out.append('  <div class="meta-row">'
-               f'<span>{total} cards</span><span>{len(decks)} topics</span><span>6 tracks</span>'
+               f'<span>{total} cards</span><span>{len(decks)} topics</span><span>{len(TRACK_ORDER)} career paths</span>'
                '<span>Free, no signup</span></div>')
 
     for track in TRACK_ORDER:
@@ -571,9 +576,9 @@ def hub_page(decks):
         out.append('  </div>')
 
     out.append('  <div class="cta-band">')
-    out.append('    <p>Pick a deck and study it with scheduled review, so cards come back '
+    out.append('    <p>Pick a topic and study it with scheduled review, so cards come back '
                'just before you would have forgotten them.</p>')
-    out.append(f'    <a class="btn" href="{SITE}/">Start studying</a>')
+    out.append(f'    <a class="btn" href="{SITE}/#learn">Start learning</a>')
     out.append('  </div>')
     out.append(footer())
     return "\n".join(out)
@@ -585,7 +590,15 @@ def simple_page(slug, title, desc, body, jsonld=None):
     canonical = f"{SITE}/{slug}"
     section = {"commercial-awareness.html": "guide", "about.html": "about"}.get(slug, "page")
     out = [head(title, desc, canonical, section=section)]
-    out.append('  <div class="prose">')
+    if section == "guide":
+        # An editorial page: a reading time from the text itself, and the first
+        # paragraph set as the standfirst.
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        body = body.replace("{READ_MIN}", str(max(1, round(words / 230))))
+        body = re.sub(r'(<p class="ed-meta">.*?</p>\s*)<p>', r'\1<p class="lede">', body, count=1, flags=re.S)
+        out.append('  <div class="prose prose-ed">')
+    else:
+        out.append('  <div class="prose">')
     out.append(body)
     out.append("  </div>")
     if jsonld is not None:
@@ -736,7 +749,7 @@ def glossary_page(decks):
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / Glossary</p>')
     out.append("  <h1>Finance glossary</h1>")
     out.append(f'  <p class="lede">{len(terms)} terms, each explained in a single sentence and '
-               "linked to the deck where it is taught properly. Every definition is taken from "
+               "linked to the topic where it is taught properly. Every definition is taken from "
                "a card on this site, so nothing here is longer than it needs to be.</p>")
     out.append('  <div class="gl-tools">'
                '<input class="gl-search" id="gl-search" type="search" '
@@ -759,7 +772,7 @@ def glossary_page(decks):
         out.append(f'    <p class="gl-def">{esc(e["definition"])}</p>')
         out.append(f'    <p class="gl-src">Taught in '
                    f'<a href="{SITE}/{OUT_DIR}/{e["deck"]}.html">{esc(e["deck_name"])}</a> '
-                   f'&middot; <a href="{SITE}/?deck={e["deck"]}">study this deck</a></p>')
+                   f'&middot; <a href="{SITE}/?deck={e["deck"]}">study these cards</a></p>')
         out.append("  </div>")
     out.append('  <p class="gl-empty" id="gl-empty" hidden>No term matches that. '
                'Try a shorter word.</p>')

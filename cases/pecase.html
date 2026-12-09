@@ -288,7 +288,8 @@ a{color:inherit;}
   all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
   min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
 }
-.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink-soft);padding-left:var(--s-4);}
+.mobile-menu .mm-label{margin:0;padding:var(--s-5) 0 var(--s-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-faint);}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink);}
 .mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
 @media (max-width:820px){
   .site-header{gap:var(--s-3);}
@@ -317,7 +318,7 @@ a{color:inherit;}
 .btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
 .prev-btn[disabled]{opacity:.4;cursor:default;}
-.account-btn{min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
 .account-btn:hover{background:var(--ink-hover);}
 .btn-text{
   all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
@@ -335,6 +336,11 @@ a{color:inherit;}
 @media (max-width:480px){
   .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
   .cta-long{display:none;}
+}
+@media (max-width:359px){
+  .cta-mid{display:none;}
+  .header-actions{gap:0;}
+  .theme-btn,.icon-btn,.menu-btn{width:2.25rem;height:2.25rem;}
 }
 
 .link-back{
@@ -376,6 +382,10 @@ a{color:inherit;}
 .footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
+/* ---------- skip link: hidden until it receives keyboard focus ---------- */
+.skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
+.skip-link:focus{left:var(--gutter);}
+
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
      the header does not jump when you move between them; the reading column
@@ -383,13 +393,13 @@ a{color:inherit;}
   .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
   .page > :not(.site-header):not(.site-footer){max-width:48rem;}
 
-  .crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
   .crumb a{color:inherit;text-decoration:none;}
   .crumb a:hover{color:var(--ink);}
   h1{
-    font-family:var(--display);font-weight:800;text-transform:uppercase;
-    font-size:clamp(2rem,1.3rem + 3vw,3.5rem);line-height:.98;letter-spacing:var(--tr-display);
-    margin:0 0 var(--s-5);text-wrap:balance;
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
   }
   .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
   .meta-row{
@@ -409,14 +419,13 @@ a{color:inherit;}
     margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
     color:var(--ink-soft);
   }
-  .card-n::before{content:'';width:6px;height:6px;background:var(--accent);flex:0 0 auto;}
   .card h2{
     font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
     letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
   }
   .takeaway{
     font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
-    padding-left:var(--s-4);border-left:2px solid var(--accent);margin:0 0 var(--s-4);
+    margin:0 0 var(--s-4);
   }
   .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
   .diagram{margin:0 0 var(--s-5);}
@@ -444,7 +453,7 @@ a{color:inherit;}
   .deck-item:first-child{border-top:var(--rule-strong);}
   .deck-item::before{
     content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
-    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--accent);
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
   }
   .deck-item .deck-tag{display:none;}
   .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
@@ -512,10 +521,16 @@ a{color:inherit;}
   .prose li{margin:0 0 var(--s-2);line-height:1.7;}
   .prose a{color:var(--link);text-underline-offset:3px;}
   .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
 
   /* calls to action are ruled bands, not boxes */
   .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
-    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--accent);border-radius:var(--r-2);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
     background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
   .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
   @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
@@ -534,22 +549,42 @@ a{color:inherit;}
     .cta-band .btn,.cta-block .btn{width:100%;}
   }
 
-  .case-clock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4);
-    margin:0 0 var(--s-6);padding:var(--s-3) 0;background:var(--bg);border-bottom:var(--rule);}
-  .case-time{font-family:var(--display);font-weight:800;font-size:var(--fs-xl);font-variant-numeric:tabular-nums;min-width:4.5ch;}
+  .case-clock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);
+    margin:0 0 var(--s-5);padding:var(--s-3) 0;background:var(--bg);border-bottom:1px solid var(--line);}
+  .case-time{font-family:var(--mono);font-weight:500;font-size:1.375rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:4.5ch;}
   .case-time.is-over{color:var(--red);}
-  .case-clock-note{font-size:var(--fs-sm);color:var(--ink-soft);}
-  .case-btn{all:unset;cursor:pointer;font-size:var(--fs-sm);font-weight:600;color:var(--link);}
-  .case-btn:hover{text-decoration:underline;text-underline-offset:3px;}
+  .case-clock-note{font-size:var(--fs-sm);color:var(--ink-soft);margin:0 0 var(--s-5);max-width:66ch;}
+  /* the workspace: exhibits on the left, your work on the right */
+  .page > .case-clock:not(.site-header):not(.site-footer),
+  .page > .case-ws:not(.site-header):not(.site-footer){max-width:none;}
+  .case-ws{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);}
+  .case-pane{min-width:0;}
+  .case-pane > .case-h:first-child{margin-top:0;}
+  .ws-switch{display:none;margin-left:auto;padding:2px;border:1px solid var(--line);border-radius:var(--r-input,8px);background:var(--surface-2);}
+  .ws-switch button{all:unset;cursor:pointer;padding:var(--s-1) var(--s-3);min-height:2rem;display:inline-flex;align-items:center;
+    border-radius:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);}
+  .ws-switch button[aria-pressed="true"]{background:var(--bg);color:var(--ink-strong);box-shadow:0 0 0 1px var(--line);}
+  .ws-switch button:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  @media (min-width:1024px){
+    .case-ws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start;}
+    .case-ex{position:sticky;top:var(--clock-h,4.25rem);max-height:calc(100vh - var(--clock-h,4.25rem));overflow:auto;
+      padding:var(--s-1) var(--s-4) var(--s-6) 0;overscroll-behavior:contain;}
+  }
+  @media (max-width:1023px){
+    .ws-switch{display:inline-flex;}
+    .case-ws[data-show="ex"] .case-work,.case-ws[data-show="work"] .case-ex{display:none;}
+  }
+  .case-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:2.25rem;padding:0 var(--s-3);
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-strong);background:var(--bg);}
+  .case-btn:hover{background:var(--hover);border-color:var(--ink-soft);}
   .case-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-  .case-h{font-family:var(--display);font-weight:700;font-size:var(--fs-xl);letter-spacing:var(--tr-heading);
-    margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-4);border-top:var(--rule-strong);}
+  .case-h{font-family:var(--display);font-weight:650;font-size:1.375rem;letter-spacing:-.02em;color:var(--ink-strong);
+    margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line);}
   .case-brief p{font-size:var(--fs-md);line-height:1.7;margin:0 0 var(--s-4);max-width:66ch;}
   .exhibit{margin:0 0 var(--s-6);}
-  .page > .exhibit:not(.site-header):not(.site-footer){max-width:64rem;}   /* tables need the room */
-  .page > .case-clock:not(.site-header):not(.site-footer){max-width:64rem;}   /* as wide as the exhibits it scrolls over */
   .exhibit h3{font-family:var(--display);font-weight:700;font-size:var(--fs-md);margin:0 0 var(--s-3);}
   .ex-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);}
+  .ex-wrap:focus-visible,.case-ex:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
   .ex-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
   .ex-table th,.ex-table td{padding:var(--s-2) var(--s-3);border-bottom:var(--rule);text-align:right;white-space:nowrap;}
   .ex-table th:first-child,.ex-table td:first-child{text-align:left;white-space:normal;min-width:10rem;}
@@ -561,9 +596,8 @@ a{color:inherit;}
   .ex-note{font-size:var(--fs-xs);color:var(--ink-faint);margin:var(--s-2) 0 0;}
   .steps{list-style:none;margin:0;padding:0;counter-reset:step;}
   .step{counter-increment:step;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
-    padding:var(--s-5);margin:0 0 var(--s-5);box-shadow:var(--shadow-card);}
-  .step-k{font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--accent);margin:0 0 var(--s-2);}
-  .step-k::before{content:'Step ' counter(step) ' · ';}
+    padding:var(--s-5);margin:0 0 var(--s-4);}
+  .step-k{font-size:var(--fs-sm);font-weight:500;color:var(--ink-soft);margin:0 0 var(--s-2);}
   .step-q{font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;margin:0 0 var(--s-4);}
   .step textarea{display:block;width:100%;box-sizing:border-box;min-height:6.5rem;resize:vertical;padding:var(--s-3);
     font-family:var(--body);font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg);
@@ -576,7 +610,7 @@ a{color:inherit;}
   .step-sol{font-size:var(--fs-md);line-height:1.65;color:var(--ink);margin:var(--s-3) 0 0;}
   .step-sol p{margin:0 0 var(--s-2);}
   .step-sol .work{font-variant-numeric:tabular-nums;padding-left:var(--s-3);border-left:2px solid var(--line);color:var(--ink-soft);}
-  .step-ans{margin:var(--s-3) 0 0;padding-left:var(--s-4);border-left:2px solid var(--accent);font-family:var(--display);font-weight:600;}
+  .step-ans{margin:var(--s-3) 0 0;padding-top:var(--s-3);border-top:1px solid var(--line-soft);font-family:var(--display);font-weight:600;color:var(--ink-strong);}
   .case-mistakes{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
   .case-mistakes li{margin:0 0 var(--s-2);line-height:1.65;}
   .case-debrief{font-size:var(--fs-md);line-height:1.7;max-width:66ch;}
@@ -589,7 +623,8 @@ a{color:inherit;}
   .case-item-s{display:block;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;margin-top:var(--s-1);}
   @media (hover:hover){ .case-item:hover .case-item-t{color:var(--link);} }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  @media print{ .case-clock,.site-header,.site-footer,.cta-band,textarea{display:none;} .step details{display:block;} }
+  @media print{ .case-clock,.site-header,.site-footer,.cta-band,textarea{display:none;} .step details{display:block;}
+    .case-ws{display:block;} .case-ws .case-ex,.case-ws .case-work{display:block !important;position:static;max-height:none;overflow:visible;} }
 </style>
 </head>
 <body data-case="pecase">
@@ -624,7 +659,7 @@ a{color:inherit;}
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="account-btn" href="https://viewprep.net/#learn">Start learning</a>
+      <a class="account-btn" href="https://viewprep.net/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -633,6 +668,7 @@ a{color:inherit;}
       <a href="https://viewprep.net/#learn">Learn</a>
       <a href="https://viewprep.net/#practice">Practice</a>
       <a href="https://viewprep.net/#reviews">My reviews</a>
+      <p class="mm-label">Resources</p>
       <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
       <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
       <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
@@ -647,18 +683,21 @@ a{color:inherit;}
   <h1>Buyout of a UK fire safety services business: paper LBO and IC view</h1>
   <p class="lede">Test management&#x27;s adjusted EBITDA, build a paper LBO, work out MOIC and IRR in base and downside cases, and recommend a price to the investment committee.</p>
   <div class="meta-row"><span>Private equity</span><span>30 minutes</span><span>6 steps</span><span>Free, no signup</span></div>
-  <div class="case-clock"><span class="case-time" id="case-time" data-s="1800">30:00</span><button class="case-btn" id="case-go" type="button">Start the clock</button><button class="case-btn" id="case-reset" type="button">Reset</button><span class="case-clock-note">Read the brief and exhibits, then work each step before opening its answer.</span></div>
+  <div class="case-clock"><span class="case-time" id="case-time" data-s="1800">30:00</span><button class="case-btn" id="case-go" type="button">Start the clock</button><button class="case-btn" id="case-reset" type="button">Reset</button><div class="ws-switch" role="group" aria-label="Show"><button type="button" data-pane="ex" aria-pressed="true" aria-controls="case-ex">Exhibits</button><button type="button" data-pane="work" aria-pressed="false" aria-controls="case-work">Your work</button></div></div>
+  <p class="case-clock-note">Read the brief and exhibits, then work each step before opening its answer.</p>
+  <div class="case-ws" id="case-ws">
+  <div class="case-pane case-ex" id="case-ex" tabindex="0" role="region" aria-label="Brief and exhibits">
   <h2 class="case-h">The brief</h2>
   <div class="case-brief"><p>You are an associate at a UK mid-market private equity fund (the Buyer). The Buyer is in the second round of a sale process for the Company, a UK fire safety services business founded 25 years ago. It inspects, maintains and installs fire alarms, extinguishers, emergency lighting and sprinklers for about 6,000 commercial customers, including offices, schools, care homes and warehouses. About two thirds of revenue comes from annual maintenance contracts, and fire safety law requires regular inspections, so demand is steady. The founder, who is also chief executive, will retire at completion.</p><p>The seller&#x27;s adviser is guiding to an enterprise value of £60.0m, cash-free and debt-free, presented as 10.0x adjusted EBITDA of £6.0m. A direct lender has offered a term loan of 4.0x EBITDA, on the figure its own due diligence supports.</p><p>The investment committee meets on Monday and wants your answers to four questions. What EBITDA is the Buyer really paying for? What returns does the deal make at £60.0m, in the base case and in a downside? Does it meet the fund&#x27;s criteria? And what do you recommend, including the price, the key risks and the diligence still needed before a binding bid?</p></div>
   <h2 class="case-h">Exhibits</h2>
   <section class="exhibit">
     <h3>Exhibit 1: The Company&#x27;s results, years to 31 December (£m)</h3>
-    <div class="ex-wrap"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody><tr><td>Revenue</td><td>33.0</td><td>36.5</td><td>40.0</td></tr><tr><td>Share of revenue from annual maintenance contracts</td><td>64%</td><td>65%</td><td>66%</td></tr><tr><td>Reported EBITDA</td><td>3.9</td><td>4.4</td><td>4.9</td></tr><tr><td>EBITDA margin</td><td>11.8%</td><td>12.1%</td><td>12.3%</td></tr><tr><td>Reorganisation costs (included in reported EBITDA)</td><td>0.3</td><td>0.5</td><td>0.4</td></tr><tr><td>Depreciation</td><td>0.5</td><td>0.5</td><td>0.6</td></tr><tr><td>Capital expenditure</td><td>0.5</td><td>0.5</td><td>0.6</td></tr><tr><td>Increase in working capital</td><td>0.2</td><td>0.3</td><td>0.3</td></tr></tbody></table></div>
+    <div class="ex-wrap" tabindex="0" role="region" aria-label="Exhibit 1: The Company&#x27;s results, years to 31 December (£m)"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody><tr><td>Revenue</td><td>33.0</td><td>36.5</td><td>40.0</td></tr><tr><td>Share of revenue from annual maintenance contracts</td><td>64%</td><td>65%</td><td>66%</td></tr><tr><td>Reported EBITDA</td><td>3.9</td><td>4.4</td><td>4.9</td></tr><tr><td>EBITDA margin</td><td>11.8%</td><td>12.1%</td><td>12.3%</td></tr><tr><td>Reorganisation costs (included in reported EBITDA)</td><td>0.3</td><td>0.5</td><td>0.4</td></tr><tr><td>Depreciation</td><td>0.5</td><td>0.5</td><td>0.6</td></tr><tr><td>Capital expenditure</td><td>0.5</td><td>0.5</td><td>0.6</td></tr><tr><td>Increase in working capital</td><td>0.2</td><td>0.3</td><td>0.3</td></tr></tbody></table></div>
     <p class="ex-note">EBITDA is stated after all rent. 2025 includes six months of a small business bought on 1 July 2025.</p>
   </section>
   <section class="exhibit">
     <h3>Exhibit 2: Management&#x27;s adjusted EBITDA for 2025 (£m)</h3>
-    <div class="ex-wrap"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">£m</th></tr></thead><tbody><tr><td>Reported EBITDA</td><td>4.9</td></tr><tr><td>Add back: reorganisation costs</td><td>0.4</td></tr><tr><td>Add: full-year effect of the July 2025 acquisition</td><td>0.4</td></tr><tr><td>Add: price increase on maintenance contracts from April 2026</td><td>0.3</td></tr><tr><td>Adjusted EBITDA</td><td>6.0</td></tr></tbody></table></div>
+    <div class="ex-wrap" tabindex="0" role="region" aria-label="Exhibit 2: Management&#x27;s adjusted EBITDA for 2025 (£m)"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">£m</th></tr></thead><tbody><tr><td>Reported EBITDA</td><td>4.9</td></tr><tr><td>Add back: reorganisation costs</td><td>0.4</td></tr><tr><td>Add: full-year effect of the July 2025 acquisition</td><td>0.4</td></tr><tr><td>Add: price increase on maintenance contracts from April 2026</td><td>0.3</td></tr><tr><td>Adjusted EBITDA</td><td>6.0</td></tr></tbody></table></div>
     <p class="ex-note">Source: the seller&#x27;s information memorandum.</p>
   </section>
   <section class="exhibit">
@@ -667,59 +706,63 @@ a{color:inherit;}
   </section>
   <section class="exhibit">
     <h3>Exhibit 4: Deal terms and the fund&#x27;s criteria</h3>
-    <div class="ex-wrap"><table class="ex-table"><thead><tr><th scope="col">Item</th><th scope="col" class="t">Assumption</th></tr></thead><tbody><tr><td>Price guide</td><td class="t">£60.0m enterprise value, cash-free and debt-free</td></tr><tr><td>Completion and exit</td><td class="t">Completion 31 December 2025; exit 31 December 2030, five years later</td></tr><tr><td>Fees and costs</td><td class="t">£2.0m, paid by the Buyer at completion</td></tr><tr><td>Term loan</td><td class="t">4.0x diligenced 2025 EBITDA at 9.0% interest; all spare cash repays it</td></tr><tr><td>Leverage covenant</td><td class="t">Net debt no more than 5.0x EBITDA, tested at each year end</td></tr><tr><td>Corporation tax</td><td class="t">25% of EBITDA less depreciation less interest (tax allowances on capex equal depreciation)</td></tr><tr><td>Interest relief</td><td class="t">Net interest is below £2m a year, the corporate interest restriction&#x27;s de minimis, so all of it is deductible</td></tr><tr><td>Exit multiple</td><td class="t">10.0x EBITDA in the base case, 9.0x in the downside</td></tr><tr><td>Fund criteria</td><td class="t">Base case at least 2.5x MOIC and a 20% gross IRR; the downside must return the equity</td></tr></tbody></table></div>
+    <div class="ex-wrap" tabindex="0" role="region" aria-label="Exhibit 4: Deal terms and the fund&#x27;s criteria"><table class="ex-table"><thead><tr><th scope="col">Item</th><th scope="col" class="t">Assumption</th></tr></thead><tbody><tr><td>Price guide</td><td class="t">£60.0m enterprise value, cash-free and debt-free</td></tr><tr><td>Completion and exit</td><td class="t">Completion 31 December 2025; exit 31 December 2030, five years later</td></tr><tr><td>Fees and costs</td><td class="t">£2.0m, paid by the Buyer at completion</td></tr><tr><td>Term loan</td><td class="t">4.0x diligenced 2025 EBITDA at 9.0% interest; all spare cash repays it</td></tr><tr><td>Leverage covenant</td><td class="t">Net debt no more than 5.0x EBITDA, tested at each year end</td></tr><tr><td>Corporation tax</td><td class="t">25% of EBITDA less depreciation less interest (tax allowances on capex equal depreciation)</td></tr><tr><td>Interest relief</td><td class="t">Net interest is below £2m a year, the corporate interest restriction&#x27;s de minimis, so all of it is deductible</td></tr><tr><td>Exit multiple</td><td class="t">10.0x EBITDA in the base case, 9.0x in the downside</td></tr><tr><td>Fund criteria</td><td class="t">Base case at least 2.5x MOIC and a 20% gross IRR; the downside must return the equity</td></tr></tbody></table></div>
     <p class="ex-note">For a paper LBO, charge interest on the debt drawn at completion in every year.</p>
   </section>
   <section class="exhibit">
     <h3>Exhibit 5: The deal team&#x27;s base case and downside case (£m)</h3>
-    <div class="ex-wrap"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">2030</th></tr></thead><tbody><tr><td>Base case EBITDA</td><td>5.6</td><td>6.2</td><td>6.8</td><td>7.4</td><td>8.0</td></tr><tr><td>Downside case EBITDA</td><td>5.3</td><td>4.6</td><td>4.9</td><td>5.2</td><td>5.6</td></tr><tr><td>Capital expenditure (= depreciation), both cases</td><td>0.6</td><td>0.6</td><td>0.6</td><td>0.6</td><td>0.6</td></tr><tr><td>Increase in working capital, base case</td><td>0.3</td><td>0.3</td><td>0.3</td><td>0.3</td><td>0.3</td></tr><tr><td>Increase in working capital, downside case</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+    <div class="ex-wrap" tabindex="0" role="region" aria-label="Exhibit 5: The deal team&#x27;s base case and downside case (£m)"><table class="ex-table"><thead><tr><th scope="col"></th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">2030</th></tr></thead><tbody><tr><td>Base case EBITDA</td><td>5.6</td><td>6.2</td><td>6.8</td><td>7.4</td><td>8.0</td></tr><tr><td>Downside case EBITDA</td><td>5.3</td><td>4.6</td><td>4.9</td><td>5.2</td><td>5.6</td></tr><tr><td>Capital expenditure (= depreciation), both cases</td><td>0.6</td><td>0.6</td><td>0.6</td><td>0.6</td><td>0.6</td></tr><tr><td>Increase in working capital, base case</td><td>0.3</td><td>0.3</td><td>0.3</td><td>0.3</td><td>0.3</td></tr><tr><td>Increase in working capital, downside case</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
     <p class="ex-note">The base case is already below management&#x27;s plan, which reaches £9.5m by 2030. The downside assumes the largest customer leaves at the end of 2026 and only half the price increase sticks.</p>
   </section>
+  </div>
+  <div class="case-pane case-work" id="case-work" aria-label="Your work">
   <h2 class="case-h">Your task</h2>
   <ol class="steps">
     <li class="step">
-      <p class="step-k">About 5 minutes</p>
+      <p class="step-k">Step 1 &middot; about 5 minutes</p>
       <p class="step-q">Go through management&#x27;s adjustments in Exhibit 2 using Exhibits 1 and 3. Which do you accept, is anything missing, and what EBITDA should the Buyer underwrite? What multiple is the £60.0m guide really?</p>
       <label class="sr-only" for="w-0">Your working for step 1</label><textarea id="w-0" data-step="0" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Ask of each item: has it happened, will it recur, and is there a cost a new owner must pay? Then divide the price by your EBITDA.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p>Start from reported 2025 EBITDA of £4.9m and test each item.</p><p>Reorganisation costs: £0.3m, £0.5m and £0.4m in three successive years, with more planned. They recur, so reject the £0.4m add-back.</p><p>Acquisition: bought on 1 July, so 2025 includes only half of its £0.8m. The Buyer will own it for whole years, so accept +£0.4m, subject to checking its accounts.</p><p>Price increase: not yet earned, and not yet accepted by the largest customer. It belongs in the forecast, not in today&#x27;s earnings, so reject £0.3m.</p><p>Missing: the founder&#x27;s £0.1m salary must be replaced by a £0.4m chief executive, so deduct £0.3m.</p><p class="work">Diligenced EBITDA = 4.9 + 0.4 − 0.3 = £5.0m, against management&#x27;s £6.0m.</p><p class="work">Real guide multiple = 60.0 / 5.0 = 12.0x, not the 10.0x presented, and above the 9x to 11x paid for similar businesses.</p></div><p class="step-ans">Underwrite £5.0m, not £6.0m. The £60.0m guide is really 12.0x EBITDA, above the 9x to 11x paid for peers.</p></details>
     </li>
     <li class="step">
-      <p class="step-k">About 4 minutes</p>
+      <p class="step-k">Step 2 &middot; about 4 minutes</p>
       <p class="step-q">Build sources and uses at the £60.0m guide. How much debt can the Company carry, how large is the Buyer&#x27;s equity cheque, and what share of the total funding is it?</p>
       <label class="sr-only" for="w-1">Your working for step 2</label><textarea id="w-1" data-step="1" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Uses are the price plus fees. Lenders size debt on diligenced EBITDA, and the sponsor&#x27;s equity is the plug.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p class="work">Uses = enterprise value 60.0 + fees 2.0 = £62.0m</p><p class="work">Debt = 4.0 × 5.0 = £20.0m. The lender will not lend against management&#x27;s £6.0m.</p><p class="work">Equity = 62.0 − 20.0 = £42.0m</p><p class="work">Equity share = 42.0 / 62.0 = 68% of the funding</p><p class="work">Interest = 20.0 × 9.0% = £1.8m a year. That is below the £2m de minimis, so the corporate interest restriction does not apply and all of it is tax deductible.</p><p>Note how the EBITDA gap lands on the Buyer. The seller prices off £6.0m, but debt is sized on £5.0m. Had the lender used £6.0m, debt would be £24.0m and equity £38.0m. The £1.0m EBITDA gap costs £4.0m of debt the Buyer cannot raise, all replaced by equity, which is one reason a 68% equity share is high for a buyout.</p></div><p class="step-ans">Debt £20.0m and equity £42.0m: the Buyer funds 68% of the £62.0m total.</p></details>
     </li>
     <li class="step">
-      <p class="step-k">About 6 minutes</p>
+      <p class="step-k">Step 3 &middot; about 6 minutes</p>
       <p class="step-q">Using the base case in Exhibit 5, how much cash is available to repay debt over the five years, and how much debt is left at exit? Charge interest on the £20.0m every year.</p>
       <label class="sr-only" for="w-2">Your working for step 3</label><textarea id="w-2" data-step="2" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Work in five-year totals: EBITDA less capex, working capital, interest and tax. Tax is 25% of EBITDA less depreciation less interest.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p>Five-year totals, base case:</p><p class="work">EBITDA = 5.6 + 6.2 + 6.8 + 7.4 + 8.0 = £34.0m</p><p class="work">Capex = 5 × 0.6 = £3.0m; working capital = 5 × 0.3 = £1.5m</p><p class="work">Interest = 5 × 1.8 = £9.0m</p><p class="work">Tax = 25% × (34.0 − 3.0 − 9.0) = 25% × 22.0 = £5.5m</p><p class="work">Cash to repay debt = 34.0 − 3.0 − 1.5 − 9.0 − 5.5 = £15.0m</p><p class="work">Debt at exit = 20.0 − 15.0 = £5.0m</p><p class="work">Check year by year: in 2026 tax = 25% × (5.6 − 0.6 − 1.8) = £0.8m, so cash = 5.6 − 0.6 − 0.3 − 1.8 − 0.8 = £2.1m, rising to £3.9m in 2030.</p><p>Totals work because tax is a flat rate and taxable profit is positive every year. Depreciation is not deducted as cash, since capex already is. Capex and working capital take 13% of EBITDA and interest and tax 43%, so only 44% is left to repay debt.</p></div><p class="step-ans">About £15.0m of cash repays debt over five years, leaving £5.0m of the £20.0m at exit.</p></details>
     </li>
     <li class="step">
-      <p class="step-k">About 5 minutes</p>
+      <p class="step-k">Step 4 &middot; about 5 minutes</p>
       <p class="step-q">Value the exit at the end of 2030 and work out MOIC and IRR at the £60.0m guide. Does the deal meet the fund&#x27;s criteria, and where does the return come from?</p>
       <label class="sr-only" for="w-3">Your working for step 4</label><textarea id="w-3" data-step="3" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Exit equity is exit EV less remaining debt. Anchor: 2.0x over five years is about 15% IRR. Then split the gain into EBITDA growth, multiple and debt repaid.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p class="work">Exit EV = 10.0 × 8.0 = £80.0m</p><p class="work">Exit equity = 80.0 − 5.0 = £75.0m</p><p class="work">MOIC = 75.0 / 42.0 = 1.79x</p><p class="work">IRR: 2.0x over five years is about 15%, so 1.8x is about 12%. Precisely, 1.79^(1/5) − 1 = 12.3%.</p><p>That is well short of 2.5x and 20%.</p><p>Where the £33.0m gain comes from:</p><p class="work">EBITDA growth = (8.0 − 5.0) × 12.0 = +£36.0m</p><p class="work">Multiple falls from 12.0x to 10.0x = (10.0 − 12.0) × 8.0 = −£16.0m</p><p class="work">Debt repaid = +£15.0m; fees = −£2.0m</p><p class="work">36.0 − 16.0 + 15.0 − 2.0 = £33.0m = 75.0 − 42.0</p><p>The business plan works: EBITDA grows 60%. The price does not. Buying at 12.0x and selling at 10.0x gives away £16.0m.</p></div><p class="step-ans">Exit equity £75.0m: MOIC about 1.8x and IRR about 12%, well short of 2.5x and 20%.</p></details>
     </li>
     <li class="step">
-      <p class="step-k">About 5 minutes</p>
+      <p class="step-k">Step 5 &middot; about 5 minutes</p>
       <p class="step-q">Run the downside case in Exhibit 5 with a 9.0x exit. What are MOIC and IRR at the £60.0m guide, and does the Company stay within its 5.0x leverage covenant?</p>
       <label class="sr-only" for="w-4">Your working for step 5</label><textarea id="w-4" data-step="4" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Same five-year method with the downside EBITDA. For the covenant, find the weakest year and divide debt by that EBITDA.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p>Five-year totals, downside:</p><p class="work">EBITDA = 5.3 + 4.6 + 4.9 + 5.2 + 5.6 = £25.6m</p><p>Capex £3.0m, working capital nil, interest £9.0m</p><p class="work">Tax = 25% × (25.6 − 3.0 − 9.0) = 25% × 13.6 = £3.4m</p><p class="work">Cash to repay debt = 25.6 − 3.0 − 9.0 − 3.4 = £10.2m, so debt at exit = 20.0 − 10.2 = £9.8m</p><p class="work">Exit EV = 9.0 × 5.6 = £50.4m; exit equity = 50.4 − 9.8 = £40.6m</p><p class="work">MOIC = 40.6 / 42.0 = 0.97x: the Buyer loses £1.4m after five years, an IRR of about −0.7%.</p><p>Covenant: the weakest year is 2027, with EBITDA of £4.6m. Even before any repayment, 20.0 / 4.6 = 4.3x, inside 5.0x. After two years of repayments debt is about £16.2m, roughly 3.5x. Interest cover is 4.6 / 1.8 = 2.6x.</p><p>So the downside is an equity problem, not a lender problem. Modest debt keeps the Company safe, but at this price the fund does not get its money back.</p></div><p class="step-ans">Downside MOIC about 0.97x, a small loss. No covenant breach: leverage peaks near 3.5x against 5.0x.</p></details>
     </li>
     <li class="step">
-      <p class="step-k">About 5 minutes</p>
+      <p class="step-k">Step 6 &middot; about 5 minutes</p>
       <p class="step-q">Give your recommendation to the investment committee. Would you bid £60.0m, and if not, what price? Name the key risks and the three diligence items that matter most.</p>
       <label class="sr-only" for="w-5">Your working for step 6</label><textarea id="w-5" data-step="5" placeholder="Your working. Saved in this browser only."></textarea>
       <details><summary>Hint</summary><p class="step-hint">Work back from the target: base case exit equity divided by 2.5 is the most equity you can invest. Add the debt, take off fees, then retest the downside.</p></details>
       <details><summary>Worked answer</summary><div class="step-sol"><p>Recommendation: do not bid £60.0m. Bid up to £48.0m.</p><p>Base case exit equity is £75.0m whatever the Buyer pays, because the debt is set by EBITDA, not by price.</p><p class="work">Most equity for 2.5x = 75.0 / 2.5 = £30.0m</p><p class="work">Highest price = 30.0 + 20.0 debt − 2.0 fees = £48.0m, which is 9.6x diligenced EBITDA (8.0x management&#x27;s £6.0m) and inside the 9x to 11x range.</p><p class="work">At £48.0m: base case 2.5x and 20% IRR; downside 40.6 / 30.0 = 1.35x, so the equity comes back.</p><p>If the seller holds out for more, pay anything above £48.0m only as deferred consideration, due if 2027 EBITDA beats the base case&#x27;s £6.2m.</p><p>Key risks: paying for add-backs that are not real; the largest customer (11% of revenue) rejecting the price rise or leaving; losing the founder&#x27;s relationships; and the exit multiple.</p><p>Diligence before a binding bid: (1) whether the reorganisation costs really stop; (2) the largest customer&#x27;s contract, renewal date and response to the price rise; (3) the acquired business&#x27;s accounts and its two contract renewals. Alongside these, agree the new chief executive before signing.</p></div><p class="step-ans">Do not bid £60.0m. Bid up to £48.0m (9.6x diligenced EBITDA): base case 2.5x and 20%, downside 1.35x.</p></details>
     </li>
   </ol>
+  </div>
+  </div>
   <h2 class="case-h">Common mistakes</h2>
   <ul class="case-mistakes"><li>Taking the 10.0x headline at face value: on the £5.0m of EBITDA that survives diligence, the £60.0m guide is 12.0x.</li><li>Accepting the reorganisation add-back: costs of £0.3m, £0.5m and £0.4m in three straight years are a cost of running the business.</li><li>Counting the April 2026 price rise twice, once in today&#x27;s EBITDA and again in the growth plan that already includes it.</li><li>Sizing debt on management&#x27;s £6.0m (£24.0m of debt). Lenders lend on diligenced EBITDA, so the gap falls on the equity cheque.</li><li>Deducting depreciation as well as capex when working out cash, or forgetting working capital, interest or tax.</li><li>Forgetting to deduct the £5.0m of remaining debt at exit, which gives 1.9x instead of 1.8x.</li><li>Treating the downside as a covenant crisis. Debt is modest, so the risk is to the fund&#x27;s equity, and the fix is the price.</li></ul>
   <h2 class="case-h">What a strong answer sounds like</h2>
@@ -740,6 +783,20 @@ a{color:inherit;}
       try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
     });
   });
+  var ws = document.getElementById('case-ws'), clock = document.querySelector('.case-clock');
+  if (ws) {
+    var btns = document.querySelectorAll('.ws-switch button');
+    var show = function(p, scroll){
+      ws.setAttribute('data-show', p);
+      Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pane') === p ? 'true' : 'false'); });
+      var top = ws.getBoundingClientRect().top, ch = clock ? clock.offsetHeight : 0;
+      if (scroll && top < ch) { window.scrollBy(0, top - ch - 8); }
+    };
+    Array.prototype.forEach.call(btns, function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-pane'), true); }); });
+    show('ex', false);
+    var setH = function(){ if (clock) { ws.style.setProperty('--clock-h', clock.offsetHeight + 'px'); } };
+    setH(); window.addEventListener('resize', setH);
+  }
   var out = document.getElementById('case-time'), go = document.getElementById('case-go'), rs = document.getElementById('case-reset');
   if (!out) { return; }
   var total = +out.getAttribute('data-s'), left = total, timer = null;
@@ -765,7 +822,7 @@ a{color:inherit;}
     <div class="footer-cols">
       <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
       <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/#reviews">My reviews</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all cards</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all topics</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
       <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
     </div>
     <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed

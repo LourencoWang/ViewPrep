@@ -15,22 +15,42 @@ HUB = "cases/"
 _NUM = __import__("re").compile(r"^[\u2212+\-(]?[\u00a3$\u20ac]?[\d.,]+\)?\s?(%|x|p|m|bn|k|pp|yrs|years)?\)?$|^(n/a|\u2013|\u2014|-)$", __import__("re").I)
 
 CSS = """
-  .case-clock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4);
-    margin:0 0 var(--s-6);padding:var(--s-3) 0;background:var(--bg);border-bottom:var(--rule);}
-  .case-time{font-family:var(--display);font-weight:800;font-size:var(--fs-xl);font-variant-numeric:tabular-nums;min-width:4.5ch;}
+  .case-clock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);
+    margin:0 0 var(--s-5);padding:var(--s-3) 0;background:var(--bg);border-bottom:1px solid var(--line);}
+  .case-time{font-family:var(--mono);font-weight:500;font-size:1.375rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:4.5ch;}
   .case-time.is-over{color:var(--red);}
-  .case-clock-note{font-size:var(--fs-sm);color:var(--ink-soft);}
-  .case-btn{all:unset;cursor:pointer;font-size:var(--fs-sm);font-weight:600;color:var(--link);}
-  .case-btn:hover{text-decoration:underline;text-underline-offset:3px;}
+  .case-clock-note{font-size:var(--fs-sm);color:var(--ink-soft);margin:0 0 var(--s-5);max-width:66ch;}
+  /* the workspace: exhibits on the left, your work on the right */
+  .page > .case-clock:not(.site-header):not(.site-footer),
+  .page > .case-ws:not(.site-header):not(.site-footer){max-width:none;}
+  .case-ws{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);}
+  .case-pane{min-width:0;}
+  .case-pane > .case-h:first-child{margin-top:0;}
+  .ws-switch{display:none;margin-left:auto;padding:2px;border:1px solid var(--line);border-radius:var(--r-input,8px);background:var(--surface-2);}
+  .ws-switch button{all:unset;cursor:pointer;padding:var(--s-1) var(--s-3);min-height:2rem;display:inline-flex;align-items:center;
+    border-radius:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ink-soft);}
+  .ws-switch button[aria-pressed="true"]{background:var(--bg);color:var(--ink-strong);box-shadow:0 0 0 1px var(--line);}
+  .ws-switch button:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  @media (min-width:1024px){
+    .case-ws{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start;}
+    .case-ex{position:sticky;top:var(--clock-h,4.25rem);max-height:calc(100vh - var(--clock-h,4.25rem));overflow:auto;
+      padding:var(--s-1) var(--s-4) var(--s-6) 0;overscroll-behavior:contain;}
+  }
+  @media (max-width:1023px){
+    .ws-switch{display:inline-flex;}
+    .case-ws[data-show="ex"] .case-work,.case-ws[data-show="work"] .case-ex{display:none;}
+  }
+  .case-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:2.25rem;padding:0 var(--s-3);
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-strong);background:var(--bg);}
+  .case-btn:hover{background:var(--hover);border-color:var(--ink-soft);}
   .case-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
-  .case-h{font-family:var(--display);font-weight:700;font-size:var(--fs-xl);letter-spacing:var(--tr-heading);
-    margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-4);border-top:var(--rule-strong);}
+  .case-h{font-family:var(--display);font-weight:650;font-size:1.375rem;letter-spacing:-.02em;color:var(--ink-strong);
+    margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line);}
   .case-brief p{font-size:var(--fs-md);line-height:1.7;margin:0 0 var(--s-4);max-width:66ch;}
   .exhibit{margin:0 0 var(--s-6);}
-  .page > .exhibit:not(.site-header):not(.site-footer){max-width:64rem;}   /* tables need the room */
-  .page > .case-clock:not(.site-header):not(.site-footer){max-width:64rem;}   /* as wide as the exhibits it scrolls over */
   .exhibit h3{font-family:var(--display);font-weight:700;font-size:var(--fs-md);margin:0 0 var(--s-3);}
   .ex-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);}
+  .ex-wrap:focus-visible,.case-ex:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
   .ex-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
   .ex-table th,.ex-table td{padding:var(--s-2) var(--s-3);border-bottom:var(--rule);text-align:right;white-space:nowrap;}
   .ex-table th:first-child,.ex-table td:first-child{text-align:left;white-space:normal;min-width:10rem;}
@@ -42,9 +62,8 @@ CSS = """
   .ex-note{font-size:var(--fs-xs);color:var(--ink-faint);margin:var(--s-2) 0 0;}
   .steps{list-style:none;margin:0;padding:0;counter-reset:step;}
   .step{counter-increment:step;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
-    padding:var(--s-5);margin:0 0 var(--s-5);box-shadow:var(--shadow-card);}
-  .step-k{font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--accent);margin:0 0 var(--s-2);}
-  .step-k::before{content:'Step ' counter(step) ' \u00b7 ';}
+    padding:var(--s-5);margin:0 0 var(--s-4);}
+  .step-k{font-size:var(--fs-sm);font-weight:500;color:var(--ink-soft);margin:0 0 var(--s-2);}
   .step-q{font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;margin:0 0 var(--s-4);}
   .step textarea{display:block;width:100%;box-sizing:border-box;min-height:6.5rem;resize:vertical;padding:var(--s-3);
     font-family:var(--body);font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg);
@@ -57,7 +76,7 @@ CSS = """
   .step-sol{font-size:var(--fs-md);line-height:1.65;color:var(--ink);margin:var(--s-3) 0 0;}
   .step-sol p{margin:0 0 var(--s-2);}
   .step-sol .work{font-variant-numeric:tabular-nums;padding-left:var(--s-3);border-left:2px solid var(--line);color:var(--ink-soft);}
-  .step-ans{margin:var(--s-3) 0 0;padding-left:var(--s-4);border-left:2px solid var(--accent);font-family:var(--display);font-weight:600;}
+  .step-ans{margin:var(--s-3) 0 0;padding-top:var(--s-3);border-top:1px solid var(--line-soft);font-family:var(--display);font-weight:600;color:var(--ink-strong);}
   .case-mistakes{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
   .case-mistakes li{margin:0 0 var(--s-2);line-height:1.65;}
   .case-debrief{font-size:var(--fs-md);line-height:1.7;max-width:66ch;}
@@ -70,7 +89,8 @@ CSS = """
   .case-item-s{display:block;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;margin-top:var(--s-1);}
   @media (hover:hover){ .case-item:hover .case-item-t{color:var(--link);} }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  @media print{ .case-clock,.site-header,.site-footer,.cta-band,textarea{display:none;} .step details{display:block;} }
+  @media print{ .case-clock,.site-header,.site-footer,.cta-band,textarea{display:none;} .step details{display:block;}
+    .case-ws{display:block;} .case-ws .case-ex,.case-ws .case-work{display:block !important;position:static;max-height:none;overflow:visible;} }
 """
 
 JS = r"""
@@ -87,6 +107,20 @@ JS = r"""
       try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
     });
   });
+  var ws = document.getElementById('case-ws'), clock = document.querySelector('.case-clock');
+  if (ws) {
+    var btns = document.querySelectorAll('.ws-switch button');
+    var show = function(p, scroll){
+      ws.setAttribute('data-show', p);
+      Array.prototype.forEach.call(btns, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pane') === p ? 'true' : 'false'); });
+      var top = ws.getBoundingClientRect().top, ch = clock ? clock.offsetHeight : 0;
+      if (scroll && top < ch) { window.scrollBy(0, top - ch - 8); }
+    };
+    Array.prototype.forEach.call(btns, function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-pane'), true); }); });
+    show('ex', false);
+    var setH = function(){ if (clock) { ws.style.setProperty('--clock-h', clock.offsetHeight + 'px'); } };
+    setH(); window.addEventListener('resize', setH);
+  }
   var out = document.getElementById('case-time'), go = document.getElementById('case-go'), rs = document.getElementById('case-reset');
   if (!out) { return; }
   var total = +out.getAttribute('data-s'), left = total, timer = null;
@@ -148,7 +182,12 @@ def case_page(c, decks_by_id, track_name, esc, site, head, footer):
     out.append(f'  <div class="case-clock"><span class="case-time" id="case-time" data-s="{secs}">{c["minutes"]}:00</span>'
                '<button class="case-btn" id="case-go" type="button">Start the clock</button>'
                '<button class="case-btn" id="case-reset" type="button">Reset</button>'
-               '<span class="case-clock-note">Read the brief and exhibits, then work each step before opening its answer.</span></div>')
+               '<div class="ws-switch" role="group" aria-label="Show">'
+               '<button type="button" data-pane="ex" aria-pressed="true" aria-controls="case-ex">Exhibits</button>'
+               '<button type="button" data-pane="work" aria-pressed="false" aria-controls="case-work">Your work</button></div></div>')
+    out.append('  <p class="case-clock-note">Read the brief and exhibits, then work each step before opening its answer.</p>')
+    out.append('  <div class="case-ws" id="case-ws">')
+    out.append('  <div class="case-pane case-ex" id="case-ex" tabindex="0" role="region" aria-label="Brief and exhibits">')
     out.append('  <h2 class="case-h">The brief</h2>')
     out.append(f'  <div class="case-brief">{_para(esc, c["brief"])}</div>')
     out.append('  <h2 class="case-h">Exhibits</h2>')
@@ -164,18 +203,20 @@ def case_page(c, decks_by_id, track_name, esc, site, head, footer):
             head_row = "".join(f'<th scope="col"{cls(j)}>{esc(h)}</th>' for j, h in enumerate(ex["columns"]))
             rows = "".join("<tr>" + "".join(
                 f'<td{cls(j)}>{esc(v)}</td>' for j, v in enumerate(r)) + "</tr>" for r in ex["rows"])
-            out.append(f'    <div class="ex-wrap"><table class="ex-table"><thead><tr>{head_row}</tr></thead>'
+            out.append(f'    <div class="ex-wrap" tabindex="0" role="region" aria-label="{esc(ex["title"])}"><table class="ex-table"><thead><tr>{head_row}</tr></thead>'
                        f'<tbody>{rows}</tbody></table></div>')
         else:
             out.append(f'    <div class="ex-text">{_para(esc, ex["text"])}</div>')
         if ex.get("note"):
             out.append(f'    <p class="ex-note">{esc(ex["note"])}</p>')
         out.append("  </section>")
+    out.append('  </div>')
+    out.append('  <div class="case-pane case-work" id="case-work" aria-label="Your work">')
     out.append('  <h2 class="case-h">Your task</h2>')
     out.append('  <ol class="steps">')
     for i, st in enumerate(c["steps"]):
         out.append('    <li class="step">')
-        out.append(f'      <p class="step-k">About {st["minutes"]} minutes</p>')
+        out.append(f'      <p class="step-k">Step {i + 1} &middot; about {st["minutes"]} minutes</p>')
         out.append(f'      <p class="step-q">{esc(st["q"])}</p>')
         out.append(f'      <label class="sr-only" for="w-{i}">Your working for step {i + 1}</label>'
                    f'<textarea id="w-{i}" data-step="{i}" placeholder="Your working. Saved in this browser only."></textarea>')
@@ -185,6 +226,8 @@ def case_page(c, decks_by_id, track_name, esc, site, head, footer):
                    f'<p class="step-ans">{esc(st["answer"])}</p></details>')
         out.append("    </li>")
     out.append("  </ol>")
+    out.append('  </div>')
+    out.append('  </div>')
     out.append('  <h2 class="case-h">Common mistakes</h2>')
     out.append('  <ul class="case-mistakes">' + "".join(f"<li>{esc(m)}</li>" for m in c["mistakes"]) + "</ul>")
     out.append('  <h2 class="case-h">What a strong answer sounds like</h2>')
