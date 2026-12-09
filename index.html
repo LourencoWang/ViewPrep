@@ -990,6 +990,11 @@ a{color:inherit;}
   .idea-row:hover{border-color:var(--line);}
   .idea-row input{flex:0 0 auto;width:1.05rem;height:1.05rem;margin:.12rem 0 0;accent-color:var(--green);cursor:pointer;}
   .idea-row.is-on{color:var(--ink);border-color:var(--green);}
+  .idea-body{display:flex;flex-direction:column;gap:var(--s-2);}
+  .idea-quote{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-soft);
+    padding-left:var(--s-3);border-left:2px solid var(--line);}
+  .idea-quote b{font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;font-size:.68rem;color:var(--ink-faint);margin-right:var(--s-1);}
+  .idea-row.is-on .idea-quote{display:none;}
   .idea-row:focus-within{outline:2px solid var(--focus);outline-offset:1px;}
   .test-actions{display:flex;flex-direction:column;gap:var(--s-4);align-items:flex-start;}
   .test-onenav{display:flex;gap:var(--s-5);flex-wrap:wrap;align-items:center;}
@@ -3285,6 +3290,24 @@ a{color:inherit;}
     }
     return null;
   }
+  // The sentence of the model answer that makes an idea, shown under any idea
+  // they missed so the feedback says what to add, in the answer's own words.
+  function ideaSentence(modelAnswer, idea){
+    // Split only where a full stop is followed by a space and a new sentence, so
+    // figures such as 1.65 or 4.0x stay whole.
+    var sents = String(modelAnswer).replace(/([.!?])\s+(?=[A-Z0-9\u00a3"'(])/g, '$1\u0001').split('\u0001');
+    var best = null, bestHits = 0;
+    for (var i = 0; i < sents.length; i++){
+      var hay = normIdea(sents[i]);
+      if (ideaFiring(hay, idea)) { return sents[i].trim(); }
+      var hits = 0;
+      idea.match.forEach(function(alt){ alt.forEach(function(x){
+        if (hay.indexOf(' ' + normIdea(x).trim()) !== -1) { hits++; } }); });
+      if (hits > bestHits) { bestHits = hits; best = sents[i].trim(); }
+    }
+    return best;
+  }
+
   // The words that made an idea tick, underlined in what they wrote.
   function markIdeas(raw, items){
     var spans = [];
@@ -3686,15 +3709,25 @@ a{color:inherit;}
         lab.classList.toggle('is-on', box.checked);
         label(); save();
       });
+      var body = document.createElement('span');
+      body.className = 'idea-body';
       var txt = document.createElement('span');
       txt.textContent = idea.idea;
-      lab.appendChild(box); lab.appendChild(txt);
+      body.appendChild(txt);
+      var said = ideaSentence(item.a, idea);
+      if (said){
+        var qt = document.createElement('span');
+        qt.className = 'idea-quote';
+        qt.innerHTML = '<b>Model answer</b>' + escHtml(said);
+        body.appendChild(qt);
+      }
+      lab.appendChild(box); lab.appendChild(body);
       li.appendChild(lab); ul.appendChild(li);
     });
     label();
     els.testTermsNote.hidden = false;
-    els.testTermsNote.textContent = 'Ticked where your answer seems to make the idea. Read the model answer ' +
-      'and change any tick you disagree with: you are the judge. Ideas you missed bring the question back sooner in My reviews.';
+    els.testTermsNote.textContent = 'Ticked where your answer seems to make the idea, with the model answer\u2019s wording under any you missed. ' +
+      'Change any tick you disagree with: you are the judge. Ideas you missed bring the question back sooner in My reviews.';
     els.testTerms.hidden = false;
     if (persist){
       var hits = save();
