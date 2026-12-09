@@ -219,7 +219,7 @@ STYLE = """
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-         'family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">')
+         'family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">')
 
 # The shared design system. It is inlined into every page rather than linked, so
 # a page can never load without it (a missing /assets folder once left the whole
@@ -228,6 +228,34 @@ VP_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets",
               encoding="utf-8").read()
 VP_BEGIN = "/* vp.css:begin - copied from assets/vp.css by build_pages.py; edit that file and rebuild */"
 VP_END = "/* vp.css:end */"
+
+
+BAND_RE = re.compile(r'(<p class="crumb">.*?</p>\s*)<h1>(.*?)</h1>((?:\s*<p class="ed-meta">.*?</p>)?(?:\s*<p class="lede">.*?</p>)?)', re.S)
+
+
+def bandify(page):
+    """Put a page's crumb, heading and standfirst in the black band, with the
+    heading's last word in navy serif italic."""
+    if 'class="band page-band"' in page:
+        return page
+    def wrap(m):
+        inner = m.group(2)
+        head, _, last = inner.rpartition(' ')
+        h1 = (head + ' ' if head else '') + f'<em class="acc">{last}</em>'
+        return f'<div class="band page-band">{m.group(1)}<h1>{h1}</h1>{m.group(3)}</div>'
+    return BAND_RE.sub(wrap, page, count=1)
+
+
+def bandify_all(root="."):
+    import glob
+    for path in glob.glob(os.path.join(root, "*.html")) + glob.glob(os.path.join(root, "decks", "*.html")) \
+            + glob.glob(os.path.join(root, "cases", "*.html")):
+        if path in (os.path.join(root, "index.html"),):
+            continue
+        s = open(path, encoding="utf-8").read()
+        new = bandify(s)
+        if new != s:
+            open(path, "w", encoding="utf-8").write(new)
 
 
 def sync_app_css(path="index.html"):
@@ -293,7 +321,7 @@ def site_header(section="cards", deck_id=None):
     cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long">&nbsp;these cards</span></a>'
            if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>')
     return f"""  <header class="site-header">
-    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 66.85 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M66.85 0V2.47L59.99 3.69L34.85 64H32.47L7.04 3.69L0 2.47V0H25.28V2.47L16.89 3.69L35.83 49.73L54.72 3.69L46.51 2.47V0Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item{cur(section == 'cards')}" href="{SITE}/#learn">Learn</a>
       <a class="nav-item" href="{SITE}/#practice">Practice</a>
@@ -877,6 +905,7 @@ def main():
             written.append(root_copy)
 
     sync_app_css()
+    bandify_all()
 
     total_cards = sum(len(d["cards"]) for d in decks)
     total_kb = sum(os.path.getsize(p) for p in written) / 1024

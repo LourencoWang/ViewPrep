@@ -25,7 +25,7 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta name="twitter:image" content="https://viewprep.net/ogimage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
 <style>/* ViewPrep design system
    ---------------------------------------------------------------------------
    The one place the site's shared look is defined. build_pages.py copies this
@@ -108,6 +108,10 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --r-2:12px;
   --r-input:8px;
   --rule:1px solid var(--line-soft);
+  --navy:#1E3A8A;          /* ViewPrep navy */
+  --acc:var(--navy);       /* the italic accent words and the V */
+  --serif:'Instrument Serif','Times New Roman',Times,serif;
+  --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
   --rule-strong:1px solid var(--line);
   --shadow-card:none;
   --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
@@ -221,9 +225,8 @@ a{color:inherit;}
   font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
   text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
-.wm-sq{fill:var(--ink-strong);}
-.wm-v{fill:var(--contrast);}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:24px;margin-right:2px;}
+.wm-v{fill:var(--acc);}
 .wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
 .wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
@@ -394,6 +397,37 @@ a{color:inherit;}
 .skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
 .skip-link:focus{left:var(--gutter);}
 
+/* ---------- the black band ----------
+   The header everywhere, and the top of each main section, sit on a full-width
+   black band: a large centred headline with its key words in navy serif italic.
+   The band paints its background on a pseudo-element as wide as the window;
+   html and body clip sideways overflow, so it never adds a scrollbar. */
+.site-header,.band{
+  --bg:#0A0A0A;--ink:#EDEDED;--ink-strong:#FAFAFA;--ink-soft:#A3A3A3;--ink-faint:#8F8F8F;
+  --line:#3A3A3A;--line-soft:#262626;--surface:#0F0F0F;--surface-2:#141414;--surface-strong:#171717;
+  --hover:#1A1A1A;--selected:#202020;--contrast:#0A0A0A;--ink-hover:#D4D4D4;--focus:#FAFAFA;
+  --rule:1px solid #262626;--rule-strong:1px solid #3A3A3A;--acc:#3457C4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+  color:var(--ink);
+}
+.site-header{border-bottom-color:transparent;}
+.site-header::before,.band::before{
+  content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;background:#0A0A0A;pointer-events:none;
+}
+.band{position:relative;text-align:center;}
+.band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);-webkit-text-stroke:.018em currentColor;letter-spacing:-.01em;font-size:1.08em;padding-right:.03em;}
+html,body{overflow-x:clip;}
+/* static pages: the crumb, heading and standfirst sit in the band */
+.page > .page-band:not(.site-header):not(.site-footer){max-width:none;}
+.page-band{padding:var(--s-8) 0 var(--s-8);margin-bottom:var(--s-7);}
+.page-band .crumb,.page-band .prose p.crumb{margin:0 0 var(--s-5);color:var(--ink-faint);}
+.page-band h1{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.2vw,4.5rem);
+  line-height:1.03;letter-spacing:-.04em;max-width:20ch;margin:0 auto;color:var(--ink-strong);}
+.page-band .lede,.page-band .prose .lede{max-width:40rem;margin:var(--s-5) auto 0;color:var(--ink-soft);text-wrap:balance;}
+.page-band .ed-meta{margin:var(--s-4) 0 0 !important;}
+
   /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
      /assets/vp.css, shared with the app. The frame matches the app's width so
      the header does not jump when you move between them; the reading column
@@ -562,7 +596,7 @@ a{color:inherit;}
 <div class="page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 66.85 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M66.85 0V2.47L59.99 3.69L34.85 64H32.47L7.04 3.69L0 2.47V0H25.28V2.47L16.89 3.69L35.83 49.73L54.72 3.69L46.51 2.47V0Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
       <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
@@ -610,9 +644,9 @@ a{color:inherit;}
   <div id="content" tabindex="-1"></div>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','Revise, '+n+' ready to review');}}catch(err){}})();</script>
 
-  <p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Private credit</p>
-  <h1>Downside and recovery analysis</h1>
-  <p class="lede">A lender&#x27;s upside is fixed at its interest, so credit investing is mostly about the downside: what happens, and what the lender gets back, if the business fails. Interviewers at credit funds often ask candidates to walk through a recovery analysis or run a quick waterfall by hand. This deck covers building a downside case, valuing a business in distress, expected loss, recovery rates by seniority, attachment points, waterfalls and the fulcrum security, liquidation analysis, discounting recoveries, the restructuring toolkit from waivers to debt-for-equity swaps, share pledge enforcement, UK schemes and restructuring plans, deviations from absolute priority, liability management exercises and how recovery analysis shapes structure and pricing.</p>
+  <div class="band page-band"><p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Private credit</p>
+  <h1>Downside and recovery <em class="acc">analysis</em></h1>
+  <p class="lede">A lender&#x27;s upside is fixed at its interest, so credit investing is mostly about the downside: what happens, and what the lender gets back, if the business fails. Interviewers at credit funds often ask candidates to walk through a recovery analysis or run a quick waterfall by hand. This deck covers building a downside case, valuing a business in distress, expected loss, recovery rates by seniority, attachment points, waterfalls and the fulcrum security, liquidation analysis, discounting recoveries, the restructuring toolkit from waivers to debt-for-equity swaps, share pledge enforcement, UK schemes and restructuring plans, deviations from absolute priority, liability management exercises and how recovery analysis shapes structure and pricing.</p></div>
   <div class="meta-row"><span class="deck-level" data-level="advanced">Advanced</span><span>21 cards</span><span>Private credit</span><span>Free, no signup</span></div>
   <article class="card">
     <div class="card-n">Card 1 of 21</div>

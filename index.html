@@ -55,7 +55,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
 <style>/* vp.css:begin - copied from assets/vp.css by build_pages.py; edit that file and rebuild */
 /* ViewPrep design system
    ---------------------------------------------------------------------------
@@ -139,6 +139,10 @@
   --r-2:12px;
   --r-input:8px;
   --rule:1px solid var(--line-soft);
+  --navy:#1E3A8A;          /* ViewPrep navy */
+  --acc:var(--navy);       /* the italic accent words and the V */
+  --serif:'Instrument Serif','Times New Roman',Times,serif;
+  --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
   --rule-strong:1px solid var(--line);
   --shadow-card:none;
   --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
@@ -252,9 +256,8 @@ a{color:inherit;}
   font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
   text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
-.wm-sq{fill:var(--ink-strong);}
-.wm-v{fill:var(--contrast);}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:24px;margin-right:2px;}
+.wm-v{fill:var(--acc);}
 .wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
 .wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
 
@@ -424,6 +427,37 @@ a{color:inherit;}
 /* ---------- skip link: hidden until it receives keyboard focus ---------- */
 .skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
 .skip-link:focus{left:var(--gutter);}
+
+/* ---------- the black band ----------
+   The header everywhere, and the top of each main section, sit on a full-width
+   black band: a large centred headline with its key words in navy serif italic.
+   The band paints its background on a pseudo-element as wide as the window;
+   html and body clip sideways overflow, so it never adds a scrollbar. */
+.site-header,.band{
+  --bg:#0A0A0A;--ink:#EDEDED;--ink-strong:#FAFAFA;--ink-soft:#A3A3A3;--ink-faint:#8F8F8F;
+  --line:#3A3A3A;--line-soft:#262626;--surface:#0F0F0F;--surface-2:#141414;--surface-strong:#171717;
+  --hover:#1A1A1A;--selected:#202020;--contrast:#0A0A0A;--ink-hover:#D4D4D4;--focus:#FAFAFA;
+  --rule:1px solid #262626;--rule-strong:1px solid #3A3A3A;--acc:#3457C4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+  color:var(--ink);
+}
+.site-header{border-bottom-color:transparent;}
+.site-header::before,.band::before{
+  content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;background:#0A0A0A;pointer-events:none;
+}
+.band{position:relative;text-align:center;}
+.band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);-webkit-text-stroke:.018em currentColor;letter-spacing:-.01em;font-size:1.08em;padding-right:.03em;}
+html,body{overflow-x:clip;}
+/* static pages: the crumb, heading and standfirst sit in the band */
+.page > .page-band:not(.site-header):not(.site-footer){max-width:none;}
+.page-band{padding:var(--s-8) 0 var(--s-8);margin-bottom:var(--s-7);}
+.page-band .crumb,.page-band .prose p.crumb{margin:0 0 var(--s-5);color:var(--ink-faint);}
+.page-band h1{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.2vw,4.5rem);
+  line-height:1.03;letter-spacing:-.04em;max-width:20ch;margin:0 auto;color:var(--ink-strong);}
+.page-band .lede,.page-band .prose .lede{max-width:40rem;margin:var(--s-5) auto 0;color:var(--ink-soft);text-wrap:balance;}
+.page-band .ed-meta{margin:var(--s-4) 0 0 !important;}
 /* vp.css:end */</style>
 <style>
   /* App styles. Tokens, labels, header, buttons and footer come from
@@ -511,6 +545,59 @@ a{color:inherit;}
   .page-title:focus{outline:none;}
   .page-sub{margin-top:var(--s-3);font-size:var(--fs-lg);line-height:1.55;color:var(--ink-soft);}
   @media (max-width:640px){ .learn,.practice{padding-top:var(--s-7);} .page-sub{font-size:var(--fs-md);} }
+
+  /* ---------- the black band: homepage hero and section tops ---------- */
+  .home-hero.band{padding:var(--s-9) 0 0;}
+  .hero-title{
+    margin:0 auto;max-width:none;font-family:var(--headline);font-weight:400;text-transform:none;
+    font-size:clamp(2.75rem,1rem + 7.2vw,7rem);line-height:1;letter-spacing:-.045em;color:var(--ink-strong);
+  }
+  .hero-sub{margin:var(--s-6) auto 0;max-width:38rem;}
+  .hero-actions{justify-content:center;}
+  .hero-actions .btn-primary{border-radius:999px;padding:0 var(--s-6);}
+  .hero-note{text-align:center;}
+  .home-stats-wrap{padding:var(--s-8) 0 var(--s-8);}
+  .home-stats-wrap .home-stats{margin-top:0;}
+  .learn,.practice{padding-top:0;}
+  .page-head.band{max-width:none;padding:var(--s-9) 0 var(--s-8);margin-bottom:var(--s-7);}
+  .page-head.band .page-title{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.6vw,4.75rem);
+    line-height:1.02;letter-spacing:-.04em;max-width:16ch;margin:0 auto;}
+  .page-head.band .page-sub{max-width:36rem;margin:var(--s-5) auto 0;}
+  .reviews .page-head.band{margin-top:0;}
+  @media (max-width:640px){ .page-head.band{padding:var(--s-8) 0 var(--s-7);} .home-hero.band{padding-top:var(--s-8);} }
+
+  /* five real cards, fanned, rising from the bottom of the band */
+  .fan{position:relative;height:15rem;margin:var(--s-8) calc(50% - 50vw) 0;overflow:hidden;}
+  .hero-sub{text-wrap:balance;}
+  .fan-card{position:absolute;top:1.5rem;width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
+    display:flex;flex-direction:column;gap:var(--s-3);text-align:left;text-decoration:none;
+    border-radius:18px;border:1px solid #262626;background:#161616;color:#FAFAFA;
+    transition:transform .35s cubic-bezier(.3,.7,.2,1);}
+  .fc-k{font-size:var(--fs-xs);color:#A3A3A3;line-height:1.35;}
+  .fc-q{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em;}
+  .fc-f{margin-top:auto;font-family:var(--serif);font-style:italic;font-size:1.125rem;color:#A3A3A3;}
+  .fc-1,.fc-3{background:#FAFAFA;color:#0A0A0A;border-color:#FAFAFA;}
+  .fc-1 .fc-k,.fc-3 .fc-k,.fc-1 .fc-f,.fc-3 .fc-f{color:#525252;}
+  .fc-2{background:var(--navy);border-color:var(--navy);}
+  .fc-2 .fc-k,.fc-2 .fc-f{color:#C9D5F0;}
+  .fc-0{left:calc(10% - 7.5rem);transform:translateY(4rem) rotate(-12deg);}
+  .fc-1{left:calc(30% - 7.5rem);transform:translateY(1.25rem) rotate(-6deg);}
+  .fc-2{left:calc(50% - 7.5rem);transform:translateY(0) rotate(0);}
+  .fc-3{left:calc(70% - 7.5rem);transform:translateY(1.25rem) rotate(6deg);}
+  .fc-4{left:calc(90% - 7.5rem);transform:translateY(4rem) rotate(12deg);}
+  @media (hover:hover){
+    .fc-0:hover{transform:translateY(3rem) rotate(-12deg);} .fc-1:hover{transform:translateY(.25rem) rotate(-6deg);}
+    .fc-2:hover{transform:translateY(-1rem);} .fc-3:hover{transform:translateY(.25rem) rotate(6deg);}
+    .fc-4:hover{transform:translateY(3rem) rotate(12deg);}
+  }
+  @media (max-width:720px){
+    .fan{height:12rem;}
+    .fan-card{width:11.5rem;height:14rem;padding:var(--s-4);}
+    .fc-q{font-size:.9375rem;}
+    .fc-0,.fc-4{display:none;}
+    .fc-1{left:calc(16% - 5.75rem);} .fc-2{left:calc(50% - 5.75rem);} .fc-3{left:calc(84% - 5.75rem);}
+  }
+  @media (prefers-reduced-motion:reduce){ .fan-card{transition:none;} }
 
   .resume{
     display:flex;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);flex-wrap:wrap;
@@ -1263,7 +1350,7 @@ a{color:inherit;}
 <div class="page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="/" data-go="home" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="/" data-go="home" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 66.85 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M66.85 0V2.47L59.99 3.69L34.85 64H32.47L7.04 3.69L0 2.47V0H25.28V2.47L16.89 3.69L35.83 49.73L54.72 3.69L46.51 2.47V0Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a class="nav-item" href="/#learn" data-go="learn" data-nav="learn">Learn</a>
       <a class="nav-item" href="/#practice" data-go="practice" data-nav="practice" id="nav-test">Practice</a>
@@ -1326,15 +1413,18 @@ a{color:inherit;}
   <div id="content" tabindex="-1"></div>
 
   <main id="home-view">
-    <section class="home-hero" id="top">
-      <h1 class="hero-title">Flip the card.<br>Know the numbers.</h1>
+    <section class="home-hero band" id="top">
+      <h1 class="hero-title">Flip the <em class="acc">card.</em><br>Know the <em class="acc">numbers.</em></h1>
       <p class="hero-sub">Master the technicals behind a career in finance. Free flashcards, worked examples and interview practice across seven career paths.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="/#learn" data-go="learn">Start learning</a>
         <a class="btn-text" href="#careers">Explore career paths</a>
       </div>
       <p class="hero-note">Completely free. No account required.</p>
-      <dl class="home-stats" id="home-stats">
+      <div class="fan" aria-hidden="true"><a class="fan-card fc-0" href="/?deck=ibevbridge" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · Enterprise and equity value</span><span class="fc-q">What is the difference between enterprise value and equity value?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-1" href="/?deck=pelbo" tabindex="-1" aria-hidden="true"><span class="fc-k">Private equity · LBO modelling and paper LBOs</span><span class="fc-q">What is an LBO model, and what question is a private equity firm using it to answer?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-2" href="/?deck=ibdcf" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · DCF</span><span class="fc-q">What is a DCF, and why do bankers build one when comparable companies are quicker?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-3" href="/?deck=hfrisk" tabindex="-1" aria-hidden="true"><span class="fc-k">Hedge funds · Risk management</span><span class="fc-q">What does risk management mean at a hedge fund, and why do funds take it so seriously?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-4" href="/?deck=ibmna" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · M&amp;A, accretion and dilution</span><span class="fc-q">Why do companies buy other companies, and which motives should make you sceptical?</span><span class="fc-f">Flip the card</span></a></div>
+    </section>
+    <section class="home-stats-wrap" aria-label="ViewPrep in numbers">
+        <dl class="home-stats" id="home-stats">
         <div><dt>Flashcards</dt><dd class="num" data-count="cards">1,669</dd></div>
         <div><dt>Topics</dt><dd class="num" data-count="topics">81</dd></div>
         <div><dt>Written questions</dt><dd class="num" data-count="written">405</dd></div>
@@ -1396,8 +1486,8 @@ a{color:inherit;}
   </main>
 
   <section class="learn" id="main-view" hidden>
-    <div class="page-head">
-      <h1 class="page-title" id="learn-h" tabindex="-1">Learn</h1>
+    <div class="page-head band">
+      <h1 class="page-title" id="learn-h" tabindex="-1">Learn the <em class="acc">technicals.</em></h1>
       <p class="page-sub">Choose a career path. Each one runs from the foundations to the specialist questions asked in later rounds.</p>
     </div>
     <div class="resume" id="resume" hidden></div>
@@ -1424,8 +1514,8 @@ a{color:inherit;}
   </section>
 
   <section class="practice" id="practice-view" hidden>
-    <div class="page-head">
-      <h1 class="page-title" id="practice-h" tabindex="-1">Put your knowledge into practice.</h1>
+    <div class="page-head band">
+      <h1 class="page-title" id="practice-h" tabindex="-1">Put your knowledge into <em class="acc">practice.</em></h1>
       <p class="page-sub">Flashcards build recall. These activities test whether you can use it under interview conditions.</p>
     </div>
     <button class="iv-banner" id="iv-banner-p" type="button" hidden></button>
@@ -1560,8 +1650,8 @@ a{color:inherit;}
        coming up, and each started topic with its own due and new counts. -->
   <section class="reviews" id="reviews" hidden>
     <div class="test-inner">
-      <div class="page-head">
-        <h1 class="page-title" id="reviews-h" tabindex="-1">Revise</h1>
+      <div class="page-head band">
+        <h1 class="page-title" id="reviews-h" tabindex="-1">Revise before you <em class="acc">forget.</em></h1>
         <p class="page-sub">Each card comes back on its own schedule. Know it and the gap grows, from a day up to three weeks; miss it and it comes back today.</p>
       </div>
       <section class="rv-sec" aria-labelledby="rv-today-h">
