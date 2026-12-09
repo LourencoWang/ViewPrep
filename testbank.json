@@ -11328,7 +11328,7 @@
   "stfx": [
     {
       "q": "Explain covered interest parity and what it implies for the forward rate of a higher-yielding currency.",
-      "a": "Covered interest parity is the no-arbitrage link between spot, forward and interest rates. An investor can earn the interest rate in one currency, or convert at spot, earn the other currency's rate and lock in the conversion back with a forward. Both routes must give the same result, otherwise traders could borrow in one currency and lend in the other risk-free. So the forward equals spot multiplied by one plus the quote currency's rate, divided by one plus the base currency's rate. A higher-yielding currency therefore trades at a forward discount, and the forward points reflect the interest-rate differential, not a forecast.",
+      "a": "Covered interest parity is the no-arbitrage link between spot, forward and interest rates. An investor can earn the interest rate in one currency, or convert at spot, earn the other currency's rate and lock in the conversion back with a forward. Both routes must give the same result, otherwise traders could borrow in one currency and lend in the other risk-free. So the forward equals spot multiplied by one plus the quote currency's rate, divided by one plus the base currency's rate. A higher-yielding currency therefore trades at a forward discount, and the forward points reflect the interest-rate differential, not a forecast. That is the textbook relationship; actual forwards can deviate because of funding differences, transaction costs and the cross-currency basis.",
       "key": [
         "arbitrage",
         "forward discount",
@@ -12213,7 +12213,7 @@
     },
     {
       "q": "What is delta hedging, and what determines whether a delta-hedged long option position makes money?",
-      "a": "Delta hedging means trading the underlying so that the position's overall delta is zero, removing exposure to small price moves. A trader long a call with delta 0.5 on 100 shares sells 50 shares. Because delta changes with the price, the hedge is rebalanced: as the share rises the trader sells more, and as it falls buys back, which earns money from movement because the position is long gamma. Against that, the option loses value every day through theta. The position profits if the share's realised volatility exceeds the implied volatility paid for the option, and loses if the share moves less.",
+      "a": "Delta hedging means trading the underlying so that the position's overall delta is zero, removing exposure to small price moves. A trader long a call with delta 0.5 on 100 shares sells 50 shares. Because delta changes with the price, the hedge is rebalanced: as the share rises the trader sells more, and as it falls buys back, which earns money from movement because the position is long gamma. Against that, the option usually loses value every day through theta. The position profits if the share's realised volatility exceeds the implied volatility paid for the option, and loses if the share moves less.",
       "key": [
         "delta",
         "rebalanced",
@@ -13419,7 +13419,7 @@
     },
     {
       "q": "How would you decide which instrument to use for a market view?",
-      "a": "First pin down the exact view and choose the instrument that isolates it, so a view on central bank policy goes into a short-dated swap rather than a long bond that adds other risks. A relative-value trade removes market direction when the view is about one asset against another. Options cap the loss at the premium and suit event risk or a large move either way, but need implied volatility to look cheap. Finally weigh liquidity, bid-offer spread, carry and margin.",
+      "a": "First pin down the exact view and choose the instrument that isolates it, so a view on central bank policy goes into a short-dated swap rather than a long bond that adds other risks. A relative-value trade removes market direction when the view is about one asset against another. Bought options cap the loss at the premium and suit event risk or a large move either way, but need implied volatility to look cheap. Finally weigh liquidity, bid-offer spread, carry and margin.",
       "key": [
         "isolates",
         "relative-value",
@@ -13750,7 +13750,7 @@
     },
     {
       "q": "How would you convert annual volatility into a typical daily move, and why does the method work?",
-      "a": "Volatility grows with the square root of time, because daily moves are partly random and partly cancel out. There are about 252 trading days a year, rounded to 256, whose square root is 16. So divide annual volatility by 16: 24% a year is about 1.5% a day. Dividing by 252 in proportion gives an answer far too small.",
+      "a": "Volatility grows with the square root of time, because daily moves are partly random and partly cancel out, assuming volatility is roughly stable and daily returns are uncorrelated. There are about 252 trading days a year, rounded to 256, whose square root is 16. So divide annual volatility by 16: 24% a year is about 1.5% a day. Dividing by 252 in proportion gives an answer far too small.",
       "key": [
         "square root",
         "256",
@@ -14457,7 +14457,7 @@
     },
     {
       "q": "How does gamma scalping work, and what determines whether it makes money?",
-      "a": "A trader who owns options and keeps them delta-hedged is long gamma. When the price falls, delta drops and the trader buys the underlying to re-hedge; when it rises, delta climbs and they sell. Each swing locks in a small profit from buying low and selling high. Against that, the options lose value every day through theta. The daily P&L is roughly half times gamma times the move squared, minus theta, so the strategy profits only if realised volatility exceeds the implied volatility paid.",
+      "a": "A trader who owns options and keeps them delta-hedged is long gamma. When the price falls, delta drops and the trader buys the underlying to re-hedge; when it rises, delta climbs and they sell. Each swing locks in a small profit from buying low and selling high. Against that, the options lose value every day through theta. The daily P&L is roughly half times gamma times the move squared, less the day's time decay, so the strategy profits only if realised volatility exceeds the implied volatility paid.",
       "key": [
         "delta-hedged",
         "buying low",
@@ -15219,6 +15219,696 @@
             ],
             [
               "margin call"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "stprob": [
+    {
+      "q": "Explain why switching doors in the three-door game show wins more often than sticking.",
+      "a": "Your first pick is right with probability one third. The host knows where the prize is and always opens an empty door you did not choose, so his action cannot change that one third. In the other two thirds of cases you picked an empty door, the host is forced to reveal the only other empty one, and switching wins. So switching wins two thirds of the time. The answer would be 50:50 only if the host opened a door at random, which shows that how information is revealed matters.",
+      "key": [
+        "one third",
+        "host knows",
+        "two thirds",
+        "at random"
+      ],
+      "ideas": [
+        {
+          "idea": "The first pick is right one third of the time, and the host's action cannot change that.",
+          "match": [
+            [
+              "one third"
+            ],
+            [
+              "1 3"
+            ],
+            [
+              "1/3"
+            ]
+          ]
+        },
+        {
+          "idea": "The host knows where the prize is and must open an empty door.",
+          "match": [
+            [
+              "host knows"
+            ],
+            [
+              "knows where"
+            ],
+            [
+              "empty door"
+            ],
+            [
+              "forced"
+            ]
+          ]
+        },
+        {
+          "idea": "Switching wins two thirds of the time.",
+          "match": [
+            [
+              "two thirds"
+            ],
+            [
+              "2 3"
+            ],
+            [
+              "2/3"
+            ]
+          ]
+        },
+        {
+          "idea": "If the host opened a door at random, the odds would be even.",
+          "match": [
+            [
+              "at random"
+            ],
+            [
+              "randomly"
+            ],
+            [
+              "50 50"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "What is linearity of expectation, and how does it solve the hat-check problem?",
+      "a": "Linearity of expectation says the expected value of a sum is the sum of the expected values, even when the parts are dependent. In the hat-check problem, give each person an indicator equal to 1 if they get their own hat. Its expected value is the chance of a match, 1 in n. Adding n of these gives an expected one match, whatever the number of people, without working out the full distribution of matches.",
+      "key": [
+        "sum",
+        "dependent",
+        "indicator",
+        "one match"
+      ],
+      "ideas": [
+        {
+          "idea": "The expected value of a sum equals the sum of expected values.",
+          "match": [
+            [
+              "sum of the expected"
+            ],
+            [
+              "expected value of a sum"
+            ],
+            [
+              "add",
+              "expected"
+            ]
+          ]
+        },
+        {
+          "idea": "It holds even when the parts are dependent.",
+          "match": [
+            [
+              "dependent"
+            ],
+            [
+              "not independent"
+            ],
+            [
+              "linked"
+            ]
+          ]
+        },
+        {
+          "idea": "Use an indicator for each person, worth 1 if they get their own hat.",
+          "match": [
+            [
+              "indicator"
+            ],
+            [
+              "1 if"
+            ]
+          ]
+        },
+        {
+          "idea": "Each has a 1 in n chance, so the expected number of matches is one.",
+          "match": [
+            [
+              "one match"
+            ],
+            [
+              "1 match"
+            ],
+            [
+              "exactly one"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "Why is the expected wait for two heads in a row longer than for a head followed by a tail?",
+      "a": "Set up states and recursions. For HT, you wait 2 flips on average for a head, and once you have one you never lose it, since another head still leaves you a tail away, so another 2 flips: 4 in total. For HH, a tail after a head sends you back to the start. Writing E from the start and F after a head, E = 2 + F and F = 1 + E/2, giving E = 6. The patterns are equally likely at any pair, but failures cost different amounts.",
+      "key": [
+        "states",
+        "back to the start",
+        "4",
+        "6"
+      ],
+      "ideas": [
+        {
+          "idea": "Set up states and write a recursion for the expected wait from each.",
+          "match": [
+            [
+              "states"
+            ],
+            [
+              "recursion"
+            ],
+            [
+              "equation"
+            ]
+          ]
+        },
+        {
+          "idea": "For HT a head is never lost, so the wait is 2 plus 2, which is 4.",
+          "match": [
+            [
+              "never lose"
+            ],
+            [
+              "4 in total"
+            ],
+            [
+              "2 flips"
+            ]
+          ]
+        },
+        {
+          "idea": "For HH a tail sends you back to the start.",
+          "match": [
+            [
+              "back to the start"
+            ],
+            [
+              "start again"
+            ],
+            [
+              "reset"
+            ]
+          ]
+        },
+        {
+          "idea": "Solving the recursion gives 6 flips for HH.",
+          "match": [
+            [
+              "e 6"
+            ],
+            [
+              "6 flips"
+            ],
+            [
+              "giving e"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "Describe the optimal strategy in the secretary problem and why it works.",
+      "a": "Reject roughly the first 37% of candidates, using them only to learn the standard, then accept the first candidate better than all of them. With 100 candidates you reject the first 37 and pick the best about 37% of the time, tending to 1/e as numbers grow. It balances two risks: stopping too early with too little information, and waiting so long that the best has already passed and cannot be recalled.",
+      "key": [
+        "37%",
+        "learn",
+        "1/e",
+        "too early"
+      ],
+      "ideas": [
+        {
+          "idea": "Reject about the first 37% of candidates to learn the standard.",
+          "match": [
+            [
+              "37%"
+            ],
+            [
+              "first 37"
+            ],
+            [
+              "learn"
+            ]
+          ]
+        },
+        {
+          "idea": "Then accept the first candidate better than all those seen.",
+          "match": [
+            [
+              "first candidate better"
+            ],
+            [
+              "better than all"
+            ],
+            [
+              "beats everyone"
+            ]
+          ]
+        },
+        {
+          "idea": "Success rate is about 37%, tending to 1/e.",
+          "match": [
+            [
+              "1 e"
+            ],
+            [
+              "36 8"
+            ],
+            [
+              "about 37"
+            ]
+          ]
+        },
+        {
+          "idea": "It trades off stopping too early against letting the best pass.",
+          "match": [
+            [
+              "too early"
+            ],
+            [
+              "already passed"
+            ],
+            [
+              "cannot be recalled"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "How would you size a repeated favourable bet, and why not simply bet everything?",
+      "a": "Betting everything maximises expected wealth but makes ruin almost certain over many bets: ten all-in even-money bets at 60% survive only about 0.6% of the time. The Kelly criterion instead maximises the long-run growth rate by maximising the expected log of wealth. For an even-money bet it stakes p minus q, here 20% of the bankroll. Because the edge is estimated with error and swings are large, traders often bet half Kelly.",
+      "key": [
+        "ruin",
+        "Kelly criterion",
+        "growth rate",
+        "half Kelly"
+      ],
+      "ideas": [
+        {
+          "idea": "Betting everything risks ruin even though expected wealth is high.",
+          "match": [
+            [
+              "ruin"
+            ],
+            [
+              "0 6%"
+            ],
+            [
+              "broke"
+            ]
+          ]
+        },
+        {
+          "idea": "Kelly maximises the long-run growth rate, the expected log of wealth.",
+          "match": [
+            [
+              "growth rate"
+            ],
+            [
+              "log of wealth"
+            ],
+            [
+              "kelly criterion"
+            ]
+          ]
+        },
+        {
+          "idea": "For an even-money bet stake p minus q, 20% at 60%.",
+          "match": [
+            [
+              "p minus q"
+            ],
+            [
+              "20%"
+            ]
+          ]
+        },
+        {
+          "idea": "Edges are uncertain, so traders often bet half Kelly.",
+          "match": [
+            [
+              "half kelly"
+            ],
+            [
+              "fraction of kelly"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "stsales": [
+    {
+      "q": "Contrast what a pension fund and a hedge fund want from a bank's sales team.",
+      "a": "A pension fund must meet long-dated promises to members, so it focuses on matching its liabilities, often through liability-driven investment in long gilts and swaps. It decides slowly through committees and wants reliable execution in size. A hedge fund seeks absolute return, trades quickly with leverage, and wants sharp trade ideas, fast prices and timely market colour. A salesperson therefore pitches hedging analysis and careful execution to the pension fund, and a trade with an entry, target and stop to the hedge fund.",
+      "key": [
+        "liabilities",
+        "absolute return",
+        "execution",
+        "trade ideas"
+      ],
+      "ideas": [
+        {
+          "idea": "Pension funds match long-dated liabilities.",
+          "match": [
+            [
+              "liabilit"
+            ],
+            [
+              "liability-driven"
+            ],
+            [
+              "long-dated",
+              "promise"
+            ]
+          ]
+        },
+        {
+          "idea": "Hedge funds seek absolute returns and trade quickly.",
+          "match": [
+            [
+              "absolute return"
+            ],
+            [
+              "trades quickly"
+            ],
+            [
+              "trade fast"
+            ],
+            [
+              "leverage"
+            ]
+          ]
+        },
+        {
+          "idea": "Pension funds want reliable execution in size.",
+          "match": [
+            [
+              "execution"
+            ],
+            [
+              "in size"
+            ],
+            [
+              "committee"
+            ]
+          ]
+        },
+        {
+          "idea": "Hedge funds want sharp ideas with entry, target and stop.",
+          "match": [
+            [
+              "trade ideas"
+            ],
+            [
+              "entry",
+              "stop"
+            ],
+            [
+              "target",
+              "stop"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "How would you explain to a company treasurer what an FX forward does for them?",
+      "a": "I would start from their problem: a future payment in a foreign currency has an unknown cost in pounds. A forward fixes today the exchange rate for that future date, so the company knows exactly what it will pay. The forward rate is not a forecast; it is the spot rate adjusted for the interest rate differential between the two currencies. The contract is binding, so if the currency later moves in the company's favour it gives up that gain, which is the price of certainty.",
+      "key": [
+        "fixes",
+        "forward rate",
+        "interest rate",
+        "binding"
+      ],
+      "ideas": [
+        {
+          "idea": "Start from the client's unknown future cost.",
+          "match": [
+            [
+              "unknown cost"
+            ],
+            [
+              "their problem"
+            ],
+            [
+              "future payment"
+            ]
+          ]
+        },
+        {
+          "idea": "The forward fixes the rate today for a future date.",
+          "match": [
+            [
+              "fixes"
+            ],
+            [
+              "lock",
+              "rate"
+            ],
+            [
+              "agree",
+              "rate"
+            ]
+          ]
+        },
+        {
+          "idea": "The rate reflects interest rate differences, not a forecast.",
+          "match": [
+            [
+              "interest rate differential"
+            ],
+            [
+              "not a forecast"
+            ],
+            [
+              "interest rate",
+              "spot"
+            ]
+          ]
+        },
+        {
+          "idea": "It is binding, so favourable moves are given up.",
+          "match": [
+            [
+              "binding"
+            ],
+            [
+              "gives up"
+            ],
+            [
+              "price of certainty"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "A client asks to trade a structured product you suspect they do not understand. What do you do?",
+      "a": "I would not execute simply because they asked. I would explain how the product behaves in good and bad scenarios in plain terms, check that it fits their objectives and mandate, and ask them to describe the risk back to me. If doubts remained I would escalate to my manager and compliance, document the conversation, and offer a simpler alternative. If it was still not suitable I would decline the trade, because the client's interest and the bank's reputation matter more than one trade.",
+      "key": [
+        "scenarios",
+        "mandate",
+        "compliance",
+        "decline"
+      ],
+      "ideas": [
+        {
+          "idea": "Explain good and bad scenarios in plain terms.",
+          "match": [
+            [
+              "scenario"
+            ],
+            [
+              "plain terms"
+            ],
+            [
+              "explain",
+              "risk"
+            ]
+          ]
+        },
+        {
+          "idea": "Check fit with objectives and mandate, and test understanding.",
+          "match": [
+            [
+              "mandate"
+            ],
+            [
+              "objectives"
+            ],
+            [
+              "describe the risk back"
+            ]
+          ]
+        },
+        {
+          "idea": "Escalate to compliance and document it.",
+          "match": [
+            [
+              "compliance"
+            ],
+            [
+              "escalate"
+            ],
+            [
+              "document"
+            ]
+          ]
+        },
+        {
+          "idea": "Offer a simpler alternative or decline.",
+          "match": [
+            [
+              "decline"
+            ],
+            [
+              "simpler alternative"
+            ],
+            [
+              "say no"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "Explain how you would handle a large sell order in an illiquid bond.",
+      "a": "First I would clarify the client's priorities: urgency, any price limit, and whether certainty or the best average level matters most. Then we would agree a basis: a risk price, where the bank buys the block at once at a wider level, or an agency approach, where the order is worked over time and the client keeps market risk. I would limit who knows about the order to avoid information leakage, work with the trader to find natural buyers, update the client as pieces trade, and review the result against best execution.",
+      "key": [
+        "risk price",
+        "agency",
+        "information leakage",
+        "best execution"
+      ],
+      "ideas": [
+        {
+          "idea": "Clarify urgency, limits and priorities first.",
+          "match": [
+            [
+              "priorities"
+            ],
+            [
+              "urgency"
+            ],
+            [
+              "price limit"
+            ]
+          ]
+        },
+        {
+          "idea": "Choose between a risk price and agency execution.",
+          "match": [
+            [
+              "risk price"
+            ],
+            [
+              "agency"
+            ],
+            [
+              "principal"
+            ]
+          ]
+        },
+        {
+          "idea": "Limit who knows to prevent information leakage.",
+          "match": [
+            [
+              "information leakage"
+            ],
+            [
+              "leak"
+            ],
+            [
+              "limit who knows"
+            ]
+          ]
+        },
+        {
+          "idea": "Update the client and review against best execution.",
+          "match": [
+            [
+              "best execution"
+            ],
+            [
+              "update the client"
+            ],
+            [
+              "review",
+              "result"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "q": "What separates bank sales and trading from a quantitative proprietary trading firm, and how is a salesperson judged?",
+      "a": "Bank sales and trading is a client business: it earns mainly from spreads and fees on client flow and is judged partly on service. A quantitative proprietary trading firm has no clients and trades its own capital through models and automated strategies. A salesperson is measured mainly on sales credit, the revenue attributed to them on their clients' trades, and also on coverage, meaning how many clients trade and the bank's share of their business, and on contribution to the wider franchise, with conduct able to reduce pay.",
+      "key": [
+        "client flow",
+        "own capital",
+        "sales credit",
+        "coverage"
+      ],
+      "ideas": [
+        {
+          "idea": "Bank S&T earns from serving client flow.",
+          "match": [
+            [
+              "client flow"
+            ],
+            [
+              "client business"
+            ],
+            [
+              "spreads and fees"
+            ]
+          ]
+        },
+        {
+          "idea": "Quant prop firms trade their own capital through models.",
+          "match": [
+            [
+              "own capital"
+            ],
+            [
+              "no clients"
+            ],
+            [
+              "models"
+            ]
+          ]
+        },
+        {
+          "idea": "Salespeople are measured on sales credit.",
+          "match": [
+            [
+              "sales credit"
+            ],
+            [
+              "revenue credit"
+            ],
+            [
+              "revenue attributed"
+            ]
+          ]
+        },
+        {
+          "idea": "Coverage, franchise and conduct also count.",
+          "match": [
+            [
+              "coverage"
+            ],
+            [
+              "franchise"
+            ],
+            [
+              "conduct"
             ]
           ]
         }

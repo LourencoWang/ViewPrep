@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Probability and expected value flashcards | ViewPrep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Probability rules, Bayes, counting, expected value, waiting times, stopping rules and sizing a bet. 24 free flashcards with answers, written for people with no finance background.">
+<link rel="canonical" href="https://viewprep.net/decks/stprob.html">
+<meta name="theme-color" content="#FFFFFF">
+<script>(function(){try{var s=localStorage.getItem('vp-theme');
+var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ViewPrep">
+<meta property="og:url" content="https://viewprep.net/decks/stprob.html">
+<meta property="og:title" content="Probability and expected value flashcards | ViewPrep">
+<meta property="og:description" content="Probability rules, Bayes, counting, expected value, waiting times, stopping rules and sizing a bet. 24 free flashcards with answers, written for people with no finance background.">
+<meta property="og:image" content="https://viewprep.net/ogimage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Probability and expected value flashcards | ViewPrep">
+<meta name="twitter:description" content="Probability rules, Bayes, counting, expected value, waiting times, stopping rules and sizing a bet. 24 free flashcards with answers, written for people with no finance background.">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
+<style>/* ViewPrep design system
+   ---------------------------------------------------------------------------
+   The one place the site's shared look is defined. build_pages.py copies this
+   file into every page it builds and into index.html, between the vp.css
+   markers, so the live site never depends on a separate stylesheet being
+   uploaded. Edit this file, then run build_pages.py; never edit the copies.
+   Page-specific layout lives with each page; anything that should look the
+   same everywhere lives here.
+
+   The idea: typography does the work. White paper, near-black type, neutral
+   greys and thin rules. Structure comes from size, weight, alignment and
+   whitespace, not from boxes, colour or shadows.
+
+   Rules worth keeping:
+   - One typeface, Geist, at a few weights; Geist Mono only for figures that
+     are read as data (exhibits, calculators, working).
+   - Sizes and spacing come from the scales below. A new value means the scale
+     is wrong, not that the component is special.
+   - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
+     objects you handle, like the flashcard. Structure has no radius.
+   - Colour carries meaning only: green right, red wrong, brown a warning.
+     Everything else is ink, grey and white.
+   - Motion is for state changes (hover, focus, reveal), never decoration. */
+
+:root{
+  /* colour: light */
+  --bg:#FFFFFF;
+  --ink:#171717;          /* body text */
+  --ink-strong:#0A0A0A;   /* headings, primary buttons */
+  --ink-soft:#525252;     /* secondary text */
+  --ink-faint:#666666;    /* metadata; still 5.7:1 on white */
+  --line:#D4D4D4;         /* control borders, strong rules */
+  --line-soft:#E5E5E5;    /* dividers */
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFA;
+  --surface-strong:#FAFAFA;
+  --hover:#F5F5F5;
+  --selected:#F0F0F0;
+  --green:#166534;
+  --red:#B91C1C;
+  --warn:#92400E;
+  --contrast:#FFFFFF;     /* text on an ink fill */
+  --ink-hover:#262626;
+  --shadow:rgba(10,10,10,.06);
+  --focus:#0A0A0A;
+  --accent:var(--ink-strong);
+  --link:var(--ink-strong);
+  /* the old brand names, kept so older markup still paints in neutral tones */
+  --blue:#404040;
+  --amber:#404040; --amber-ink:#404040;
+
+  /* type */
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:var(--font);
+  --body:var(--font);
+  --fs-label:.8125rem;   /* 13 - metadata */
+  --fs-xs:.8125rem;      /* 13 - fine print */
+  --fs-sm:.875rem;       /* 14 - secondary text */
+  --fs-md:1rem;          /* 16 - body */
+  --fs-lg:1.125rem;      /* 18 - lead text, the short answer */
+  --fs-xl:clamp(1.375rem,1.1rem + 1.1vw,1.875rem);      /* 22-30 - the flashcard question */
+  --fs-2xl:clamp(1.75rem,1.2rem + 2.4vw,3rem);          /* 28-48 - page headings */
+  --fs-3xl:clamp(2.125rem,1.3rem + 3.6vw,4.5rem);       /* 34-72 - landing headings */
+  --fs-display:clamp(2.5rem,1rem + 6.6vw,6rem);         /* 40-96 - the hero */
+  --tr-label:0;
+  --tr-display:-.045em;
+  --tr-heading:-.03em;
+
+  /* space: multiples of 4px */
+  --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
+  --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem;
+  --gutter:clamp(1.25rem,.8rem + 2vw,2rem);
+  --page:75rem;          /* 1200 */
+  --read:46rem;          /* 736: about 70 characters of body text */
+  --study:50rem;         /* 800 */
+
+  /* shape */
+  --r-1:6px;
+  --r-2:12px;
+  --r-input:8px;
+  --rule:1px solid var(--line-soft);
+  --navy:#1E3A8A;          /* ViewPrep navy */
+  --acc:var(--navy);       /* the italic accent words and the V */
+  --serif:'Instrument Serif','Times New Roman',Times,serif;
+  --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
+  --rule-strong:1px solid var(--line);
+  --shadow-card:none;
+  --shadow-pop:0 12px 32px -12px rgba(10,10,10,.18),0 0 0 1px rgba(10,10,10,.04);
+  --scroll-shade:rgba(10,10,10,.08);
+
+  /* motion */
+  --t-fast:.12s ease;
+  --t-med:.18s cubic-bezier(.2,.8,.2,1);
+  --control-h:2.75rem;   /* 44px: the minimum comfortable touch target */
+}
+
+/* Dark is a token swap, so nothing below has to be restyled for it. */
+:root[data-theme="dark"]{
+  --bg:#0A0A0A;
+  --ink:#EDEDED;
+  --ink-strong:#FAFAFA;
+  --ink-soft:#A3A3A3;
+  --ink-faint:#8F8F8F;
+  --line:#3A3A3A;
+  --line-soft:#262626;
+  --surface:#0F0F0F;
+  --surface-2:#141414;
+  --surface-strong:#171717;
+  --hover:#1A1A1A;
+  --selected:#202020;
+  --green:#4ADE80;
+  --red:#F87171;
+  --warn:#FBBF24;
+  --contrast:#0A0A0A;
+  --acc:#3457C4;          /* navy, lifted just enough to read on black */
+  --ink-hover:#D4D4D4;
+  --shadow:rgba(0,0,0,.6);
+  --focus:#FAFAFA;
+  --blue:#D4D4D4;
+  --amber:#D4D4D4; --amber-ink:#D4D4D4;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+  --scroll-shade:rgba(0,0,0,.6);
+}
+
+/* Diagrams on the cards were drawn with three roles: an input outline, a
+   second outline and a result fill. Here they become two greys and ink, so a
+   chart reads like one printed in a newspaper. */
+.card-diagram{--blue:#404040;--amber:#A3A3A3;--green:var(--ink-strong);}
+:root[data-theme="dark"] .card-diagram{--blue:#D4D4D4;--amber:#737373;--green:var(--ink-strong);}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:var(--fs-md);line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0;}
+h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
+button,input,textarea,select{font:inherit;color:inherit;}
+a{color:inherit;}
+::selection{background:var(--ink-strong);color:var(--contrast);}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important;animation-iteration-count:1 !important;}
+}
+
+/* ---------- metadata ----------
+   One recipe for the small print: sentence case, grey, a little heavier than
+   body. These used to be spaced-out capitals everywhere; now only position
+   and weight set them apart. */
+.vp-label,
+.crumb,.meta-row,.card-n,.deck-count,.gl-count,
+.hero-eyebrow,.intro-meta,.study-progress,.face-label,.tap-hint,
+.deck-tag,.deck-progress-label,.cat-head-name,.cat-head-n,
+.test-progress,.test-tag,.test-a-label,.test-deck-meta,.test-q-state,
+.test-write-lbl,.test-terms-lbl,.am-label,.am-l,.nav-sub-head,
+.auth-label,.auth-or,.guide-kicker,.footer-reset,.link-back{
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- difficulty ----------
+   Three rising bars filled up to the deck's level, then the word. */
+:where(.deck-level,.intro-meta[data-level]){--l1:var(--ink-strong);--l2:var(--line);--l3:var(--line);}
+[data-level="intermediate"]{--l2:var(--ink-strong);}
+[data-level="advanced"]{--l2:var(--ink-strong);--l3:var(--ink-strong);}
+.deck-level{
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-family:var(--font);font-size:var(--fs-label);font-weight:500;line-height:1.4;
+  letter-spacing:0;text-transform:none;color:var(--ink-soft);
+}
+.deck-level::before{
+  content:'';flex:0 0 auto;width:14px;height:10px;
+  background:
+    linear-gradient(var(--l1),var(--l1)) 0 100% / 3px 4px no-repeat,
+    linear-gradient(var(--l2),var(--l2)) 5.5px 100% / 3px 7px no-repeat,
+    linear-gradient(var(--l3),var(--l3)) 11px 100% / 3px 10px no-repeat;
+}
+
+/* ---------- header ----------
+   One row: the wordmark, four destinations, then search, theme and account.
+   On a phone the destinations fold into a menu. */
+.site-header{
+  display:flex;align-items:center;gap:var(--s-6);
+  min-height:4rem;padding:0;
+  border-bottom:var(--rule);position:relative;
+}
+.wordmark{
+  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
+  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink-strong);
+}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:23px;margin-right:3px;overflow:visible;}
+.wm-v{fill:var(--acc);stroke:var(--acc);stroke-width:4;stroke-linejoin:round;}
+.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:750;color:var(--ink-strong);}
+
+.main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
+.nav-item{
+  all:unset;box-sizing:border-box;cursor:pointer;position:relative;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;padding:0 var(--s-3);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:500;letter-spacing:-.01em;
+  white-space:nowrap;color:var(--ink-soft);text-decoration:none;
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.nav-item:hover{color:var(--ink-strong);background:var(--hover);}
+.nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
+.nav-item.is-active{font-weight:600;}
+.nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
+.nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
+.reviews-n{
+  display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
+  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
+}
+.reviews-n[hidden]{display:none;}
+
+/* Resources: a short menu of links under its trigger */
+.nav-drop{position:relative;}
+.nav-panel{
+  position:absolute;top:calc(100% + var(--s-2));left:0;z-index:60;min-width:15rem;
+  background:var(--bg);border:var(--rule-strong);border-radius:var(--r-input);box-shadow:var(--shadow-pop);padding:var(--s-2);
+}
+.nav-links{display:flex;flex-direction:column;}
+.nav-link{
+  display:flex;flex-direction:column;gap:2px;padding:var(--s-2) var(--s-3);border-radius:var(--r-1);
+  text-decoration:none;color:var(--ink-strong);font-size:var(--fs-sm);font-weight:500;
+}
+.nav-link small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-faint);}
+.nav-link:hover,.nav-link:focus-visible{background:var(--hover);outline:none;}
+
+.header-actions,.header-nav{display:flex;align-items:center;gap:var(--s-1);flex:0 0 auto;position:relative;margin-left:auto;}
+.header-arrow{display:none;}
+
+/* quiet square buttons: search, theme, the phone menu */
+.theme-btn,.icon-btn,.menu-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;
+  display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;
+  border-radius:var(--r-1);color:var(--ink-soft);
+  transition:color var(--t-fast),background-color var(--t-fast);
+}
+.theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
+.theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+.theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
+.theme-btn .ic-moon{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+.menu-btn{display:none;}
+
+/* the phone menu: the same four destinations, stacked */
+.mobile-menu{
+  position:absolute;top:100%;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));z-index:70;
+  background:var(--bg);border-bottom:var(--rule-strong);padding:var(--s-2) var(--gutter) var(--s-5);
+}
+.mobile-menu a,.mobile-menu button{
+  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:3rem;border-bottom:var(--rule);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.mobile-menu .mm-label{margin:0;padding:var(--s-5) 0 var(--s-1);font-size:var(--fs-sm);font-weight:600;color:var(--ink-faint);}
+.mobile-menu .mm-sub{font-size:var(--fs-md);font-weight:500;color:var(--ink);}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+/* Desktop: the four destinations sit in the centre of the header, with the
+   logo on the left and the actions on the right. */
+@media (min-width:821px){
+  .site-header{display:grid;grid-template-columns:1fr auto 1fr;}
+  .site-header > .wordmark{justify-self:start;}
+  .site-header > .main-nav{justify-self:center;flex:0 0 auto;}
+  .site-header > .header-actions{justify-self:end;margin-left:0;}
+}
+@media (max-width:820px){
+  .site-header{gap:var(--s-3);}
+  .main-nav{display:none;}
+  .menu-btn{display:inline-grid;}
+}
+
+/* ---------- buttons ----------
+   Primary: solid ink, the one action that matters on a screen. Secondary: a
+   thin outline. Tertiary: text. Sentence case, 44px tall, 6px corners. */
+.btn,.btn-primary,.btn-solid,
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta,.account-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:var(--control-h);padding:0 var(--s-5);border-radius:var(--r-1);
+  font-family:var(--font);font-size:.9375rem;font-weight:600;line-height:1;
+  letter-spacing:-.01em;text-transform:none;white-space:nowrap;
+  text-decoration:none;
+  transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
+}
+.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
+  background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
+}
+.btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
+.header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
+.prev-btn[disabled]{opacity:.4;cursor:default;}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
+.account-btn:hover{background:var(--ink-hover);}
+.btn-text{
+  all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast);
+}
+.btn-text:hover{text-decoration-color:var(--ink-strong);}
+.btn-text:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+.btn:focus-visible,.btn-primary:focus-visible,.btn-solid:focus-visible,.btn-ghost:focus-visible,.btn-secondary:focus-visible,
+.flip-btn:focus-visible,.prev-btn:focus-visible,.am-out:focus-visible,.header-cta:focus-visible,
+.account-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.btn:active,.btn-primary:active,.btn-solid:active,.btn-ghost:active,.btn-secondary:active,.flip-btn:active,
+.prev-btn:active:not([disabled]){transform:translateY(1px);}
+@media (max-width:480px){
+  .account-btn{padding:0 var(--s-3);font-size:var(--fs-sm);}
+  .cta-long{display:none;}
+}
+@media (max-width:359px){
+  .cta-mid{display:none;}
+  .header-actions{gap:0;}
+  .theme-btn,.icon-btn,.menu-btn{width:2.25rem;height:2.25rem;}
+}
+
+.link-back{
+  appearance:none;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
+  min-height:2rem;font-size:var(--fs-sm);color:var(--ink-soft);text-decoration:none;transition:color var(--t-fast);
+}
+.link-back:hover{color:var(--ink-strong);}
+.link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
+
+/* links inside running text: ink, underlined, never blue */
+.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
+
+/* ---------- section heading ----------
+   Sentence case and weight, no ornament. */
+.section-title,h2.track,.gl-letter,.test-group-lbl{
+  position:relative;padding-top:0;
+  font-family:var(--font);font-weight:700;text-transform:none;
+  letter-spacing:var(--tr-heading);color:var(--ink-strong);
+}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:var(--s-9);padding:var(--s-7) 0 var(--s-7);border-top:var(--rule);
+  font-size:var(--fs-sm);line-height:1.6;color:var(--ink-faint);
+}
+.site-footer a{color:var(--ink-soft);text-decoration:none;}
+.site-footer a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;}
+.site-footer p{max-width:62ch;}
+.site-footer p + p{margin-top:var(--s-3);}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-6);margin-bottom:var(--s-7);}
+.footer-cols h2{font-size:var(--fs-sm);font-weight:600;letter-spacing:-.01em;color:var(--ink-strong);margin-bottom:var(--s-3);}
+.footer-cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+@media (max-width:720px){ .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.footer-reset{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-block;margin-top:var(--s-5);
+  color:var(--ink-faint);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;
+}
+.footer-reset:hover{color:var(--red);text-decoration-color:var(--red);}
+.footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+
+/* ---------- skip link: hidden until it receives keyboard focus ---------- */
+.skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
+.skip-link:focus{left:var(--gutter);}
+
+/* ---------- the band ----------
+   The header everywhere, and the top of each main section, sit on a full-width
+   band in the page colour (white in light mode, black in dark): a large centred headline with its key words in navy serif italic.
+   The band paints its background on a pseudo-element as wide as the window;
+   html and body clip sideways overflow, so it never adds a scrollbar. */
+.band{color:var(--ink);}
+.site-header::before,.band::before{
+  content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  z-index:-1;background:var(--bg);pointer-events:none;
+}
+.band{position:relative;text-align:center;}
+.band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);-webkit-text-stroke:.018em currentColor;letter-spacing:-.01em;font-size:1.08em;padding-right:.03em;}
+html,body{overflow-x:clip;}
+/* static pages: the crumb, heading and standfirst sit in the band */
+.page > .page-band:not(.site-header):not(.site-footer){max-width:none;}
+.page-band{padding:var(--s-8) 0 var(--s-8);margin-bottom:var(--s-7);}
+.page-band .crumb,.page-band .prose p.crumb{margin:0 0 var(--s-5);color:var(--ink-faint);}
+.page-band h1{font-family:var(--headline);font-weight:400;font-size:clamp(2.25rem,1rem + 4.2vw,4.5rem);
+  line-height:1.03;letter-spacing:-.04em;max-width:20ch;margin:0 auto;color:var(--ink-strong);}
+.page-band .lede,.page-band .prose .lede{max-width:40rem;margin:var(--s-5) auto 0;color:var(--ink-soft);text-wrap:balance;}
+.page-band .ed-meta{margin:var(--s-4) 0 0 !important;}
+
+  /* Generated pages. Tokens, labels, header, nav, buttons and footer come from
+     /assets/vp.css, shared with the app. The frame matches the app's width so
+     the header does not jump when you move between them; the reading column
+     inside it stays narrow and left-aligned, like the app's own text. */
+  .page{max-width:1240px;margin:0 auto;padding:0 var(--gutter) var(--s-8);}
+  .page > :not(.site-header):not(.site-footer){max-width:48rem;}
+
+  .crumb,.prose p.crumb{margin:var(--s-7) 0 var(--s-4);}
+  .crumb a{color:inherit;text-decoration:none;}
+  .crumb a:hover{color:var(--ink);}
+  h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.875rem,1.4rem + 2vw,2.75rem);line-height:1.1;letter-spacing:-.03em;
+    margin:0 0 var(--s-4);text-wrap:balance;color:var(--ink-strong);
+  }
+  .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);padding:var(--s-3) 0;margin-bottom:var(--s-7);
+    border-top:var(--rule);border-bottom:var(--rule);
+  }
+  .meta-line{color:var(--ink-faint);font-size:var(--fs-sm);margin:calc(-1 * var(--s-2)) 0 var(--s-6);}
+  .meta-line a{color:var(--link);text-underline-offset:3px;}
+
+  /* ---------- a deck, read as a list of index cards ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
+    padding:0 var(--s-6) var(--s-6);margin-bottom:var(--s-5);box-shadow:var(--shadow-card);
+  }
+  .card-n{
+    display:flex;align-items:center;gap:var(--s-2);
+    margin:0 calc(-1 * var(--s-6)) var(--s-5);padding:var(--s-3) var(--s-6);border-bottom:var(--rule);
+    color:var(--ink-soft);
+  }
+  .card h2{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-xl);line-height:1.3;
+    letter-spacing:var(--tr-heading);margin:0 0 var(--s-5);color:var(--ink);text-wrap:pretty;
+  }
+  .takeaway{
+    font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;color:var(--ink);
+    margin:0 0 var(--s-4);
+  }
+  .answer{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);margin:0;}
+  .diagram{margin:0 0 var(--s-5);}
+  .diagram svg{display:block;width:100%;height:auto;}
+  .opts{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column;gap:var(--s-2);}
+  .opt{
+    display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) var(--s-4);
+    border:1px solid var(--line-soft);border-radius:var(--r-1);font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);
+  }
+  .opt-k{
+    flex:0 0 auto;display:grid;place-items:center;width:1.5rem;height:1.5rem;
+    border:1px solid var(--line);border-radius:var(--r-1);font-size:.6875rem;font-weight:700;color:var(--ink-faint);
+  }
+  .opt.is-right{border-color:var(--green);color:var(--ink);}
+  .opt.is-right .opt-k{border-color:var(--green);background:var(--green);color:var(--contrast);}
+
+  /* ---------- deck lists: the same table of contents as the app ---------- */
+  h2.track{font-size:var(--fs-lg);margin:var(--s-7) 0 0;padding-bottom:var(--s-3);}
+  .deck-list{list-style:none;margin:0 0 var(--s-7);padding:0;counter-reset:deck;}
+  .deck-item{
+    position:relative;counter-increment:deck;
+    display:grid;grid-template-columns:3rem minmax(0,1fr) auto;column-gap:var(--s-5);row-gap:var(--s-1);
+    padding:var(--s-4) 0;border-bottom:var(--rule);text-decoration:none;color:inherit;
+  }
+  .deck-item:first-child{border-top:var(--rule-strong);}
+  .deck-item::before{
+    content:counter(deck,decimal-leading-zero);grid-column:1;grid-row:1 / span 3;padding-top:.15rem;
+    font-family:var(--display);font-weight:700;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  }
+  .deck-item .deck-tag{display:none;}
+  .deck-item .deck-level{grid-column:2;margin-bottom:var(--s-1);}
+  .deck-name{
+    grid-column:2;font-family:var(--display);font-weight:700;font-size:1.1875rem;line-height:1.3;
+    letter-spacing:-.01em;color:var(--ink);transition:color var(--t-fast);
+  }
+  .deck-desc{grid-column:2;font-size:var(--fs-sm);color:var(--ink-soft);line-height:1.5;}
+  .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
+  @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
+  .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- the Resources menu (the app has the full track menus) ---------- */
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);}
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);padding-bottom:var(--s-2);}
+  .nav-cats{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);padding:var(--s-2);}
+  .nav-cat{display:flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);text-decoration:none;white-space:nowrap;}
+  .nav-cat:hover{background:var(--hover);}
+  .nav-cat:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  @media (min-width:721px){
+    .nav-panel{right:auto;background:none;padding-bottom:0;}
+    .nav-cats{width:17rem;}
+    .nav-cat{min-height:2.5rem;font-size:var(--fs-sm);}
+  }
+
+  /* ---------- glossary ---------- */
+  .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
+  .gl-search{
+    flex:1 1 16rem;min-width:13rem;min-height:var(--control-h);padding:0 var(--s-4);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);
+  }
+  .gl-search::placeholder{color:var(--ink-faint);}
+  .gl-search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  /* The A-Z index as one strip of cells rather than a scatter of chips. */
+  .page > .gl-az{max-width:none;}
+  .gl-az{display:flex;flex-wrap:wrap;margin:var(--s-4) 0 var(--s-6);padding:1px 0 0 1px;}
+  .gl-az a{
+    display:grid;place-items:center;min-width:2.25rem;height:2.25rem;margin:-1px 0 0 -1px;
+    font-family:var(--display);font-size:.8125rem;font-weight:700;color:var(--ink-soft);text-decoration:none;
+    border:var(--rule);transition:color var(--t-fast),background-color var(--t-fast);
+  }
+  .gl-az a:hover{color:var(--ink);background:var(--surface);}
+  .gl-letter{font-size:var(--fs-xl);line-height:1;margin:var(--s-7) 0 var(--s-2);}
+  .gl-item{border-top:var(--rule);padding:var(--s-4) 0;}
+  .gl-term{font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);margin:0 0 var(--s-1);}
+  .gl-def{font-size:var(--fs-md);line-height:1.6;color:var(--ink);margin:0 0 var(--s-2);}
+  .gl-src{font-size:var(--fs-xs);color:var(--ink-faint);}
+  .gl-src a{color:var(--link);text-decoration:none;}
+  .gl-src a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .gl-empty{color:var(--ink-faint);font-size:var(--fs-md);padding:var(--s-5) 0;}
+
+  /* ---------- prose pages ---------- */
+  .prose{font-size:var(--fs-md);}
+  .prose h2{
+    font-family:var(--display);font-weight:700;font-size:var(--fs-lg);letter-spacing:var(--tr-heading);
+    margin:var(--s-7) 0 var(--s-3);padding-top:var(--s-4);border-top:var(--rule);
+  }
+  .prose p{margin:0 0 var(--s-4);line-height:1.75;max-width:66ch;}
+  .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
+  .prose li{margin:0 0 var(--s-2);line-height:1.7;}
+  .prose a{color:var(--link);text-underline-offset:3px;}
+  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  /* the editorial guide: a standfirst, larger section heads, a measured column */
+  .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
+  .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
+  .prose-ed h2{font-size:1.375rem;font-weight:650;letter-spacing:-.02em;margin:var(--s-8) 0 var(--s-3);padding-top:var(--s-5);}
+  .prose-ed p,.prose-ed li{font-size:1.0625rem;line-height:1.75;}
+  .prose-ed p{max-width:68ch;}
+
+  /* calls to action are ruled bands, not boxes */
+  .archive-banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2) var(--s-5);
+    margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);
+    background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--fs-sm);line-height:1.5;}
+  .archive-banner-go{font-weight:700;color:var(--link);white-space:nowrap;}
+  @media (hover:hover){ .archive-banner:hover .archive-banner-go{text-decoration:underline;} }
+  .cta-band,.cta-block{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);
+    margin:var(--s-7) 0;padding:var(--s-5) 0;border-top:var(--rule-strong);border-bottom:var(--rule);text-align:left;
+  }
+  .cta-band p,.cta-block p{margin:0;flex:1 1 20rem;color:var(--ink-soft);font-size:var(--fs-md);}
+
+  @media (max-width:640px){
+    .lede{font-size:var(--fs-md);}
+    .card{padding:0 var(--s-5) var(--s-5);}
+    .card-n{margin:0 calc(-1 * var(--s-5)) var(--s-4);padding:var(--s-3) var(--s-5);}
+    .deck-item{grid-template-columns:2rem minmax(0,1fr);column-gap:var(--s-3);}
+    .deck-count{grid-column:2;grid-row:auto;padding-top:var(--s-1);}
+    .cta-band .btn,.cta-block .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 47.22 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M23.65 64Q23.3 64 22.87 63.74Q22.43 63.47 22.25 62.6L8.4 7.01Q7.79 4.56 7.04 3.59Q6.3 2.63 4.54 2.28L3.23 2.02Q2 1.75 2 0.88Q2 0 3.32 0H18.31Q19.53 0 19.53 0.96Q19.53 1.93 18.04 2.02L16.38 2.19Q14.89 2.28 14.49 3.11Q14.1 3.95 14.54 5.87L24.71 48.04Q24.88 48.57 25.28 48.57Q25.67 48.57 25.76 48.04L35.84 7.72Q37.07 2.72 33.21 2.19L31.9 2.02Q30.41 1.75 30.41 0.96Q30.41 0 31.63 0H43.91Q45.22 0 45.22 0.88Q45.22 1.75 43.99 2.02L42.68 2.28Q41.01 2.63 40.09 3.99Q39.17 5.35 38.56 7.8L24.97 62.6Q24.79 63.47 24.4 63.74Q24.01 64 23.65 64Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
+      <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
+      <a class="nav-item" href="https://viewprep.net/#reviews">Revise<span class="reviews-n" id="reviews-n" hidden></span></a>
+      <div class="nav-drop" id="res-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-controls="res-panel">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" id="res-panel" hidden>
+          <div class="nav-links">
+            <a class="nav-link" href="https://viewprep.net/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
+            <a class="nav-link" href="https://viewprep.net/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="https://viewprep.net/mental-maths.html">Mental maths<small>Timed arithmetic and finance drills</small></a>
+            <a class="nav-link" href="https://viewprep.net/market-making.html">Market-making practice<small>Quote a dice market and manage risk</small></a>
+            <a class="nav-link" href="https://viewprep.net/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
+            <a class="nav-link" href="https://viewprep.net/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
+            <a class="nav-link" href="https://viewprep.net/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
+              title="Switch between light and dark" aria-label="Switch between light and dark">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="account-btn" href="https://viewprep.net/?deck=stprob">Study<span class="cta-long">&nbsp;these cards</span></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
+      <a href="https://viewprep.net/#learn">Learn</a>
+      <a href="https://viewprep.net/#practice">Practice</a>
+      <a href="https://viewprep.net/#reviews">Revise</a>
+      <p class="mm-label">Resources</p>
+      <a class="mm-sub" href="https://viewprep.net/cases/">Case studies</a>
+      <a class="mm-sub" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="mm-sub" href="https://viewprep.net/mental-maths.html">Mental maths</a>
+      <a class="mm-sub" href="https://viewprep.net/market-making.html">Market-making practice</a>
+      <a class="mm-sub" href="https://viewprep.net/glossary.html">Glossary</a>
+      <a class="mm-sub" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+      <a class="mm-sub" href="https://viewprep.net/about.html">About ViewPrep</a>
+    </nav>
+  </header>
+  <div id="content" tabindex="-1"></div>
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('flashprep_progress_v2')||'{}'),ids=["ibaccounting","ibthreestatement","ibevbridge","ibcomps","ibprecedents","ibdcf","iblbo","ibmna","ibdealprocess","ibexcel","ibecm","ibdcm","ibrx","ibadvacc","ibfig","ibsectors","ibspecial","ibmarkets","ibfit","stdesk","stmacro","stbonds","strates","stfx","stequities","stoptions","stcredit","stcommod","stpitch","stmaths","stfit","stvol","stswaps","stprob","stsales","pelbo","peirr","pevaluation","pedebt","pediligence","pethesis","pesourcing","pevalue","pemonitoring","peexits","pefit","pcanalysis","pccashflow","pcratios","pcstructure","pccovenants","pcterms","pcdirect","pcrecovery","pcdiligence","pcmemos","pcfit","hfstrategies","hfmodelling","hfvaluation","hfpitch","hfcatalysts","hfshort","hfmacro","hfrisk","hfsizing","hfperformance","hffit","erindustry","ermodelling","erforecast","erearnings","ermultiples","ercalls","erquality","erwriting","erratings","erpitch","erfit","awmassets","awmallocation","awmportfolio","awmperformance","awmfixedincome","awmfunds","awmstyles","awmstewardship","awmbusiness","awmfit","awmplanning","awmretirement","awmclients","awmregulation","wmbusiness","wmprotection","wmhnw","wmfit"],n=0,now=Date.now();ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;e.parentNode.setAttribute('aria-label','Revise, '+n+' ready to review');}}catch(err){}})();</script>
+
+  <div class="band page-band"><p class="crumb"><a href="https://viewprep.net/">ViewPrep</a> / <a href="https://viewprep.net/decks/">Topics</a> / Sales and trading</p>
+  <h1>Probability and expected <em class="acc">value</em></h1>
+  <p class="lede">Trading is the business of pricing uncertain outcomes, so interviewers use probability puzzles to see how you reason when the answer is not obvious. This deck builds from the basic rules for &#x27;and&#x27;, &#x27;or&#x27; and &#x27;not&#x27; through conditional probability and Bayes&#x27; rule, counting with permutations and combinations, and expected value, including the linearity trick that cracks many puzzles. It then covers dice and card games, waiting times solved by recursion, gambler&#x27;s ruin, optimal stopping, and finally variance, risk and Kelly sizing of a favourable bet. This depth matters most for trading and quantitative trading roles; for bank sales, the earlier cards are usually enough. Every answer shows the working, so you can reuse the method on a new puzzle.</p></div>
+  <div class="meta-row"><span class="deck-level" data-level="intermediate">Intermediate</span><span>24 cards</span><span>Sales and trading</span><span>Free, no signup</span></div>
+  <article class="card">
+    <div class="card-n">Card 1 of 24</div>
+    <h2>Why do trading interviews ask probability and expected value questions, and how should you tackle them?</h2>
+    <div class="diagram"><svg id="dg-stprob-0" viewBox="0 0 440 100" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-0 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-0 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-0 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-0 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-0 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-0 .on{fill:var(--contrast);}#dg-stprob-0 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">HOW TO ATTACK A PROBABILITY QUESTION</text>
+  <rect x="0" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="47" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">List the</text>
+  <text x="47" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">outcomes</text>
+  <path d="M98 49 L110 49 M104 44 L110 49 L104 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="116" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Assign</text>
+  <text x="162" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">probabilities</text>
+  <path d="M213 49 L225 49 M220 44 L225 49 L220 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="231" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
+  <text x="278" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Combine:</text>
+  <text x="278" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">EV and risk</text>
+  <path d="M328 49 L340 49 M336 44 L340 49 L336 54" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/>
+  <rect x="346" y="24" width="94" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="393" y="47" text-anchor="middle" class="lbl-strong" style="font-size:10px">Decide and</text>
+  <text x="393" y="59" text-anchor="middle" class="lbl-strong" style="font-size:10px">size the bet</text>
+</svg></div>
+    <p class="takeaway">Trading is pricing uncertain outcomes, so interviewers test whether you can list outcomes, weigh them and decide calmly; structure matters more than speed.</p>
+    <p class="answer">A trader&#x27;s job is to put a price on something uncertain and decide how much to risk on it, which is exactly what a probability puzzle asks. Interviewers use dice, coins and cards because the odds are simple and nobody has an advantage from prior knowledge, so the test is pure reasoning. A reliable routine helps. First, list the possible outcomes and check whether they are equally likely. Second, attach a probability to each, using the complement, one minus the chance of the opposite, whenever &#x27;at least one&#x27; appears. Third, combine them: expected value, the probability-weighted average payoff, tells you the fair price, and variance, a measure of how spread out the results are, tells you the risk. Finally, decide: would you play, at what price and for how much? Say your working aloud and sanity-check the answer, for example that a probability lies between 0 and 1. A clean method with one slip usually scores better than a silent guess, and interviewers often add a twist to see how you update.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 2 of 24</div>
+    <h2>You draw one card from a standard 52-card deck. What is the probability that it is a heart or a king?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>17/52, about 32.7%</span></li>
+      <li class="opt is-right"><span class="opt-k">B</span><span>4/13, about 30.8%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>1/52, about 1.9%</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>1/4, 25%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stprob-1" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-1 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-1 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-1 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-1 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-1 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-1 .on{fill:var(--contrast);}#dg-stprob-1 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">THE ADDITION RULE WITH AN OVERLAP</text>
+  <rect x="0" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="38" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Hearts</text>
+  <text x="38" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">13/52</text>
+  <text x="98" y="76" text-anchor="middle" class="op">+</text>
+  <rect x="122" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="159" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">Kings</text>
+  <text x="159" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">4/52</text>
+  <text x="220" y="76" text-anchor="middle" class="op">−</text>
+  <rect x="243" y="46" width="76" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="281" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">King of</text>
+  <text x="281" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">hearts 1/52</text>
+  <text x="342" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="364" y="38" width="76" height="62" rx="8" fill="var(--green)"/>
+  <text x="402" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">16/52</text>
+  <text x="402" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">= 4/13</text>
+</svg></div>
+    <p class="takeaway">For &#x27;A or B&#x27;, add the two probabilities and subtract the overlap so it is not counted twice: 13 + 4 − 1 = 16 cards, so 4/13.</p>
+    <p class="answer">The probability is 16/52, which simplifies to 4/13, about 30.8%. There are 13 hearts and 4 kings, but the king of hearts is in both groups, so simply adding gives 17 cards and counts it twice. The general addition rule is that the probability of A or B equals the probability of A plus the probability of B minus the probability of both: 13/52 plus 4/52 minus 1/52. Only when two events cannot happen together, such as drawing a heart or a spade, can you add without subtracting anything. The multiplication rule handles &#x27;and&#x27;: the chance of a heart and a king is the chance of a heart, 1/4, times the chance of a king given it is a heart, 1/13, which is 1/52. The common wrong answers are 17/52, forgetting the overlap; 1/52, answering &#x27;and&#x27; instead of &#x27;or&#x27;; and 1/4, giving only the hearts. Interviewers ask this to see whether you check for overlap automatically.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 3 of 24</div>
+    <h2>What is the difference between independent events and mutually exclusive events?</h2>
+    <p class="takeaway">Independent events do not affect each other&#x27;s chances; mutually exclusive events cannot both happen. Two exclusive events with positive chances are never independent.</p>
+    <p class="answer">Two events are independent if knowing one happened does not change the probability of the other, so the chance of both is the product of their chances. Two coin flips are independent: a head on the first leaves the second at 50%, so two heads has probability a quarter. Events are mutually exclusive if they cannot happen together, so the chance of both is zero and the chance of either is the sum. People often mix the two up, but they are close to opposites. If two events are mutually exclusive and each is possible, learning that one happened tells you the other did not, which is the strongest dependence there is. Independence also has to be checked, not assumed. On one die, &#x27;even&#x27; and &#x27;above 3&#x27; each have probability a half, so if they were independent both would happen a quarter of the time. In fact both happen only on a 4 or a 6, two faces out of six, a third, so they are dependent. In markets, assuming independence when assets move together is how risk gets badly underestimated.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 4 of 24</div>
+    <h2>How many ways can you choose a committee of 3 from 10 people, and how many ways can you fill a chair, secretary and treasurer?</h2>
+    <div class="diagram"><svg id="dg-stprob-3" viewBox="0 0 440 128" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-3 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-3 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-3 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-3 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-3 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-3 .on{fill:var(--contrast);}#dg-stprob-3 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">FROM PERMUTATIONS TO COMBINATIONS</text>
+  <rect x="0" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="58" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">10 × 9 × 8</text>
+  <text x="58" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">= 720 orders</text>
+  <text x="139" y="76" text-anchor="middle" class="op">÷</text>
+  <rect x="162" y="46" width="116" height="46" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="220" y="66" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">3 × 2 × 1 = 6</text>
+  <text x="220" y="80" text-anchor="middle" class="lbl-strong" style="font-size:10.5px">orders each</text>
+  <text x="301" y="76" text-anchor="middle" class="op">=</text>
+  <rect x="324" y="38" width="116" height="62" rx="8" fill="var(--green)"/>
+  <text x="382" y="66" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">120</text>
+  <text x="382" y="80" text-anchor="middle" class="lbl-strong on" style="font-size:10.5px">committees</text>
+</svg></div>
+    <p class="takeaway">When order or roles matter, count permutations: 10 × 9 × 8 = 720. When they do not, divide by the 3 × 2 × 1 = 6 orderings of each group: 120.</p>
+    <p class="answer">There are 120 possible committees and 720 ways to fill the three named roles. For the roles, order matters: any of 10 people can be chair, then 9 remain for secretary and 8 for treasurer, so 10 times 9 times 8 is 720. This is a permutation, an ordered selection. For a plain committee the roles disappear, so each group of three people has been counted once for every way of ordering them. Three people can be ordered in 3 factorial ways, 3 times 2 times 1, which is 6. Dividing 720 by 6 gives 120 combinations, unordered selections. The formula is n factorial divided by k factorial times n minus k factorial, written &#x27;n choose k&#x27;. A useful check is symmetry: choosing 3 to sit on the committee is the same as choosing 7 to leave off, so 10 choose 3 equals 10 choose 7. The question to ask yourself every time is whether swapping two chosen items gives a different outcome. If it does, use permutations; if not, divide out the orderings.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 5 of 24</div>
+    <h2>You draw two cards from a shuffled deck without replacement. What is the probability that they are the same suit?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>1/4, 25%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>1/16, about 6.3%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>3/13, about 23.1%</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>4/17, about 23.5%</span></li>
+    </ul>
+    <p class="takeaway">Whatever the first card is, 12 of the remaining 51 cards share its suit, so the probability is 12/51 = 4/17, about 23.5%.</p>
+    <p class="answer">The probability is 12/51, which is 4/17, about 23.5%. The trick is that the first card can be anything, so it contributes a probability of 1. All that matters is the second card: 51 cards are left, and 12 of them share the first card&#x27;s suit. Drawing without replacement changes the odds because the deck shrinks and loses a card of that suit. With replacement the answer would be 13/52, exactly a quarter, which is the most common wrong answer. Other errors are squaring a quarter to get 1/16, which wrongly demands a particular suit, and using 12/52, which removes the card from the suit but not from the deck. The same thinking gives the chance of two aces: 4/52 for the first, then 3/51 for the second, which multiplies to 12/2,652, or 1 in 221, about 0.45%. Conditioning on what has already been drawn, card by card, is the standard way to handle any drawing problem without replacement.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 6 of 24</div>
+    <h2>You roll a die, then flip that many fair coins. How many heads do you expect?</h2>
+    <p class="takeaway">Average the expected heads over each possible roll: each roll n gives n/2 heads on average, and the average roll is 3.5, so 1.75 heads.</p>
+    <p class="answer">You expect 1.75 heads. The law of total expectation says the overall average equals the average of the averages in each scenario, weighted by how likely each scenario is. If the die shows n, you flip n coins and expect n/2 heads. Each roll from 1 to 6 has a one-in-six chance, so the expected number of heads is the average of 0.5, 1, 1.5, 2, 2.5 and 3, which is 1.75. Equivalently, it is the expected roll, 3.5, multiplied by the chance of a head, a half. Breaking a problem into cases like this, working out the expected value within each case, then averaging, is one of the most useful habits in interview puzzles, because many games have a first random step that sets up a second. Note what the method does not give you: the probability of any particular number of heads, which needs more work. Traders use the same logic constantly, for example estimating expected loss on a loan book as the chance of each economic scenario times the expected loss in that scenario.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 7 of 24</div>
+    <h2>You roll two dice and are paid the higher of the two numbers in pounds. What is the game worth?</h2>
+    <ul class="opts">
+      <li class="opt is-right"><span class="opt-k">A</span><span>About £4.47</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>£3.50</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>£4.25</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>About £2.53</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stprob-6" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-6 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-6 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-6 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-6 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-6 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-6 .on{fill:var(--contrast);}#dg-stprob-6 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WAYS FOR THE HIGHER DIE TO BE EACH NUMBER, OF 36</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="18" y="137" width="37" height="9" rx="4" fill="var(--ink-faint)"/>
+  <text x="37" y="132" text-anchor="middle" class="val">1</text>
+  <text x="37" y="160" text-anchor="middle" class="lbl">1</text>
+  <rect x="92" y="118" width="37" height="28" rx="4" fill="var(--ink-faint)"/>
+  <text x="110" y="113" text-anchor="middle" class="val">3</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">2</text>
+  <rect x="165" y="100" width="37" height="46" rx="4" fill="var(--blue)"/>
+  <text x="183" y="95" text-anchor="middle" class="val">5</text>
+  <text x="183" y="160" text-anchor="middle" class="lbl">3</text>
+  <rect x="238" y="81" width="37" height="65" rx="4" fill="var(--blue)"/>
+  <text x="257" y="76" text-anchor="middle" class="val">7</text>
+  <text x="257" y="160" text-anchor="middle" class="lbl">4</text>
+  <rect x="312" y="63" width="37" height="83" rx="4" fill="var(--blue)"/>
+  <text x="330" y="58" text-anchor="middle" class="val">9</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">5</text>
+  <rect x="385" y="44" width="37" height="102" rx="4" fill="var(--amber)"/>
+  <text x="403" y="39" text-anchor="middle" class="val">11</text>
+  <text x="403" y="160" text-anchor="middle" class="lbl">6</text>
+</svg></div>
+    <p class="takeaway">Count the ways each maximum can occur: the higher die is k in 2k − 1 of the 36 outcomes, giving an expected value of 161/36, about £4.47.</p>
+    <p class="answer">The game is worth 161/36, about £4.47. The maximum is k when both dice show k or less, but not both show less than k. That is k squared minus k minus 1 squared outcomes, which is 2k minus 1. So a maximum of 1 happens in 1 of the 36 outcomes, 2 in 3, 3 in 5, 4 in 7, 5 in 9 and 6 in 11, which sum to 36. The expected value is 1 times 1, plus 2 times 3, plus 3 times 5, plus 4 times 7, plus 5 times 9, plus 6 times 11, which totals 161, divided by 36. It helps to compare with related games. A single die is worth £3.50. The game where you see one roll and may reroll it is worth £4.25, less than this one because you must decide before seeing the second roll; here you effectively see both and take the better. The lower of two dice is worth 7 minus 4.47, about £2.53, because the higher and lower always add up to the total of the two dice, which averages 7.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 8 of 24</div>
+    <h2>A family has two children and at least one is a boy. What is the probability that both are boys?</h2>
+    <div class="diagram"><svg id="dg-stprob-7" viewBox="0 0 440 166" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-7 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-7 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-7 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-7 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-7 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-7 .on{fill:var(--contrast);}#dg-stprob-7 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CONDITIONING ON WHAT YOU ARE TOLD</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Older, younger</text>
+  <text x="230" y="37" text-anchor="middle" class="lbl">At least one boy?</text>
+  <text x="370" y="37" text-anchor="middle" class="lbl">Older is a boy?</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Boy, boy</text>
+  <text x="230" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <text x="370" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Boy, girl</text>
+  <text x="230" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <text x="370" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Girl, boy</text>
+  <text x="230" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <text x="370" y="103" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Girl, girl</text>
+  <text x="230" y="125" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <text x="370" y="125" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <line x1="0" y1="154" x2="440" y2="154" class="axis"/>
+  <text x="6" y="147" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Chance of two boys</text>
+  <text x="230" y="147" text-anchor="middle" class="val" style="font-size:10.5px">1 of 3</text>
+  <text x="370" y="147" text-anchor="middle" class="val" style="font-size:10.5px">1 of 2</text>
+</svg></div>
+    <p class="takeaway">List the equally likely families: boy-boy, boy-girl, girl-boy. Only one of the three is two boys, so 1/3, not 1/2.</p>
+    <p class="answer">The probability is 1/3. Write out the four equally likely ordered families, older child first: boy-boy, boy-girl, girl-boy and girl-girl. Being told that at least one is a boy rules out only girl-girl, leaving three cases of equal weight, and just one of them is two boys. Conditional probability is the probability of an event once you restrict attention to the cases consistent with what you know: here, one favourable case out of three. The intuitive answer of a half comes from treating boy-girl and girl-boy as one case, the same mistake as counting unordered dice pairs. The wording matters a great deal. If you are told instead that the older child is a boy, only boy-boy and boy-girl remain, and the answer is a half. The two statements carry different information, because &#x27;at least one&#x27; is true of three families while &#x27;the older one&#x27; is true of two. Interviewers use this puzzle to test whether you condition on exactly what you have been told, not on what it sounds like.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 9 of 24</div>
+    <h2>There are three doors, one hiding a prize. You pick one, the host opens another to show it is empty, and offers a switch. Should you switch?</h2>
+    <div class="diagram"><svg id="dg-stprob-8" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-8 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-8 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-8 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-8 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-8 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-8 .on{fill:var(--contrast);}#dg-stprob-8 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">WHY SWITCHING WINS TWO THIRDS OF THE TIME</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Prize is behind</text>
+  <text x="238" y="37" text-anchor="middle" class="lbl">Stick wins?</text>
+  <text x="372" y="37" text-anchor="middle" class="lbl">Switch wins?</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Your door (1/3)</text>
+  <text x="238" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <text x="372" y="59" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Other door A (1/3)</text>
+  <text x="238" y="81" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <text x="372" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Other door B (1/3)</text>
+  <text x="238" y="103" text-anchor="middle" class="val" style="font-size:10.5px">No</text>
+  <text x="372" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Yes</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Chance of winning</text>
+  <text x="238" y="125" text-anchor="middle" class="val" style="font-size:10.5px">1/3</text>
+  <text x="372" y="125" text-anchor="middle" class="val" style="font-size:10.5px">2/3</text>
+</svg></div>
+    <p class="takeaway">Yes: your first pick is right only 1/3 of the time, and whenever it is wrong the host&#x27;s choice leaves the prize behind the other closed door, so switching wins 2/3.</p>
+    <p class="answer">You should switch, which wins two thirds of the time. The key is that the host knows where the prize is and always opens an empty door you did not pick. Your first choice is right with probability one third, and nothing the host does changes that, because he can always find an empty door to open. In the other two thirds of cases you picked an empty door, the host is forced to open the only other empty one, and the prize must be behind the door you can switch to. So sticking wins one third and switching wins two thirds. The common error is to say two doors remain, so it is 50:50, which ignores how the host&#x27;s action was chosen. If the host opened a door at random and just happened to reveal an empty one, the chances really would be even, since his choice would then carry no information. The lesson for trading is that the reason someone shows you information matters as much as the information itself, much as a client&#x27;s choice to trade with you tells you something.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 10 of 24</div>
+    <h2>How many people do you need in a room for a better than even chance that two share a birthday?</h2>
+    <div class="diagram"><svg id="dg-stprob-9" viewBox="0 0 440 180" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-9 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-9 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-9 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-9 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-9 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-9 .on{fill:var(--contrast);}#dg-stprob-9 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">CHANCE OF A SHARED BIRTHDAY BY GROUP SIZE</text>
+  <line x1="0" y1="146" x2="440" y2="146" class="axis"/>
+  <rect x="18" y="134" width="37" height="12" rx="4" fill="var(--ink-faint)"/>
+  <text x="37" y="129" text-anchor="middle" class="val">11.7%</text>
+  <text x="37" y="160" text-anchor="middle" class="lbl">10</text>
+  <rect x="92" y="103" width="37" height="43" rx="4" fill="var(--blue)"/>
+  <text x="110" y="98" text-anchor="middle" class="val">41.1%</text>
+  <text x="110" y="160" text-anchor="middle" class="lbl">20</text>
+  <rect x="165" y="93" width="37" height="53" rx="4" fill="var(--amber)"/>
+  <text x="183" y="88" text-anchor="middle" class="val">50.7%</text>
+  <text x="183" y="160" text-anchor="middle" class="lbl">23</text>
+  <rect x="238" y="72" width="37" height="74" rx="4" fill="var(--blue)"/>
+  <text x="257" y="67" text-anchor="middle" class="val">70.6%</text>
+  <text x="257" y="160" text-anchor="middle" class="lbl">30</text>
+  <rect x="312" y="52" width="37" height="94" rx="4" fill="var(--blue)"/>
+  <text x="330" y="47" text-anchor="middle" class="val">89.1%</text>
+  <text x="330" y="160" text-anchor="middle" class="lbl">40</text>
+  <rect x="385" y="44" width="37" height="102" rx="4" fill="var(--blue)"/>
+  <text x="403" y="39" text-anchor="middle" class="val">97.0%</text>
+  <text x="403" y="160" text-anchor="middle" class="lbl">50</text>
+</svg></div>
+    <p class="takeaway">Just 23, because what grows quickly is the number of pairs, 253 of them; the chance that all birthdays differ falls below a half at 23.</p>
+    <p class="answer">You need 23 people, ignoring leap years and assuming birthdays are spread evenly. Work out the complement, the chance that all birthdays differ, by adding people one at a time. The second person avoids the first&#x27;s birthday with probability 364/365, the third avoids both with 363/365, and so on. Multiplying these fractions for 23 people gives about 49.3%, so the chance of at least one match is about 50.7%. The result feels too small because people compare it with the chance that someone shares their own birthday, which needs about 253 others. What matters is the number of pairs: 23 people form 23 times 22 divided by 2, which is 253 pairs, and each pair has a small chance of matching. The probability climbs quickly: about 41% for 20 people, 71% for 30 and 97% for 50. The same effect explains why coincidences are common in large data sets: test enough pairs of trading signals and some will look related purely by chance.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 11 of 24</div>
+    <h2>How many shortest routes are there across a 4-by-4 grid from the bottom-left to the top-right corner, moving only right or up?</h2>
+    <p class="takeaway">Every shortest route is 8 moves, 4 of them right; choosing which 4 gives 8 choose 4 = 70 routes, the same count as 4 heads in 8 flips.</p>
+    <p class="answer">There are 70 shortest routes. Any shortest route takes exactly 8 steps, 4 to the right and 4 up, in some order. A route is fixed entirely by deciding which 4 of the 8 steps are the rightward ones, so the count is 8 choose 4: 8 factorial divided by 4 factorial times 4 factorial, which is 40,320 divided by 576, or 70. This is the same counting as coin flips. A sequence of 8 flips with exactly 4 heads is a choice of which 4 positions are heads, so it can also happen in 70 ways out of 2 to the power of 8, 256 equally likely sequences, a probability of about 27.3%. That link is the binomial distribution, the probability of k successes in n independent tries, and it is the basis of the simple tree models used to price options, where the price moves up or down at each step and many paths lead to the same final price. Recognising that a counting puzzle is really &#x27;which positions get which label&#x27; turns many hard-looking questions into one combination.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 12 of 24</div>
+    <h2>Of three coins, one is double-headed. You pick one at random and flip it three times, getting three heads. What is the chance it is the double-headed coin?</h2>
+    <div class="diagram"><svg id="dg-stprob-11" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-11 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-11 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-11 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-11 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-11 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-11 .on{fill:var(--contrast);}#dg-stprob-11 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">UPDATING THE ODDS ONE HEAD AT A TIME</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Evidence</text>
+  <text x="210" y="37" text-anchor="middle" class="lbl">Odds, trick : fair</text>
+  <text x="360" y="37" text-anchor="middle" class="lbl">Chance of trick coin</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Before flipping</text>
+  <text x="210" y="59" text-anchor="middle" class="val" style="font-size:10.5px">1 : 2</text>
+  <text x="360" y="59" text-anchor="middle" class="val" style="font-size:10.5px">1/3</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">One head</text>
+  <text x="210" y="81" text-anchor="middle" class="val" style="font-size:10.5px">2 : 2</text>
+  <text x="360" y="81" text-anchor="middle" class="val" style="font-size:10.5px">1/2</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Two heads</text>
+  <text x="210" y="103" text-anchor="middle" class="val" style="font-size:10.5px">4 : 2</text>
+  <text x="360" y="103" text-anchor="middle" class="val" style="font-size:10.5px">2/3</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">Three heads</text>
+  <text x="210" y="125" text-anchor="middle" class="val" style="font-size:10.5px">8 : 2</text>
+  <text x="360" y="125" text-anchor="middle" class="val" style="font-size:10.5px">4/5</text>
+</svg></div>
+    <p class="takeaway">Use odds: they start at 1 to 2 against the trick coin, and each head doubles them, since it is twice as likely from the trick coin. After three heads, 8 to 2, so 4/5.</p>
+    <p class="answer">The chance is 4/5, or 80%. Bayes&#x27; rule updates a probability when evidence arrives, and the odds form is quickest in your head. Before any flip, the odds are 1 to 2: one trick coin against two fair coins. A head is certain with the trick coin and has a half chance with a fair coin, so each head is twice as likely under the trick-coin explanation, which doubles the odds. After one head the odds are 2 to 2, a probability of a half. After two heads, 4 to 2, which is two thirds. After three heads, 8 to 2, which is four fifths. Check with the formula: the chance of three heads and the trick coin is 1/3; the chance of three heads and a fair coin is 2/3 times 1/8, which is 1/12; so the answer is 1/3 divided by 1/3 plus 1/12, which is 4/5. A single tail would end the question, since the trick coin cannot show one. This is how traders should treat a signal: each piece of evidence shifts the odds by how much more likely it is under one explanation than another.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 13 of 24</div>
+    <h2>Ten people leave their hats at a cloakroom and get them back at random. How many people do you expect to receive their own hat?</h2>
+    <p class="takeaway">Exactly one, whatever the number of people: each person has a 1/n chance of their own hat, and expected values add even when events are linked.</p>
+    <p class="answer">You expect one person to get their own hat, and the answer is one for any number of people. The tool is linearity of expectation: the expected value of a sum equals the sum of the expected values, whether or not the parts are independent. Give each person an indicator that is 1 if they get their own hat and 0 if not. Its expected value is just the probability of a match, 1/10, since their hat is equally likely to go to any of the ten. Adding ten of these gives 10 times 1/10, which is 1. The matches are not independent, since if nine people have their own hats the tenth must too, but linearity does not care. Trying to list the probability of exactly 0, 1, 2 matches and so on is far harder. A related fact: the chance that nobody gets their own hat tends to about 36.8%, which is 1 divided by e, the constant 2.718, once there are more than a handful of people. Breaking a count into indicators and adding their probabilities solves many puzzles about expected numbers of matches, runs or pairs.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 14 of 24</div>
+    <h2>Two players take turns rolling a die, and the first to roll a six wins. What is the chance that the player who goes first wins?</h2>
+    <p class="takeaway">The first player wins 1/6 now or the game restarts after two misses, so P = 1/6 + (25/36)P, giving 6/11, about 54.5%.</p>
+    <p class="answer">The first player wins with probability 6/11, about 54.5%. Let P be the first player&#x27;s chance. On their first roll they win immediately with probability 1/6. If they miss, 5/6, and the second player also misses, another 5/6, the game is back where it started, with the first player to roll again; that happens with probability 25/36. So P equals 1/6 plus 25/36 times P. Rearranging, 11/36 times P equals 1/6, so P equals 6/11. The second player&#x27;s chance is 5/11. A shortcut gives the same answer: in any round the first player wins with weight 1/6 and the second with weight 5/6 times 1/6, which is 5/36, so their chances are in the ratio 6 to 5. The common wrong answer is a half, ignoring the advantage of going first; another is 1/6. Self-similar games like this, where the situation after a round looks like the start, are solved by writing the probability in terms of itself, which is the same move as the recursions used for waiting times.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 15 of 24</div>
+    <h2>You turn over cards from a shuffled deck one at a time. On average, at which card does the first ace appear?</h2>
+    <p class="takeaway">The 48 non-aces are spread evenly across the 5 gaps around the 4 aces, so 48/5 = 9.6 come before the first ace, which arrives at card 10.6 on average.</p>
+    <p class="answer">The first ace appears on average at card 10.6. The neat way to see it uses symmetry. The 4 aces split the deck into 5 gaps: before the first ace, between each pair of aces and after the last. By symmetry, each of the 48 other cards is equally likely to fall in any of the 5 gaps, so on average each gap holds 48/5, which is 9.6 cards. The first ace therefore comes after 9.6 non-aces, at position 10.6. The general rule, with n cards of which k are special, is that the first special card arrives at position n plus 1 divided by k plus 1, here 53/5. The tempting wrong answer is 13, the 52/4 you would get if cards were drawn with replacement, since a 1-in-13 chance each time gives 13 draws on average. Without replacement, the aces cannot run out of the deck, so they arrive sooner. Linearity gives the same result: each non-ace has a 1-in-5 chance of being ahead of all four aces, and 48 of them gives 9.6.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 16 of 24</div>
+    <h2>Why does it take 6 flips on average to see two heads in a row but only 4 to see a head then a tail?</h2>
+    <div class="diagram"><svg id="dg-stprob-15" viewBox="0 0 440 116" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-15 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-15 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-15 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-15 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-15 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-15 .on{fill:var(--contrast);}#dg-stprob-15 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <rect x="0" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="12" y="24" class="lbl-strong" style="fill:var(--blue)">WAITING FOR HH</text>
+  <text x="12" y="42" class="cap" style="font-size:10px;fill:var(--ink)">From a head, a tail sends</text>
+  <text x="12" y="58" class="cap" style="font-size:10px;fill:var(--ink)">you back to the start</text>
+  <text x="12" y="74" class="cap" style="font-size:10px;fill:var(--ink)">After a head: 4 more flips</text>
+  <text x="12" y="90" class="cap" style="font-size:10px;fill:var(--ink)">From the start: 6 flips</text>
+  <rect x="226" y="4" width="214" height="108" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="238" y="24" class="lbl-strong" style="fill:var(--amber)">WAITING FOR HT</text>
+  <text x="238" y="42" class="cap" style="font-size:10px;fill:var(--ink)">From a head, another head</text>
+  <text x="238" y="58" class="cap" style="font-size:10px;fill:var(--ink)">keeps you one tail away</text>
+  <text x="238" y="74" class="cap" style="font-size:10px;fill:var(--ink)">After a head: 2 more flips</text>
+  <text x="238" y="90" class="cap" style="font-size:10px;fill:var(--ink)">From the start: 2 + 2 = 4</text>
+</svg></div>
+    <p class="takeaway">After a head, a tail wrecks progress towards HH but completes HT, while a head keeps you halfway to HT; so HT needs 4 flips and HH needs 6.</p>
+    <p class="answer">Both patterns have a 1/4 chance at any given pair of flips, yet their waiting times differ because of what happens after a failure. Track states. Waiting for HT: you first wait for a head, which takes 2 flips on average. Once you have a head, you never lose it, because another head still leaves you one tail away, so the tail also takes 2 flips on average. The total is 4. Waiting for HH: from a head, a tail sends you back to the start. Writing E for the expected flips from the start and F for the expected flips after a head, F equals 1 plus a half of E, and E equals 2 plus F, so E equals 3 plus a half of E, and E is 6, with F equal to 4. Despite this, if HH and HT race in the same sequence of flips, each wins half the time: after the first head, the very next flip settles it. Waiting time and winning a race are different questions. The lesson is to set up states carefully rather than trust the symmetry of the patterns.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 17 of 24</div>
+    <h2>How many rolls of a die do you expect to need before you have seen every face at least once?</h2>
+    <div class="diagram"><svg id="dg-stprob-16" viewBox="0 0 440 220" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-16 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-16 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-16 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-16 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-16 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-16 .on{fill:var(--contrast);}#dg-stprob-16 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">EXPECTED ROLLS FOR EACH NEW FACE, TOTAL 14.7</text>
+  <text x="0" y="39" class="lbl-strong" style="font-size:10px">1st new face</text>
+  <rect x="140" y="26" width="25" height="18" rx="4" fill="var(--ink-faint)"/>
+  <text x="171" y="39" class="val">1.0</text>
+  <text x="440" y="39" text-anchor="end" class="cap">chance 6/6</text>
+  <text x="0" y="69" class="lbl-strong" style="font-size:10px">2nd new face</text>
+  <rect x="140" y="56" width="30" height="18" rx="4" fill="var(--ink-faint)"/>
+  <text x="176" y="69" class="val">1.2</text>
+  <text x="440" y="69" text-anchor="end" class="cap">chance 5/6</text>
+  <text x="0" y="99" class="lbl-strong" style="font-size:10px">3rd new face</text>
+  <rect x="140" y="86" width="38" height="18" rx="4" fill="var(--blue)"/>
+  <text x="184" y="99" class="val">1.5</text>
+  <text x="440" y="99" text-anchor="end" class="cap">chance 4/6</text>
+  <text x="0" y="129" class="lbl-strong" style="font-size:10px">4th new face</text>
+  <rect x="140" y="116" width="50" height="18" rx="4" fill="var(--blue)"/>
+  <text x="196" y="129" class="val">2.0</text>
+  <text x="440" y="129" text-anchor="end" class="cap">chance 3/6</text>
+  <text x="0" y="159" class="lbl-strong" style="font-size:10px">5th new face</text>
+  <rect x="140" y="146" width="75" height="18" rx="4" fill="var(--blue)"/>
+  <text x="221" y="159" class="val">3.0</text>
+  <text x="440" y="159" text-anchor="end" class="cap">chance 2/6</text>
+  <text x="0" y="189" class="lbl-strong" style="font-size:10px">6th new face</text>
+  <rect x="140" y="176" width="150" height="18" rx="4" fill="var(--amber)"/>
+  <text x="296" y="189" class="val">6.0</text>
+  <text x="440" y="189" text-anchor="end" class="cap">chance 1/6</text>
+</svg></div>
+    <p class="takeaway">Split the wait into stages: once you have seen k faces, a new one comes with chance (6 − k)/6 and takes 6/(6 − k) rolls, so 6/6 + 6/5 + … + 6/1 = 14.7.</p>
+    <p class="answer">You expect to need 14.7 rolls. This is the coupon collector problem, and the trick is to split the wait into stages, one for each new face. The first roll always gives a new face: 1 roll. With one face seen, a new one has probability 5/6, so you wait 6/5, which is 1.2 rolls on average, using the rule that an event with probability p takes 1/p tries. With two seen, the chance is 4/6, so 1.5 rolls; then 2 rolls; then 3 rolls; and the last face, at 1/6, takes 6 rolls on its own. Linearity of expectation lets you add the stages: 1 plus 1.2 plus 1.5 plus 2 plus 3 plus 6 is 14.7, which is 6 times the sum of 1 plus a half plus a third and so on up to a sixth. The last few faces take most of the time, a pattern that shows up whenever you need to complete a set. The common wrong answer is 6, which would only work if no roll ever repeated a face.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 18 of 24</div>
+    <h2>You roll a die up to three times, and must stop on any roll you choose and take its face value in pounds. What is the game worth?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>£4.25</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>About £4.63</span></li>
+      <li class="opt is-right"><span class="opt-k">C</span><span>About £4.67</span></li>
+      <li class="opt"><span class="opt-k">D</span><span>£5.00</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stprob-17" viewBox="0 0 440 122" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-17 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-17 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-17 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-17 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-17 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-17 .on{fill:var(--contrast);}#dg-stprob-17 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">A DIE GAME SOLVED BACKWARDS</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Rolls left</text>
+  <text x="205" y="37" text-anchor="middle" class="lbl">Keep the roll if</text>
+  <text x="365" y="37" text-anchor="middle" class="lbl">Value of game</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">1</text>
+  <text x="205" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Anything</text>
+  <text x="365" y="59" text-anchor="middle" class="val" style="font-size:10.5px">£3.50</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">2</text>
+  <text x="205" y="81" text-anchor="middle" class="val" style="font-size:10.5px">4, 5 or 6</text>
+  <text x="365" y="81" text-anchor="middle" class="val" style="font-size:10.5px">£4.25</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">3</text>
+  <text x="205" y="103" text-anchor="middle" class="val" style="font-size:10.5px">5 or 6</text>
+  <text x="365" y="103" text-anchor="middle" class="val" style="font-size:10.5px">14/3 ≈ £4.67</text>
+</svg></div>
+    <p class="takeaway">Work backwards: one roll is worth £3.50, two rolls £4.25, so on the first of three rolls keep only a 5 or 6, giving 11/6 + (4/6) × 4.25 = 14/3, about £4.67.</p>
+    <p class="answer">The game is worth 14/3, about £4.67. Solve from the end. With one roll left you take whatever comes, worth £3.50 on average. With two rolls left, keep anything above £3.50, a 4, 5 or 6, and reroll otherwise: that is worth £4.25. With three rolls left, compare the first roll with £4.25, the value of the two-roll game you get by continuing. Only a 5 or 6 beats it, so keep those and roll again on 1 to 4. Keeping contributes 5 plus 6, 11, divided by 6, about £1.83. Rerolling happens with probability 4/6 and is worth £4.25, contributing about £2.83. The total is 14/3. The tempting mistake is to reuse the £3.50 threshold and also keep a 4 on the first roll, which gives £4.625: close, but you are throwing away value, because the right threshold rises as more chances remain. Answering £4.25 ignores the third roll. This backward induction, comparing what you hold with the value of continuing, is how early-exercise options are valued.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 19 of 24</div>
+    <h2>How does the variance of a sum of bets behave, and why does it matter for a trading book?</h2>
+    <p class="takeaway">Variances of independent bets add, so the standard deviation grows only with the square root of the number of bets; correlation adds twice the covariance.</p>
+    <p class="answer">Variance measures spread: the average squared distance of outcomes from their mean. Its square root, the standard deviation, is in the same units as the outcome. For one die roll the mean is 3.5 and the variance is 35/12, about 2.92, a standard deviation of about 1.71. For independent bets, variances add, so the sum of 100 dice has mean 350 and variance about 292, a standard deviation of about 17.1. The mean grew 100 times but the spread only 10 times, the square root of 100, which is why many small independent bets produce a steadier total than one large one. When bets are correlated, meaning they tend to move together, the variance of the sum gains an extra term: twice the covariance, a measure of how they co-move. Two positions each with a standard deviation of £10,000 have a combined standard deviation of about £14,100 if independent, £20,000 if perfectly correlated and zero if perfectly opposite. That is diversification in one line, and why risk managers watch correlations, which tend to rise in a crisis exactly when diversification is needed.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 20 of 24</div>
+    <h2>A fair coin game pays £1 per head and costs £1 per tail. Starting with £3, you stop at £0 or £10. What is your chance of reaching £10?</h2>
+    <p class="takeaway">In a fair game your expected wealth never changes, so 3 = 10 × P + 0, giving P = 30%; with even a small negative edge, the odds fall fast over long games.</p>
+    <p class="answer">The chance is 30%. This is the gambler&#x27;s ruin problem. In a fair game, your expected wealth stays at £3 however long you play, because each bet adds nothing on average. When the game ends you hold either £10, with probability P, or £0, so the expected final wealth is 10 times P. Setting that equal to £3 gives P equal to 0.3. In general, starting with i and stopping at 0 or N, the chance of reaching N is i divided by N, and the expected number of bets is i times N minus i, here 3 times 7, which is 21. With an edge against you the picture changes sharply over long games. If each bet wins with probability 49% instead of 50%, starting with £5 and aiming for £10 still gives about a 45% chance, close to fair, but starting with £50 and aiming for £100 gives only about 12%, against 50% in a fair game. Small negative edges compound over many bets, which is why casinos win and why traders care so much about transaction costs.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 21 of 24</div>
+    <h2>Cards from a shuffled deck are turned over one by one. At any moment you may bet that the next card is red. What strategy maximises your chance of winning?</h2>
+    <p class="takeaway">No strategy beats 1/2. Whenever you stop, the chance the next card is red equals the share of red left, and on average that share stays at a half.</p>
+    <p class="answer">Every strategy wins with probability exactly a half, so none is better than betting on the first card. It feels as if you should wait until more black cards than red have gone, leaving the deck rich in red. The catch is that this may never happen: if red cards come out early, you can be left with a deck rich in black, or forced to bet on the last card. The clean argument: at any moment, the chance that the next card is red equals the chance that the last card in the deck is red, because the remaining cards are in random order. So any strategy for choosing when to bet on the next card wins exactly as often as betting on the last card, which is red with probability a half. More formally, the proportion of red cards left is a martingale, a process whose expected next value equals its current value, and no stopping rule can change the expected value of a martingale. The same idea explains why trying to time entries in a fair market cannot create an edge where none exists.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 22 of 24</div>
+    <h2>You see 100 candidates in random order and must accept or reject each on the spot. How do you maximise the chance of picking the best?</h2>
+    <p class="takeaway">Reject the first 37 or so, then take the first candidate better than all of them; this picks the best about 37% of the time, roughly 1/e.</p>
+    <p class="answer">This is the secretary problem. Reject roughly the first 37% of candidates outright, using them only to learn the standard, then accept the first candidate who beats everyone seen so far. With 100 candidates the best rule is to reject the first 37, and it finds the very best candidate about 37.1% of the time. As the number of candidates grows, both the cut-off and the success rate approach 1 divided by e, about 36.8%. The reasoning is a trade-off. Stop too early and you have too little information, so you may accept a mediocre candidate. Wait too long and the best has probably already gone by, since a rejected candidate cannot be recalled. The rule fails only if the best candidate is among those used for learning, or if someone better than the learning group, but not the best, arrives before the best does. A 37% success rate sounds low, but picking at random would give 1%. The broader lesson for trading is that a pre-set rule for when you have seen enough to act beats waiting indefinitely for the perfect price.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 23 of 24</div>
+    <h2>If a bet has positive expected value, why might you still refuse to stake everything on it?</h2>
+    <p class="takeaway">Expected value ignores ruin: staking all on a 60% even-money bet ten times has huge expected wealth but leaves you broke 99.4% of the time.</p>
+    <p class="answer">Expected value is an average across many imagined worlds, but you only live in one, and losses that wipe you out cannot be averaged away. Take a bet that wins 60% of the time and pays even money, so each £1 staked returns £1.20 on average. Stake everything ten times in a row and your expected wealth is 1.2 to the power of 10, about 6.2 times what you started with. Yet you survive only if all ten bets win, a chance of 0.6 to the power of 10, about 0.6%. In 99.4% of worlds you end with nothing; the average is propped up by one rare, enormous outcome. The typical result, the median, is zero. Two other points matter. Variance, the spread of results, determines how likely you are to be forced out before your edge pays off. And money has diminishing value: losing your whole stake hurts more than doubling it helps. So traders judge a bet by its expected value, its variance and the worst case, and they size positions so that a bad run is survivable.</p>
+  </article>
+  <article class="card">
+    <div class="card-n">Card 24 of 24</div>
+    <h2>A bet wins 60% of the time and pays even money. According to the Kelly criterion, what fraction of your bankroll should you stake each time?</h2>
+    <ul class="opts">
+      <li class="opt"><span class="opt-k">A</span><span>60%</span></li>
+      <li class="opt"><span class="opt-k">B</span><span>100%</span></li>
+      <li class="opt"><span class="opt-k">C</span><span>10%</span></li>
+      <li class="opt is-right"><span class="opt-k">D</span><span>20%</span></li>
+    </ul>
+    <div class="diagram"><svg id="dg-stprob-23" viewBox="0 0 440 144" class="card-diagram" xmlns="http://www.w3.org/2000/svg">
+  <style>#dg-stprob-23 .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}#dg-stprob-23 .lbl-strong{font:700 11px Arial;fill:var(--ink);}#dg-stprob-23 .val{font:700 12px Arial;fill:var(--ink);}#dg-stprob-23 .cap{font:600 9.5px Arial;fill:var(--ink-soft);}#dg-stprob-23 .op{font:700 16px Arial;fill:var(--ink-faint);}#dg-stprob-23 .on{fill:var(--contrast);}#dg-stprob-23 .axis{stroke:var(--line);stroke-width:1;}
+  </style>
+  <text x="0" y="14" class="lbl">KELLY SIZING FOR A 60% EVEN-MONEY BET</text>
+  <rect x="0" y="22" width="440" height="22" rx="4" fill="var(--surface-strong)"/>
+  <text x="6" y="37" text-anchor="start" class="lbl">Stake each bet</text>
+  <text x="235" y="37" text-anchor="middle" class="lbl">Log growth per bet</text>
+  <text x="375" y="37" text-anchor="middle" class="lbl">Verdict</text>
+  <line x1="0" y1="66" x2="440" y2="66" class="axis"/>
+  <text x="6" y="59" text-anchor="start" class="lbl-strong" style="font-size:10.5px">10% (half Kelly)</text>
+  <text x="235" y="59" text-anchor="middle" class="val" style="font-size:10.5px">+1.50%</text>
+  <text x="375" y="59" text-anchor="middle" class="val" style="font-size:10.5px">Slower, steadier</text>
+  <line x1="0" y1="88" x2="440" y2="88" class="axis"/>
+  <text x="6" y="81" text-anchor="start" class="lbl-strong" style="font-size:10.5px">20% (Kelly)</text>
+  <text x="235" y="81" text-anchor="middle" class="val" style="font-size:10.5px">+2.01%</text>
+  <text x="375" y="81" text-anchor="middle" class="val" style="font-size:10.5px">Fastest growth</text>
+  <line x1="0" y1="110" x2="440" y2="110" class="axis"/>
+  <text x="6" y="103" text-anchor="start" class="lbl-strong" style="font-size:10.5px">30%</text>
+  <text x="235" y="103" text-anchor="middle" class="val" style="font-size:10.5px">+1.47%</text>
+  <text x="375" y="103" text-anchor="middle" class="val" style="font-size:10.5px">Riskier, slower</text>
+  <line x1="0" y1="132" x2="440" y2="132" class="axis"/>
+  <text x="6" y="125" text-anchor="start" class="lbl-strong" style="font-size:10.5px">40% (double Kelly)</text>
+  <text x="235" y="125" text-anchor="middle" class="val" style="font-size:10.5px">−0.25%</text>
+  <text x="375" y="125" text-anchor="middle" class="val" style="font-size:10.5px">Shrinks over time</text>
+</svg></div>
+    <p class="takeaway">For an even-money bet Kelly stakes the edge, p − q = 0.6 − 0.4 = 20%; more than double that and your wealth shrinks over time despite the positive EV.</p>
+    <p class="answer">Kelly says to stake 20% of your bankroll each time. The Kelly criterion picks the stake that maximises the long-run growth rate of wealth, which means maximising the expected logarithm of wealth rather than expected wealth itself. For an even-money bet the fraction is the probability of winning minus the probability of losing, 0.6 minus 0.4. In general, for a bet paying b to 1, it is p minus q divided by b, where p and q are the chances of winning and losing. At 20%, wealth grows at about 2.0% per bet in log terms, roughly a 7.5-fold increase over 100 bets on a typical path. Betting 10%, half Kelly, still grows at about 1.5% with far smaller swings, while 30% grows only about 1.5% with bigger swings, and 40%, double Kelly, shrinks wealth over time. The common wrong answers are 60%, the win probability, and 100%, which maximises expected wealth but courts ruin. In practice the edge is estimated with error, so traders usually bet a fraction of Kelly, often half.</p>
+  </article>
+  <div class="cta-band">
+    <p>Reading is not the same as remembering. Study these cards with scheduled review so the cards come back before you forget them.</p>
+    <a class="btn" href="https://viewprep.net/?deck=stprob">Study Probability and expected value</a>
+  </div>
+  <h2 class="track">More sales and trading decks</h2>
+  <div class="deck-list">
+    <a class="deck-item" href="https://viewprep.net/decks/stdesk.html"><span class="deck-tag">Markets division</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">How a markets division works</span><span class="deck-desc">What sales, trading, structuring and research do, how a desk makes money, and how its risk is controlled.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmacro.html"><span class="deck-tag">Markets and economy</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Markets and the economy</span><span class="deck-desc">How central banks, inflation, growth and data surprises move rates, currencies, shares, credit and commodities.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stbonds.html"><span class="deck-tag">Bond maths</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Bond maths</span><span class="deck-desc">Pricing bonds, yields, clean and dirty prices, duration, DV01 and convexity, with worked numbers.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/strates.html"><span class="deck-tag">Rates and curves</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Rates and the yield curve</span><span class="deck-desc">Gilts, curve shapes and drivers, forwards, breakevens and how rates desks size curve trades.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfx.html"><span class="deck-tag">FX</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">FX: spot, forwards and carry</span><span class="deck-desc">How currencies are quoted and priced, from spot and forward points to FX swaps, carry and hedging flows.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stequities.html"><span class="deck-tag">Equities</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Equities and equity derivatives</span><span class="deck-desc">Cash equities, block and program trades, index futures and fair value, delta one, ETFs and stock lending.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stoptions.html"><span class="deck-tag">Options and Greeks</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Options and the Greeks</span><span class="deck-desc">Calls and puts, payoffs, put-call parity, the Greeks with numbers, delta hedging and the main strategies.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stcredit.html"><span class="deck-tag">Credit</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Credit trading</span><span class="deck-desc">Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stcommod.html"><span class="deck-tag">Commodities</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Commodities</span><span class="deck-desc">Energy, metals and agriculture: hedging, futures curves, roll yield, spreads and what moves prices.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stpitch.html"><span class="deck-tag">Pitching a trade</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Pitching a trade</span><span class="deck-desc">How to answer &#x27;pitch me a trade&#x27;: view, catalyst, instrument, levels, sizing, risks and handling pushback.</span><span class="deck-count">22 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stmaths.html"><span class="deck-tag">Mental maths</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Mental maths and estimation</span><span class="deck-desc">Quick methods for percentages, basis points, compounding, probability, dice games, market making and estimates.</span><span class="deck-count">21 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stfit.html"><span class="deck-tag">Fit &amp; motivation</span><span class="deck-level" data-level="beginner">Beginner</span><span class="deck-name">Why sales, why trading</span><span class="deck-desc">Why markets, sales or trading, handling losses and pressure, following markets and the questions to ask.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stvol.html"><span class="deck-tag">Volatility trading</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Volatility trading</span><span class="deck-desc">Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stswaps.html"><span class="deck-tag">Swaps and repo</span><span class="deck-level" data-level="advanced">Advanced</span><span class="deck-name">Swaps, repo and funding</span><span class="deck-desc">Interest rate and cross-currency swaps, swap spreads, repo, haircuts, funding and central clearing.</span><span class="deck-count">20 cards</span></a>
+    <a class="deck-item" href="https://viewprep.net/decks/stsales.html"><span class="deck-tag">Sales and clients</span><span class="deck-level" data-level="intermediate">Intermediate</span><span class="deck-name">Institutional sales and clients</span><span class="deck-desc">Client types, plain-English pitches, suitability, order handling, objections and sales conduct.</span><span class="deck-count">21 cards</span></a>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do trading interviews ask probability and expected value questions, and how should you tackle them?", "acceptedAnswer": {"@type": "Answer", "text": "Trading is pricing uncertain outcomes, so interviewers test whether you can list outcomes, weigh them and decide calmly; structure matters more than speed. A trader's job is to put a price on something uncertain and decide how much to risk on it, which is exactly what a probability puzzle asks. Interviewers use dice, coins and cards because the odds are simple and nobody has an advantage from prior knowledge, so the test is pure reasoning. A reliable routine helps. First, list the possible outcomes and check whether they are equally likely. Second, attach a probability to each, using the complement, one minus the chance of the opposite, whenever 'at least one' appears. Third, combine them: expected value, the probability-weighted average payoff, tells you the fair price, and variance, a measure of how spread out the results are, tells you the risk. Finally, decide: would you play, at what price and for how much? Say your working aloud and sanity-check the answer, for example that a probability lies between 0 and 1. A clean method with one slip usually scores better than a silent guess, and interviewers often add a twist to see how you update."}}, {"@type": "Question", "name": "You draw one card from a standard 52-card deck. What is the probability that it is a heart or a king?", "acceptedAnswer": {"@type": "Answer", "text": "For 'A or B', add the two probabilities and subtract the overlap so it is not counted twice: 13 + 4 − 1 = 16 cards, so 4/13. The probability is 16/52, which simplifies to 4/13, about 30.8%. There are 13 hearts and 4 kings, but the king of hearts is in both groups, so simply adding gives 17 cards and counts it twice. The general addition rule is that the probability of A or B equals the probability of A plus the probability of B minus the probability of both: 13/52 plus 4/52 minus 1/52. Only when two events cannot happen together, such as drawing a heart or a spade, can you add without subtracting anything. The multiplication rule handles 'and': the chance of a heart and a king is the chance of a heart, 1/4, times the chance of a king given it is a heart, 1/13, which is 1/52. The common wrong answers are 17/52, forgetting the overlap; 1/52, answering 'and' instead of 'or'; and 1/4, giving only the hearts. Interviewers ask this to see whether you check for overlap automatically."}}, {"@type": "Question", "name": "What is the difference between independent events and mutually exclusive events?", "acceptedAnswer": {"@type": "Answer", "text": "Independent events do not affect each other's chances; mutually exclusive events cannot both happen. Two exclusive events with positive chances are never independent. Two events are independent if knowing one happened does not change the probability of the other, so the chance of both is the product of their chances. Two coin flips are independent: a head on the first leaves the second at 50%, so two heads has probability a quarter. Events are mutually exclusive if they cannot happen together, so the chance of both is zero and the chance of either is the sum. People often mix the two up, but they are close to opposites. If two events are mutually exclusive and each is possible, learning that one happened tells you the other did not, which is the strongest dependence there is. Independence also has to be checked, not assumed. On one die, 'even' and 'above 3' each have probability a half, so if they were independent both would happen a quarter of the time. In fact both happen only on a 4 or a 6, two faces out of six, a third, so they are dependent. In markets, assuming independence when assets move together is how risk gets badly underestimated."}}, {"@type": "Question", "name": "How many ways can you choose a committee of 3 from 10 people, and how many ways can you fill a chair, secretary and treasurer?", "acceptedAnswer": {"@type": "Answer", "text": "When order or roles matter, count permutations: 10 × 9 × 8 = 720. When they do not, divide by the 3 × 2 × 1 = 6 orderings of each group: 120. There are 120 possible committees and 720 ways to fill the three named roles. For the roles, order matters: any of 10 people can be chair, then 9 remain for secretary and 8 for treasurer, so 10 times 9 times 8 is 720. This is a permutation, an ordered selection. For a plain committee the roles disappear, so each group of three people has been counted once for every way of ordering them. Three people can be ordered in 3 factorial ways, 3 times 2 times 1, which is 6. Dividing 720 by 6 gives 120 combinations, unordered selections. The formula is n factorial divided by k factorial times n minus k factorial, written 'n choose k'. A useful check is symmetry: choosing 3 to sit on the committee is the same as choosing 7 to leave off, so 10 choose 3 equals 10 choose 7. The question to ask yourself every time is whether swapping two chosen items gives a different outcome. If it does, use permutations; if not, divide out the orderings."}}, {"@type": "Question", "name": "You draw two cards from a shuffled deck without replacement. What is the probability that they are the same suit?", "acceptedAnswer": {"@type": "Answer", "text": "Whatever the first card is, 12 of the remaining 51 cards share its suit, so the probability is 12/51 = 4/17, about 23.5%. The probability is 12/51, which is 4/17, about 23.5%. The trick is that the first card can be anything, so it contributes a probability of 1. All that matters is the second card: 51 cards are left, and 12 of them share the first card's suit. Drawing without replacement changes the odds because the deck shrinks and loses a card of that suit. With replacement the answer would be 13/52, exactly a quarter, which is the most common wrong answer. Other errors are squaring a quarter to get 1/16, which wrongly demands a particular suit, and using 12/52, which removes the card from the suit but not from the deck. The same thinking gives the chance of two aces: 4/52 for the first, then 3/51 for the second, which multiplies to 12/2,652, or 1 in 221, about 0.45%. Conditioning on what has already been drawn, card by card, is the standard way to handle any drawing problem without replacement."}}, {"@type": "Question", "name": "You roll a die, then flip that many fair coins. How many heads do you expect?", "acceptedAnswer": {"@type": "Answer", "text": "Average the expected heads over each possible roll: each roll n gives n/2 heads on average, and the average roll is 3.5, so 1.75 heads. You expect 1.75 heads. The law of total expectation says the overall average equals the average of the averages in each scenario, weighted by how likely each scenario is. If the die shows n, you flip n coins and expect n/2 heads. Each roll from 1 to 6 has a one-in-six chance, so the expected number of heads is the average of 0.5, 1, 1.5, 2, 2.5 and 3, which is 1.75. Equivalently, it is the expected roll, 3.5, multiplied by the chance of a head, a half. Breaking a problem into cases like this, working out the expected value within each case, then averaging, is one of the most useful habits in interview puzzles, because many games have a first random step that sets up a second. Note what the method does not give you: the probability of any particular number of heads, which needs more work. Traders use the same logic constantly, for example estimating expected loss on a loan book as the chance of each economic scenario times the expected loss in that scenario."}}, {"@type": "Question", "name": "You roll two dice and are paid the higher of the two numbers in pounds. What is the game worth?", "acceptedAnswer": {"@type": "Answer", "text": "Count the ways each maximum can occur: the higher die is k in 2k − 1 of the 36 outcomes, giving an expected value of 161/36, about £4.47. The game is worth 161/36, about £4.47. The maximum is k when both dice show k or less, but not both show less than k. That is k squared minus k minus 1 squared outcomes, which is 2k minus 1. So a maximum of 1 happens in 1 of the 36 outcomes, 2 in 3, 3 in 5, 4 in 7, 5 in 9 and 6 in 11, which sum to 36. The expected value is 1 times 1, plus 2 times 3, plus 3 times 5, plus 4 times 7, plus 5 times 9, plus 6 times 11, which totals 161, divided by 36. It helps to compare with related games. A single die is worth £3.50. The game where you see one roll and may reroll it is worth £4.25, less than this one because you must decide before seeing the second roll; here you effectively see both and take the better. The lower of two dice is worth 7 minus 4.47, about £2.53, because the higher and lower always add up to the total of the two dice, which averages 7."}}, {"@type": "Question", "name": "A family has two children and at least one is a boy. What is the probability that both are boys?", "acceptedAnswer": {"@type": "Answer", "text": "List the equally likely families: boy-boy, boy-girl, girl-boy. Only one of the three is two boys, so 1/3, not 1/2. The probability is 1/3. Write out the four equally likely ordered families, older child first: boy-boy, boy-girl, girl-boy and girl-girl. Being told that at least one is a boy rules out only girl-girl, leaving three cases of equal weight, and just one of them is two boys. Conditional probability is the probability of an event once you restrict attention to the cases consistent with what you know: here, one favourable case out of three. The intuitive answer of a half comes from treating boy-girl and girl-boy as one case, the same mistake as counting unordered dice pairs. The wording matters a great deal. If you are told instead that the older child is a boy, only boy-boy and boy-girl remain, and the answer is a half. The two statements carry different information, because 'at least one' is true of three families while 'the older one' is true of two. Interviewers use this puzzle to test whether you condition on exactly what you have been told, not on what it sounds like."}}, {"@type": "Question", "name": "There are three doors, one hiding a prize. You pick one, the host opens another to show it is empty, and offers a switch. Should you switch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: your first pick is right only 1/3 of the time, and whenever it is wrong the host's choice leaves the prize behind the other closed door, so switching wins 2/3. You should switch, which wins two thirds of the time. The key is that the host knows where the prize is and always opens an empty door you did not pick. Your first choice is right with probability one third, and nothing the host does changes that, because he can always find an empty door to open. In the other two thirds of cases you picked an empty door, the host is forced to open the only other empty one, and the prize must be behind the door you can switch to. So sticking wins one third and switching wins two thirds. The common error is to say two doors remain, so it is 50:50, which ignores how the host's action was chosen. If the host opened a door at random and just happened to reveal an empty one, the chances really would be even, since his choice would then carry no information. The lesson for trading is that the reason someone shows you information matters as much as the information itself, much as a client's choice to trade with you tells you something."}}, {"@type": "Question", "name": "How many people do you need in a room for a better than even chance that two share a birthday?", "acceptedAnswer": {"@type": "Answer", "text": "Just 23, because what grows quickly is the number of pairs, 253 of them; the chance that all birthdays differ falls below a half at 23. You need 23 people, ignoring leap years and assuming birthdays are spread evenly. Work out the complement, the chance that all birthdays differ, by adding people one at a time. The second person avoids the first's birthday with probability 364/365, the third avoids both with 363/365, and so on. Multiplying these fractions for 23 people gives about 49.3%, so the chance of at least one match is about 50.7%. The result feels too small because people compare it with the chance that someone shares their own birthday, which needs about 253 others. What matters is the number of pairs: 23 people form 23 times 22 divided by 2, which is 253 pairs, and each pair has a small chance of matching. The probability climbs quickly: about 41% for 20 people, 71% for 30 and 97% for 50. The same effect explains why coincidences are common in large data sets: test enough pairs of trading signals and some will look related purely by chance."}}, {"@type": "Question", "name": "How many shortest routes are there across a 4-by-4 grid from the bottom-left to the top-right corner, moving only right or up?", "acceptedAnswer": {"@type": "Answer", "text": "Every shortest route is 8 moves, 4 of them right; choosing which 4 gives 8 choose 4 = 70 routes, the same count as 4 heads in 8 flips. There are 70 shortest routes. Any shortest route takes exactly 8 steps, 4 to the right and 4 up, in some order. A route is fixed entirely by deciding which 4 of the 8 steps are the rightward ones, so the count is 8 choose 4: 8 factorial divided by 4 factorial times 4 factorial, which is 40,320 divided by 576, or 70. This is the same counting as coin flips. A sequence of 8 flips with exactly 4 heads is a choice of which 4 positions are heads, so it can also happen in 70 ways out of 2 to the power of 8, 256 equally likely sequences, a probability of about 27.3%. That link is the binomial distribution, the probability of k successes in n independent tries, and it is the basis of the simple tree models used to price options, where the price moves up or down at each step and many paths lead to the same final price. Recognising that a counting puzzle is really 'which positions get which label' turns many hard-looking questions into one combination."}}, {"@type": "Question", "name": "Of three coins, one is double-headed. You pick one at random and flip it three times, getting three heads. What is the chance it is the double-headed coin?", "acceptedAnswer": {"@type": "Answer", "text": "Use odds: they start at 1 to 2 against the trick coin, and each head doubles them, since it is twice as likely from the trick coin. After three heads, 8 to 2, so 4/5. The chance is 4/5, or 80%. Bayes' rule updates a probability when evidence arrives, and the odds form is quickest in your head. Before any flip, the odds are 1 to 2: one trick coin against two fair coins. A head is certain with the trick coin and has a half chance with a fair coin, so each head is twice as likely under the trick-coin explanation, which doubles the odds. After one head the odds are 2 to 2, a probability of a half. After two heads, 4 to 2, which is two thirds. After three heads, 8 to 2, which is four fifths. Check with the formula: the chance of three heads and the trick coin is 1/3; the chance of three heads and a fair coin is 2/3 times 1/8, which is 1/12; so the answer is 1/3 divided by 1/3 plus 1/12, which is 4/5. A single tail would end the question, since the trick coin cannot show one. This is how traders should treat a signal: each piece of evidence shifts the odds by how much more likely it is under one explanation than another."}}, {"@type": "Question", "name": "Ten people leave their hats at a cloakroom and get them back at random. How many people do you expect to receive their own hat?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly one, whatever the number of people: each person has a 1/n chance of their own hat, and expected values add even when events are linked. You expect one person to get their own hat, and the answer is one for any number of people. The tool is linearity of expectation: the expected value of a sum equals the sum of the expected values, whether or not the parts are independent. Give each person an indicator that is 1 if they get their own hat and 0 if not. Its expected value is just the probability of a match, 1/10, since their hat is equally likely to go to any of the ten. Adding ten of these gives 10 times 1/10, which is 1. The matches are not independent, since if nine people have their own hats the tenth must too, but linearity does not care. Trying to list the probability of exactly 0, 1, 2 matches and so on is far harder. A related fact: the chance that nobody gets their own hat tends to about 36.8%, which is 1 divided by e, the constant 2.718, once there are more than a handful of people. Breaking a count into indicators and adding their probabilities solves many puzzles about expected numbers of matches, runs or pairs."}}, {"@type": "Question", "name": "Two players take turns rolling a die, and the first to roll a six wins. What is the chance that the player who goes first wins?", "acceptedAnswer": {"@type": "Answer", "text": "The first player wins 1/6 now or the game restarts after two misses, so P = 1/6 + (25/36)P, giving 6/11, about 54.5%. The first player wins with probability 6/11, about 54.5%. Let P be the first player's chance. On their first roll they win immediately with probability 1/6. If they miss, 5/6, and the second player also misses, another 5/6, the game is back where it started, with the first player to roll again; that happens with probability 25/36. So P equals 1/6 plus 25/36 times P. Rearranging, 11/36 times P equals 1/6, so P equals 6/11. The second player's chance is 5/11. A shortcut gives the same answer: in any round the first player wins with weight 1/6 and the second with weight 5/6 times 1/6, which is 5/36, so their chances are in the ratio 6 to 5. The common wrong answer is a half, ignoring the advantage of going first; another is 1/6. Self-similar games like this, where the situation after a round looks like the start, are solved by writing the probability in terms of itself, which is the same move as the recursions used for waiting times."}}, {"@type": "Question", "name": "You turn over cards from a shuffled deck one at a time. On average, at which card does the first ace appear?", "acceptedAnswer": {"@type": "Answer", "text": "The 48 non-aces are spread evenly across the 5 gaps around the 4 aces, so 48/5 = 9.6 come before the first ace, which arrives at card 10.6 on average. The first ace appears on average at card 10.6. The neat way to see it uses symmetry. The 4 aces split the deck into 5 gaps: before the first ace, between each pair of aces and after the last. By symmetry, each of the 48 other cards is equally likely to fall in any of the 5 gaps, so on average each gap holds 48/5, which is 9.6 cards. The first ace therefore comes after 9.6 non-aces, at position 10.6. The general rule, with n cards of which k are special, is that the first special card arrives at position n plus 1 divided by k plus 1, here 53/5. The tempting wrong answer is 13, the 52/4 you would get if cards were drawn with replacement, since a 1-in-13 chance each time gives 13 draws on average. Without replacement, the aces cannot run out of the deck, so they arrive sooner. Linearity gives the same result: each non-ace has a 1-in-5 chance of being ahead of all four aces, and 48 of them gives 9.6."}}, {"@type": "Question", "name": "Why does it take 6 flips on average to see two heads in a row but only 4 to see a head then a tail?", "acceptedAnswer": {"@type": "Answer", "text": "After a head, a tail wrecks progress towards HH but completes HT, while a head keeps you halfway to HT; so HT needs 4 flips and HH needs 6. Both patterns have a 1/4 chance at any given pair of flips, yet their waiting times differ because of what happens after a failure. Track states. Waiting for HT: you first wait for a head, which takes 2 flips on average. Once you have a head, you never lose it, because another head still leaves you one tail away, so the tail also takes 2 flips on average. The total is 4. Waiting for HH: from a head, a tail sends you back to the start. Writing E for the expected flips from the start and F for the expected flips after a head, F equals 1 plus a half of E, and E equals 2 plus F, so E equals 3 plus a half of E, and E is 6, with F equal to 4. Despite this, if HH and HT race in the same sequence of flips, each wins half the time: after the first head, the very next flip settles it. Waiting time and winning a race are different questions. The lesson is to set up states carefully rather than trust the symmetry of the patterns."}}, {"@type": "Question", "name": "How many rolls of a die do you expect to need before you have seen every face at least once?", "acceptedAnswer": {"@type": "Answer", "text": "Split the wait into stages: once you have seen k faces, a new one comes with chance (6 − k)/6 and takes 6/(6 − k) rolls, so 6/6 + 6/5 + … + 6/1 = 14.7. You expect to need 14.7 rolls. This is the coupon collector problem, and the trick is to split the wait into stages, one for each new face. The first roll always gives a new face: 1 roll. With one face seen, a new one has probability 5/6, so you wait 6/5, which is 1.2 rolls on average, using the rule that an event with probability p takes 1/p tries. With two seen, the chance is 4/6, so 1.5 rolls; then 2 rolls; then 3 rolls; and the last face, at 1/6, takes 6 rolls on its own. Linearity of expectation lets you add the stages: 1 plus 1.2 plus 1.5 plus 2 plus 3 plus 6 is 14.7, which is 6 times the sum of 1 plus a half plus a third and so on up to a sixth. The last few faces take most of the time, a pattern that shows up whenever you need to complete a set. The common wrong answer is 6, which would only work if no roll ever repeated a face."}}, {"@type": "Question", "name": "You roll a die up to three times, and must stop on any roll you choose and take its face value in pounds. What is the game worth?", "acceptedAnswer": {"@type": "Answer", "text": "Work backwards: one roll is worth £3.50, two rolls £4.25, so on the first of three rolls keep only a 5 or 6, giving 11/6 + (4/6) × 4.25 = 14/3, about £4.67. The game is worth 14/3, about £4.67. Solve from the end. With one roll left you take whatever comes, worth £3.50 on average. With two rolls left, keep anything above £3.50, a 4, 5 or 6, and reroll otherwise: that is worth £4.25. With three rolls left, compare the first roll with £4.25, the value of the two-roll game you get by continuing. Only a 5 or 6 beats it, so keep those and roll again on 1 to 4. Keeping contributes 5 plus 6, 11, divided by 6, about £1.83. Rerolling happens with probability 4/6 and is worth £4.25, contributing about £2.83. The total is 14/3. The tempting mistake is to reuse the £3.50 threshold and also keep a 4 on the first roll, which gives £4.625: close, but you are throwing away value, because the right threshold rises as more chances remain. Answering £4.25 ignores the third roll. This backward induction, comparing what you hold with the value of continuing, is how early-exercise options are valued."}}, {"@type": "Question", "name": "How does the variance of a sum of bets behave, and why does it matter for a trading book?", "acceptedAnswer": {"@type": "Answer", "text": "Variances of independent bets add, so the standard deviation grows only with the square root of the number of bets; correlation adds twice the covariance. Variance measures spread: the average squared distance of outcomes from their mean. Its square root, the standard deviation, is in the same units as the outcome. For one die roll the mean is 3.5 and the variance is 35/12, about 2.92, a standard deviation of about 1.71. For independent bets, variances add, so the sum of 100 dice has mean 350 and variance about 292, a standard deviation of about 17.1. The mean grew 100 times but the spread only 10 times, the square root of 100, which is why many small independent bets produce a steadier total than one large one. When bets are correlated, meaning they tend to move together, the variance of the sum gains an extra term: twice the covariance, a measure of how they co-move. Two positions each with a standard deviation of £10,000 have a combined standard deviation of about £14,100 if independent, £20,000 if perfectly correlated and zero if perfectly opposite. That is diversification in one line, and why risk managers watch correlations, which tend to rise in a crisis exactly when diversification is needed."}}, {"@type": "Question", "name": "A fair coin game pays £1 per head and costs £1 per tail. Starting with £3, you stop at £0 or £10. What is your chance of reaching £10?", "acceptedAnswer": {"@type": "Answer", "text": "In a fair game your expected wealth never changes, so 3 = 10 × P + 0, giving P = 30%; with even a small negative edge, the odds fall fast over long games. The chance is 30%. This is the gambler's ruin problem. In a fair game, your expected wealth stays at £3 however long you play, because each bet adds nothing on average. When the game ends you hold either £10, with probability P, or £0, so the expected final wealth is 10 times P. Setting that equal to £3 gives P equal to 0.3. In general, starting with i and stopping at 0 or N, the chance of reaching N is i divided by N, and the expected number of bets is i times N minus i, here 3 times 7, which is 21. With an edge against you the picture changes sharply over long games. If each bet wins with probability 49% instead of 50%, starting with £5 and aiming for £10 still gives about a 45% chance, close to fair, but starting with £50 and aiming for £100 gives only about 12%, against 50% in a fair game. Small negative edges compound over many bets, which is why casinos win and why traders care so much about transaction costs."}}, {"@type": "Question", "name": "Cards from a shuffled deck are turned over one by one. At any moment you may bet that the next card is red. What strategy maximises your chance of winning?", "acceptedAnswer": {"@type": "Answer", "text": "No strategy beats 1/2. Whenever you stop, the chance the next card is red equals the share of red left, and on average that share stays at a half. Every strategy wins with probability exactly a half, so none is better than betting on the first card. It feels as if you should wait until more black cards than red have gone, leaving the deck rich in red. The catch is that this may never happen: if red cards come out early, you can be left with a deck rich in black, or forced to bet on the last card. The clean argument: at any moment, the chance that the next card is red equals the chance that the last card in the deck is red, because the remaining cards are in random order. So any strategy for choosing when to bet on the next card wins exactly as often as betting on the last card, which is red with probability a half. More formally, the proportion of red cards left is a martingale, a process whose expected next value equals its current value, and no stopping rule can change the expected value of a martingale. The same idea explains why trying to time entries in a fair market cannot create an edge where none exists."}}, {"@type": "Question", "name": "You see 100 candidates in random order and must accept or reject each on the spot. How do you maximise the chance of picking the best?", "acceptedAnswer": {"@type": "Answer", "text": "Reject the first 37 or so, then take the first candidate better than all of them; this picks the best about 37% of the time, roughly 1/e. This is the secretary problem. Reject roughly the first 37% of candidates outright, using them only to learn the standard, then accept the first candidate who beats everyone seen so far. With 100 candidates the best rule is to reject the first 37, and it finds the very best candidate about 37.1% of the time. As the number of candidates grows, both the cut-off and the success rate approach 1 divided by e, about 36.8%. The reasoning is a trade-off. Stop too early and you have too little information, so you may accept a mediocre candidate. Wait too long and the best has probably already gone by, since a rejected candidate cannot be recalled. The rule fails only if the best candidate is among those used for learning, or if someone better than the learning group, but not the best, arrives before the best does. A 37% success rate sounds low, but picking at random would give 1%. The broader lesson for trading is that a pre-set rule for when you have seen enough to act beats waiting indefinitely for the perfect price."}}, {"@type": "Question", "name": "If a bet has positive expected value, why might you still refuse to stake everything on it?", "acceptedAnswer": {"@type": "Answer", "text": "Expected value ignores ruin: staking all on a 60% even-money bet ten times has huge expected wealth but leaves you broke 99.4% of the time. Expected value is an average across many imagined worlds, but you only live in one, and losses that wipe you out cannot be averaged away. Take a bet that wins 60% of the time and pays even money, so each £1 staked returns £1.20 on average. Stake everything ten times in a row and your expected wealth is 1.2 to the power of 10, about 6.2 times what you started with. Yet you survive only if all ten bets win, a chance of 0.6 to the power of 10, about 0.6%. In 99.4% of worlds you end with nothing; the average is propped up by one rare, enormous outcome. The typical result, the median, is zero. Two other points matter. Variance, the spread of results, determines how likely you are to be forced out before your edge pays off. And money has diminishing value: losing your whole stake hurts more than doubling it helps. So traders judge a bet by its expected value, its variance and the worst case, and they size positions so that a bad run is survivable."}}, {"@type": "Question", "name": "A bet wins 60% of the time and pays even money. According to the Kelly criterion, what fraction of your bankroll should you stake each time?", "acceptedAnswer": {"@type": "Answer", "text": "For an even-money bet Kelly stakes the edge, p − q = 0.6 − 0.4 = 20%; more than double that and your wealth shrinks over time despite the positive EV. Kelly says to stake 20% of your bankroll each time. The Kelly criterion picks the stake that maximises the long-run growth rate of wealth, which means maximising the expected logarithm of wealth rather than expected wealth itself. For an even-money bet the fraction is the probability of winning minus the probability of losing, 0.6 minus 0.4. In general, for a bet paying b to 1, it is p minus q divided by b, where p and q are the chances of winning and losing. At 20%, wealth grows at about 2.0% per bet in log terms, roughly a 7.5-fold increase over 100 bets on a typical path. Betting 10%, half Kelly, still grows at about 1.5% with far smaller swings, while 30% grows only about 1.5% with bigger swings, and 40%, double Kelly, shrinks wealth over time. The common wrong answers are 60%, the win probability, and 100%, which maximises expected wealth but courts ruin. In practice the edge is estimated with error, so traders usually bet a fraction of Kelly, often half."}}]}</script>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h2>Learn</h2><ul><li><a href="https://viewprep.net/?track=ib">Investment banking</a></li><li><a href="https://viewprep.net/?track=st">Sales and trading</a></li><li><a href="https://viewprep.net/?track=pe">Private equity</a></li><li><a href="https://viewprep.net/?track=pc">Private credit</a></li><li><a href="https://viewprep.net/?track=hf">Hedge funds</a></li><li><a href="https://viewprep.net/?track=er">Equity research</a></li><li><a href="https://viewprep.net/?track=awm">Asset management</a></li><li><a href="https://viewprep.net/?track=wm">Wealth management</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="https://viewprep.net/#test">Interview questions</a></li><li><a href="https://viewprep.net/cases/">Case studies</a></li><li><a href="https://viewprep.net/calculators.html">Calculators</a></li><li><a href="https://viewprep.net/mental-maths.html">Mental maths</a></li><li><a href="https://viewprep.net/market-making.html">Market-making practice</a></li><li><a href="https://viewprep.net/#reviews">Revise</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="https://viewprep.net/decks/">Browse all topics</a></li><li><a href="https://viewprep.net/glossary.html">Glossary</a></li><li><a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a></li><li><a href="https://viewprep.net/faq.html">FAQ</a></li></ul></div>
+      <div><h2>ViewPrep</h2><ul><li><a href="https://viewprep.net/about.html">About and editorial standards</a></li><li><a href="https://viewprep.net/privacy.html">Privacy</a></li><li><a href="https://viewprep.net/terms.html">Terms</a></li></ul></div>
+    </div>
+    <p>ViewPrep is an independent study resource. It is not affiliated with, endorsed
+    by, or sourced from any university, employer, or prep platform.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  function paint(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(btn){btn.setAttribute('aria-pressed',String(d));}
+    if(meta){meta.setAttribute('content', d?'#0A0A0A':'#FFFFFF');}
+  }
+  paint();
+  var drop=document.getElementById('res-drop'), mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  var trig=drop&&drop.querySelector('.nav-trigger'), panel=drop&&drop.querySelector('.nav-panel');
+  function close(){
+    if(drop){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}
+    if(mm){mm.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}
+  }
+  if(drop){trig.addEventListener('click',function(e){
+    e.stopPropagation();var open=!drop.classList.contains('is-open');close();
+    if(open){drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');}
+  });}
+  if(mb){mb.addEventListener('click',function(e){
+    e.stopPropagation();var open=mm.hidden;close();mm.hidden=!open;
+    mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){var f=mm.querySelector('a');if(f){f.focus();}}
+  });}
+  document.addEventListener('click',function(e){if(!e.target.closest('#res-drop')&&!e.target.closest('#mobile-menu')){close();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=mm&&!mm.hidden;close();if(m){mb.focus();}}});
+  if(btn){btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('vp-theme', d?'light':'dark');}catch(e){}
+    paint();
+  });}
+})();
+</script>
+</body>
+</html>

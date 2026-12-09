@@ -18,6 +18,8 @@ import json
 import re
 import legal_pages
 import calculators
+import drills
+import market_making
 import cases
 import os
 import html
@@ -301,6 +303,8 @@ ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex, follow">'
 RESOURCES = [
     ("cases", "/cases/", "Case studies", "Timed cases with exhibits and worked answers"),
     ("calculators", "/calculators.html", "Calculators", "Check the arithmetic behind common questions"),
+    ("mental-maths", "/mental-maths.html", "Mental maths", "Timed arithmetic and finance drills"),
+    ("market-making", "/market-making.html", "Market-making practice", "Quote a dice market and manage risk"),
     ("glossary", "/glossary.html", "Glossary", "Plain definitions of the terms on the cards"),
     ("guide", "/commercial-awareness.html", "Commercial awareness", "How to follow markets and talk about a deal"),
     ("about", "/about.html", "About ViewPrep", "Who writes the cards and how they are checked"),
@@ -367,6 +371,7 @@ FOOTER_COLS = (
     + '</ul></div>\n'
     '      <div><h2>Practice</h2><ul><li><a href="{SITE}/#test">Interview questions</a></li>'
     '<li><a href="{SITE}/cases/">Case studies</a></li><li><a href="{SITE}/calculators.html">Calculators</a></li>'
+    '<li><a href="{SITE}/mental-maths.html">Mental maths</a></li><li><a href="{SITE}/market-making.html">Market-making practice</a></li>'
     '<li><a href="{SITE}/#reviews">Revise</a></li></ul></div>\n'
     '      <div><h2>Resources</h2><ul><li><a href="{SITE}/decks/">Browse all topics</a></li>'
     '<li><a href="{SITE}/glossary.html">Glossary</a></li><li><a href="{SITE}/commercial-awareness.html">Commercial awareness</a></li>'
@@ -639,7 +644,8 @@ def simple_page(slug, title, desc, body, jsonld=None):
 def sitemap(decks):
     today = datetime.date.today().isoformat()
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/{OUT_DIR}/", "0.9"),
-            (f"{SITE}/glossary.html", "0.8"), (f"{SITE}/{calculators.SLUG}", "0.8")]
+            (f"{SITE}/glossary.html", "0.8"), (f"{SITE}/{calculators.SLUG}", "0.8"),
+            (f"{SITE}/{drills.SLUG}", "0.8"), (f"{SITE}/{market_making.SLUG}", "0.8")]
     case_list = cases.load()
     if case_list:
         urls.append((f"{SITE}/{cases.HUB}", "0.8"))
@@ -875,6 +881,12 @@ def main():
             calculators.body(esc, SITE), footer()]
     open(calculators.SLUG, "w", encoding="utf-8").write("\n".join(calc))
     written.append(calculators.SLUG)
+
+    for mod, section in ((drills, "mental-maths"), (market_making, "market-making")):
+        page = [head(mod.TITLE, mod.DESC, f"{SITE}/{mod.SLUG}", section=section, extra_css=mod.CSS),
+                mod.body(esc, SITE), footer()]
+        open(mod.SLUG, "w", encoding="utf-8").write("\n".join(page))
+        written.append(mod.SLUG)
 
     case_list = cases.load()
     if case_list:

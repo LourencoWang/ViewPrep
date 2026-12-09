@@ -202,7 +202,7 @@ def terms_body():
 # ------------------------------------------------------------------------------- faq
 FAQ = [
     ("Is ViewPrep really free?",
-     "Yes, completely. All 1,955 cards across all 95 topics are free, there is no paid tier, no "
+     "Yes, completely. All 2,000 cards across all 97 topics are free, there is no paid tier, no "
      "trial, and no card is held back behind an account."),
     ("Do I need an account?",
      "No. You can study every card signed out, and your progress is saved in your browser. An "
@@ -230,12 +230,12 @@ FAQ = [
      "maths adds a small share. It is a guide to where to spend your next hour. It cannot "
      "predict how an interview will go."),
     ("What is on the cards?",
-     "Eight finance careers, 95 topics in all, each track ending with a Fit &amp; Motivation deck for "
+     "Eight finance careers, 97 topics in all, each track ending with a Fit &amp; Motivation deck for "
      "the 'why this career' questions. Investment banking: accounting, the three statements, "
      "valuation, LBOs, M&amp;A, equity and debt capital markets, restructuring, banks and insurers, "
      "sector valuation and takeovers. Sales and trading: how a markets desk works, bond maths, "
      "rates and the yield curve, FX, equities, options and the Greeks, credit, commodities, "
-     "volatility, swaps and funding, pitching a trade and mental maths. Private equity: paper LBOs, returns, due diligence, value "
+     "volatility, swaps and funding, pitching a trade, institutional sales, probability and mental maths. Private equity: paper LBOs, returns, due diligence, value "
      "creation and exits. Private credit: credit analysis, covenants, loan terms and recovery. "
      "Hedge funds: strategies, stock pitches, shorting, macro and risk. Equity research: "
      "forecasting, earnings, multiples and report writing. Asset management: asset allocation, "
@@ -250,7 +250,7 @@ FAQ = [
     ("Can I use it on my phone?",
      "Yes. The site is built to work on a phone, which is where most people actually revise."),
     ("How is this different from Anki?",
-     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 1,955 cards already "
+     "Anki is a powerful empty container: you supply the cards. ViewPrep ships 2,000 cards already "
      "written and ordered, so there is nothing to build before you can start. If you already have "
      "a deck you like, Anki is excellent."),
     ("Will you add more cards?",
@@ -311,7 +311,7 @@ def notfound_body():
                 "moved. Nothing is broken; this address just has nothing behind it."))
     o.append(_h("Try one of these instead"))
     o.append(_ul([
-        '<a href="/">Start studying</a> &ndash; 1,955 free cards, no account needed',
+        '<a href="/">Start studying</a> &ndash; 2,000 free cards, no account needed',
         '<a href="/decks/">Every topic</a> &ndash; browse all 60 and read the cards as text',
         '<a href="/faq.html">FAQ</a> &ndash; what this is and how the review scheduling works',
     ]))
@@ -469,7 +469,7 @@ PAGES = [
      "What ViewPrep stores, where it goes, which third parties see anything, and how to have "
      "your data deleted.", privacy_body, None, "0.3"),
     ("404.html", "Page not found | ViewPrep",
-     "That page does not exist. Browse the topics or start studying 1,955 free finance "
+     "That page does not exist. Browse the topics or start studying 2,000 free finance "
      "interview flashcards.", notfound_body, None, None),
     ("commercial-awareness.html", "Commercial awareness for finance interviews | ViewPrep",
      "How to build commercial awareness for a banking, private equity or investment interview: the "
