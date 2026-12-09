@@ -1354,6 +1354,8 @@ html,body{overflow-x:clip;}
           <div class="nav-links">
             <a class="nav-link" href="/cases/">Case studies<small>Timed cases with exhibits and worked answers</small></a>
             <a class="nav-link" href="/calculators.html">Calculators<small>Check the arithmetic behind common questions</small></a>
+            <a class="nav-link" href="/mental-maths.html">Mental maths trainer<small>Timed arithmetic and desk maths, fresh every session</small></a>
+            <a class="nav-link" href="/market-making.html">Market-making practice<small>Quote a two-way price and manage the risk</small></a>
             <a class="nav-link" href="/glossary.html">Glossary<small>Plain definitions of the terms on the cards</small></a>
             <a class="nav-link" href="/commercial-awareness.html">Commercial awareness<small>How to follow markets and talk about a deal</small></a>
             <a class="nav-link" href="/about.html">About ViewPrep<small>Who writes the cards and how they are checked</small></a>
@@ -1397,6 +1399,8 @@ html,body{overflow-x:clip;}
       <p class="mm-label">Resources</p>
       <a class="mm-sub" href="/cases/">Case studies</a>
       <a class="mm-sub" href="/calculators.html">Calculators</a>
+      <a class="mm-sub" href="/mental-maths.html">Mental maths trainer</a>
+      <a class="mm-sub" href="/market-making.html">Market-making practice</a>
       <a class="mm-sub" href="/glossary.html">Glossary</a>
       <a class="mm-sub" href="/commercial-awareness.html">Commercial awareness</a>
       <a class="mm-sub" href="/about.html">About ViewPrep</a>
@@ -1542,6 +1546,22 @@ html,body{overflow-x:clip;}
           <p class="act-meta">5 minutes &middot; All levels</p>
         </div>
         <button class="btn-secondary" id="quiz-cta" type="button">Start</button>
+      </li>
+      <li class="act-row">
+        <div class="act-copy">
+          <h2 class="act-title">Mental maths trainer</h2>
+          <p class="act-desc">Typed answers against the clock, with new questions every session: arithmetic or desk maths such as basis points, FX crosses and P&amp;L. Mistakes are reviewed at the end.</p>
+          <p class="act-meta">1 to 8 minutes &middot; All levels</p>
+        </div>
+        <a class="btn-secondary" href="/mental-maths.html">Start</a>
+      </li>
+      <li class="act-row">
+        <div class="act-copy">
+          <h2 class="act-title">Market-making practice</h2>
+          <p class="act-desc">Quote a bid and an offer on a simple contract, update it as information arrives and manage the trades that hit you. Judged on your quotes, not only your P&amp;L.</p>
+          <p class="act-meta">5 minutes &middot; Trading interviews</p>
+        </div>
+        <a class="btn-secondary" href="/market-making.html">Start</a>
       </li>
       <li class="act-row">
         <div class="act-copy">
@@ -1814,7 +1834,7 @@ html,body{overflow-x:clip;}
   <footer class="site-footer">
     <div class="footer-cols">
       <div><h2>Learn</h2><ul><li><a href="/?track=ib">Investment banking</a></li><li><a href="/?track=st">Sales and trading</a></li><li><a href="/?track=pe">Private equity</a></li><li><a href="/?track=pc">Private credit</a></li><li><a href="/?track=hf">Hedge funds</a></li><li><a href="/?track=er">Equity research</a></li><li><a href="/?track=awm">Asset management</a></li><li><a href="/?track=wm">Wealth management</a></li></ul></div>
-      <div><h2>Practice</h2><ul><li><a href="/#test">Interview questions</a></li><li><a href="/cases/">Case studies</a></li><li><a href="/calculators.html">Calculators</a></li><li><a href="/#reviews">Revise</a></li></ul></div>
+      <div><h2>Practice</h2><ul><li><a href="/#test">Interview questions</a></li><li><a href="/cases/">Case studies</a></li><li><a href="/calculators.html">Calculators</a></li><li><a href="/mental-maths.html">Mental maths trainer</a></li><li><a href="/market-making.html">Market-making practice</a></li><li><a href="/#reviews">Revise</a></li></ul></div>
       <div><h2>Resources</h2><ul><li><a href="/decks/">Browse all topics</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/commercial-awareness.html">Commercial awareness</a></li><li><a href="/faq.html">FAQ</a></li></ul></div>
       <div><h2>ViewPrep</h2><ul><li><a href="/about.html">About and editorial standards</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
     </div>
@@ -2978,10 +2998,10 @@ html,body{overflow-x:clip;}
       GUIDES
     ],
     st: [
-      { id: 'markets', name: 'Markets and the desk', decks: ['stdesk', 'stmacro', 'stmaths'] },
+      { id: 'markets', name: 'Markets and the desk', decks: ['stdesk', 'stmacro', 'stmaths', 'stprob'] },
       { id: 'rates', name: 'Rates, FX and credit', decks: ['stbonds', 'strates', 'stfx', 'stcredit', 'stswaps'] },
       { id: 'derivs', name: 'Equities, options and commodities', decks: ['stequities', 'stoptions', 'stvol', 'stcommod'] },
-      { id: 'fit', name: 'Pitch and fit', decks: ['stpitch', 'stfit'] },
+      { id: 'fit', name: 'Clients, pitch and fit', decks: ['stsales', 'stpitch', 'stfit'] },
       { id: '_quiz', name: 'Quick maths', quiz: 'stquickmaths', decks: [] },
       GUIDES
     ],
@@ -3040,6 +3060,20 @@ html,body{overflow-x:clip;}
     { id: 'prep', name: 'Interview preparation', desc: 'Motivation, the job itself and the follow-up questions interviewers use to test depth.' },
     { id: 'adv', name: 'Advanced and specialist', desc: 'Topics for later rounds and for particular teams.' }
   ];
+  // Per-track wording for a stage, where the generic name fits badly.
+  var STAGE_TEXT = {
+    st: { core: { name: 'Products and markets', desc: 'How each market works and is priced: bonds, rates, FX, equities, credit and commodities.' },
+          prep: { name: 'Interview preparation', desc: 'Pitching, clients, probability and motivation, plus timed practice for the numerical tests.' } }
+  };
+  // Interactive practice shown at the end of a track's interview preparation stage.
+  var STAGE_TOOLS = {
+    st: [
+      { title: 'Mental maths trainer', href: '/mental-maths.html', size: 'Timed drills', level: 'Interactive',
+        desc: 'Fresh questions every session: speed drills, mixed practice and an 80-question timed format, in arithmetic or desk maths.' },
+      { title: 'Market-making practice', href: '/market-making.html', size: 'Simulator', level: 'Interactive',
+        desc: 'Quote a bid and an offer on a simple contract, update it as information arrives, manage your inventory and review your quotes.' }
+    ]
+  };
   var STAGE_DECKS = {
     ib:  { found: ['ibaccounting', 'ibthreestatement', 'ibevbridge'],
            core: ['ibcomps', 'ibprecedents', 'ibdcf', 'iblbo', 'ibmna'],
@@ -3065,10 +3099,10 @@ html,body{overflow-x:clip;}
            core: ['awmallocation', 'awmportfolio', 'awmperformance', 'awmfunds'],
            prep: ['awmfit', 'awmbusiness'],
            adv: ['awmstyles', 'awmstewardship'] },
-    st:  { found: ['stdesk', 'stmacro'],
-           core: ['stbonds', 'strates', 'stfx', 'stequities', 'stoptions', 'stcredit', 'stcommod'],
-           prep: ['stpitch', 'stmaths', 'stfit'],
-           adv: ['stvol', 'stswaps'] },
+    st:  { found: ['stdesk', 'stmacro', 'stmaths'],
+           core: ['stbonds', 'strates', 'stfx', 'stequities', 'stcredit', 'stcommod'],
+           prep: ['stpitch', 'stsales', 'stprob', 'stfit'],
+           adv: ['stoptions', 'stvol', 'stswaps'] },
     wm:  { found: ['wmbusiness', 'awmclients'],
            core: ['awmplanning', 'awmretirement', 'awmregulation'],
            prep: ['wmfit'],
@@ -3204,14 +3238,22 @@ html,body{overflow-x:clip;}
       var h = el('h2', 'stage-h');
       h.tabIndex = -1;
       h.appendChild(el('span', 'stage-n num', String(n + 1)));
-      h.appendChild(document.createTextNode(stage.name));
+      var stx = (STAGE_TEXT[state.track] || {})[stage.id] || stage;
+      h.appendChild(document.createTextNode(stx.name));
       head.appendChild(h);
-      head.appendChild(el('p', 'stage-desc', stage.desc));
+      head.appendChild(el('p', 'stage-desc', stx.desc));
       sec.appendChild(head);
       var ul = el('ul', 'topic-list');
       if (stage.id === 'core') { var er = essentialsRow(); if (er) { ul.appendChild(er); } }
       ids.forEach(function(id){ var i = deckIndexById(id); if (i !== -1) { ul.appendChild(deckRow(i)); } });
-      if (stage.id === 'prep') { ul.id = 'prep-list'; }
+      if (stage.id === 'prep') {
+        ul.id = 'prep-list';
+        (STAGE_TOOLS[state.track] || []).forEach(function(t){
+          var go = function(){ location.href = t.href; };
+          ul.appendChild(topicRow({ title: t.title, desc: t.desc, size: t.size, level: t.level, pct: null,
+            status: '', action: 'Open', onOpen: go, onAction: go }));
+        });
+      }
       sec.appendChild(ul);
       els.deckGrid.appendChild(sec);
     });
