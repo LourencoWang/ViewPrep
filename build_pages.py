@@ -34,7 +34,7 @@ TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm", "wm"]
 # Live deck ids, so a static page can count the cards due in this browser for
 # the Reviews button without counting progress left on retired decks.
 LIVE_IDS = [d["id"] for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decks.json"), encoding="utf-8"))]
-REVIEWS_BTN = ('<a class="nav-item" href="{SITE}/#reviews">My reviews'
+REVIEWS_BTN = ('<a class="nav-item" href="{SITE}/#reviews">Revise'
                '<span class="reviews-n" id="reviews-n" hidden></span></a>')
 # Same rule as the app: answered before and due now. Read-only, and silent if
 # storage is unavailable.
@@ -44,7 +44,7 @@ REVIEWS_COUNT_JS = (
     "ids.forEach(function(id){var d=p[id];if(!d)return;for(var k in d){var c=d[k];"
     "if(c&&typeof c.interval==='number'&&new Date(c.due).getTime()<=now)n++;}});"
     "var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;"
-    "e.parentNode.setAttribute('aria-label','My reviews, '+n+' ready to review');}}catch(err){}})();</script>")
+    "e.parentNode.setAttribute('aria-label','Revise, '+n+' ready to review');}}catch(err){}})();</script>")
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -282,7 +282,7 @@ RESOURCE_SECTIONS = {r[0] for r in RESOURCES}
 
 def site_header(section="cards", deck_id=None):
     """The same header as the app: four destinations, then the one action that
-    matters on this page. Learn, Practice and My reviews live in the app, so
+    matters on this page. Learn, Practice and Revise live in the app, so
     here they are plain links to it."""
     def cur(on):
         return ' is-active" aria-current="page' if on else ''
@@ -325,7 +325,7 @@ def site_header(section="cards", deck_id=None):
     <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
       <a href="{SITE}/#learn">Learn</a>
       <a href="{SITE}/#practice">Practice</a>
-      <a href="{SITE}/#reviews">My reviews</a>
+      <a href="{SITE}/#reviews">Revise</a>
       <p class="mm-label">Resources</p>
 {mm}
     </nav>
@@ -339,7 +339,7 @@ FOOTER_COLS = (
     + '</ul></div>\n'
     '      <div><h2>Practice</h2><ul><li><a href="{SITE}/#test">Interview questions</a></li>'
     '<li><a href="{SITE}/cases/">Case studies</a></li><li><a href="{SITE}/calculators.html">Calculators</a></li>'
-    '<li><a href="{SITE}/#reviews">My reviews</a></li></ul></div>\n'
+    '<li><a href="{SITE}/#reviews">Revise</a></li></ul></div>\n'
     '      <div><h2>Resources</h2><ul><li><a href="{SITE}/decks/">Browse all topics</a></li>'
     '<li><a href="{SITE}/glossary.html">Glossary</a></li><li><a href="{SITE}/commercial-awareness.html">Commercial awareness</a></li>'
     '<li><a href="{SITE}/faq.html">FAQ</a></li></ul></div>\n'

@@ -218,12 +218,12 @@ FAQ = [
      "day, then after three days, then about a week, up to three weeks; Easy stretches the gap "
      "further. Again brings a card back the same day and makes its gaps grow more slowly from "
      "then on. Gaps stop at three weeks because you are preparing over weeks, not years. "
-     "My reviews, in the main menu, shows what is ready to review now and what is coming up. "
+     "Revise, in the main menu, shows what is ready to review now and what is coming up. "
      "Add your interview date there and no card is scheduled after the day before it, your "
      "unseen cards are spread over the days you have left, and the final 48 hours switch to "
      "a short cram of the cards you are least sure of."),
     ("What does topic performance show?",
-     "My reviews shows a score out of 100 for each topic you have practised enough to assess. Most of it comes from your own ratings: "
+     "Revise shows a score out of 100 for each topic you have practised enough to assess. Most of it comes from your own ratings: "
      "a card you have reviewed and pushed out to a gap of a week or more counts in full, a card "
      "seen once counts a little, and an unseen card counts nothing. The rest comes from your "
      "written answers, by how many of the key ideas each one covered, and each track's quick "
