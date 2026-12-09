@@ -40,6 +40,7 @@
   --red:#B91C1C;
   --warn:#92400E;
   --contrast:#FFFFFF;     /* text on an ink fill */
+  --brand-2:#8F8F8F;      /* the logo's second tone: the back of the card */
   --ink-hover:#262626;
   --shadow:rgba(10,10,10,.06);
   --focus:#0A0A0A;
@@ -109,6 +110,7 @@
   --red:#F87171;
   --warn:#FBBF24;
   --contrast:#0A0A0A;
+  --brand-2:#7F7F7F;
   --ink-hover:#D4D4D4;
   --shadow:rgba(0,0,0,.6);
   --focus:#FAFAFA;
@@ -189,15 +191,23 @@ a{color:inherit;}
   border-bottom:var(--rule);position:relative;
 }
 .wordmark{
-  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
-  text-decoration:none;color:var(--ink-strong);
+  display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;
+  text-decoration:none;color:var(--ink-strong);border-radius:var(--r-1);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
-.wm-sq{fill:var(--ink-strong);}
-.wm-v{fill:var(--contrast);}
-.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
+.wordmark:focus-visible{outline:2px solid var(--focus);outline-offset:4px;}
+/* The logo: two cards fanned into a V on an ink tile, then "viewprep." in
+   outlines. Drawn by tools/make_logo.py. Hover flips the front card across. */
+.vp-logo{display:block;height:26px;width:auto;overflow:visible;}
+.lg-tile,.lg-view,.lg-stop{fill:var(--ink-strong);}
+.lg-front{fill:var(--contrast);}
+.lg-back,.lg-prep{fill:var(--brand-2);}
+.lg-card{transform-box:view-box;transform-origin:32px 51px;transition:transform .5s cubic-bezier(.3,.7,.2,1);}
+.lg-front{transform:rotate(24deg);}
+.lg-back{transform:rotate(-24deg);}
+.wordmark:hover .lg-front,.wordmark:focus-visible .lg-front{transform:rotate(-24deg);}
+.wordmark:hover .lg-back,.wordmark:focus-visible .lg-back{transform:rotate(24deg);}
+@media (prefers-reduced-motion:reduce){ .lg-card{transition:none;} }
+@media (max-width:359px){ .vp-logo{height:22px;} }
 
 .main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{

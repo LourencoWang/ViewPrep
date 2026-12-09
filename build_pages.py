@@ -226,8 +226,20 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 # site unstyled).
 VP_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "vp.css"),
               encoding="utf-8").read()
+# The logo: drawn by tools/make_logo.py, inlined so CSS can colour it for each theme.
+LOGO_SVG = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "logo.svg"),
+                encoding="utf-8").read().strip()
 VP_BEGIN = "/* vp.css:begin - copied from assets/vp.css by build_pages.py; edit that file and rebuild */"
 VP_END = "/* vp.css:end */"
+
+
+def sync_app_logo(path="index.html"):
+    """Put the current logo inside the app's header link."""
+    s = open(path, encoding="utf-8").read()
+    new, n = re.subn(r'(<a class="wordmark"[^>]*>).*?(</a>)', lambda m: m.group(1) + LOGO_SVG + m.group(2), s, count=1, flags=re.S)
+    assert n == 1
+    if new != s:
+        open(path, "w", encoding="utf-8").write(new)
 
 
 def sync_app_css(path="index.html"):
@@ -293,7 +305,7 @@ def site_header(section="cards", deck_id=None):
     cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long">&nbsp;these cards</span></a>'
            if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>')
     return f"""  <header class="site-header">
-    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home">{LOGO_SVG}</a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item{cur(section == 'cards')}" href="{SITE}/#learn">Learn</a>
       <a class="nav-item" href="{SITE}/#practice">Practice</a>
@@ -877,6 +889,7 @@ def main():
             written.append(root_copy)
 
     sync_app_css()
+    sync_app_logo()
 
     total_cards = sum(len(d["cards"]) for d in decks)
     total_kb = sum(os.path.getsize(p) for p in written) / 1024

@@ -68,6 +68,7 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --red:#B91C1C;
   --warn:#92400E;
   --contrast:#FFFFFF;     /* text on an ink fill */
+  --brand-2:#8F8F8F;      /* the logo's second tone: the back of the card */
   --ink-hover:#262626;
   --shadow:rgba(10,10,10,.06);
   --focus:#0A0A0A;
@@ -137,6 +138,7 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --red:#F87171;
   --warn:#FBBF24;
   --contrast:#0A0A0A;
+  --brand-2:#7F7F7F;
   --ink-hover:#D4D4D4;
   --shadow:rgba(0,0,0,.6);
   --focus:#FAFAFA;
@@ -217,15 +219,23 @@ a{color:inherit;}
   border-bottom:var(--rule);position:relative;
 }
 .wordmark{
-  display:inline-flex;align-items:center;gap:var(--s-2);flex:0 0 auto;
-  font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
-  text-decoration:none;color:var(--ink-strong);
+  display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;
+  text-decoration:none;color:var(--ink-strong);border-radius:var(--r-1);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:5px;}
-.wm-sq{fill:var(--ink-strong);}
-.wm-v{fill:var(--contrast);}
-.wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
+.wordmark:focus-visible{outline:2px solid var(--focus);outline-offset:4px;}
+/* The logo: two cards fanned into a V on an ink tile, then "viewprep." in
+   outlines. Drawn by tools/make_logo.py. Hover flips the front card across. */
+.vp-logo{display:block;height:26px;width:auto;overflow:visible;}
+.lg-tile,.lg-view,.lg-stop{fill:var(--ink-strong);}
+.lg-front{fill:var(--contrast);}
+.lg-back,.lg-prep{fill:var(--brand-2);}
+.lg-card{transform-box:view-box;transform-origin:32px 51px;transition:transform .5s cubic-bezier(.3,.7,.2,1);}
+.lg-front{transform:rotate(24deg);}
+.lg-back{transform:rotate(-24deg);}
+.wordmark:hover .lg-front,.wordmark:focus-visible .lg-front{transform:rotate(-24deg);}
+.wordmark:hover .lg-back,.wordmark:focus-visible .lg-back{transform:rotate(24deg);}
+@media (prefers-reduced-motion:reduce){ .lg-card{transition:none;} }
+@media (max-width:359px){ .vp-logo{height:22px;} }
 
 .main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
@@ -554,7 +564,7 @@ a{color:inherit;}
 <div class="page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path class="wm-v" d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="vp-logo" viewBox="0 0 314.4 64" width="128" height="26" aria-hidden="true" focusable="false"><rect class="lg-tile" width="64" height="64" rx="14"/><rect class="lg-card lg-back" x="24.5" y="11" width="15" height="40" rx="3.5" transform="rotate(-24 32 51)"/><rect class="lg-card lg-front" x="24.5" y="11" width="15" height="40" rx="3.5" transform="rotate(24 32 51)"/><path class="lg-view" d="M98.86 46.25 89.03 19.39H97.52L103.6 38.06L109.64 19.39H118.13L108.26 46.25ZM119.54 46.25V19.39H127.7V46.25ZM119.4 16.28V10.02H127.83V16.28ZM143.67 46.85Q139.49 46.85 136.39 45.11Q133.29 43.38 131.58 40.22Q129.87 37.06 129.87 32.82Q129.87 28.58 131.58 25.45Q133.29 22.31 136.37 20.55Q139.46 18.79 143.62 18.79Q147.72 18.79 150.74 20.56Q153.77 22.33 155.41 25.61Q157.05 28.89 157.05 33.41V34.98H138.3Q138.44 37.94 139.93 39.39Q141.41 40.83 143.82 40.83Q145.59 40.83 146.8 40.1Q148 39.36 148.51 37.79L156.68 38.25Q155.6 42.37 152.11 44.61Q148.63 46.85 143.67 46.85ZM138.3 30.2H148.77Q148.65 27.43 147.25 26.05Q145.85 24.66 143.62 24.66Q141.43 24.66 140 26.12Q138.56 27.58 138.3 30.2ZM163.99 46.25 156.08 19.39H164.21L168.53 36.74L173.18 19.39H179.62L184.3 36.74L188.64 19.39H196.77L188.86 46.25H181.18L176.4 30.17L171.65 46.25Z"/><path class="lg-prep" d="M198.69 53.75V19.39H206.58L206.75 25.05L206.12 24.79Q207.12 21.88 209.35 20.33Q211.59 18.79 214.6 18.79Q218.3 18.79 220.81 20.63Q223.31 22.47 224.59 25.64Q225.87 28.81 225.87 32.82Q225.87 36.79 224.57 39.98Q223.28 43.17 220.75 45.01Q218.23 46.85 214.53 46.85Q212.59 46.85 210.9 46.13Q209.22 45.41 207.99 44.09Q206.77 42.77 206.21 40.96L206.85 40.62V53.75ZM212.15 40.73Q214.63 40.73 216.05 38.61Q217.48 36.5 217.48 32.82Q217.48 29.14 216.05 27.03Q214.63 24.91 212.15 24.91Q210.5 24.91 209.31 25.8Q208.12 26.68 207.48 28.45Q206.85 30.22 206.85 32.82Q206.85 35.42 207.48 37.19Q208.11 38.96 209.3 39.84Q210.5 40.73 212.15 40.73ZM228.04 46.25V19.39H235.84L236.11 27.39L235.5 27.27Q236.18 23.08 237.83 21.24Q239.49 19.39 242.43 19.39H244.82V26.05H242.38Q240.27 26.05 238.91 26.56Q237.55 27.07 236.87 28.23Q236.2 29.38 236.2 31.37V46.25ZM257.92 46.85Q253.74 46.85 250.64 45.11Q247.54 43.38 245.83 40.22Q244.12 37.06 244.12 32.82Q244.12 28.58 245.83 25.45Q247.54 22.31 250.62 20.55Q253.71 18.79 257.87 18.79Q261.97 18.79 264.99 20.56Q268.02 22.33 269.66 25.61Q271.3 28.89 271.3 33.41V34.98H252.55Q252.69 37.94 254.18 39.39Q255.66 40.83 258.07 40.83Q259.84 40.83 261.05 40.1Q262.25 39.36 262.76 37.79L270.93 38.25Q269.85 42.37 266.36 44.61Q262.88 46.85 257.92 46.85ZM252.55 30.2H263.02Q262.9 27.43 261.5 26.05Q260.1 24.66 257.87 24.66Q255.68 24.66 254.25 26.12Q252.81 27.58 252.55 30.2ZM273.44 53.75V19.39H281.33L281.5 25.05L280.87 24.79Q281.87 21.88 284.1 20.33Q286.34 18.79 289.35 18.79Q293.05 18.79 295.56 20.63Q298.06 22.47 299.34 25.64Q300.62 28.81 300.62 32.82Q300.62 36.79 299.32 39.98Q298.03 43.17 295.5 45.01Q292.98 46.85 289.28 46.85Q287.34 46.85 285.65 46.13Q283.97 45.41 282.74 44.09Q281.52 42.77 280.96 40.96L281.6 40.62V53.75ZM286.9 40.73Q289.38 40.73 290.8 38.61Q292.23 36.5 292.23 32.82Q292.23 29.14 290.8 27.03Q289.38 24.91 286.9 24.91Q285.25 24.91 284.06 25.8Q282.87 26.68 282.23 28.45Q281.6 30.22 281.6 32.82Q281.6 35.42 282.23 37.19Q282.86 38.96 284.05 39.84Q285.25 40.73 286.9 40.73Z"/><rect class="lg-stop" x="303.90" y="36.75" width="9.50" height="9.50" rx="1.14"/></svg></a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item is-active" aria-current="page" href="https://viewprep.net/#learn">Learn</a>
       <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
