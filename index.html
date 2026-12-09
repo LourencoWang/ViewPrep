@@ -140,7 +140,7 @@
   --r-input:8px;
   --rule:1px solid var(--line-soft);
   --navy:#1E3A8A;          /* ViewPrep navy */
-  --again:#D67373; --good:#D6B04A; --easy:#6DB881;   /* pastel rating colours */
+  --again:#D95C5C; --good:#D9A92E; --easy:#4FAE6C;   /* pastel rating colours */
   --acc:var(--navy);       /* the italic accent words and the V */
   --serif:'Instrument Serif','Times New Roman',Times,serif;
   --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
@@ -157,7 +157,7 @@
 
 /* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
-  --again:#CF6E6E; --good:#D5B550; --easy:#72BD86;
+  --again:#D65D5D; --good:#DDB33C; --easy:#58B874;
   --bg:#0A0A0A;
   --ink:#EDEDED;
   --ink-strong:#FAFAFA;
@@ -924,6 +924,12 @@ html,body{overflow-x:clip;}
   }
   @media (max-width:420px){ .rating-row{gap:var(--s-2);} .stamp{min-height:4.5rem;font-size:var(--fs-sm);} }
   /* Confidence mix on Revise: the last rating of every card studied. */
+  .rv-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s-7);align-items:start;margin-top:var(--s-5);}
+  .rv-split .rv-action{margin-top:0;}
+  .rv-split .rv-left > .rv-sec{padding-top:var(--s-6);}
+  .rv-mix-sec{padding-top:0;}
+  .rv-split:has(.rv-mix-sec[hidden]){grid-template-columns:1fr;}
+  @media (max-width:900px){ .rv-split{grid-template-columns:1fr;gap:var(--s-6);} }
   .rv-mix{display:flex;align-items:center;gap:var(--s-6);margin-top:var(--s-5);flex-wrap:wrap;}
   .rv-donut{position:relative;width:180px;height:180px;flex:none;}
   .rv-donut svg{width:100%;height:100%;transform:rotate(-90deg);}
@@ -1679,17 +1685,21 @@ html,body{overflow-x:clip;}
       <section class="rv-sec" aria-labelledby="rv-today-h">
         <h2 class="rv-h" id="rv-today-h">Today&rsquo;s session</h2>
         <div class="rv-tiles" id="rv-tiles"></div>
-        <div class="rv-action" id="rv-action"></div>
       </section>
-      <section class="rv-sec" aria-labelledby="rv-mix-h" id="rv-mix-sec" hidden>
-        <h2 class="rv-h" id="rv-mix-h">Confidence mix</h2>
-        <div class="rv-mix" id="rv-mix"></div>
-      </section>
-      <section class="rv-sec" aria-labelledby="rv-cont-h">
-        <h2 class="rv-h" id="rv-cont-h">Continue learning</h2>
-        <div id="rv-continue"></div>
-        <div id="rv-topics"></div>
-      </section>
+      <div class="rv-split">
+        <div class="rv-left">
+          <div class="rv-action" id="rv-action"></div>
+          <section class="rv-sec" aria-labelledby="rv-cont-h">
+            <h2 class="rv-h" id="rv-cont-h">Continue learning</h2>
+            <div id="rv-continue"></div>
+            <div id="rv-topics"></div>
+          </section>
+        </div>
+        <section class="rv-mix-sec" aria-labelledby="rv-mix-h" id="rv-mix-sec" hidden>
+          <h2 class="rv-h" id="rv-mix-h">Confidence mix</h2>
+          <div class="rv-mix" id="rv-mix"></div>
+        </section>
+      </div>
       <section class="rv-sec" aria-labelledby="rv-iv-sh">
         <h2 class="rv-h" id="rv-iv-sh">Interview preparation</h2>
         <div class="rv-iv" id="rv-iv"></div>
@@ -2377,14 +2387,14 @@ html,body{overflow-x:clip;}
     rows.forEach(function(r){
       var pct = n[r.q] / total * 100;
       if (pct > 0) {
-        arcs += '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="' + r.col + '" stroke-width="3.6" ' +
+        arcs += '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="' + r.col + '" stroke-width="2.4" ' +
           'stroke-dasharray="' + pct.toFixed(3) + ' ' + (100 - pct).toFixed(3) + '" stroke-dashoffset="' + (-off).toFixed(3) + '"></circle>';
       }
       off += pct;
     });
     box.innerHTML =
       '<div class="rv-donut"><svg viewBox="0 0 42 42" aria-hidden="true">' +
-      '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="var(--line-soft)" stroke-width="3.6"></circle>' + arcs + '</svg>' +
+      '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="var(--line-soft)" stroke-width="2.4"></circle>' + arcs + '</svg>' +
       '<div class="rv-donut-c"><span class="rv-donut-n">' + total.toLocaleString('en-GB') + '</span>' +
       '<span class="rv-donut-l">' + (total === 1 ? 'card' : 'cards') + ' studied</span></div></div>' +
       '<ul class="rv-legend">' + rows.map(function(r){
