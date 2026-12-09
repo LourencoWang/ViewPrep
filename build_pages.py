@@ -18,6 +18,7 @@ import json
 import re
 import legal_pages
 import calculators
+import cases
 import os
 import html
 import datetime
@@ -26,10 +27,10 @@ SITE = "https://viewprep.net"
 OUT_DIR = "decks"
 
 TRACK_NAME = {"ib": "Investment banking", "pe": "Private equity", "pc": "Private credit",
-              "hf": "Hedge funds", "er": "Equity research", "awm": "Asset & wealth management",
+              "hf": "Hedge funds", "er": "Equity research", "awm": "Asset management", "wm": "Wealth management",
               "consulting": "Consulting"}
-TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm"]
-# The six tracks as they appear across the header bar (short, to fit one line).
+TRACK_ORDER = ["ib", "pe", "pc", "hf", "er", "awm", "wm"]
+# The seven tracks as they appear across the header bar (short, to fit one line).
 # Live deck ids, so a static page can count the cards due in this browser for
 # the Reviews button without counting progress left on retired decks.
 LIVE_IDS = [d["id"] for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decks.json"), encoding="utf-8"))]
@@ -49,7 +50,7 @@ REVIEWS_COUNT_JS = (
     "var e=document.getElementById('reviews-n');if(e&&n){e.textContent=n>99?'99+':n;e.hidden=false;"
     "e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>")
 NAV_LABEL = {"ib": "Investment Banking", "pe": "Private Equity", "pc": "Credit",
-             "hf": "Hedge Funds", "er": "Research", "awm": "Wealth"}
+             "hf": "Hedge Funds", "er": "Research", "awm": "Asset Management", "wm": "Wealth"}
 
 
 def esc(s):
@@ -139,6 +140,23 @@ STYLE = """
   .deck-count{grid-column:3;grid-row:1;padding-top:.3rem;white-space:nowrap;}
   @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
   .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
+  /* ---------- the Resources menu (the app has the full track menus) ---------- */
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);}
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);padding-bottom:var(--s-2);}
+  .nav-cats{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);padding:var(--s-2);}
+  .nav-cat{display:flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);text-decoration:none;white-space:nowrap;}
+  .nav-cat:hover{background:var(--hover);}
+  .nav-cat:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  @media (min-width:721px){
+    .nav-panel{right:auto;background:none;padding-bottom:0;}
+    .nav-cats{width:17rem;}
+    .nav-cat{min-height:2.5rem;font-size:var(--fs-sm);}
+  }
 
   /* ---------- glossary ---------- */
   .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
@@ -293,9 +311,16 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
     <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
 {nav_tracks}
-      <a class="nav-item{' is-active' if section == 'glossary' else ''}" href="{SITE}/glossary.html">Glossary</a>
-      <a class="nav-item nav-calc{' is-active' if section == 'calculators' else ''}" href="{SITE}/calculators.html">Calculators</a>
       <a class="nav-item" href="{SITE}/#test">Test yourself</a>
+      <div class="nav-drop">
+        <button class="nav-item nav-trigger{' is-active' if section in ('glossary', 'calculators', 'cases') else ''}" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" hidden><div class="nav-cats">
+          <a class="nav-cat" href="{SITE}/cases/">Case studies</a>
+          <a class="nav-cat" href="{SITE}/calculators.html">Calculators</a>
+          <a class="nav-cat" href="{SITE}/glossary.html">Glossary</a>
+          <a class="nav-cat" href="{SITE}/commercial-awareness.html">Commercial awareness</a>
+        </div></div>
+      </div>
     </nav>
     <nav class="header-nav">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
@@ -324,6 +349,7 @@ def footer(deck_id=None):
        <a href="{SITE}/decks/">All decks</a> &middot;
        <a href="{SITE}/glossary.html">Glossary</a> &middot;
        <a href="{SITE}/calculators.html">Calculators</a> &middot;
+       <a href="{SITE}/cases/">Case studies</a> &middot;
        <a href="{SITE}/commercial-awareness.html">Commercial awareness</a> &middot;
        <a href="{SITE}/faq.html">FAQ</a> &middot;
        <a href="{SITE}/privacy.html">Privacy</a> &middot;
@@ -340,6 +366,23 @@ def footer(deck_id=None):
     if(meta){{meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}}
   }}
   paint();
+  var drop=document.querySelector('.nav-drop');
+  if(drop){{
+    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
+    var close=function(){{drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');}};
+    trig.addEventListener('click',function(e){{
+      e.stopPropagation();
+      if(drop.classList.contains('is-open')){{close();return;}}
+      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
+      panel.style.left='';
+      if(window.innerWidth>720){{
+        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
+        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
+      }}
+    }});
+    document.addEventListener('click',function(e){{if(!drop.contains(e.target)){{close();}}}});
+    document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{close();}}}});
+  }}
   if(btn){{btn.addEventListener('click',function(){{
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){{document.documentElement.removeAttribute('data-theme');}}
@@ -416,7 +459,7 @@ def deck_page(deck, all_decks, archived=False):
 
     out.append('  <div class="cta-band">')
     if archived:
-        out.append('    <p>This deck is no longer updated. The current decks cover six finance careers, '
+        out.append('    <p>This deck is no longer updated. The current decks cover seven finance careers, '
                    'with scheduled review so the cards come back before you forget them.</p>')
         out.append(f'    <a class="btn" href="{SITE}/#catalog">Explore the tracks</a>')
     else:
@@ -517,6 +560,10 @@ def sitemap(decks):
     today = datetime.date.today().isoformat()
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/{OUT_DIR}/", "0.9"),
             (f"{SITE}/glossary.html", "0.8"), (f"{SITE}/{calculators.SLUG}", "0.8")]
+    case_list = cases.load()
+    if case_list:
+        urls.append((f"{SITE}/{cases.HUB}", "0.8"))
+        urls += [(f"{SITE}/{cases.HUB}{c['id']}.html", "0.7") for c in case_list]
     urls += [(f"{SITE}/{OUT_DIR}/{d['id']}.html", "0.8") for d in decks]
     # A 404 page carries priority None so it is generated but kept out of the sitemap.
     urls += [(f"{SITE}/{slug}", pri)
@@ -748,6 +795,20 @@ def main():
             calculators.body(esc, SITE), footer()]
     open(calculators.SLUG, "w", encoding="utf-8").write("\n".join(calc))
     written.append(calculators.SLUG)
+
+    case_list = cases.load()
+    if case_list:
+        by_id = {d["id"]: d for d in decks}
+        os.makedirs(cases.HUB, exist_ok=True)
+        for c in case_list:
+            path = f"{cases.HUB}{c['id']}.html"
+            open(path, "w", encoding="utf-8").write(
+                cases.case_page(c, by_id, TRACK_NAME, esc, SITE, head, footer))
+            written.append(path)
+        path = f"{cases.HUB}index.html"
+        open(path, "w", encoding="utf-8").write(
+            cases.hub_page(case_list, TRACK_ORDER, TRACK_NAME, esc, SITE, head, footer))
+        written.append(path)
 
     open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))  # archived pages are noindex
     written.append("sitemap.xml")

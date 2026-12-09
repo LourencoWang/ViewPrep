@@ -344,7 +344,7 @@ a{color:inherit;}
 .footer-reset:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 
 /* ---------- header rows ----------
-   Six tracks plus Glossary and Test yourself are too many to sit beside the
+   Seven tracks plus Test yourself and Resources are too many to sit beside the
    logo, so the section nav always has its own row under it. On a screen too
    narrow for the whole row, it scrolls sideways instead of pushing the page
    wider than the screen. */
@@ -366,11 +366,6 @@ a{color:inherit;}
    a tablet keeps the base spacing so the whole row fits a 1024px screen. */
 @media (min-width:1100px){
   .main-nav{column-gap:var(--s-2);}
-}
-/* Calculators makes the row too long for a 1024px tablet, so it steps out
-   there (the catalog and footer link to it); a phone scrolls the row anyway. */
-@media (min-width:641px) and (max-width:1099px){
-  .nav-calc{display:none;}
 }/* On a phone the logo, the theme switch and one action must share a line. */
 @media (max-width:640px){
   .site-header{column-gap:var(--s-3);}
@@ -459,6 +454,23 @@ a{color:inherit;}
   @media (hover:hover){ .deck-item:hover .deck-name{color:var(--link);} }
   .deck-item:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
 
+  /* ---------- the Resources menu (the app has the full track menus) ---------- */
+  .nav-trigger{gap:var(--s-2);}
+  .nav-chev{width:.38rem;height:.38rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translate(-1px,-1px);transition:transform var(--t-med);}
+  .nav-drop.is-open .nav-chev{transform:rotate(-135deg) translate(-2px,-2px);}
+  .nav-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:var(--bg);padding-bottom:var(--s-2);}
+  .nav-cats{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--shadow-pop);padding:var(--s-2);}
+  .nav-cat{display:flex;align-items:center;min-height:var(--control-h);padding:0 var(--s-3);border-radius:var(--r-1);
+    font-family:var(--body);font-size:var(--fs-md);color:var(--ink);text-decoration:none;white-space:nowrap;}
+  .nav-cat:hover{background:var(--hover);}
+  .nav-cat:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  @media (min-width:721px){
+    .nav-panel{right:auto;background:none;padding-bottom:0;}
+    .nav-cats{width:17rem;}
+    .nav-cat{min-height:2.5rem;font-size:var(--fs-sm);}
+  }
+
   /* ---------- glossary ---------- */
   .gl-tools{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-4);align-items:center;margin:var(--s-6) 0 var(--s-3);}
   .gl-search{
@@ -530,10 +542,18 @@ a{color:inherit;}
       <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
       <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
       <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm">Wealth</a>
-      <a class="nav-item" href="https://viewprep.net/glossary.html">Glossary</a>
-      <a class="nav-item nav-calc" href="https://viewprep.net/calculators.html">Calculators</a>
+      <a class="nav-item" href="https://viewprep.net/?track=awm">Asset Management</a>
+      <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
       <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
+      <div class="nav-drop">
+        <button class="nav-item nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Resources<span class="nav-chev" aria-hidden="true"></span></button>
+        <div class="nav-panel" hidden><div class="nav-cats">
+          <a class="nav-cat" href="https://viewprep.net/cases/">Case studies</a>
+          <a class="nav-cat" href="https://viewprep.net/calculators.html">Calculators</a>
+          <a class="nav-cat" href="https://viewprep.net/glossary.html">Glossary</a>
+          <a class="nav-cat" href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a>
+        </div></div>
+      </div>
     </nav>
     <nav class="header-nav">
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false"
@@ -595,6 +615,7 @@ a{color:inherit;}
        <a href="https://viewprep.net/decks/">All decks</a> &middot;
        <a href="https://viewprep.net/glossary.html">Glossary</a> &middot;
        <a href="https://viewprep.net/calculators.html">Calculators</a> &middot;
+       <a href="https://viewprep.net/cases/">Case studies</a> &middot;
        <a href="https://viewprep.net/commercial-awareness.html">Commercial awareness</a> &middot;
        <a href="https://viewprep.net/faq.html">FAQ</a> &middot;
        <a href="https://viewprep.net/privacy.html">Privacy</a> &middot;
@@ -611,6 +632,23 @@ a{color:inherit;}
     if(meta){meta.setAttribute('content', d?'#0E1117':'#F2F1EC');}
   }
   paint();
+  var drop=document.querySelector('.nav-drop');
+  if(drop){
+    var trig=drop.querySelector('.nav-trigger'), panel=drop.querySelector('.nav-panel');
+    var close=function(){drop.classList.remove('is-open');panel.hidden=true;trig.setAttribute('aria-expanded','false');};
+    trig.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(drop.classList.contains('is-open')){close();return;}
+      drop.classList.add('is-open');panel.hidden=false;trig.setAttribute('aria-expanded','true');
+      panel.style.left='';
+      if(window.innerWidth>720){
+        var hr=drop.closest('.site-header').getBoundingClientRect(), tr=trig.getBoundingClientRect();
+        panel.style.left=Math.max(0,Math.round(Math.min(tr.left-hr.left,hr.width-panel.offsetWidth)))+'px';
+      }
+    });
+    document.addEventListener('click',function(e){if(!drop.contains(e.target)){close();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+  }
   if(btn){btn.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark';
     if(d){document.documentElement.removeAttribute('data-theme');}
