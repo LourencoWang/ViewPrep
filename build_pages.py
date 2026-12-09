@@ -778,7 +778,7 @@ def main():
         open(path, "w", encoding="utf-8").write(deck_page(d, decks))
         written.append(path)
     # Pre-v2 decks stay online at their old addresses (people arrive from search),
-    # hidden from the app and the hub, with a banner pointing to the six tracks.
+    # hidden from the app and the hub, with a banner pointing to the live tracks.
     for d in archive:
         page = deck_page(d, archive, archived=True)
         for path in (os.path.join(OUT_DIR, f"{d['id']}.html"), f"{d['id']}.html"):
