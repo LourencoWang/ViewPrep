@@ -141,6 +141,7 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --red:#F87171;
   --warn:#FBBF24;
   --contrast:#0A0A0A;
+  --acc:#3457C4;          /* navy, lifted just enough to read on black */
   --ink-hover:#D4D4D4;
   --shadow:rgba(0,0,0,.6);
   --focus:#FAFAFA;
@@ -225,10 +226,10 @@ a{color:inherit;}
   font-family:var(--font);font-size:1.125rem;line-height:1;letter-spacing:-.03em;
   text-decoration:none;color:var(--ink-strong);
 }
-.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:24px;margin-right:2px;}
-.wm-v{fill:var(--acc);}
+.wordmark-mark{display:block;flex:0 0 auto;width:auto;height:27px;margin-right:4px;overflow:visible;}
+.wm-v{fill:var(--acc);stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round;}
 .wordmark-primary,.wordmark b{font-weight:750;color:var(--ink-strong);}
-.wordmark-secondary,.wordmark > span:not([class]){font-weight:400;color:var(--ink-soft);}
+.wordmark-secondary,.wordmark > span:not([class]){font-weight:750;color:var(--ink-strong);}
 
 .main-nav{display:flex;align-items:center;gap:var(--s-1);flex:1 1 auto;min-width:0;}
 .nav-item{
@@ -397,23 +398,15 @@ a{color:inherit;}
 .skip-link{position:absolute;left:-9999px;top:var(--s-2);z-index:100;padding:var(--s-2) var(--s-4);border-radius:var(--r-1);background:var(--ink-strong);color:var(--contrast);font-weight:600;text-decoration:none;}
 .skip-link:focus{left:var(--gutter);}
 
-/* ---------- the black band ----------
+/* ---------- the band ----------
    The header everywhere, and the top of each main section, sit on a full-width
-   black band: a large centred headline with its key words in navy serif italic.
+   band in the page colour (white in light mode, black in dark): a large centred headline with its key words in navy serif italic.
    The band paints its background on a pseudo-element as wide as the window;
    html and body clip sideways overflow, so it never adds a scrollbar. */
-.site-header,.band{
-  --bg:#0A0A0A;--ink:#EDEDED;--ink-strong:#FAFAFA;--ink-soft:#A3A3A3;--ink-faint:#8F8F8F;
-  --line:#3A3A3A;--line-soft:#262626;--surface:#0F0F0F;--surface-2:#141414;--surface-strong:#171717;
-  --hover:#1A1A1A;--selected:#202020;--contrast:#0A0A0A;--ink-hover:#D4D4D4;--focus:#FAFAFA;
-  --rule:1px solid #262626;--rule-strong:1px solid #3A3A3A;--acc:#3457C4;
-  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
-  color:var(--ink);
-}
-.site-header{border-bottom-color:transparent;}
+.band{color:var(--ink);}
 .site-header::before,.band::before{
   content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
-  z-index:-1;background:#0A0A0A;pointer-events:none;
+  z-index:-1;background:var(--bg);pointer-events:none;
 }
 .band{position:relative;text-align:center;}
 .band::before{top:-100vh;}   /* reaches up under the header, so there is no gap */
@@ -655,7 +648,7 @@ html,body{overflow-x:clip;}
 <div class="page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 66.85 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M66.85 0V2.47L59.99 3.69L34.85 64H32.47L7.04 3.69L0 2.47V0H25.28V2.47L16.89 3.69L35.83 49.73L54.72 3.69L46.51 2.47V0Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 43.13 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M7.01 64Q6.66 64 6.31 63.74Q5.96 63.47 5.96 62.6L5 7.01Q4.91 4.56 4.38 3.59Q3.86 2.63 2.19 2.28L1.05 2.02Q0 1.75 0 0.96Q0 0 1.49 0H15.96Q17.1 0 17.1 0.88Q17.1 1.84 15.34 2.02L13.59 2.19Q12.1 2.28 11.53 3.11Q10.96 3.95 10.96 5.87L11.4 47.34Q11.4 48.22 11.92 48.31Q12.45 48.39 12.8 47.69L32 7.72Q34.45 2.72 30.42 2.19L29.19 2.02Q27.88 1.75 27.88 0.96Q27.88 0 29.37 0H42.08Q43.13 0 43.13 0.88Q43.13 1.67 41.73 2.02L40.33 2.28Q38.58 2.63 37.35 3.99Q36.12 5.35 34.89 7.8L8.68 62.6Q8.33 63.47 7.85 63.74Q7.36 64 7.01 64Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item" href="https://viewprep.net/#learn">Learn</a>
       <a class="nav-item" href="https://viewprep.net/#practice">Practice</a>
