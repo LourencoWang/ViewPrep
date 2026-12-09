@@ -247,7 +247,13 @@ def level_tag(deck):
     return f'<span class="deck-level" data-level="{esc(lv)}">{esc(lv.capitalize())}</span>' if lv else ''
 
 
-def head(title, desc, canonical, deck_id=None, section="cards", track=None):
+# Pre-v2 pages (the old investment banking and consulting decks) stay online for
+# anyone with a bookmark, but search engines are told not to list them, so results
+# show the current six-track site rather than the old version.
+ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex, follow">'
+
+
+def head(title, desc, canonical, deck_id=None, section="cards", track=None, noindex=False):
     nav_tracks = "\n".join(
         f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{esc(NAV_LABEL[t])}</a>'
         for t in TRACK_ORDER)
@@ -258,7 +264,7 @@ def head(title, desc, canonical, deck_id=None, section="cards", track=None):
 <title>{esc(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{canonical}">{ROBOTS_NOINDEX if noindex else ""}
 <meta name="theme-color" content="#F2F1EC">
 <script>(function(){{try{{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -351,7 +357,7 @@ def deck_page(deck, all_decks, archived=False):
     canonical = f"{SITE}/{OUT_DIR}/{deck['id']}.html"
 
     out = [head(title, desc, canonical, None if archived else deck["id"],
-                track=None if archived else deck.get("track"))]
+                track=None if archived else deck.get("track"), noindex=archived)]
     if archived:
         out[0] = out[0].replace(f'href="{SITE}/">Study these cards</a>', f'href="{SITE}/#catalog">Explore the tracks</a>')
         out.append('  <a class="archive-banner" href="' + SITE + '/#catalog">'
@@ -685,7 +691,7 @@ def main():
     open("glossary.html", "w", encoding="utf-8").write(glossary_page(decks))
     written.append("glossary.html")
 
-    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks + archive))
+    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))  # archived pages are noindex
     written.append("sitemap.xml")
     open("robots.txt", "w", encoding="utf-8").write(ROBOTS)
     written.append("robots.txt")
