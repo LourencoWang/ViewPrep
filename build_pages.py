@@ -541,7 +541,12 @@ Sitemap: {SITE}/sitemap.xml
 
 _BAD_END = {"when","before","after","minus","plus","the","a","an","and","or","of","for","to",
             "it","is","are","that","which","on","in","with","by","from","than","you","your"}
-_GENERIC = {"company","books","grid","case","thing","business","money","number","people","work"}
+_GENERIC = {"company","books","grid","case","thing","business","money","number","people","work",
+            "return","growth","interest","equities","final year","exit debt","entry equity",
+            "when inflation","what the client keeps","allocation","group growth"}
+# A takeaway that works through an example ("here ... = 30%") explains a sum, not a
+# term, so it never becomes a definition on its own.
+_WORKED = re.compile(r"=|÷|\bhere\b|\bso the deal\b", re.I)
 _VERB_START = {"build","buy","use","keep","start","make","take","pick","run","ask","say","tell",
                "show","add","put","find","know","learn","name","answer","check","write","treat"}
 
@@ -562,11 +567,32 @@ def _defines(term, definition):
     return term.lower().rstrip("s") in head or term.lower() in head
 
 
+# Core terms whose only card takeaway works through an example. Each gets a plain
+# definition here, still tied to the deck that teaches it.
+_GLOSSARY_EXTRA = [
+    ("Alpha", "hfperformance", "The return a fund earns beyond what its market exposure alone would have earned: fund return minus [cash return + beta × (market return minus cash return)]."),
+    ("Active share", "awmportfolio", "How far a portfolio differs from its index: half the sum of the absolute differences between each holding's portfolio weight and index weight. 0% is an index tracker; 100% shares nothing with the index."),
+    ("After-tax cost of debt", "ibdcf", "The interest rate on a company's debt multiplied by one minus its tax rate, because interest is tax-deductible. It is the cost of debt that goes into WACC."),
+    ("Portfolio duration", "awmfixedincome", "The value-weighted average duration of the bonds in a portfolio. It gives the approximate percentage change in the portfolio's value for a one-point move in yields."),
+    ("Capacity for loss", "awmclients", "How much a client could lose before their essential goals or standard of living are affected. It is a financial fact, assessed separately from attitude to risk."),
+    ("Defined benefit pension", "awmretirement", "A pension that pays an income set by a formula, typically accrual rate times years of service times pensionable salary. The employer bears the investment and longevity risk."),
+    ("EPS", "ermodelling", "Earnings per share: profit attributable to the parent company's shareholders divided by the number of shares, usually on a diluted basis."),
+    ("Forward P/E", "ermultiples", "Share price divided by forecast earnings per share for the next year. Turned upside down, it is the forward earnings yield."),
+    ("Lifetime value", "erindustry", "The gross profit a customer is expected to generate over the whole relationship, usually compared with the cost of winning that customer."),
+    ("Portfolio turnover", "awmportfolio", "How much of a fund is traded in a year: usually the lesser of purchases and sales divided by average assets. Higher turnover means higher trading costs."),
+    ("Justified P/E", "ermultiples", "The P/E a company should trade on given its payout ratio, cost of equity and growth: payout divided by (cost of equity minus growth), from the dividend discount model."),
+    ("Bond price", "awmfixedincome", "The present value of a bond's coupons and principal, discounted at the market yield. Prices and yields move in opposite directions."),
+    ("Pro forma", "pccovenants", "Calculated as if a transaction had already happened, for example including both the new debt and a full year of an acquired company's EBITDA."),
+    ("VaR", "hfrisk", "Value at risk: the loss a portfolio should not exceed on a given share of days, such as 95% of days over one day. It says nothing about how large losses are beyond that point."),
+]
+
+
 def glossary_terms(decks):
     out = {}
     for d in decks:
         for c in d["cards"]:
             tk = c["takeaway"].strip()
+            if "choices" in c or _WORKED.search(tk): continue
             cands = [_clean_term(q) for q in re.findall(r'[\u201c"]([^\u201d"]{2,45})[\u201d"]', c["q"])]
             m = re.match(r"^(?:The |A |An )?([A-Za-z][A-Za-z0-9 \-/&'\u2019]{2,45}?)\s+(?:is|are|means|refers to)\s", tk)
             if m:
@@ -577,6 +603,11 @@ def glossary_terms(decks):
                 if k in out: continue
                 out[k] = {"term": t, "deck": d["id"], "deck_name": d["name"],
                           "track": d["track"], "definition": tk}
+    by_id = {d["id"]: d for d in decks}
+    for t, did, definition in _GLOSSARY_EXTRA:
+        d = by_id[did]
+        out.setdefault(t.lower(), {"term": t, "deck": d["id"], "deck_name": d["name"],
+                                   "track": d["track"], "definition": definition})
     return out
 
 
