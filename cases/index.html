@@ -366,7 +366,11 @@ a{color:inherit;}
    a tablet keeps the base spacing so the whole row fits a 1024px screen. */
 @media (min-width:1100px){
   .main-nav{column-gap:var(--s-2);}
-}/* On a phone the logo, the theme switch and one action must share a line. */
+}
+/* Seven tracks: below 1180px the two longest names shorten so the whole row,
+   Resources included, still fits a 1024px screen. */
+.nav-short{display:none;}
+@media (max-width:1180px){ .nav-full{display:none;} .nav-short{display:inline;} }/* On a phone the logo, the theme switch and one action must share a line. */
 @media (max-width:640px){
   .site-header{column-gap:var(--s-3);}
   .header-actions,.header-nav{gap:var(--s-1);}
@@ -544,6 +548,7 @@ a{color:inherit;}
   .case-brief p{font-size:var(--fs-md);line-height:1.7;margin:0 0 var(--s-4);max-width:66ch;}
   .exhibit{margin:0 0 var(--s-6);}
   .page > .exhibit:not(.site-header):not(.site-footer){max-width:64rem;}   /* tables need the room */
+  .page > .case-clock:not(.site-header):not(.site-footer){max-width:64rem;}   /* as wide as the exhibits it scrolls over */
   .exhibit h3{font-family:var(--display);font-weight:700;font-size:var(--fs-md);margin:0 0 var(--s-3);}
   .ex-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);}
   .ex-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
@@ -593,12 +598,12 @@ a{color:inherit;}
   <header class="site-header">
     <a class="wordmark" href="https://viewprep.net/" aria-label="ViewPrep home"><svg class="wordmark-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect class="wm-sq" width="64" height="64" rx="13"/><path d="M14 13 L22.5 13 L32 38 L41.5 13 L50 13 L36.5 52 L27.5 52 Z" fill="#2C4E92"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Sections">
-      <a class="nav-item" href="https://viewprep.net/?track=ib">Investment Banking</a>
+      <a class="nav-item" href="https://viewprep.net/?track=ib"><span class="nav-full">Investment Banking</span><span class="nav-short">Banking</span></a>
       <a class="nav-item" href="https://viewprep.net/?track=pe">Private Equity</a>
       <a class="nav-item" href="https://viewprep.net/?track=pc">Credit</a>
       <a class="nav-item" href="https://viewprep.net/?track=hf">Hedge Funds</a>
       <a class="nav-item" href="https://viewprep.net/?track=er">Research</a>
-      <a class="nav-item" href="https://viewprep.net/?track=awm">Asset Management</a>
+      <a class="nav-item" href="https://viewprep.net/?track=awm"><span class="nav-full">Asset Management</span><span class="nav-short">Assets</span></a>
       <a class="nav-item" href="https://viewprep.net/?track=wm">Wealth</a>
       <a class="nav-item" href="https://viewprep.net/#test">Test yourself</a>
       <div class="nav-drop">
@@ -632,8 +637,11 @@ a{color:inherit;}
   <p class="lede">One original case per track, built like the 30-minute exercises used at assessment centres and in final-round interviews. Read the brief and the exhibits, work each step yourself, then compare with the worked answer and the mistakes candidates usually make.</p>
   <ul class="case-list">
     <li><a class="case-item" href="https://viewprep.net/cases/ibcase.html"><span class="case-item-k vp-label">Investment banking &middot; 30 minutes</span><span class="case-item-t">Buying a private company: comps, DCF, EPS impact and offer range</span><span class="case-item-s">Value a private UK target with trading comps and a DCF, test the deal&#x27;s effect on a listed buyer&#x27;s EPS under debt and share funding, and set an offer range.</span></a></li>
+    <li><a class="case-item" href="https://viewprep.net/cases/pecase.html"><span class="case-item-k vp-label">Private equity &middot; 30 minutes</span><span class="case-item-t">Buyout of a UK fire safety services business: paper LBO and IC view</span><span class="case-item-s">Test management&#x27;s adjusted EBITDA, build a paper LBO, work out MOIC and IRR in base and downside cases, and recommend a price to the investment committee.</span></a></li>
+    <li><a class="case-item" href="https://viewprep.net/cases/pccase.html"><span class="case-item-k vp-label">Private credit &middot; 30 minutes</span><span class="case-item-t">Private credit: sizing a unitranche loan for a UK buyout</span><span class="case-item-s">Analyse cash flow, leverage and interest cover, size a unitranche, test a downside against the covenant, and recommend the amount and terms.</span></a></li>
     <li><a class="case-item" href="https://viewprep.net/cases/hfcase.html"><span class="case-item-k vp-label">Hedge funds &middot; 30 minutes</span><span class="case-item-t">Long, short or pass: a UK packaging maker after a margin squeeze</span><span class="case-item-s">Work out what a fallen UK packaging share implies, build a variant view and bear, base and bull values, then decide long, short or pass, with a size and stops.</span></a></li>
     <li><a class="case-item" href="https://viewprep.net/cases/ercase.html"><span class="case-item-k vp-label">Equity research &middot; 30 minutes</span><span class="case-item-t">Results day: first take on a UK plumbing and heating distributor</span><span class="case-item-s">Judge a UK distributor&#x27;s results against consensus and your forecasts, find the drivers, update forecasts and the target, decide the rating, write the headline.</span></a></li>
+    <li><a class="case-item" href="https://viewprep.net/cases/amcase.html"><span class="case-item-k vp-label">Asset management &middot; 30 minutes</span><span class="case-item-t">Charity endowment review: attribution, risk, fees and a new allocation</span><span class="case-item-s">Review a charity endowment&#x27;s year: split performance into allocation and selection, cost the fees, stress-test the risk and set an allocation for 4% spending.</span></a></li>
   </ul>
 
   <footer class="site-footer">

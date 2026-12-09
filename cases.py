@@ -28,6 +28,7 @@ CSS = """
   .case-brief p{font-size:var(--fs-md);line-height:1.7;margin:0 0 var(--s-4);max-width:66ch;}
   .exhibit{margin:0 0 var(--s-6);}
   .page > .exhibit:not(.site-header):not(.site-footer){max-width:64rem;}   /* tables need the room */
+  .page > .case-clock:not(.site-header):not(.site-footer){max-width:64rem;}   /* as wide as the exhibits it scrolls over */
   .exhibit h3{font-family:var(--display);font-weight:700;font-size:var(--fs-md);margin:0 0 var(--s-3);}
   .ex-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);}
   .ex-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}

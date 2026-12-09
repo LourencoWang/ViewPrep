@@ -51,6 +51,13 @@ REVIEWS_COUNT_JS = (
     "e.parentNode.setAttribute('aria-label','My reviews, '+n+' due');}}catch(err){}})();</script>")
 NAV_LABEL = {"ib": "Investment Banking", "pe": "Private Equity", "pc": "Credit",
              "hf": "Hedge Funds", "er": "Research", "awm": "Asset Management", "wm": "Wealth"}
+NAV_SHORT = {"ib": "Banking", "awm": "Assets"}   # shown below 1180px so seven tracks fit
+
+
+def nav_label(t):
+    if t not in NAV_SHORT:
+        return esc(NAV_LABEL[t])
+    return f'<span class="nav-full">{esc(NAV_LABEL[t])}</span><span class="nav-short">{esc(NAV_SHORT[t])}</span>'
 
 
 def esc(s):
@@ -275,7 +282,7 @@ ROBOTS_NOINDEX = '\n<meta name="robots" content="noindex, follow">'
 
 def head(title, desc, canonical, deck_id=None, section="cards", track=None, noindex=False, extra_css=""):
     nav_tracks = "\n".join(
-        f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{esc(NAV_LABEL[t])}</a>'
+        f'      <a class="nav-item{' is-active' if t == track else ''}" href="{SITE}/?track={t}">{nav_label(t)}</a>'
         for t in TRACK_ORDER)
     return f"""<!doctype html>
 <html lang="en">
