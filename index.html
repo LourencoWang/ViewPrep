@@ -711,6 +711,15 @@ a{color:inherit;}
     padding-left:var(--s-4);border-left:2px solid var(--accent);margin-bottom:var(--s-4);
   }
   .face-detail{font-size:var(--fs-md);line-height:1.65;color:var(--ink-soft);}
+  /* The quick version of an answer: two or three short lines under the takeaway.
+     The full explanation stays one tap away (the Full answer button) and opens
+     beneath them, set off by a hairline so the two read as layers. */
+  .face-points{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2);}
+  .face-points li{position:relative;padding-left:var(--s-4);font-size:var(--fs-md);line-height:1.5;color:var(--ink);}
+  .face-points li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--ink-soft);}
+  .face-points + .face-detail{margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line-soft);}
+  .face-points + .face-detail[hidden]{display:none;}
+  .more-btn[hidden]{display:none;}
   .face-diagram{margin:0 0 var(--s-5);}
   .face-diagram svg{display:block;width:100%;height:auto;}
   .tap-hint{flex-shrink:0;margin-top:var(--s-4);}
@@ -956,6 +965,20 @@ a{color:inherit;}
   .test-term-list li.miss{color:var(--red);border-color:var(--red);}
   .test-term-list .tick{font-weight:700;}
   .test-terms-note{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-faint);margin:var(--s-3) 0 0;}
+  /* The idea checklist: one row per idea the model answer makes. Ticked
+     automatically where the answer seems to say it, and the reader has the
+     final word, so each row is a real checkbox. */
+  .idea-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2);}
+  .idea-row{
+    display:flex;align-items:flex-start;gap:var(--s-3);cursor:pointer;
+    padding:var(--s-3) var(--s-4);border:1px solid var(--line-soft);border-radius:var(--r-1);
+    font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);
+    transition:border-color var(--t-fast),color var(--t-fast);
+  }
+  .idea-row:hover{border-color:var(--line);}
+  .idea-row input{flex:0 0 auto;width:1.05rem;height:1.05rem;margin:.12rem 0 0;accent-color:var(--green);cursor:pointer;}
+  .idea-row.is-on{color:var(--ink);border-color:var(--green);}
+  .idea-row:focus-within{outline:2px solid var(--focus);outline-offset:1px;}
   .test-actions{display:flex;flex-direction:column;gap:var(--s-4);align-items:flex-start;}
   .test-onenav{display:flex;gap:var(--s-5);flex-wrap:wrap;align-items:center;}
   .test-retry{
@@ -1390,7 +1413,7 @@ a{color:inherit;}
           <div class="test-terms" id="test-terms" hidden>
             <p class="test-terms-lbl" id="test-terms-lbl"></p>
             <ul class="test-term-list" id="test-term-list"></ul>
-            <p class="test-terms-note">Word matching only &mdash; it cannot tell that you said
+            <p class="test-terms-note" id="test-terms-note">Word matching only &mdash; it cannot tell that you said
               the same thing in your own words, so a red mark means &ldquo;not found&rdquo;,
               not &ldquo;wrong&rdquo;. You are the judge.</p>
           </div>
@@ -1419,6 +1442,7 @@ a{color:inherit;}
         miss it, it comes back today and grows more slowly from then on.</p>
       <div class="rv-tiles" id="rv-tiles"></div>
       <div class="rv-action" id="rv-action"></div>
+      <div id="rv-written"></div>
       <p class="test-group-lbl">Coming up</p>
       <div class="rv-fc" id="rv-forecast" role="table" aria-label="Cards due by day"></div>
       <p class="test-group-lbl">Your cards</p>
@@ -1467,6 +1491,7 @@ a{color:inherit;}
       </div>
       <div class="card-nav">
         <button class="prev-btn" id="prev-btn" type="button" disabled>&larr; Previous</button>
+        <button class="flip-btn more-btn" id="more-btn" type="button" aria-controls="face-detail" aria-expanded="false" hidden>Full answer</button>
         <button class="flip-btn" id="flip-btn">Flip card</button>
       </div>
 
@@ -2052,6 +2077,8 @@ a{color:inherit;}
       act.appendChild(p);
     }
 
+    renderWrittenDue();
+
     // Three windows: today, the next three days, and everything after that
     // (up to the three-week cap), so every scheduled card is counted once.
     function sum(from, to){ var n = 0; for (var d = from; d <= to; d++) { n += st.days[d] || 0; } return n; }
@@ -2113,6 +2140,54 @@ a{color:inherit;}
       });
       wrap.appendChild(grid);
     });
+  }
+
+  // Written answers that are due again: the ideas they missed bring them back
+  // sooner (see writtenDue). Each row opens the question with a clean page.
+  function renderWrittenDue(){
+    var wrap = document.getElementById('rv-written');
+    wrap.innerHTML = '';
+    var now = Date.now(), due = [];
+    Object.keys(answers).forEach(function(deckId){
+      if (!deckById(deckId)) { return; }
+      Object.keys(answers[deckId]).forEach(function(qi){
+        var a = answers[deckId][qi];
+        if (a && a.ticks && a.due && a.due <= now) { due.push({ deckId: deckId, qi: +qi, a: a }); }
+      });
+    });
+    if (!due.length) { return; }
+    if (!TEST_BANK) {
+      fetch('testbank.json').then(function(r){ return r.json(); })
+        .then(function(data){ TEST_BANK = TEST_BANK || data; renderWrittenDue(); })
+        .catch(function(err){ console.error('Written answers due:', err); });
+      return;
+    }
+    due.sort(function(x, y){ return (x.a.hits / x.a.of) - (y.a.hits / y.a.of); });
+    var lbl = document.createElement('p');
+    lbl.className = 'test-group-lbl';
+    lbl.textContent = 'Written answers to try again \u00b7 ' + due.length;
+    wrap.appendChild(lbl);
+    var list = document.createElement('ul');
+    list.className = 'test-q-list';
+    due.forEach(function(r){
+      var item = (TEST_BANK[r.deckId] || [])[r.qi], deck = deckById(r.deckId);
+      if (!item) { return; }
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'test-q-item';
+      btn.innerHTML = '<span class="test-q-n">' + (r.qi + 1) + '</span>' +
+        '<span class="test-q-body"><span class="test-q-text">' + escHtml(item.q) + '</span>' +
+        '<span class="test-q-state">' + escHtml(deck.name) + ' &middot; last time ' + r.a.hits + ' of ' + r.a.of +
+        ' ideas</span></span>';
+      btn.addEventListener('click', function(){
+        els.reviewsView.hidden = true;
+        startTest();
+        showTestOne(r.deckId, r.qi, true);
+      });
+      li.appendChild(btn); list.appendChild(li);
+    });
+    wrap.appendChild(list);
   }
 
   // Review is deck-scoped, so the button sends you to whichever deck has the most
@@ -2192,6 +2267,7 @@ a{color:inherit;}
     testTerms: document.getElementById('test-terms'),
     testTermsLbl: document.getElementById('test-terms-lbl'),
     testTermList: document.getElementById('test-term-list'),
+    testTermsNote: document.getElementById('test-terms-note'),
     navTest: document.getElementById('nav-test'),
     testCta: document.getElementById('test-cta'),
     testStartBtn: document.getElementById('test-start-btn'),
@@ -2221,6 +2297,7 @@ a{color:inherit;}
     easyInterval: document.getElementById('easy-interval'),
     completeNext: document.getElementById('complete-next'),
     flipBtn: document.getElementById('flip-btn'),
+    moreBtn: document.getElementById('more-btn'),
     complete: document.getElementById('study-complete'),
     tallyTotal: document.getElementById('tally-total'),
     tallyAgain: document.getElementById('tally-again'),
@@ -3155,6 +3232,77 @@ a{color:inherit;}
     return html + escHtml(raw.slice(pos));
   }
 
+  // --- Idea checklists -------------------------------------------------------------
+  // Each written question lists the 3-4 ideas its model answer makes. Each idea has
+  // several ways of saying it (match: alternatives, each a set of word-starts that
+  // must all appear), so "money left after the bills" can count as well as "free
+  // cash flow". Kept identical to norm_text/idea_hit in the content checker.
+  function normIdea(t){
+    return ' ' + String(t || '').toLowerCase().replace(/['’]/g, '')
+      .replace(/[^a-z0-9%]+/g, ' ').trim() + ' ';
+  }
+  // Everyday words a beginner uses for a term, so an idea phrased in finance
+  // words still ticks. Only ever adds words to what they wrote, never removes.
+  var IDEA_SYNONYMS = [
+    ['shareholder', 'equity'], ['owners', 'equity'],
+    ['borrow', 'debt'], ['owed', 'debt'], ['paid back', 'repaid'], ['pay back', 'repay'],
+    ['cheaper', 'cheapest'], ['cheap', 'low cost'], ['expensive', 'costly'],
+    ['p l', 'income statement'], ['profit and loss', 'income statement'], ['pnl', 'income statement'],
+    ['fcf', 'free cash flow'], ['nwc', 'working capital'], ['npv', 'net present value'],
+    ['ev', 'enterprise value'], ['wacc', 'cost of capital'], ['sales', 'revenue'], ['turnover', 'revenue'],
+    ['top line', 'revenue'], ['bottom line', 'net income'], ['clients', 'customers'],
+    ['interest rate', 'rates'], ['go bust', 'default'], ['goes bust', 'default'], ['bankrupt', 'default']
+  ];
+  function expandIdeaHay(hay){
+    var extra = '';
+    // Short words must match whole (so 'ev' is not found in 'every'); longer ones
+    // as word-starts, so 'shareholder' also covers 'shareholders'.
+    IDEA_SYNONYMS.forEach(function(p){
+      var w = ' ' + p[0] + (p[0].length < 5 ? ' ' : '');
+      if (hay.indexOf(w) !== -1) { extra += p[1] + ' '; }
+    });
+    return extra ? hay + extra : hay;
+  }
+  function ideaFiring(hay, idea){
+    for (var i = 0; i < idea.match.length; i++){
+      var alt = idea.match[i], ok = true;
+      for (var j = 0; j < alt.length; j++){
+        if (hay.indexOf(' ' + normIdea(alt[j]).trim()) === -1) { ok = false; break; }
+      }
+      if (ok) { return alt; }
+    }
+    return null;
+  }
+  // The words that made an idea tick, underlined in what they wrote.
+  function markIdeas(raw, items){
+    var spans = [];
+    items.forEach(function(it){
+      var words = normIdea(it).trim().split(' ').map(function(w){
+        return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      var re = new RegExp('(^|[^a-z0-9%])(' + words.join("[^a-z0-9%]+") + '[a-z0-9%]*)', 'gi'), m;
+      while ((m = re.exec(raw)) !== null){
+        var st = m.index + m[1].length;
+        spans.push([st, st + m[2].length]);
+        if (re.lastIndex === m.index) { re.lastIndex++; }
+      }
+    });
+    spans.sort(function(a, b){ return a[0] - b[0]; });
+    var html = '', pos = 0;
+    spans.forEach(function(sp){
+      if (sp[0] < pos) { if (sp[1] > pos) { html += '<mark>' + escHtml(raw.slice(pos, sp[1])) + '</mark>'; pos = sp[1]; } return; }
+      html += escHtml(raw.slice(pos, sp[0])) + '<mark>' + escHtml(raw.slice(sp[0], sp[1])) + '</mark>';
+      pos = sp[1];
+    });
+    return html + escHtml(raw.slice(pos));
+  }
+  // A written answer comes back after a gap that depends on how much of it was
+  // there: everything covered, a week; one idea missing, three days; more, tomorrow.
+  var DAY_MS = 86400000;
+  function writtenDue(hits, of){
+    var days = hits >= of ? 7 : (of - hits === 1 ? 3 : 1);
+    return Date.now() + days * DAY_MS;
+  }
+
   // --- Saved answers -------------------------------------------------------------
   // Kept separate from the SM-2 schedule on purpose. A test is an assessment; it
   // must not be able to disturb a review schedule someone spent weeks building.
@@ -3329,7 +3477,8 @@ a{color:inherit;}
         '<span class="test-q-state">' +
         (saved
           ? (quiz ? (saved.correct ? 'Answered &middot; correct' : 'Answered &middot; read the working again')
-                  : 'Answered &middot; ' + saved.hits + ' of ' + saved.of + ' key terms &middot; read it back')
+                  : 'Answered &middot; ' + saved.hits + ' of ' + saved.of +
+                    (item.ideas ? ' ideas covered' : ' key terms') + ' &middot; read it back')
           : 'Not answered yet') +
         '</span></span>';
       btn.addEventListener('click', function(){ showTestOne(deckId, qi); });
@@ -3341,12 +3490,12 @@ a{color:inherit;}
 
   // --- C. one question -----------------------------------------------------------
 
-  function showTestOne(deckId, qi){
+  function showTestOne(deckId, qi, fresh){
     var items = bankFor(deckId);
     if (!items[qi]) { return; }
     testView.deckId = deckId; testView.qIndex = qi;
     var quiz = quizById(deckId);
-    var deck = quiz || deckById(deckId), item = items[qi], saved = getAnswer(deckId, qi);
+    var deck = quiz || deckById(deckId), item = items[qi], saved = fresh ? null : getAnswer(deckId, qi);
 
     els.testDecks.hidden = true;
     els.testQuestions.hidden = true;
@@ -3457,6 +3606,8 @@ a{color:inherit;}
       els.testTerms.hidden = true;
       return;
     }
+    if (item.ideas && item.ideas.length) { renderIdeaFeedback(item, raw, persist); return; }
+    els.testTermsNote.hidden = false;
     var terms = item.key || [], hay = normText(raw), hits = 0, li = '';
     for (var i = 0; i < terms.length; i++){
       var got = !!termHit(hay, terms[i]);
@@ -3467,6 +3618,7 @@ a{color:inherit;}
     els.testYours.hidden = false;
     els.testYoursText.innerHTML = markUserAnswer(raw, terms);
     if (terms.length){
+      els.testTermList.className = 'test-term-list';
       els.testTermList.innerHTML = li;
       els.testTermsLbl.textContent = hits === terms.length
         ? (terms.length === 1 ? 'You used the key term' : 'You used every key term')
@@ -3481,6 +3633,60 @@ a{color:inherit;}
                 { text: raw, hits: hits, of: terms.length, ts: Date.now() });
       track('test_answered', { deck: testView.deckId, q: testView.qIndex,
                                hits: hits, of: terms.length, chars: raw.length });
+    }
+  }
+
+  function renderIdeaFeedback(item, raw, persist){
+    var hay = expandIdeaHay(normIdea(raw)), saved = getAnswer(testView.deckId, testView.qIndex), fired = [];
+    var ticks = item.ideas.map(function(idea){
+      var alt = ideaFiring(hay, idea);
+      if (alt) { fired = fired.concat(alt); }
+      return !!alt;
+    });
+    // Returning to a saved answer keeps the ticks they set by hand.
+    if (!persist && saved && saved.ticks && saved.ticks.length === ticks.length) { ticks = saved.ticks.slice(); }
+    els.testYours.hidden = false;
+    els.testYoursText.innerHTML = markIdeas(raw, fired);
+    var deckId = testView.deckId, qi = testView.qIndex;
+    function save(){
+      var hits = ticks.filter(Boolean).length, of = ticks.length;
+      var prev = getAnswer(deckId, qi) || {};
+      putAnswer(deckId, qi, { text: raw, ticks: ticks.slice(), hits: hits, of: of,
+                              ts: prev.text === raw && prev.ts ? prev.ts : Date.now(), due: writtenDue(hits, of) });
+      return hits;
+    }
+    function label(){
+      var hits = ticks.filter(Boolean).length, of = ticks.length;
+      els.testTermsLbl.textContent = hits === of ? 'You covered every idea' : 'You covered ' + hits + ' of ' + of + ' ideas';
+    }
+    var ul = els.testTermList;
+    ul.className = 'idea-list';
+    ul.innerHTML = '';
+    item.ideas.forEach(function(idea, k){
+      var li = document.createElement('li');
+      var lab = document.createElement('label');
+      lab.className = 'idea-row' + (ticks[k] ? ' is-on' : '');
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = ticks[k];
+      box.addEventListener('change', function(){
+        ticks[k] = box.checked;
+        lab.classList.toggle('is-on', box.checked);
+        label(); save();
+      });
+      var txt = document.createElement('span');
+      txt.textContent = idea.idea;
+      lab.appendChild(box); lab.appendChild(txt);
+      li.appendChild(lab); ul.appendChild(li);
+    });
+    label();
+    els.testTermsNote.hidden = false;
+    els.testTermsNote.textContent = 'Ticked where your answer seems to make the idea. Read the model answer ' +
+      'and change any tick you disagree with: you are the judge. Ideas you missed bring the question back sooner in My reviews.';
+    els.testTerms.hidden = false;
+    if (persist){
+      var hits = save();
+      track('test_answered', { deck: deckId, q: qi, hits: hits, of: ticks.length, chars: raw.length });
     }
   }
 
@@ -3606,8 +3812,34 @@ a{color:inherit;}
     var html = '';
     if (card.image){ html += '<div class="face-diagram">' + card.image + '</div>'; }
     if (card.takeaway){ html += '<div class="face-takeaway">' + escapeHtml(card.takeaway) + '</div>'; }
-    html += '<div class="face-detail">' + escapeHtml(card.a) + '</div>';
+    if (card.points && card.points.length){
+      html += '<ul class="face-points">' + card.points.map(function(p){
+        return '<li>' + escapeHtml(p) + '</li>'; }).join('') + '</ul>';
+      html += '<div class="face-detail" id="face-detail"' + (state.fullAnswer ? '' : ' hidden') + '>' +
+              escapeHtml(card.a) + '</div>';
+    } else {
+      html += '<div class="face-detail">' + escapeHtml(card.a) + '</div>';
+    }
     els.back.innerHTML = html;
+  }
+
+  // Short points first, the full explanation on request. Opening it is a
+  // per-card choice: the next card starts short again.
+  function syncMoreBtn(){
+    var card = currentDeck().cards[state.cardIndex];
+    var has = !!(card.points && card.points.length);
+    els.moreBtn.hidden = !(has && state.flipped);
+    els.moreBtn.textContent = state.fullAnswer ? 'Short answer' : 'Full answer';
+    els.moreBtn.setAttribute('aria-expanded', String(!!state.fullAnswer));
+  }
+  function toggleFullAnswer(){
+    var d = document.getElementById('face-detail');
+    if (!d || !state.flipped) { return; }
+    state.fullAnswer = !state.fullAnswer;
+    d.hidden = !state.fullAnswer;
+    syncMoreBtn();
+    sizeCard();
+    if (!state.fullAnswer) { els.back.scrollTop = 0; }
   }
 
   // Shows what each button would schedule, so the choice is informed rather than blind.
@@ -3696,6 +3928,7 @@ a{color:inherit;}
     els.progressFill.style.width =
       (state.queue.length ? (state.queuePos / state.queue.length * 100) : 0) + '%';
     els.front.textContent = card.q;
+    state.fullAnswer = false;
     renderBackFace(card);
     els.flashcard.classList.toggle('has-diagram', !!card.image);
     state.flipped = false;
@@ -3703,6 +3936,7 @@ a{color:inherit;}
     els.flashcard.setAttribute('aria-pressed', 'false');
     els.ratingRow.hidden = true;
     els.flipBtn.textContent = 'Flip card';
+    syncMoreBtn();
     if (els.prevBtn) { els.prevBtn.disabled = state.queuePos <= 0; }
     updateIntervalPreviews();
     sizeCard();
@@ -3723,6 +3957,7 @@ a{color:inherit;}
     els.flashcard.setAttribute('aria-pressed', String(state.flipped));
     els.ratingRow.hidden = !state.flipped;
     els.flipBtn.textContent = state.flipped ? 'Flip back' : 'Flip card';
+    syncMoreBtn();
   }
 
   function rate(quality){
@@ -3834,6 +4069,7 @@ a{color:inherit;}
   }
 
   els.flashcard.addEventListener('click', flip);
+  els.moreBtn.addEventListener('click', toggleFullAnswer);
   els.flipBtn.addEventListener('click', flip);
   els.againBtn.addEventListener('click', function(){ rate(QUALITY_AGAIN); });
   els.goodBtn.addEventListener('click', function(){ rate(QUALITY_GOOD); });
@@ -3862,6 +4098,7 @@ a{color:inherit;}
     }
     if (e.key === 'ArrowLeft') { e.preventDefault(); goPrevious(); return; }
     if (!state.flipped) { return; }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullAnswer(); return; }
     var map = { '1': QUALITY_AGAIN, '2': QUALITY_GOOD, '3': QUALITY_EASY };
     if (Object.prototype.hasOwnProperty.call(map, e.key)) {
       e.preventDefault();
