@@ -11,6 +11,8 @@ import json
 import os
 
 HUB = "cases/"
+# A figure: optional sign or currency, digits, then an optional unit.
+_NUM = __import__("re").compile(r"^[\u2212+\-(]?[\u00a3$\u20ac]?[\d.,]+\)?\s?(%|x|p|m|bn|k|pp|yrs|years)?\)?$|^(n/a|\u2013|\u2014|-)$", __import__("re").I)
 
 CSS = """
   .case-clock{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4);
@@ -25,11 +27,13 @@ CSS = """
     margin:var(--s-7) 0 var(--s-4);padding-top:var(--s-4);border-top:var(--rule-strong);}
   .case-brief p{font-size:var(--fs-md);line-height:1.7;margin:0 0 var(--s-4);max-width:66ch;}
   .exhibit{margin:0 0 var(--s-6);}
+  .page > .exhibit:not(.site-header):not(.site-footer){max-width:64rem;}   /* tables need the room */
   .exhibit h3{font-family:var(--display);font-weight:700;font-size:var(--fs-md);margin:0 0 var(--s-3);}
   .ex-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);}
   .ex-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;}
   .ex-table th,.ex-table td{padding:var(--s-2) var(--s-3);border-bottom:var(--rule);text-align:right;white-space:nowrap;}
   .ex-table th:first-child,.ex-table td:first-child{text-align:left;white-space:normal;min-width:10rem;}
+  .ex-table .t{text-align:left;white-space:normal;}
   .ex-table thead th{font-size:var(--fs-xs);color:var(--ink-faint);font-weight:700;border-bottom:var(--rule-strong);}
   .ex-table tbody tr:last-child td{border-bottom:0;}
   .ex-text{margin:0;padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);background:var(--surface);
@@ -39,7 +43,7 @@ CSS = """
   .step{counter-increment:step;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);
     padding:var(--s-5);margin:0 0 var(--s-5);box-shadow:var(--shadow-card);}
   .step-k{font-size:var(--fs-label);font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--accent);margin:0 0 var(--s-2);}
-  .step-k::before{content:'Step ' counter(step) ' \\00b7 ';}
+  .step-k::before{content:'Step ' counter(step) ' \u00b7 ';}
   .step-q{font-family:var(--display);font-weight:600;font-size:var(--fs-lg);line-height:1.4;margin:0 0 var(--s-4);}
   .step textarea{display:block;width:100%;box-sizing:border-box;min-height:6.5rem;resize:vertical;padding:var(--s-3);
     font-family:var(--body);font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg);
@@ -151,9 +155,14 @@ def case_page(c, decks_by_id, track_name, esc, site, head, footer):
         out.append('  <section class="exhibit">')
         out.append(f'    <h3>{esc(ex["title"])}</h3>')
         if ex["type"] == "table":
-            head_row = "".join(f"<th scope=\"col\">{esc(h)}</th>" for h in ex["columns"])
+            # Words read left-aligned, figures right-aligned: a column is text
+            # if any of its cells is not a figure.
+            text_col = [any(v.strip() and not _NUM.match(v.strip()) for v in col)
+                        for col in zip(*ex["rows"])]
+            cls = lambda j: ' class="t"' if j and text_col[j] else ""
+            head_row = "".join(f'<th scope="col"{cls(j)}>{esc(h)}</th>' for j, h in enumerate(ex["columns"]))
             rows = "".join("<tr>" + "".join(
-                (f'<td>{esc(v)}</td>') for v in r) + "</tr>" for r in ex["rows"])
+                f'<td{cls(j)}>{esc(v)}</td>' for j, v in enumerate(r)) + "</tr>" for r in ex["rows"])
             out.append(f'    <div class="ex-wrap"><table class="ex-table"><thead><tr>{head_row}</tr></thead>'
                        f'<tbody>{rows}</tbody></table></div>')
         else:
