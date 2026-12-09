@@ -732,6 +732,39 @@ a{color:inherit;}
   .face-points + .face-detail{margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--line-soft);}
   .face-points + .face-detail[hidden]{display:none;}
   .more-btn[hidden]{display:none;}
+  /* Quiet tools under the card: star, shuffle, report. Text buttons in the same
+     style as Try again, so they never compete with Flip or the ratings. */
+  .card-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2) var(--s-5);}
+  .tool-btn{
+    appearance:none;background:none;border:0;padding:var(--s-1) 0;cursor:pointer;
+    font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:var(--tr-label);text-transform:uppercase;
+    color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;
+  }
+  .tool-btn:hover{color:var(--ink);text-decoration-color:var(--ink);}
+  .tool-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .tool-btn.is-on{color:var(--accent);text-decoration-color:var(--accent);}
+  .card-report{width:100%;max-width:42rem;display:grid;gap:var(--s-2);}
+  .card-report[hidden]{display:none;}
+  .card-report textarea{
+    width:100%;box-sizing:border-box;resize:vertical;min-height:4.5rem;
+    font-family:var(--body);font-size:var(--fs-sm);line-height:1.5;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);padding:var(--s-3);
+  }
+  .card-report textarea:focus{outline:2px solid var(--focus);outline-offset:1px;}
+  .card-report-row{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap;}
+  .card-report-done{font-size:var(--fs-sm);color:var(--ink-soft);margin:0;}
+  /* Search across every question in the catalog. */
+  .q-search{margin:0 0 var(--s-6);}
+  .q-search input{
+    width:100%;box-sizing:border-box;font-family:var(--body);font-size:var(--fs-md);color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1);padding:var(--s-3) var(--s-4);
+  }
+  .q-search input::placeholder{color:var(--ink-faint);}
+  .q-search input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);}
+  .q-results{margin-top:var(--s-4);}
+  .q-results-n{font-size:var(--fs-xs);color:var(--ink-faint);margin:0 0 var(--s-2);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .rv-sets{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0 0;}
   .face-diagram{margin:0 0 var(--s-5);}
   .face-diagram svg{display:block;width:100%;height:auto;}
   .tap-hint{flex-shrink:0;margin-top:var(--s-4);}
@@ -1332,12 +1365,21 @@ a{color:inherit;}
       <div class="test-cta" id="test-cta">
         <div class="test-cta-copy">
           <p class="test-cta-title">Think you know it?</p>
-          <p class="test-cta-sub">Five written questions for every deck. Type your answer out, then compare it against the model answer word by word.</p>
+          <p class="test-cta-sub">Five written questions for every deck. Type your answer out, then see which key ideas you covered and what you missed.</p>
         </div>
         <button class="btn-solid" id="test-start-btn" type="button">Test yourself</button>
       </div>
       <div class="track-toggle-wrap">
         <div class="track-toggle" id="track-toggle" role="group" aria-label="Choose your track"></div>
+      </div>
+      <div class="q-search">
+        <label class="sr-only" for="q-search-input">Search every question</label>
+        <input id="q-search-input" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Search all 1,214 questions, e.g. WACC, covenant, IRR">
+        <div class="q-results" id="q-results" hidden>
+          <p class="q-results-n" id="q-results-n"></p>
+          <ol class="test-q-list" id="q-results-list"></ol>
+        </div>
       </div>
       <!-- The chosen track, laid out by category, in the same order as the header menu. -->
       <div class="catalog-body" id="deck-grid"></div>
@@ -1459,6 +1501,8 @@ a{color:inherit;}
         miss it, it comes back today and grows more slowly from then on.</p>
       <div class="rv-tiles" id="rv-tiles"></div>
       <div class="rv-action" id="rv-action"></div>
+      <p class="test-group-lbl">Practice sets</p>
+      <div class="rv-sets" id="rv-sets"></div>
       <div id="rv-written"></div>
       <p class="test-group-lbl">Coming up</p>
       <div class="rv-fc" id="rv-forecast" role="table" aria-label="Cards due by day"></div>
@@ -1510,6 +1554,20 @@ a{color:inherit;}
         <button class="prev-btn" id="prev-btn" type="button" disabled>&larr; Previous</button>
         <button class="flip-btn more-btn" id="more-btn" type="button" aria-controls="face-detail" aria-expanded="false" hidden>Full answer</button>
         <button class="flip-btn" id="flip-btn">Flip card</button>
+      </div>
+      <div class="card-tools" id="card-tools">
+        <button class="tool-btn" id="star-btn" type="button" aria-pressed="false">&#9734; Star</button>
+        <button class="tool-btn" id="shuffle-btn" type="button">Shuffle the rest</button>
+        <button class="tool-btn" id="report-btn" type="button" aria-expanded="false" aria-controls="card-report">Report a problem</button>
+      </div>
+      <div class="card-report" id="card-report" hidden>
+        <label class="test-write-lbl" for="card-report-text">What's wrong with this card?</label>
+        <textarea id="card-report-text" maxlength="1000" placeholder="A wrong number, an unclear sentence, a typo. One line is plenty."></textarea>
+        <div class="card-report-row">
+          <button class="btn-primary" id="card-report-send" type="button">Send</button>
+          <button class="tool-btn" id="card-report-cancel" type="button">Cancel</button>
+        </div>
+        <p class="card-report-done" id="card-report-done" hidden>Thanks. It goes straight to the person who writes the cards.</p>
       </div>
 
       <div class="study-complete" id="study-complete" hidden>
@@ -2094,6 +2152,7 @@ a{color:inherit;}
       act.appendChild(p);
     }
 
+    renderSets();
     renderWrittenDue();
 
     // Three windows: today, the next three days, and everything after that
@@ -2315,6 +2374,16 @@ a{color:inherit;}
     completeNext: document.getElementById('complete-next'),
     flipBtn: document.getElementById('flip-btn'),
     moreBtn: document.getElementById('more-btn'),
+    starBtn: document.getElementById('star-btn'),
+    shuffleBtn: document.getElementById('shuffle-btn'),
+    reportBtn: document.getElementById('report-btn'),
+    cardReport: document.getElementById('card-report'),
+    cardReportText: document.getElementById('card-report-text'),
+    cardReportDone: document.getElementById('card-report-done'),
+    qSearch: document.getElementById('q-search-input'),
+    qResults: document.getElementById('q-results'),
+    qResultsN: document.getElementById('q-results-n'),
+    qResultsList: document.getElementById('q-results-list'),
     complete: document.getElementById('study-complete'),
     tallyTotal: document.getElementById('tally-total'),
     tallyAgain: document.getElementById('tally-again'),
@@ -3096,6 +3165,107 @@ a{color:inherit;}
     startSession();
   }
 
+  // --- Search every question ------------------------------------------------------
+  // Matches every word typed, anywhere in a card's question or takeaway. A result
+  // opens that one card on its own, so it can be read and rated like any other.
+  function searchCards(raw){
+    var words = normIdea(raw).trim().split(' ').filter(function(w){ return w.length > 1; });
+    if (!words.length) { return []; }
+    var out = [];
+    decks.forEach(function(deck, i){
+      deck.cards.forEach(function(card, c){
+        var hay = normIdea(card.q + ' ' + (card.takeaway || ''));
+        for (var k = 0; k < words.length; k++){ if (hay.indexOf(' ' + words[k]) === -1) { return; } }
+        var inQ = normIdea(card.q).indexOf(' ' + words[0]) !== -1;
+        out.push({ d: i, c: c, score: inQ ? 0 : 1 });
+      });
+    });
+    out.sort(function(a, b){ return a.score - b.score; });
+    return out;
+  }
+  var searchTimer = null;
+  function renderSearch(){
+    var raw = els.qSearch.value, box = els.qResults;
+    if (raw.trim().length < 2) { box.hidden = true; els.deckGrid.hidden = false; return; }
+    var res = searchCards(raw), shown = res.slice(0, 40);
+    els.qResultsN.textContent = res.length
+      ? (res.length === 1 ? '1 question' : res.length + ' questions') + (res.length > 40 ? ', showing the first 40' : '')
+      : 'No questions match. Try fewer or shorter words.';
+    els.qResultsList.innerHTML = '';
+    shown.forEach(function(r){
+      var deck = decks[r.d], card = deck.cards[r.c];
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'test-q-item';
+      b.innerHTML = '<span class="test-q-n">' + (r.c + 1) + '</span><span class="test-q-body"><span class="test-q-text">' +
+        escHtml(card.q) + '</span><span class="test-q-state">' + escHtml(deck.name) + '</span></span>';
+      b.addEventListener('click', function(){
+        state.deckIndex = r.d;
+        state.mixed = false;
+        state.queue = [{ d: r.d, c: r.c }];
+        state.queuePos = 0;
+        sessionEnded = false;
+        track('search_open', { deck: deck.id, card: r.c });
+        startSession();
+      });
+      li.appendChild(b); els.qResultsList.appendChild(li);
+    });
+    box.hidden = false;
+    els.deckGrid.hidden = true;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ track('search', { len: raw.trim().length, n: res.length }); }, 1200);
+  }
+
+  // Practice sets: a mixed queue built from a rule rather than from due dates.
+  function openSet(kind){
+    var q = [];
+    decks.forEach(function(deck, i){
+      for (var c = 0; c < deck.cards.length; c++){
+        var cs = getCardState(deck.id, c);
+        if (kind === 'starred' && isStarred(deck.id, c)) { q.push({ d: i, c: c }); }
+        else if (kind === 'missed' && cs && cs.last && cs.reps === 0) { q.push({ d: i, c: c }); }
+        else if (kind === 'mixed' && cs && cs.last) { q.push({ d: i, c: c }); }
+      }
+    });
+    for (var k = q.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1)), t = q[k]; q[k] = q[j]; q[j] = t;
+    }
+    if (kind === 'mixed') { q = q.slice(0, 20); }
+    state.mixed = true;
+    state.queue = q;
+    state.queuePos = 0;
+    state.deckIndex = q.length ? q[0].d : 0;
+    sessionEnded = false;
+    track('practice_set_open', { kind: kind, n: q.length });
+    startSession();
+  }
+  function setCounts(){
+    var n = { starred: 0, missed: 0, seen: 0 };
+    decks.forEach(function(deck){
+      for (var c = 0; c < deck.cards.length; c++){
+        var cs = getCardState(deck.id, c);
+        if (isStarred(deck.id, c)) { n.starred++; }
+        if (cs && cs.last) { n.seen++; if (cs.reps === 0) { n.missed++; } }
+      }
+    });
+    return n;
+  }
+  function renderSets(){
+    var wrap = document.getElementById('rv-sets'), n = setCounts();
+    wrap.innerHTML = '';
+    [['starred', 'Starred cards', n.starred],
+     ['missed', 'Missed last time', n.missed],
+     ['mixed', 'Mixed practice \u00b7 up to 20 random cards you have seen', n.seen]].forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-primary';
+      b.textContent = r[0] === 'mixed' ? r[1] : r[1] + ' \u00b7 ' + r[2];
+      b.disabled = !r[2];
+      b.addEventListener('click', function(){ openSet(r[0]); });
+      wrap.appendChild(b);
+    });
+  }
+
   function startSession(){
     els.backBtn.innerHTML = state.mixed ? '&larr; Back to my reviews' : '&larr; Back to catalog';
     els.catalogBtn.textContent = state.mixed ? 'Back to my reviews' : 'Back to catalog';
@@ -3868,6 +4038,70 @@ a{color:inherit;}
     els.back.innerHTML = html;
   }
 
+  // --- Starred cards ----------------------------------------------------------------
+  // Kept on this device, separate from the review schedule: starring a card says
+  // "show me this again on purpose", it does not change when it is due.
+  var STAR_KEY = 'vp-starred-v1';
+  var starred = (function(){ try { return JSON.parse(localStorage.getItem(STAR_KEY)) || {}; } catch(e){ return {}; } })();
+  function isStarred(deckId, c){ return !!(starred[deckId] && starred[deckId][c]); }
+  function setStarred(deckId, c, on){
+    if (!starred[deckId]) { starred[deckId] = {}; }
+    if (on) { starred[deckId][c] = 1; } else { delete starred[deckId][c]; }
+    try { localStorage.setItem(STAR_KEY, JSON.stringify(starred)); } catch(e){}
+  }
+  function syncStarBtn(){
+    var on = isStarred(currentDeck().id, state.cardIndex);
+    els.starBtn.classList.toggle('is-on', on);
+    els.starBtn.setAttribute('aria-pressed', String(on));
+    els.starBtn.innerHTML = on ? '&#9733; Starred' : '&#9734; Star';
+  }
+  function toggleStar(){
+    var deck = currentDeck(), on = !isStarred(deck.id, state.cardIndex);
+    setStarred(deck.id, state.cardIndex, on);
+    syncStarBtn();
+    track(on ? 'card_star' : 'card_unstar', { deck: deck.id, card: state.cardIndex });
+  }
+
+  // Shuffles the cards still to come in this session, never the ones already done.
+  function shuffleRest(){
+    var rest = state.queue.slice(state.queuePos + 1);
+    for (var i = rest.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t;
+    }
+    state.queue = state.queue.slice(0, state.queuePos + 1).concat(rest);
+    els.shuffleBtn.textContent = rest.length ? 'Shuffled' : 'Nothing left to shuffle';
+    setTimeout(function(){ els.shuffleBtn.textContent = 'Shuffle the rest'; }, 1600);
+    track('session_shuffle', { left: rest.length });
+  }
+
+  // A problem with one card goes to the same inbox as the site feedback, tagged
+  // with the deck and card so it can be found and fixed.
+  function toggleReport(open){
+    if (typeof open !== 'boolean') { open = els.cardReport.hidden; }
+    els.cardReport.hidden = !open;
+    els.reportBtn.setAttribute('aria-expanded', String(open));
+    if (open) { els.cardReportDone.hidden = true; els.cardReportText.focus(); }
+  }
+  function sendReport(){
+    var t = els.cardReportText.value.trim();
+    if (!t) { els.cardReportText.focus(); return; }
+    var deck = currentDeck(), card = deck.cards[state.cardIndex];
+    var tag = 'Card report: ' + deck.id + ' #' + (state.cardIndex + 1) + ' (' + card.q.slice(0, 80) + ')';
+    try {
+      if (typeof sb !== 'undefined' && sb) {
+        sb.from('feedback').insert({
+          client_id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'cr-' + Date.now(),
+          page: '/decks/' + deck.id + '.html#card-' + (state.cardIndex + 1),
+          text: tag + '\n' + t, visitor_id: getVisitorId(), ua: navigator.userAgent.slice(0, 160)
+        }).then(function(res){ if (res && res.error) console.error('card report:', res.error); }, function(){});
+      }
+    } catch(e){}
+    track('card_report', { deck: deck.id, card: state.cardIndex, text: t.slice(0, 1000) });
+    els.cardReportText.value = '';
+    els.cardReportDone.hidden = false;
+    setTimeout(function(){ toggleReport(false); }, 2200);
+  }
+
   // Short points first, the full explanation on request. Opening it is a
   // per-card choice: the next card starts short again.
   function syncMoreBtn(){
@@ -3975,6 +4209,8 @@ a{color:inherit;}
     els.front.textContent = card.q;
     state.fullAnswer = false;
     renderBackFace(card);
+    syncStarBtn();
+    toggleReport(false);
     els.flashcard.classList.toggle('has-diagram', !!card.image);
     state.flipped = false;
     els.inner.classList.remove('flipped');
@@ -4115,6 +4351,12 @@ a{color:inherit;}
 
   els.flashcard.addEventListener('click', flip);
   els.moreBtn.addEventListener('click', toggleFullAnswer);
+  els.starBtn.addEventListener('click', toggleStar);
+  els.shuffleBtn.addEventListener('click', shuffleRest);
+  els.reportBtn.addEventListener('click', function(){ toggleReport(); });
+  document.getElementById('card-report-send').addEventListener('click', sendReport);
+  document.getElementById('card-report-cancel').addEventListener('click', function(){ toggleReport(false); });
+  els.qSearch.addEventListener('input', renderSearch);
   els.flipBtn.addEventListener('click', flip);
   els.againBtn.addEventListener('click', function(){ rate(QUALITY_AGAIN); });
   els.goodBtn.addEventListener('click', function(){ rate(QUALITY_GOOD); });
