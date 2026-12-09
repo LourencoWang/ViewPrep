@@ -140,6 +140,7 @@
   --r-input:8px;
   --rule:1px solid var(--line-soft);
   --navy:#1E3A8A;          /* ViewPrep navy */
+  --again:#E29B9B; --good:#E4C978; --easy:#94CDA2;   /* pastel rating colours */
   --acc:var(--navy);       /* the italic accent words and the V */
   --serif:'Instrument Serif','Times New Roman',Times,serif;
   --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
@@ -156,6 +157,7 @@
 
 /* Dark is a token swap, so nothing below has to be restyled for it. */
 :root[data-theme="dark"]{
+  --again:#D69292; --good:#D8C27C; --easy:#8FC39C;
   --bg:#0A0A0A;
   --ink:#EDEDED;
   --ink-strong:#FAFAFA;
@@ -901,33 +903,39 @@ html,body{overflow-x:clip;}
   /* ---------- rating ----------
      One instrument with three positions rather than three separate badges. The
      colour is carried by a rule on top of each cell, not by filling the cell. */
-  .rating-row{
-    display:grid;grid-template-columns:repeat(3,1fr);width:100%;
-    border:1px solid var(--line);border-radius:var(--r-1);overflow:hidden;background:var(--surface);
-  }
+  .rating-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);width:100%;}
   .stamp{
     all:unset;box-sizing:border-box;cursor:pointer;position:relative;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
-    min-height:4rem;padding:var(--s-3) var(--s-2);text-align:center;
-    font-family:var(--body);font-weight:600;font-size:var(--fs-sm);letter-spacing:-.01em;
-    transition:background-color var(--t-fast);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+    min-height:5.5rem;padding:var(--s-4) var(--s-2);text-align:center;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-strong);
+    font-family:var(--body);font-weight:650;font-size:1.0625rem;letter-spacing:-.01em;
+    transition:background-color var(--t-fast),border-color var(--t-fast);
   }
-  .stamp + .stamp{border-left:1px solid var(--line-soft);}
-  
-  .stamp:hover{background:var(--hover);}
-  .stamp:active{background:var(--line-soft);}
-  .stamp:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;}
-  .stamp-again,.stamp-good,.stamp-easy{color:var(--ink-strong);}
+  .stamp-again{border-color:var(--again);--tint:var(--again);}
+  .stamp-good{border-color:var(--good);--tint:var(--good);}
+  .stamp-easy{border-color:var(--easy);--tint:var(--easy);}
+  .stamp:hover{background:color-mix(in srgb,var(--tint) 12%,var(--surface));}
+  .stamp:active{background:color-mix(in srgb,var(--tint) 22%,var(--surface));}
+  .stamp:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
   .stamp-interval{
-    font-size:var(--fs-xs);font-weight:600;letter-spacing:0;text-transform:none;
+    font-size:var(--fs-sm);font-weight:400;letter-spacing:0;text-transform:none;
     color:var(--ink-soft);font-variant-numeric:tabular-nums;
   }
-  .stamp-key{
-    display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-top:.15rem;
-    border:1px solid var(--line);border-radius:var(--r-1);
-    font-size:.625rem;font-weight:700;letter-spacing:0;color:var(--ink-faint);
-  }
-  @media (hover:none){ .stamp-key{display:none;} }
+  @media (max-width:420px){ .rating-row{gap:var(--s-2);} .stamp{min-height:4.5rem;font-size:var(--fs-sm);} }
+  /* Confidence mix on Revise: the last rating of every card studied. */
+  .rv-mix{display:flex;align-items:center;gap:var(--s-6);margin-top:var(--s-5);flex-wrap:wrap;}
+  .rv-donut{position:relative;width:180px;height:180px;flex:none;}
+  .rv-donut svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .rv-donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  .rv-donut-n{font-size:1.75rem;font-weight:700;color:var(--ink-strong);font-variant-numeric:tabular-nums;line-height:1.1;}
+  .rv-donut-l{font-size:var(--fs-xs);color:var(--ink-soft);}
+  .rv-legend{list-style:none;margin:0;padding:0;min-width:220px;flex:1;max-width:360px;}
+  .rv-legend li{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s-3);align-items:center;padding:var(--s-3) 0;border-bottom:var(--rule);}
+  .rv-legend li:last-child{border-bottom:0;}
+  .rv-sw{width:14px;height:14px;border-radius:4px;}
+  .rv-legend b{font-variant-numeric:tabular-nums;color:var(--ink-strong);}
+  .rv-legend small{display:block;color:var(--ink-soft);font-size:var(--fs-xs);}
 
   .due-pill{
     display:inline-flex;align-items:center;gap:var(--s-1);
@@ -1673,6 +1681,10 @@ html,body{overflow-x:clip;}
         <div class="rv-tiles" id="rv-tiles"></div>
         <div class="rv-action" id="rv-action"></div>
       </section>
+      <section class="rv-sec" aria-labelledby="rv-mix-h" id="rv-mix-sec" hidden>
+        <h2 class="rv-h" id="rv-mix-h">Confidence mix</h2>
+        <div class="rv-mix" id="rv-mix"></div>
+      </section>
       <section class="rv-sec" aria-labelledby="rv-cont-h">
         <h2 class="rv-h" id="rv-cont-h">Continue learning</h2>
         <div id="rv-continue"></div>
@@ -1751,13 +1763,13 @@ html,body{overflow-x:clip;}
 
       <div class="rating-row" id="rating-row" role="group" aria-label="How well did you know it?" hidden>
         <button class="stamp stamp-again" id="again-btn" type="button">
-          <span>Again</span><span class="stamp-interval" id="again-interval"></span><span class="stamp-key">1</span>
+          <span>Again</span><span class="stamp-interval" id="again-interval"></span>
         </button>
         <button class="stamp stamp-good" id="good-btn" type="button">
-          <span>Good</span><span class="stamp-interval" id="good-interval"></span><span class="stamp-key">2</span>
+          <span>Good</span><span class="stamp-interval" id="good-interval"></span>
         </button>
         <button class="stamp stamp-easy" id="easy-btn" type="button">
-          <span>Easy</span><span class="stamp-interval" id="easy-interval"></span><span class="stamp-key">3</span>
+          <span>Easy</span><span class="stamp-interval" id="easy-interval"></span>
         </button>
       </div>
       <div class="card-nav">
@@ -2332,6 +2344,54 @@ html,body{overflow-x:clip;}
   }
   function exitReviews(){ showLearn(); }
 
+  // The last rating given to each card studied. Cards rated before ratings were
+  // stored (or synced from another device) are read from their schedule: a gap
+  // of zero means Again, a raised ease or a first jump to four days means Easy.
+  function lastRating(cs){
+    if (cs.q === QUALITY_AGAIN || cs.q === QUALITY_GOOD || cs.q === QUALITY_EASY) { return cs.q; }
+    if (!cs.interval) { return QUALITY_AGAIN; }
+    if (cs.ef > START_EASE || (cs.reps === 1 && cs.interval === 4)) { return QUALITY_EASY; }
+    return QUALITY_GOOD;
+  }
+  function renderMix(){
+    var sec = document.getElementById('rv-mix-sec'), box = document.getElementById('rv-mix');
+    if (!sec || !box) { return; }
+    var n = { 1: 0, 3: 0, 5: 0 }, total = 0;
+    decks.forEach(function(d){
+      var p = progress[d.id];
+      if (!p) { return; }
+      Object.keys(p).forEach(function(k){
+        var cs = p[k];
+        if (!cs || typeof cs.interval !== 'number' || !d.cards[k]) { return; }
+        n[lastRating(cs)]++; total++;
+      });
+    });
+    sec.hidden = !total;
+    if (!total) { box.innerHTML = ''; return; }
+    var rows = [
+      { q: 1, name: 'Again', note: 'Missed last time', col: 'var(--again)' },
+      { q: 3, name: 'Good', note: 'Known, with some effort', col: 'var(--good)' },
+      { q: 5, name: 'Easy', note: 'Known straight away', col: 'var(--easy)' }
+    ];
+    var R = 15.9155, off = 0, arcs = '';
+    rows.forEach(function(r){
+      var pct = n[r.q] / total * 100;
+      if (pct > 0) {
+        arcs += '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="' + r.col + '" stroke-width="6" ' +
+          'stroke-dasharray="' + pct.toFixed(3) + ' ' + (100 - pct).toFixed(3) + '" stroke-dashoffset="' + (-off).toFixed(3) + '"></circle>';
+      }
+      off += pct;
+    });
+    box.innerHTML =
+      '<div class="rv-donut"><svg viewBox="0 0 42 42" aria-hidden="true">' +
+      '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="var(--line-soft)" stroke-width="6"></circle>' + arcs + '</svg>' +
+      '<div class="rv-donut-c"><span class="rv-donut-n">' + total.toLocaleString('en-GB') + '</span>' +
+      '<span class="rv-donut-l">' + (total === 1 ? 'card' : 'cards') + ' studied</span></div></div>' +
+      '<ul class="rv-legend">' + rows.map(function(r){
+        return '<li><span class="rv-sw" style="background:' + r.col + '"></span><span>' + r.name +
+          '<small>' + r.note + '</small></span><b>' + n[r.q].toLocaleString('en-GB') + '</b></li>';
+      }).join('') + '</ul>';
+  }
   function renderReviews(){
     var st = reviewStats();
     var esc = escHtml;
@@ -2367,6 +2427,7 @@ html,body{overflow-x:clip;}
         act.appendChild(gl);
       }
     }
+    renderMix();
     renderContinue();
 
     renderInterview();
@@ -4949,7 +5010,8 @@ html,body{overflow-x:clip;}
       ef: result.ef,
       interval: result.interval,
       due: dueDateAfter(result.interval),
-      last: now.toISOString()
+      last: now.toISOString(),
+      q: quality
     };
     progress[deck.id] = progress[deck.id] || {};
     progress[deck.id][cardIdx] = newState;
