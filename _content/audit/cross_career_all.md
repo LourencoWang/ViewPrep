@@ -20,6 +20,9 @@
 - **awmclients**: wmhnw.07 and wmhnw.08 cover concentrated positions; awmclients.22 now focuses on the conversation rather than the techniques.
 - **awmclients**: wmhnw.16 (preparing the next generation) and wmhnw.22 (annual review) overlap awmclients.20 and .12; outside my assignment.
 - **awmclients**: awmregulation.10 (suitability against appropriateness) overlaps awmclients.02 and .11; kept because the regulation card is about the two tests themselves.
+- **awmfit**: awmfit.n2 overlaps in part with awmportfolio.05 and .06 (the arithmetic of active management) and awmbusiness.11 (fee pressure); kept because the fit question asks for motivation, not the technical case.
+- **awmfit**: awmfit.n3 is the client-communication side of awmperformance.n1 (investigating unexplained underperformance).
+- **awmfit**: Outside my assignment: awmstewardship.22 (how to discuss ESG in an interview) is fit-style content inside a technical topic.
 - **awmfixedincome**: awmfixedincome.10 (convexity) is close to stbonds.15 in sales and trading; shared fundamental, left in both.
 - **awmfixedincome**: awmfixedincome.08 was word-for-word stbonds.12; reframed here to the long, low-coupon gilt point.
 - **awmfixedincome**: awmfixedincome.17 overlaps strates.12 and hfmacro.03 (real yields and breakeven).
@@ -45,6 +48,10 @@
 - **awmportfolio**: awmportfolio.15 (rebalancing £100,000 after a 20% equity rise) and quiz amquickmaths.09 (£1m after a 25% rise) are the same calculation; card plus drill.
 - **awmportfolio**: awmportfolio.03 closet-tracker point overlaps awmfunds.17 (closet trackers).
 - **awmportfolio**: awmportfolio.n2 touches awmstewardship.09 (arguments for and against exclusions); mine is the tracking error mechanics only.
+- **awmregulation**: wmbusiness.07 (independent and restricted advice) overlaps awmregulation.15; outside my assignment.
+- **awmregulation**: wmbusiness.16 mentions targeted support; awmregulation.n1 now explains the regime itself.
+- **awmregulation**: awmclients.02, .11 and awmregulation.10 all touch suitability; kept because each tests a different angle (service model, the three tests, suitability against appropriateness).
+- **awmregulation**: The awm career has no regulation deck of its own; this deck still carries asset-management angles (best execution for dealing desks, wall-crossing, IMC).
 - **awmretirement**: wmquickmaths.13 (sequence of returns) and wmquickmaths.09 (second-death IHT) drill the same calculations as awmretirement.11 and .18 with different numbers; kept as deliberate practice.
 - **awmretirement**: wmhnw.18 (trustees and letters of wishes) overlaps awmretirement.20; outside my assignment.
 - **awmretirement**: wmprotection.15 and .16 (policies in trust, whole of life for IHT) touch the estate planning cards; outside my assignment.
@@ -382,6 +389,11 @@
 - **strates**: stmacro.15 (real yield from nominal and breakeven moves) is close to strates.12 but tests a different calculation; fine as is.
 - **strates**: stpitch.16 pitches a two-year receiver trade using the same forwards logic as strates.10; not a duplicate.
 - **strates**: ibmarkets.03 and hfmacro.04 cover the yield curve's shape for their own careers.
+- **stsales**: stsales.07 (one rates idea pitched to a pension fund and a hedge fund) overlaps stpitch.20 (how salespeople pitch ideas by client); outside my assignment.
+- **stsales**: stsales.15 (what you can tell one client about another) is close to stfit.15 (a client asks what another client has been buying); one could go (outside my assignment).
+- **stsales**: stsales.19 (risk versus agency inside order handling) overlaps stequities.02 (agency versus principal trades); stsales.21 overlaps stequities.19 (best execution, lit and dark venues).
+- **stsales**: stsales.05 and stsales.t2 (explaining an FX forward) overlap stfx.15 (a UK exporter hedging dollars); framed here as client communication.
+- **stsales**: stsales.08 (morning update) sits close to stpitch.19 and stfit.08 (market commentary); the morning call is the sales-specific version.
 - **stswaps**: stsales.06 (explain an interest rate swap to a finance director) overlaps stswaps.06 in a sales framing; not a duplicate.
 - **stswaps**: stdesk.09 and stquickmaths.06 drill bond carry, close to stswaps.15 (which adds haircut funding); strates.11 covers carry plus roll-down.
 - **stswaps**: strates.20 and stswaps.18 both use the UK LDI collateral episode, from different angles (long-end flows versus margin mechanics); acceptable.
