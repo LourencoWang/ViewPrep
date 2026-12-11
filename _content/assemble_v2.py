@@ -124,8 +124,17 @@ for tr, v in ES.items():
         steps.append({'deck': loc[0], 'card': loc[1], 'q': loc[2]})
     ess[tr] = {'id': v['id'], 'title': v['title'].replace('{n}', str(len(steps))), 'intro': v['intro'], 'steps': steps}
     if v.get('label'): ess[tr]['label'] = v['label']
+# Competency questions: one shared set of general fit cards (they live in the IB fit
+# topic), shown in every other career's interview preparation stage.
+CP = json.load(open(f'{V2}/competency.json', encoding='utf-8'))
+cp_steps = []
+for st in CP['steps']:
+    loc = locate(st['id'], ('competency', 'shared'))
+    if loc and (loc[0], loc[1]) not in {(x['deck'], x['card']) for x in cp_steps}:
+        cp_steps.append({'deck': loc[0], 'card': loc[1], 'q': loc[2]})
+ess['competency'] = {'id': CP['id'], 'title': CP['title'], 'label': CP['label'], 'intro': CP['intro'], 'steps': cp_steps}
 json.dump(ess, open(f'{REPO}/essentials.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print(len(ess), 'essential sets,', sum(len(v['steps']) for v in ess.values()), 'cards')
+print(len(ess) - 1, 'essential sets,', sum(len(v['steps']) for k, v in ess.items() if k != 'competency'), 'cards;', len(cp_steps), 'shared competency questions')
 
 # Card map: where each card and written question of the original content now
 # lives, so saved progress follows the question rather than its position. Only

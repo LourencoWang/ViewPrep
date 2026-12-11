@@ -3443,6 +3443,7 @@ html,body{overflow-x:clip;}
       ids.forEach(function(id){ var i = deckIndexById(id); if (i !== -1) { ul.appendChild(deckRow(i)); } });
       if (stage.id === 'prep') {
         ul.id = 'prep-list';
+        if (state.track !== 'ib') { var cr = essentialsRow('competency'); if (cr) { ul.appendChild(cr); } }
         (STAGE_TOOLS[state.track] || []).forEach(function(t){
           var go = function(){ location.href = t.href; };
           ul.appendChild(topicRow({ title: t.title, desc: t.desc, size: t.size, level: t.level, pct: null,
@@ -3473,8 +3474,11 @@ html,body{overflow-x:clip;}
     });
     return out;
   }
-  function essentialsRow(){
-    var set = ESSENTIALS && ESSENTIALS[state.track];
+  // The career's essentials set, or with a key the shared competency set that every
+  // career other than IB shows in its interview preparation stage (those cards live
+  // in the IB fit topic, so practice there counts everywhere).
+  function essentialsRow(key){
+    var set = ESSENTIALS && ESSENTIALS[key || state.track];
     if (!set) { return null; }
     var cards = essentialsCards(set);
     if (!cards.length) { return null; }
@@ -3487,7 +3491,7 @@ html,body{overflow-x:clip;}
     var status = !seen ? 'Not started' : caughtUp ? 'Caught up' :
       mature + ' of ' + cards.length + ' learned' + (due ? ' · ' + due + ' ready to review' : '');
     var li = topicRow({
-      title: set.title, desc: set.intro, size: cards.length + ' cards', level: 'Core set',
+      title: set.title, desc: set.intro, size: cards.length + ' cards', level: key ? 'All careers' : 'Core set',
       pct: seen ? Math.round(mature / cards.length * 100) : null, status: status, done: caughtUp,
       action: !seen ? 'Study' : caughtUp ? 'Review' : 'Resume',
       onOpen: function(){ openEssentials(set, caughtUp); },
@@ -3510,7 +3514,7 @@ html,body{overflow-x:clip;}
     state.queuePos = 0;
     state.deckIndex = state.queue.length ? state.queue[0].d : 0;
     sessionEnded = false;
-    track('essentials_open', { track: state.track, n: state.queue.length });
+    track('essentials_open', { track: state.track, set: set.id, n: state.queue.length });
     startSession({ essentials: true });
   }
 
@@ -3999,6 +4003,11 @@ html,body{overflow-x:clip;}
         if (cs && isCardDue(cs, now)) { due.push({ d: i, c: c }); }
       }
     });
+    if (v.track !== 'ib') {
+      essentialRefs('competency').forEach(function(r){
+        if (!getCardState(decks[r.d].id, r.c)) { unseen.push({ d: r.d, c: r.c }); }
+      });
+    }
     unseen = essentialsFirst(unseen, v.track);
     var cram = days >= 0 && days <= CRAM_DAYS;
     // Today counts as a learning day, so an interview in 10 days leaves 8 for

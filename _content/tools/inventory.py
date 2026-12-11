@@ -26,7 +26,8 @@ def current():
         r['points'] += sum(1 for c in d['cards'] if c.get('points'))
     for q in quizzes: row[q['track']]['quick'] += len(q['questions'])
     for t, v in chains.items(): row[t]['drills'] += len(v); row[t]['steps'] += sum(len(c['steps']) for c in v)
-    for t, v in ess.items(): row[t]['essentials'] += len(v['steps'])
+    for t, v in ess.items():
+        if t in row: row[t]['essentials'] += len(v['steps'])
     for c in cases: row[c.get('track', '?')]['case'] += 1 if c.get('track') in row else 0
     g = os.path.join(V2, 'glossary.json')
     gl = len(json.load(open(g, encoding='utf-8'))) if os.path.exists(g) else None

@@ -1,7 +1,7 @@
 {
  "deck": "awmportfolio",
  "career": "awm",
- "summary": "Accurate but padded with generic openers (what a PM does, what a mandate contains, what is a benchmark, kinds of benchmark, what is core-satellite), two growth/value and factor cards that duplicated the styles deck, an active share drill that duplicated awmstyles.22, and an ESG list that duplicated the stewardship deck. The PM card moved to the intro, the style cards were removed, turnover merged into trading costs, and the generic cards were rewritten into applied questions. New cards read active share with tracking error and quantify the tracking error an exclusion creates. Order now runs mandate and benchmarks, active versus passive, process, construction, rebalancing, costs and implementation.",
+ "summary": "Accurate but padded with generic openers (what a PM does, what a mandate contains, what is a benchmark, kinds of benchmark, what is core-satellite), two growth/value and factor cards that duplicated the styles deck, an active share drill that duplicated awmstyles.22, and an ESG list that duplicated the stewardship deck. The PM card moved to the intro, the style cards were removed, turnover merged into trading costs, and the generic cards were rewritten into applied questions. New cards read active share with tracking error and quantify the tracking error an exclusion creates. Order now runs mandate and benchmarks, active versus passive, process, construction, rebalancing, costs and implementation. Stage 4: the active share judgement card and written question duplicated awmstyles.n1 and awmstyles.t4, so they were removed and the original active share calculation (awmportfolio.08) restored as the career's only one.",
  "cards": [
   {
    "id": "awmportfolio.01",
@@ -77,12 +77,13 @@
   {
    "id": "awmportfolio.08",
    "original_q": "An index holds shares A, B and C at 40%, 30% and 30%. A fund holds A and B at 50% each. What is the fund's active share?",
-   "class": "REWRITE",
-   "outcome_id": "awmportfolio.n1",
-   "revised_q": "How do active share and tracking error together tell you what kind of active manager you are paying for?",
-   "reason": "The active share arithmetic duplicated awmstyles.22. The new card keeps the formula and the 30% worked example but tests the more useful judgement: reading active share with tracking error to classify a manager. New objective, so new id.",
+   "class": "REFINE",
+   "outcome_id": "awmportfolio.08",
+   "revised_q": "An index holds shares A, B and C at 40%, 30% and 30%. A fund holds A and B at 50% each. What is the fund's active share?",
+   "reason": "Restored as the career's single active share calculation (the overlap and halving methods, with the closet-tracker rule of thumb). Stage 3 had turned both awm active share calculations (this card and awmstyles.22) into interpretation cards, leaving two near-identical judgement cards and no calculation.",
    "accuracy_fix": null,
-   "verification": "recomputed"
+   "verification": "recomputed",
+   "stage4": "Stage 4: awmportfolio.n1 (active share read with tracking error) duplicated awmstyles.n1 and was removed; this original calculation card was restored in its place, and the judgement now lives only in awmstyles.n1."
   },
   {
    "id": "awmportfolio.09",
@@ -207,12 +208,6 @@
  ],
  "new_cards": [
   {
-   "id": "awmportfolio.n1",
-   "q": "How do active share and tracking error together tell you what kind of active manager you are paying for?",
-   "why": "Interpreting active share with tracking error (closet tracker, factor bets, concentrated picker) is a standard fund-selection judgement; replaces a duplicate arithmetic card.",
-   "replaces": "awmportfolio.08"
-  },
-  {
    "id": "awmportfolio.n2",
    "q": "What does excluding a sector, such as oil and gas, do to a portfolio's risk against its benchmark?",
    "why": "Gives the ESG construction card a distinctive, quantitative portfolio angle (exclusion tracking error and proxy risk) instead of repeating the stewardship deck.",
@@ -242,7 +237,8 @@
    "class": "REMOVE",
    "outcome_id": null,
    "revised_q": null,
-   "reason": "Growth and value cards left this deck for the styles deck; replaced by a written question on active share and tracking error (tn1)."
+   "reason": "Growth and value cards left this deck for the styles deck; replaced by a written question on active share and tracking error (tn1).",
+   "stage4": "Stage 4: its Stage 3 replacement awmportfolio.tn1 (active share and tracking error) was removed as a duplicate of awmstyles.t4."
   },
   {
    "id": "awmportfolio.t4",
@@ -261,17 +257,11 @@
    "reason": "Matches the merged trading-cost card; tests definition and consequence."
   }
  ],
- "new_tests": [
-  {
-   "id": "awmportfolio.tn1",
-   "q": "How would you use active share and tracking error to judge what an active fund is really doing?",
-   "why": "Replaces the growth/value question with the deck’s new core judgement on active management."
-  }
- ],
+ "new_tests": [],
  "essentials": [
   "awmportfolio.05",
   "awmportfolio.06",
-  "awmportfolio.n1",
+  "awmportfolio.08",
   "awmportfolio.03",
   "awmportfolio.15"
  ],
@@ -290,7 +280,7 @@
   }
  ],
  "cross_career": [
-  "awmstyles.22 (active share calculation) overlaps awmportfolio.n1, which keeps the formula but tests interpretation; the styles auditor may wish to keep theirs as the drill.",
+  "Stage 4: awmportfolio.08 is now the career's only active share calculation; awmstyles.n1 holds the judgement (reading active share with tracking error).",
   "Growth/value and factor material removed from this deck relies on awmstyles.02, .03, .11, .12 and .18-.20 remaining.",
   "awmportfolio.09 (top-down v bottom-up) overlaps awmstyles.13 (top-down and bottom-up applied to styles).",
   "awmportfolio.15 (rebalancing £100,000 after a 20% equity rise) and quiz amquickmaths.09 (£1m after a 25% rise) are the same calculation; card plus drill.",
@@ -302,11 +292,6 @@
    "before": "What is an investment mandate, and what does it typically contain?",
    "after": "Why is breaching an investment mandate serious even when the breach makes money for the client?",
    "why": "A list to recite becomes a judgement that still requires knowing what the mandate contains."
-  },
-  {
-   "before": "An index holds shares A, B and C at 40%, 30% and 30%. A fund holds A and B at 50% each. What is the fund's active share?",
-   "after": "How do active share and tracking error together tell you what kind of active manager you are paying for?",
-   "why": "Removes a duplicate drill and tests the interpretation fund selectors actually use."
   },
   {
    "before": "How do ESG considerations change the way a portfolio is constructed?",
