@@ -283,7 +283,7 @@
      "−£30,000"
     ],
     "answer": 1,
-    "takeaway": "DV01 is nominal × price × duration × 0.0001; multiply by the move, and remember a long bond loses when yields rise.",
+    "takeaway": "DV01 is nominal × (price ÷ 100) × modified duration × 0.0001; multiply by the move, and remember a long bond loses when yields rise.",
     "a": "You lose about £240,000. Modified duration is the percentage change in a bond's price for a one percentage point change in its yield, so a duration of 8 means a 1% rise in yield takes about 8% off the price. DV01, the pound value of one basis point, is the desk's way of saying this per bp: £20m × 8 × 0.0001 = £16,000 for every bp. Yields up 15bp is therefore 15 × £16,000 = £240,000, and it is a loss, because bond prices fall when yields rise. The +£240,000 answer gets the sign backwards, the most common error with bonds. −£2.4m reads 15bp as 1.5%. −£30,000 multiplies the nominal by 0.15% and forgets duration, which would be right only for a bond with a duration of one year. Duration is a straight-line estimate, so for very large moves it slightly overstates losses, but for 15bp it is close.",
     "image": "<svg viewBox=\"0 0 440 128\" class=\"card-diagram\" xmlns=\"http://www.w3.org/2000/svg\">\n  <style>\n    .lbl{font:600 10px Arial;fill:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;}\n    .lbl-strong{font:700 11px Arial;fill:var(--ink);}\n    .val{font:700 12px Arial;fill:var(--ink);}\n    .cap{font:600 9.5px Arial;fill:var(--ink-soft);}\n    .op{font:700 16px Arial;fill:var(--ink-faint);}\n    .on{fill:var(--contrast);}\n    .axis{stroke:var(--line);stroke-width:1;}\n  </style>\n  <text x=\"0\" y=\"14\" class=\"lbl\">LONG GILT, YIELDS UP 15BP</text>\n  <rect x=\"0\" y=\"46\" width=\"116\" height=\"46\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/>\n  <text x=\"58\" y=\"66\" text-anchor=\"middle\" class=\"lbl-strong\" style=\"font-size:10.5px\">DV01</text>\n  <text x=\"58\" y=\"80\" text-anchor=\"middle\" class=\"lbl-strong\" style=\"font-size:10.5px\">£20m × 8 × 0.0001</text>\n  <text x=\"139\" y=\"76\" text-anchor=\"middle\" class=\"op\">×</text>\n  <rect x=\"162\" y=\"46\" width=\"116\" height=\"46\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--amber)\" stroke-width=\"1.5\"/>\n  <text x=\"220\" y=\"66\" text-anchor=\"middle\" class=\"lbl-strong\" style=\"font-size:10.5px\">Move</text>\n  <text x=\"220\" y=\"80\" text-anchor=\"middle\" class=\"lbl-strong\" style=\"font-size:10.5px\">+15bp</text>\n  <text x=\"301\" y=\"76\" text-anchor=\"middle\" class=\"op\">=</text>\n  <rect x=\"324\" y=\"38\" width=\"116\" height=\"62\" rx=\"8\" fill=\"var(--green)\"/>\n  <text x=\"382\" y=\"66\" text-anchor=\"middle\" class=\"lbl-strong on\" style=\"font-size:10.5px\">P&amp;L</text>\n  <text x=\"382\" y=\"80\" text-anchor=\"middle\" class=\"lbl-strong on\" style=\"font-size:10.5px\">−£240,000</text>\n</svg>"
    },
@@ -351,7 +351,7 @@
     ],
     "answer": 0,
     "takeaway": "A fixed-rate payer is short rates like a short bond: it loses when swap rates fall. Scale DV01 to the full notional.",
-    "a": "The client loses £376,000. In an interest rate swap one side pays a fixed rate and the other pays a floating rate, such as SONIA, the sterling overnight rate. Paying fixed is like being short a bond: you have locked in paying a rate, so if market rates fall, you are paying more than the new going rate and the swap is worth less to you. The DV01 is £470 for each £1m, so on £100m it is £47,000 per bp, and 8bp is 8 × £47,000 = £376,000, a loss. The +£376,000 answer has the payer gaining when rates fall, the sign error. −£47,000 is one basis point's worth and forgets the size of the move. −£3,760 multiplies the per-million DV01 by 8 and forgets to scale it up to £100m. Receiving fixed is the mirror image, gaining when rates fall, which is why receivers are how clients usually bet on rate cuts."
+    "a": "The client loses £376,000. In an interest rate swap one side pays a fixed rate and the other pays a floating rate, such as SONIA, the sterling overnight rate. Paying fixed is like being short a bond: you have locked in paying a rate, so if market rates fall, you are paying more than the new going rate and the swap is worth less to you. The DV01 is £470 for each £1m, so on £100m it is £47,000 per bp, and 8bp is 8 × £47,000 = £376,000, a loss. The +£376,000 answer has the payer gaining when rates fall, the sign error. −£47,000 is one basis point's worth and forgets the size of the move. −£3,760 multiplies the per-million DV01 by 8 and forgets to scale it up to £100m. Receiving fixed is the mirror image, gaining when rates fall, which is why receiving fixed is the usual way for clients to bet on rate cuts."
    },
    {
     "id": "stquickmaths.10",
@@ -405,7 +405,7 @@
     ],
     "answer": 2,
     "takeaway": "Delta is shares of exposure per option: contracts × shares per contract × delta, with the sign of your position.",
-    "a": "You buy 40,000 shares. Delta is how much an option's price moves for a one-unit move in the stock, so a call with a delta of 0.40 behaves, for small moves, like 0.40 of a share. 1,000 contracts of 100 shares each are options on 100,000 shares, worth 0.40 × 100,000 = 40,000 shares of exposure. You sold the calls, so you are short that exposure: you lose if the stock rises. Buying 40,000 shares cancels it. Selling 40,000 doubles the risk instead, the sign error. Buying 400 forgets the 100 shares per contract. Buying 60,000 uses one minus the delta, which is the delta of the matching put, not of the call. The hedge does not stay right: as the stock rises the call's delta climbs, so a short-option position must keep buying into rallies and selling into falls, and that cost of rebalancing is what the option premium pays for."
+    "a": "You buy 40,000 shares. Delta is how much an option's price moves for a one-unit move in the stock, so a call with a delta of 0.40 behaves, for small moves, like 0.40 of a share. 1,000 contracts of 100 shares each are options on 100,000 shares, worth 0.40 × 100,000 = 40,000 shares of exposure. You sold the calls, so you are short that exposure: you lose if the stock rises. Buying 40,000 shares cancels it. Selling 40,000 doubles the risk instead, the sign error. Buying 400 forgets the 100 shares per contract. Buying 60,000 uses one minus the delta, the size of the matching put's delta, not the call's. The hedge does not stay right: as the stock rises the call's delta climbs, so a short-option position must keep buying into rallies and selling into falls, and that cost of rebalancing is what the option premium pays for."
    },
    {
     "id": "stquickmaths.14",
@@ -418,7 +418,7 @@
     ],
     "answer": 1,
     "takeaway": "Volatility scales with the square root of time: with about 256 trading days a year, divide annual vol by 16 for a day.",
-    "a": "About 1% a day. Implied volatility is the market's estimate of how much a price will move, quoted as one standard deviation over a year. Because daily moves are roughly independent, variance adds up over time, so volatility grows with the square root of time, not in proportion to it. A year has about 256 trading days, and the square root of 256 is 16, so a day's volatility is the annual figure divided by 16: 16% ÷ 16 = 1%. Using 252 days gives 1.01%, the same for desk purposes. 0.06% divides by the number of days instead of its square root, as if volatility added up like interest. 1.3% divides by 12, giving a monthly figure, not a daily one. 4% takes the square root of the vol itself. The rule of 16 works both ways: a stock that keeps moving 2% a day is realising about 32% volatility, and comparing that with implied is how options traders judge whether options are cheap or dear."
+    "a": "About 1% a day. Implied volatility is the market's estimate of how much a price will move, quoted as one standard deviation over a year. Because daily moves are roughly independent, variance adds up over time, so volatility grows with the square root of time, not in proportion to it. A year has about 256 trading days, and the square root of 256 is 16, so a day's volatility is the annual figure divided by 16: 16% ÷ 16 = 1%. Using 252 days gives 1.01%, the same for desk purposes. 0.06% divides by the number of days instead of its square root, as if volatility added up like interest. 1.3% divides by 12, as if volatility were shared out evenly across months; even a monthly figure would be 16% ÷ √12, about 4.6%, and the question asks for a day. 4% takes the square root of the vol itself. The rule of 16 works both ways: a stock that keeps moving 2% a day is realising about 32% volatility, and comparing that with implied is how options traders judge whether options are cheap or dear."
    }
   ]
  },
@@ -719,7 +719,7 @@
    },
    {
     "id": "pcquickmaths.08",
-    "q": "EBITDA is £50m, capex £10m, tax £5m and interest £15m. Debt is £250m and 50% of excess cash must repay it. What is the debt after one year?",
+    "q": "EBITDA is £50m, capex £10m, tax £5m and interest £15m, and working capital is flat. Debt is £250m and 50% of excess cash must repay it. What is the debt after one year?",
     "choices": [
      "£230m",
      "£240m",
@@ -775,16 +775,16 @@
    },
    {
     "id": "pcquickmaths.12",
-    "q": "A lender caps leverage at 5.0x and requires interest cover of at least 2.0x. EBITDA is £40m and the loan costs 12%. What is the most it will lend?",
+    "q": "A lender caps leverage at 5.0x and requires interest cover of at least 2.0x. EBITDA is £60m and the loan costs 12%. What is the most it will lend?",
     "choices": [
-     "£200m",
-     "About £333m",
-     "About £167m",
-     "About £667m"
+     "£300m",
+     "£500m",
+     "£250m",
+     "£1,000m"
     ],
     "answer": 2,
     "takeaway": "Size the debt on every test and take the lowest: at high rates, interest cover binds before leverage does.",
-    "a": "About £167m. Each test sets its own maximum, and the lower one binds. Leverage, debt over EBITDA, allows 5.0 × £40m = £200m. Interest cover, EBITDA over interest, allows interest of no more than £40m ÷ 2.0 = £20m a year, and at 12% that supports £20m ÷ 12%, about £167m. So the cover test binds, and the loan is about £167m, or 4.2x EBITDA. £200m checks leverage only, the classic mistake when rates are high: at 12%, £200m of debt would cost £24m a year and leave cover at 1.7x, a breach on day one. £333m sizes the loan to a cover of 1.0x, where every pound of EBITDA goes on interest. £667m multiplies by the cover ratio instead of dividing by it. When base rates rise, more deals are sized by interest cover than by leverage, which pushes down what buyers can afford to pay."
+    "a": "It is £250m. Each test sets its own maximum, and the lower one binds. Leverage, debt over EBITDA, allows 5.0 × £60m = £300m. Interest cover, EBITDA over interest, allows interest of no more than £60m ÷ 2.0 = £30m a year, and at 12% that supports £30m ÷ 12% = £250m. So the cover test binds, and the loan is £250m, about 4.2x EBITDA. £300m checks leverage only, the classic mistake when rates are high: at 12%, £300m of debt would cost £36m a year and leave cover at 1.7x, a breach on day one. £500m sizes the loan to a cover of 1.0x, where every pound of EBITDA goes on interest. £1,000m multiplies by the cover ratio instead of dividing by it. When base rates rise, more deals are sized by interest cover than by leverage, which pushes down what buyers can afford to pay."
    },
    {
     "id": "pcquickmaths.13",
@@ -1002,7 +1002,7 @@
   "name": "Quick maths: Equity Research",
   "track": "er",
   "description": "Mental arithmetic for equity research interviews: EPS, multiples, margins, dilution and valuation.",
-  "intro": "Equity research interviews include arithmetic done out loud, in the analyst's vocabulary: earnings per share, multiples, margins, payout, dilution and consensus. Nobody expects a calculator. They expect you to turn net income into EPS and EPS into a price, to see that 10% more sales with two more points of margin is 21% more profit, and to bridge from enterprise value to a share price without losing the debt. This set works differently from a flip deck. Each question has four answers, and the wrong ones are the mistakes candidates actually make. Whichever you pick, the working appears, along with what each wrong answer got wrong, so a miss teaches as much as a hit. The numbers are round on purpose: the test is method and control, not speed.",
+  "intro": "Equity research interviews include arithmetic done out loud, in the analyst's vocabulary: earnings per share, multiples, margins, payout, dilution and consensus. Nobody expects a calculator. They expect you to turn net income into EPS and EPS into a price, to see that 10% more sales with the margin rising from 20% to 22% is 21% more profit, and to bridge from enterprise value to a share price without losing the debt. This set works differently from a flip deck. Each question has four answers, and the wrong ones are the mistakes candidates actually make. Whichever you pick, the working appears, along with what each wrong answer got wrong, so a miss teaches as much as a hit. The numbers are round on purpose: the test is method and control, not speed.",
   "questions": [
    {
     "id": "erquickmaths.01",
@@ -1238,7 +1238,7 @@
     ],
     "answer": 3,
     "takeaway": "Current yield is the coupon over the price; the return to maturity adds the pull from price up to face value.",
-    "a": "It is 5.3% and 10.5%. The coupon is the fixed interest a bond pays, set as a percentage of its face value, the £100 repaid at maturity, so this bond pays £5 a year. Current yield is the coupon over the price you pay: £5 over £95, about 5.3%. Held to maturity, you also gain the £5 pull to par, the rise from £95 to £100 as repayment arrives, so the total is £10 on £95, about 10.5%. That all-in figure, expressed per year for longer bonds, is the yield to maturity. The 5.0% and 10.0% answer divides by the face value instead of the price. 5.3% and 5.3% ignores the pull to par. 10.5% and 5.3% swaps the two. A bond priced below face value always yields more to maturity than its current yield, and one priced above face value less, which matters for income-seeking clients who look only at the coupon."
+    "a": "It is 5.3% and 10.5%. The coupon is the fixed interest a bond pays, set as a percentage of its face value, the £100 repaid at maturity, so this bond pays £5 a year. Current yield is the coupon over the price you pay: £5 over £95, about 5.3%. Held to maturity, you also gain the £5 pull to par, the rise from £95 to £100 as repayment arrives, so the total is £10 on £95, about 10.5%. For a one-year bond that all-in figure is the yield to maturity; for a longer bond the yield to maturity spreads the pull to par across the years, with compounding. The 5.0% and 10.0% answer divides by the face value instead of the price. 5.3% and 5.3% ignores the pull to par. 10.5% and 5.3% swaps the two. A bond priced below face value always yields more to maturity than its current yield, and one priced above face value less, which matters for income-seeking clients who look only at the coupon."
    },
    {
     "id": "amquickmaths.04",

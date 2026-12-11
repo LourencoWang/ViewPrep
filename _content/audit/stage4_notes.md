@@ -12,3 +12,9 @@
 - pcdirect.11 overlaps pcquickmaths Q10; pcterms.07 overlaps Q06.
 - pcmemos.10 overlaps pcanalysis.19 (use of proceeds).
 - ibaccounting.17 general version of pcanalysis.n1.
+- awmstyles.22 same active-share calc as awmportfolio.n1 (keep one).
+- awmstyles.13 overlaps awmportfolio.09.
+- awmfixedincome.10 ~ stbonds.15.
+- awmallocation.n1 ~ hfrisk.16.
+- awmperformance overlaps hfperformance .05 .07 .12.
+- awmallocation.08 overlaps awmclients .07 .10; CAPM card ~ ibdcf.08.
