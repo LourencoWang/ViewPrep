@@ -1,0 +1,315 @@
+{
+ "deck": "stswaps",
+ "career": "st",
+ "summary": "A demanding, mostly accurate deck with three real errors: the cross-currency basis card said sterling investors hedging dollar bonds benefit from a negative basis (they pay it), the clearing card put the CCP's own capital after the mutualised default fund, and the par swap card called the par rate a weighted average of zero rates (it is of forward rates). These are fixed, the SONIA description and publication timing corrected, and the LIBOR-era swap spread intuition updated. A new card covers how clients react to a surprise rate cut, a CAREERS_FOCUS scenario. The SONIA card now precedes the settlement card that uses compounding; written-question matchers tightened.",
+ "cards": [
+  {
+   "id": "stswaps.01",
+   "original_q": "What is an interest rate swap, and why is it one of the most traded instruments in markets?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.01",
+   "revised_q": "What is an interest rate swap, and why is it one of the most traded instruments in markets?",
+   "reason": "Essential definition, kept; SONIA's description corrected (it is what banks pay to borrow from banks and institutional investors, not only from each other).",
+   "accuracy_fix": "Described SONIA as the rate at which banks borrow from each other; it also covers borrowing from other financial firms and institutional investors.",
+   "verification": "source: https://www.bankofengland.co.uk/markets/sonia-benchmark/sonia-key-features-and-policies"
+  },
+  {
+   "id": "stswaps.02",
+   "original_q": "A company pays 4% fixed and receives SONIA on a £100m one-year swap. Compounded SONIA over the year is 4.5%. What is the settlement?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.02",
+   "revised_q": null,
+   "reason": "Netting and direction with sensible distractors; (4.5% − 4.0%) × £100m = £500,000 to the fixed payer; actual/365 for sterling is right. Now follows the SONIA card, which explains compounding in arrears.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.03",
+   "original_q": "What is SONIA, and why did sterling markets move from LIBOR to it?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.03",
+   "revised_q": "Why did sterling markets replace LIBOR with SONIA, and what did they give up in the switch?",
+   "reason": "Reframed from 'What is SONIA' to the applied question of what the switch from LIBOR gained and gave up; removed 'robust' and corrected the publication timing (the following business day).",
+   "accuracy_fix": "Said SONIA is published each business day; it is published the following business day for the previous day's transactions.",
+   "verification": "source: https://www.bankofengland.co.uk/markets/sonia-benchmark/sonia-key-features-and-policies"
+  },
+  {
+   "id": "stswaps.04",
+   "original_q": "Two-year discount factors are 0.96 for year one and 0.92 for year two. What is the two-year annual par swap rate?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.04",
+   "revised_q": "Discount factors are 0.96 for one year and 0.92 for two years. What is the two-year annual par swap rate?",
+   "reason": "Par swap pricing is core. Takeaway now gives the answer; the closing claim that the par rate is a weighted average of zero rates was replaced by the exact statement: a discount-factor-weighted average of forward rates (4.17% and 4.35%).",
+   "accuracy_fix": "Imprecise: the par rate is a weighted average of forward rates, not of zero rates; (0.96 × 4.17% + 0.92 × 4.35%) ÷ 1.88 = 4.26%.",
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.05",
+   "original_q": "A trader pays fixed on a £100m five-year swap. Swap rates rise 10 basis points straight after the trade. Roughly what is the swap now worth to the trader?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.05",
+   "revised_q": null,
+   "reason": "Swap DV01 via the annuity: five-year annuity at 4% is 4.45, DV01 about £45,000, 10bp about £450,000 to the payer.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.06",
+   "original_q": "How do companies and pension funds use interest rate swaps to hedge?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.06",
+   "revised_q": null,
+   "reason": "Client hedging uses with a correct all-in cost (SONIA + 2% loan plus 4% swap = 6% fixed).",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.07",
+   "original_q": "What is a swap spread, and how can it be negative?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.07",
+   "revised_q": "What is a swap spread, and how can it be negative?",
+   "reason": "Good card, but its intuition for positive spreads rested on LIBOR's bank credit risk; now says that argument has weakened with SONIA swaps, which is why negative long-dated spreads are less puzzling.",
+   "accuracy_fix": "The 'swaps are tied to bank funding rates' rationale is LIBOR-era; updated for SONIA.",
+   "verification": "checked"
+  },
+  {
+   "id": "stswaps.08",
+   "original_q": "Why do companies that issue fixed-rate bonds often swap them into floating, and what is an asset swap?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.08",
+   "revised_q": null,
+   "reason": "Issuer swaps and asset swaps explained accurately, with the link to new-issue hedging.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stswaps.09",
+   "original_q": "How does a cross-currency swap work?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.09",
+   "revised_q": null,
+   "reason": "Cross-currency swap mechanics with consistent figures ($125m at 1.25 = £100m) and the resetting-notional point.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.10",
+   "original_q": "What is the cross-currency basis, and what does a negative basis tell you?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.10",
+   "revised_q": "What is the cross-currency basis, and what does a negative basis tell you?",
+   "reason": "Basis mechanics and the 5.2% example are right, but the last sentence had the investor effect backwards. Corrected: sterling investors hedging dollar assets pay a negative basis; dollar investors hedging sterling assets earn it.",
+   "accuracy_fix": "Said investors hedging dollar bonds back to pounds benefit from a negative basis; they are synthetic dollar borrowers and pay it.",
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.11",
+   "original_q": "A bank repos £100m of gilts at a 2% haircut and a repo rate of 4% for 7 days. What does it pay to get the gilts back?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.11",
+   "revised_q": "A bank repos gilts with a market value of £100m at a 2% haircut and a 4% repo rate for 7 days. What does it pay to get the gilts back?",
+   "reason": "Repo arithmetic correct (£98m × 4% × 7/365 = £75,178; repurchase £98,075,178). Question now says £100m is market value, and the takeaway gives the answer.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.12",
+   "original_q": "What is the difference between a repo and a reverse repo, and how do traders use each?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.12",
+   "revised_q": null,
+   "reason": "Repo versus reverse repo is a precise distinction traders must use correctly; uses explained well.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stswaps.13",
+   "original_q": "What determines the size of a repo haircut, and how does it limit leverage?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.13",
+   "revised_q": null,
+   "reason": "Haircuts and the leverage cap; 1/0.02 = 50, 1/0.05 = 20, 1/0.10 = 10, 1/0.15 under 7, all match the diagram.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.14",
+   "original_q": "What is the difference between general collateral and special repo rates?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.14",
+   "revised_q": null,
+   "reason": "GC versus special with the link to on-the-run premiums and shorting costs; 4.0% − 2.5% = 1.5%.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.15",
+   "original_q": "How do funding costs affect whether a bond position makes money?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.15",
+   "revised_q": null,
+   "reason": "Funding a long bond including the haircut: £4.5m − £3.92m − £0.11m = £470,000; at 4.5% repo carry turns slightly negative, as stated.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.16",
+   "original_q": "Why do repo rates often jump around quarter-ends and year-ends, and why does that matter to a trading desk?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.16",
+   "revised_q": null,
+   "reason": "Quarter-end and year-end repo spikes, correctly qualified to jurisdictions that measure ratios on reporting dates.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stswaps.17",
+   "original_q": "What is central clearing, and why were standard swaps moved onto clearing houses?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.17",
+   "revised_q": "What is central clearing, and why were standard swaps moved onto clearing houses?",
+   "reason": "CCP mechanics kept, but the default waterfall was in the wrong order: the CCP's own capital comes before non-defaulting members' default fund contributions.",
+   "accuracy_fix": "Said the CCP uses the mutualised default fund before its own capital; the CCP's dedicated own resources come after the defaulter's margin and fund contribution and before other members' contributions.",
+   "verification": "source: https://www.legislation.gov.uk/eur/2012/648/article/45"
+  },
+  {
+   "id": "stswaps.18",
+   "original_q": "What is the difference between initial margin and variation margin, and why can margin calls cause a crisis?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.18",
+   "revised_q": null,
+   "reason": "Initial versus variation margin and liquidity spirals; £500,000 × 50 = £25m. Complements strates.20 rather than duplicating it.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stswaps.19",
+   "original_q": "How does a swaps desk make money on a client trade, and how does it hedge the risk?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.19",
+   "revised_q": null,
+   "reason": "How a swaps desk earns and hedges, including valuation adjustments and residual curve and basis risk.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stswaps.20",
+   "original_q": "Why are collateralised swaps discounted using the SONIA curve rather than a bank's own borrowing rate?",
+   "class": "KEEP",
+   "outcome_id": "stswaps.20",
+   "revised_q": null,
+   "reason": "OIS discounting explained through the economics of cash collateral; accurate and suitably advanced.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  }
+ ],
+ "new_cards": [
+  {
+   "id": "stswaps.n1",
+   "q": "The central bank cuts rates by more than expected. Which clients would you expect to call a rates sales desk, and what will they want?",
+   "why": "Links a macro event to client hedging flows (borrowers, bank treasuries, pension funds, funds, importers), which the career focus names and no S&T deck covered.",
+   "replaces": null
+  }
+ ],
+ "tests": [
+  {
+   "id": "stswaps.t1",
+   "original_q": "Explain how an interest rate swap is priced at inception and how its value changes when rates move.",
+   "class": "REFINE",
+   "outcome_id": "stswaps.t1",
+   "revised_q": "Explain how an interest rate swap is priced at inception and how its value changes when rates move.",
+   "reason": "Good pricing question; dropped 'par' and 'sensitivity' as lone matchers."
+  },
+  {
+   "id": "stswaps.t2",
+   "original_q": "Why might a ten-year swap rate sit below the ten-year government bond yield?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.t2",
+   "revised_q": "Why might a ten-year swap rate sit below the ten-year government bond yield?",
+   "reason": "Strong reasoning question; lone 'repo', 'capital', 'funded' and 'supply' matchers replaced with paired or phrase matchers."
+  },
+  {
+   "id": "stswaps.t3",
+   "original_q": "Walk through a repo trade and explain the role of the haircut.",
+   "class": "REFINE",
+   "outcome_id": "stswaps.t3",
+   "revised_q": "Walk through a repo trade and explain the role of the haircut.",
+   "reason": "Walk-through is fine; 'interest', 'default' and 'protect' alone were too generic."
+  },
+  {
+   "id": "stswaps.t4",
+   "original_q": "What is a cross-currency swap, and what does the cross-currency basis measure?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.t4",
+   "revised_q": "What is a cross-currency swap, and what does the cross-currency basis measure?",
+   "reason": "Kept; 'basis', 'deviation' and 'synthetic' alone replaced with paired matchers."
+  },
+  {
+   "id": "stswaps.t5",
+   "original_q": "Why has central clearing of swaps reduced some risks but created new ones?",
+   "class": "REFINE",
+   "outcome_id": "stswaps.t5",
+   "revised_q": "Why has central clearing of swaps reduced some risks but created new ones?",
+   "reason": "Good 'reduced some risks, created others' question; lone 'margin' matcher removed."
+  }
+ ],
+ "new_tests": [],
+ "essentials": [
+  "stswaps.01",
+  "stswaps.04",
+  "stswaps.05",
+  "stswaps.11",
+  "stswaps.12",
+  "stswaps.15"
+ ],
+ "glossary": [
+  {
+   "term": "SONIA",
+   "definition": "The Sterling Overnight Index Average: the average rate banks pay to borrow sterling overnight, unsecured, from other banks and institutional investors, calculated from actual transactions by the Bank of England."
+  },
+  {
+   "term": "Par swap rate",
+   "definition": "The fixed rate that makes a new swap worth zero: one minus the final discount factor, divided by the sum of the discount factors for the fixed payment dates."
+  },
+  {
+   "term": "Haircut",
+   "definition": "The amount by which a repo lender lends less than the market value of the collateral, protecting it if the borrower defaults; it caps leverage at about one divided by the haircut."
+  },
+  {
+   "term": "Special repo rate",
+   "definition": "A repo rate below the general collateral rate on a particular bond that many traders want to borrow, typically to short or to deliver into futures."
+  },
+  {
+   "term": "Cross-currency basis",
+   "definition": "The spread added to the non-dollar leg of a cross-currency swap; a negative basis means borrowing dollars synthetically costs more than borrowing them directly."
+  },
+  {
+   "term": "Default waterfall",
+   "definition": "The order in which a clearing house absorbs a member's default: the defaulter's margin and default fund contribution, then the clearing house's own capital, then other members' contributions."
+  }
+ ],
+ "cross_career": [
+  "stsales.06 (explain an interest rate swap to a finance director) overlaps stswaps.06 in a sales framing; not a duplicate.",
+  "stdesk.09 and stquickmaths.06 drill bond carry, close to stswaps.15 (which adds haircut funding); strates.11 covers carry plus roll-down.",
+  "strates.20 and stswaps.18 both use the UK LDI collateral episode, from different angles (long-end flows versus margin mechanics); acceptable.",
+  "pcterms and pccovenants cards use SONIA-plus-margin loans in a lender framing; no overlap in substance."
+ ],
+ "examples": [
+  {
+   "before": "Investors hedging dollar bonds back to pounds benefit, as they are on the receiving side.",
+   "after": "A sterling investor hedging dollar bonds back into pounds is in effect borrowing dollars synthetically and pays the basis, while a dollar investor hedging sterling assets back into dollars earns it.",
+   "why": "The original had the sign of the investor effect backwards."
+  },
+  {
+   "before": "If a member defaults, the CCP uses that member's margin, then a default fund that all members contribute to, before its own capital.",
+   "after": "...that member's margin and its own default fund contribution first, then a slice of the CCP's own capital, and only then the default fund contributions of the other members.",
+   "why": "Corrects the default waterfall order."
+  },
+  {
+   "before": "What is SONIA, and why did sterling markets move from LIBOR to it?",
+   "after": "Why did sterling markets replace LIBOR with SONIA, and what did they give up in the switch?",
+   "why": "Asks for the trade-off (backward-looking, no term credit) instead of a definition."
+  }
+ ]
+}

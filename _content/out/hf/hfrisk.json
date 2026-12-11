@@ -3,22 +3,10 @@
  "tag": "Risk management",
  "name": "Risk management",
  "description": "How funds measure and limit risk: volatility, exposure, beta, correlation, VaR, drawdowns and liquidity.",
- "intro": "Hedge funds use leverage and short positions and answer to investors who can withdraw money, so a fund that does not control risk does not last. Interviewers check that you understand the measures funds use and their blind spots, and that you can do the arithmetic quickly. This deck starts with volatility and how to annualise it, then gross, net and beta-adjusted exposure, beta and correlation, drawdowns and the arithmetic of recovery, and stop-losses. It moves on to value at risk, expected shortfall and stress testing, why correlations rise in a crisis, liquidity and funding risk, and factor risk, ending with how a risk manager judges the whole book.",
+ "intro": "Hedge funds use leverage and short positions, and answer to investors who can withdraw money, usually after a bad run, which can force selling at the worst moment. Losses also compound against you: a fund that loses 50% must double to get back to where it started. Risk management is the discipline of knowing how much the portfolio could lose and from what, setting limits on those exposures, watching them daily and acting on breaches. The aim is not to avoid risk, which would mean no return, but to take only the risks the fund is paid for and to survive the ones it did not foresee. Interviewers check that you understand the measures and their blind spots, and can do the arithmetic quickly. This deck starts with volatility and its limits, gross, net and beta-adjusted exposure, beta and correlation, then drawdowns, the arithmetic of recovery and stop-losses. It moves on to value at risk, expected shortfall and stress testing, why correlations rise in a crisis, liquidity and funding risk, and factor risk, ending with how a risk manager judges the whole book.",
  "track": "hf",
  "level": "intermediate",
  "cards": [
-  {
-   "id": "hfrisk.01",
-   "q": "What does risk management mean at a hedge fund, and why do funds take it so seriously?",
-   "takeaway": "Risk management keeps the fund alive long enough for its edge to pay off: measure exposures, set limits, watch them daily and act on breaches.",
-   "a": "Risk management is the discipline of knowing how much a portfolio could lose, from what, and making sure that amount stays within what the fund and its investors can bear. It matters more at a hedge fund than almost anywhere else for three reasons. Funds use leverage, borrowed money or derivatives that magnify gains and losses. Their investors can usually withdraw money at regular intervals, and they tend to do so after a bad run, which can force the fund to sell at the worst moment. And losses compound against you: a fund that loses 50% needs to double to get back to where it started. A good risk process therefore measures exposures such as net market exposure, volatility and liquidity, sets limits on each, monitors them every day and acts quickly when a limit is breached. The aim is not to avoid risk, which would mean no return, but to take only the risks the fund is paid for and to survive the ones it did not foresee.",
-   "diagram": "flow(['Measure\\nexposures', 'Set limits', 'Monitor\\ndaily', 'Act on\\nbreaches'], title='The risk management loop')",
-   "points": [
-    "Leverage magnifies gains and losses.",
-    "Investors withdraw after bad runs, forcing sales at the worst moment; a 50% loss needs doubling.",
-    "Aim is not avoiding risk, but taking only paid-for risks and surviving unforeseen ones."
-   ]
-  },
   {
    "id": "hfrisk.02",
    "q": "A portfolio's daily returns have a standard deviation of 1.25%. What is its annualised volatility?",
@@ -111,14 +99,14 @@
   },
   {
    "id": "hfrisk.08",
-   "q": "Why does correlation matter so much for portfolio risk?",
-   "takeaway": "Portfolio risk depends on how positions move together; low correlation lets risk fall without giving up expected return.",
-   "a": "The volatility of a portfolio is not the average of its positions' volatilities, because positions that do not move together partly cancel out. Take two equal positions, each with 20% volatility. If they are perfectly correlated, a correlation of 1, they are effectively the same bet and the portfolio's volatility is 20%. If their correlation is 0.5, portfolio volatility falls to about 17.3%. If they are uncorrelated, a correlation of 0, it falls to about 14.1%. Each position keeps its expected return, but the combined risk falls, which is the only free lunch in investing. For a hedge fund this means the risk added by a new position depends less on how volatile it is than on how it relates to everything else in the book. A new idea that is highly correlated with existing holdings adds concentration rather than diversification. Risk managers therefore watch correlation matrices and clustering, groups of positions driven by the same underlying factor.",
+   "q": "Two equal positions each have 20% volatility. What is the portfolio's volatility if their correlation is 1, 0.5 or 0?",
+   "takeaway": "About 20%, 17.3% and 14.1%: low correlation cuts risk without cutting expected return, so the risk a position adds depends on how it moves with the rest of the book.",
+   "a": "With two equal weights of one half, portfolio variance is a quarter of each position's variance plus twice a quarter of their covariance: 0.25 × 0.04 + 0.25 × 0.04 + 2 × 0.25 × correlation × 0.04, which is 0.02 plus 0.02 times the correlation. With a correlation of 1 the variance is 0.04, a volatility of 20%: the two positions are effectively the same bet. With 0.5 it is 0.03, about 17.3%. With 0 it is 0.02, about 14.1%, which is 20% divided by the square root of two. Each position keeps its expected return, but the combined risk falls, which is why diversification is called the only free lunch in investing. The common mistake is to average the volatilities and say 20% whatever the correlation. For a hedge fund this means the risk a new idea adds depends less on how volatile it is than on how it moves with everything else in the book: an idea highly correlated with existing holdings adds concentration rather than diversification. Risk managers therefore watch correlations and clusters, groups of positions driven by the same underlying factor, and remember that correlations measured in calm markets tend to rise in a crisis.",
    "diagram": "bars([('Correlation 1', 20.0, 'amber'), ('Correlation 0.5', 17.3, 'blue'), ('Correlation 0', 14.1, 'green')], title='Two equal 20% vol positions, portfolio vol', unit='%')",
    "points": [
-    "Two 20% volatility positions: correlation 1 gives 20%, 0.5 gives 17.3%, 0 gives 14.1%.",
-    "Expected return is kept while risk falls: the only free lunch.",
-    "A new position's risk depends on how it relates to the rest of the book."
+    "Variance = 0.02 + 0.02 × correlation: 20%, about 17.3% and about 14.1%.",
+    "Expected return is kept while risk falls; averaging the volatilities is the trap.",
+    "A new idea's risk depends on its correlation with the book, and calm-market correlations rise in crises."
    ]
   },
   {
@@ -154,13 +142,13 @@
   },
   {
    "id": "hfrisk.11",
-   "q": "What are stop-losses and drawdown limits, and what are their drawbacks?",
-   "takeaway": "Stops cut losing positions or capital at set thresholds, which forces discipline, but they can sell at the bottom and crystallise noise.",
-   "a": "A stop-loss is a rule to close or cut a position once it has lost a set amount, for example 15% from entry or 1% of the fund. A drawdown limit applies the same idea to a whole portfolio or to a manager: many multi-manager funds, which allocate capital to many separate trading teams, halve a team's capital if it loses a set percentage and stop it trading at a deeper threshold. The benefits are discipline and survival. Managers find it hard to admit mistakes and tend to hold losers in the hope of getting back to even, so a rule made in advance stops one bad idea sinking the fund. The drawbacks are real. Volatile positions can hit a stop on noise and then recover without you; stops in illiquid or gapping stocks may execute far below the trigger price; and a rule followed by many funds at once adds to selling pressure. Many funds therefore use soft stops, which force a formal review rather than an automatic sale.",
+   "q": "Does a 15% stop-loss limit the loss on a position to 15%, and why do funds use stops and drawdown limits anyway?",
+   "takeaway": "No: a share can gap through the stop on news, so the loss can be far larger; stops and drawdown limits still force discipline before one idea sinks the fund.",
+   "a": "A stop-loss is a rule to close or cut a position once it has lost a set amount, here 15% from entry. It does not cap the loss. If the company issues a profit warning before the market opens and the shares open 35% lower, the stop executes at the first available price, close to −35%, not −15%. Illiquid shares and fast markets produce the same problem on a smaller scale. A drawdown limit applies the idea to a whole portfolio or team: many multi-manager funds, which allocate capital to many separate trading teams, cut a team's capital if it loses a set percentage and stop it trading at a deeper threshold. Funds use these rules anyway because the risk they address is largely behavioural. Managers find it hard to admit mistakes and tend to hold losers in the hope of getting back to even, so a rule set in advance stops one bad idea, or one bad run, sinking the fund. The drawbacks are real: volatile positions can hit a stop on noise and then recover without you, and a rule followed by many funds at once adds to selling pressure. Many funds therefore use soft stops, which force a formal review of the thesis rather than an automatic sale, and handle gap risk through smaller sizes or options.",
    "points": [
-    "Stop-loss: cut at e.g. 15% from entry; multi-managers halve team capital at set losses.",
-    "Benefit: stops holding losers hoping to get even.",
-    "Drawbacks: noise triggers, gaps below trigger, herd selling; hence soft stops forcing review."
+    "A stop executes at the next available price: a 35% overnight gap means a loss near 35%.",
+    "Drawdown limits cut a team's capital at set losses and stop it at deeper ones.",
+    "They counter holding losers to get even; drawbacks are noise triggers and herd selling."
    ]
   },
   {
@@ -208,13 +196,13 @@
   },
   {
    "id": "hfrisk.15",
-   "q": "What is stress testing, and why do funds need it alongside VaR?",
-   "takeaway": "Stress tests ask what the portfolio would lose in specific severe scenarios, past or imagined, which statistical models tend to understate.",
-   "a": "A stress test revalues the current portfolio under a specific severe scenario and reports the loss. Historical stress tests replay real crises: the 2008 financial crisis, the sudden market crash at the start of the pandemic in 2020, or the sharp rise in bond yields in 2022. Hypothetical scenarios shock chosen variables, for example equities down 20%, credit spreads two percentage points wider and the dollar up 10%, all at once. Factor stress tests shock style exposures, such as a sudden reversal in which recent winners fall and recent losers rally, a momentum crash. Stress testing matters because VaR is built from typical behaviour and recent correlations, while the losses that close funds come from rare events in which correlations jump and liquidity disappears. A stress test makes those losses explicit and comparable to the fund's capital and its investors' tolerance. Good practice includes scenarios specific to the book, such as the failure of its largest position or a short squeeze across its most crowded shorts.",
+   "q": "A fund's one-day 95% VaR is £2m. Why would its risk manager still run stress tests, and which scenarios would you include?",
+   "takeaway": "VaR describes ordinary bad days from recent data; stress tests ask what specific severe scenarios, past or imagined, would cost, which is where funds actually fail.",
+   "a": "A one-day 95% VaR of £2m says that on about 19 days in 20 the loss should be smaller than £2m. It says nothing about how bad the 20th day can be, and it is built from recent volatility and correlations, which look calm until they are not. The losses that close funds come from rare events in which correlations jump and liquidity disappears. A stress test revalues the current portfolio under a specific severe scenario and reports the loss, so it can be compared directly with the fund's capital and its investors' tolerance. Historical scenarios replay real crises: the 2008 financial crisis, the pandemic crash of early 2020 or the sharp rise in bond yields in 2022. Hypothetical scenarios shock chosen variables together, for example equities down 20%, credit spreads two percentage points wider and the dollar up 10%. Factor scenarios shock style exposures, such as a momentum crash, in which recent winners fall and recent losers rally. The most useful are specific to the book: the failure of its largest position, a takeover bid for its biggest short, or a squeeze across its most crowded shorts. If a plausible scenario would cost more than the fund can bear, it cuts or hedges the exposure behind it, whatever the VaR says.",
    "points": [
-    "Historical: 2008, the 2020 pandemic crash, 2022 bond yield rise.",
-    "Hypothetical: equities −20%, spreads +2 points, dollar +10% together; factor: a momentum crash.",
-    "Include book-specific scenarios: largest position failing, squeeze on crowded shorts."
+    "VaR covers ordinary bad days from recent data and is silent on how bad the worst ones get.",
+    "Historical (2008, 2020, 2022), hypothetical multi-asset shocks and factor shocks such as a momentum crash.",
+    "Book-specific: largest position failing, a bid for the biggest short, a squeeze on crowded shorts."
    ]
   },
   {
@@ -229,39 +217,27 @@
    ]
   },
   {
-   "id": "hfrisk.17",
-   "q": "A fund holds 2m shares of a stock that trades 500,000 shares a day. If it can trade 20% of daily volume without moving the price, how long would an exit take?",
-   "takeaway": "Liquidity risk is the gap between how fast you might need to sell and how fast the market lets you; days to liquidate measures it.",
-   "a": "The exit would take about 20 trading days. Trading 20% of average daily volume means selling about 100,000 shares a day, and 2m shares divided by 100,000 is 20 days. Funds limit their participation rate, the share of daily volume they account for, because trading a bigger share pushes the price against them, and a known seller invites others to sell ahead of them. Twenty days is a long time if the investment case breaks or the fund needs cash, and during a sell-off daily volume can shrink just when everyone wants to sell. Risk managers therefore report days to liquidate for each position and for the portfolio, often as the share of the fund that could be sold within one day, five days and twenty days. They set limits on position size relative to volume, and they match the portfolio's liquidity to the fund's own redemption terms, the notice investors must give before withdrawing money.",
-   "diagram": "formula([('Position\\n2m shares', 'blue'), '÷', ('20% of volume\\n100k a day', 'amber')], ('Exit time\\n20 days', 'green'), title='Days to liquidate')",
-   "points": [
-    "20% × 500,000 = 100,000 shares a day; 2m ÷ 100,000 = 20 days.",
-    "Bigger participation moves price and invites front-running; volume shrinks in sell-offs.",
-    "Report share sellable in one, five and twenty days against redemption terms."
-   ]
-  },
-  {
    "id": "hfrisk.18",
-   "q": "What is funding liquidity risk, and why can meeting redemptions by selling the most liquid positions harm the investors who stay?",
+   "q": "What is liquidity risk at a hedge fund, and why can paying redemptions from the most liquid positions harm the investors who stay?",
    "takeaway": "A fund can be right and still fail if lenders or investors want cash first; paying leavers from the easy-to-sell positions leaves stayers a worse book.",
-   "a": "Market liquidity is how easily a position can be sold; funding liquidity is whether the fund can keep financing its book. Two sources can pull cash out at once: the prime broker, which lends against the positions and can raise margin, the collateral it requires, when volatility rises, and investors, who can redeem after a notice period. Suppose a £100m fund holds £60m of liquid large-company shares and £40m of hard-to-sell positions, and investors ask for £30m back. Paying them entirely from the liquid shares is quick and cheap, but the remaining £70m is now 57% illiquid rather than 40%, more concentrated and harder to finance. The investors who stayed bear that risk, and if they notice, they rush to leave too: a run in which the first out does best, and forced selling by one fund pushes down prices for every fund holding the same positions. Funds therefore sell a slice of everything where they can, and use lock-ups, gates that cap withdrawals in any one period and side pockets that ring-fence illiquid assets, alongside committed financing from their prime brokers.",
+   "a": "Liquidity risk has two sides. Market liquidity is how easily a position can be sold without moving the price, usually reported as days to liquidate at a set share of daily trading volume. Funding liquidity is whether the fund can keep financing its book, and two sources can pull cash out at once: the prime broker, which lends against the positions and can raise margin, the collateral it requires, when volatility rises; and investors, who can redeem after a notice period. Suppose a £100m fund holds £60m of liquid large-company shares and £40m of hard-to-sell positions, and investors ask for £30m back. Paying them entirely from the liquid shares is quick and cheap, but the remaining £70m is now 57% illiquid rather than 40%, more concentrated and harder to finance. The investors who stayed bear that risk, and if they notice, they rush to leave too: a run in which the first out does best, and forced selling by one fund pushes down prices for every fund holding the same positions. Funds therefore sell a slice of everything where they can, match the book's liquidity to their redemption terms, and use lock-ups, gates that cap withdrawals in any one period and side pockets that ring-fence illiquid assets, alongside committed financing from their prime brokers.",
    "diagram": "table(['', 'Before', 'After paying £30m'], [['Liquid shares', '£60m', '£30m'], ['Illiquid positions', '£40m', '£40m'], ['Fund size', '£100m', '£70m'], ['Illiquid share', '40%', '57%']], title='Paying leavers from the liquid book', widths=[160, 120, 160])",
    "points": [
-    "Cash can be pulled by the prime broker raising margin and by investors redeeming.",
-    "£30m paid from liquid shares leaves £40m of £70m illiquid: 57% versus 40%.",
+    "Market liquidity: days to liquidate. Funding liquidity: margin calls and redemptions.",
+    "£30m paid from liquid shares leaves £40m of £70m illiquid: 57% against 40%.",
     "Sell a slice of everything; use lock-ups, gates, side pockets and committed financing."
    ]
   },
   {
    "id": "hfrisk.19",
-   "q": "What is factor risk, and why do hedge funds try to strip it out of their stock picks?",
-   "takeaway": "Much of a stock's move comes from shared factors like market, sector, value or momentum; funds want to be paid for the stock-specific part.",
-   "a": "A factor is a common driver of returns across many stocks: the market itself, sectors, and styles such as value, cheap stocks against expensive ones, momentum, recent winners against recent losers, size and quality. Risk models break a portfolio's risk into factor risk and idiosyncratic risk, the part specific to each company. A stock picker who believes their edge is in understanding companies wants most of the risk to be idiosyncratic. If a book's risk is instead dominated by, say, a big net bet on momentum, then its returns depend on a factor anyone can buy cheaply through a systematic fund, and it is exposed to sudden factor reversals that have nothing to do with the companies. Multi-manager funds in particular set tight limits on factor exposures and hedge them with baskets or index futures, so that each team's returns reflect stock selection. Investors also check whether a fund's returns can be explained by factors, since they should not pay hedge fund fees for factor exposure.",
+   "q": "A long/short book is balanced in pounds and in beta. How can it still lose money in a market sell-off?",
+   "takeaway": "Neutral to the market is not neutral to factors: style tilts such as momentum or value, sector bets and crowding can move the longs and shorts against each other.",
+   "a": "Beta neutrality removes the book's sensitivity to the market as a whole, but returns also come from other common drivers, called factors: sectors, and styles such as value, cheap stocks against expensive ones, momentum, recent winners against recent losers, size and quality. A book can end up long high-quality recent winners and short weak, cheap laggards without the manager intending any factor bet, simply because good companies have tended to go up. If a sell-off triggers a momentum reversal, the longs fall and the heavily shorted laggards rally, and the book loses on both sides while its net and beta-adjusted exposure are zero. Crowding makes it worse: if many funds hold the same longs and shorts, one fund cutting its book pushes prices against all of them. Risk models therefore split a portfolio's risk into factor risk and idiosyncratic risk, the part specific to each company. A stock picker wants most of the risk to be idiosyncratic, because factor returns can be bought cheaply from systematic funds and can reverse suddenly for reasons unrelated to the companies. Multi-manager funds set tight limits on factor exposures and hedge them with factor baskets or index futures, so that each team's returns reflect stock selection, and investors check how much of a fund's return factors explain.",
    "diagram": "hbars([('Stock-specific', 55, 'green', 'the edge'), ('Style factors', 20, 'amber', 'value, momentum'), ('Sector', 15, 'blue', ''), ('Market', 10, 'ink', '')], title='Risk breakdown of a book, illustrative', unit='%')",
    "points": [
-    "Factors: market, sectors, value, momentum, size, quality; the rest is idiosyncratic risk.",
-    "Factor-driven returns can be bought cheaply and suffer sudden reversals.",
-    "Multi-managers limit factor exposure and hedge with baskets or index futures."
+    "Beta neutrality removes market risk, not factor risk: value, momentum, size, quality, sectors.",
+    "Long winners and short laggards: a momentum reversal loses on both legs at zero net.",
+    "Multi-managers cap and hedge factor exposure so that returns reflect stock selection."
    ]
   },
   {
@@ -292,17 +268,14 @@
      "idea": "Gross exposure is longs plus shorts as a share of capital, showing leverage.",
      "match": [
       [
-       "gross"
-      ],
-      [
        "longs plus shorts"
       ],
       [
        "long plus short"
       ],
       [
-       "add",
-       "short"
+       "gross",
+       "leverag"
       ],
       [
        "total exposure"
@@ -313,19 +286,17 @@
      "idea": "Net exposure is longs minus shorts, showing the directional bet on the market.",
      "match": [
       [
-       "net"
-      ],
-      [
        "longs minus shorts"
       ],
       [
        "long minus short"
       ],
       [
+       "net",
        "direction"
       ],
       [
-       "subtract"
+       "directional"
       ]
      ]
     },
@@ -333,20 +304,21 @@
      "idea": "Beta-adjusted net weights positions by beta, so a pound-balanced book long high-beta stocks shows as net long.",
      "match": [
       [
-       "beta"
+       "beta adjusted"
       ],
       [
-       "sensitivity"
+       "weights each position by"
+      ],
+      [
+       "weight",
+       "beta"
       ],
       [
        "high beta"
       ],
       [
-       "low beta"
-      ],
-      [
-       "weight",
-       "beta"
+       "sensitivity",
+       "market"
       ]
      ]
     },
@@ -354,20 +326,21 @@
      "idea": "Reporting all three shows leverage, direction and true market sensitivity, which can differ sharply.",
      "match": [
       [
-       "leverag"
+       "all three"
       ],
       [
        "true",
        "sensitiv"
       ],
       [
-       "all three"
-      ],
-      [
-       "differ"
-      ],
-      [
        "market sensitiv"
+      ],
+      [
+       "differ sharply"
+      ],
+      [
+       "leverage",
+       "direction"
       ]
      ]
     }
@@ -407,9 +380,6 @@
       ],
       [
        "percentile"
-      ],
-      [
-       "value at risk"
       ]
      ]
     },
@@ -479,13 +449,13 @@
        "stress test"
       ],
       [
-       "normal"
+       "normal returns"
       ],
       [
-       "calm"
+       "calm markets"
       ],
       [
-       "correlation"
+       "stable correlation"
       ]
      ]
     }
@@ -565,9 +535,6 @@
        "money"
       ],
       [
-       "leave"
-      ],
-      [
        "forced sell"
       ]
      ]
@@ -622,9 +589,6 @@
       ],
       [
        "offset"
-      ],
-      [
-       "diversif"
       ]
      ]
     },
@@ -694,9 +658,6 @@
       ],
       [
        "rather than average"
-      ],
-      [
-       "stress"
       ]
      ]
     }

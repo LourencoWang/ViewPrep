@@ -3,7 +3,7 @@
  "tag": "Swaps and repo",
  "name": "Swaps, repo and funding",
  "description": "Interest rate and cross-currency swaps, swap spreads, repo, haircuts, funding and central clearing.",
- "intro": "Swaps and repo are the plumbing of fixed income markets. Swaps let companies, pension funds and banks change their exposure to interest rates and currencies; repo lets dealers and funds finance bond positions and borrow bonds to short. Rates desks live on both, and interviews for rates, funding and macro roles test whether you can price a swap, read a swap spread and work out what a position costs to fund. This deck covers fixed-for-floating swaps and SONIA, par swap pricing and DV01, hedging uses, swap spreads and asset swaps, cross-currency swaps and the basis, repo and reverse repo, haircuts, general and special collateral, carry and funding costs, central clearing, margin and collateral discounting.",
+ "intro": "Swaps and repo are the plumbing of fixed income markets. Swaps let companies, pension funds and banks change their exposure to interest rates and currencies; repo lets dealers and funds finance bond positions and borrow bonds to short. Rates desks live on both, and interviews for rates, funding and macro roles test whether you can price a swap, read a swap spread and work out what a position costs to fund. This deck covers fixed-for-floating swaps and SONIA, par swap pricing and DV01, how clients hedge and how they react to a surprise rate cut, swap spreads and asset swaps, cross-currency swaps and the basis, repo and reverse repo, haircuts, general and special collateral, carry and funding costs, central clearing, margin and collateral discounting.",
  "track": "st",
  "level": "advanced",
  "cards": [
@@ -11,12 +11,23 @@
    "id": "stswaps.01",
    "q": "What is an interest rate swap, and why is it one of the most traded instruments in markets?",
    "takeaway": "Two parties swap fixed interest payments for floating ones on a notional amount that never changes hands, letting anyone change their rate exposure cheaply.",
-   "a": "An interest rate swap is a contract in which one party pays a fixed rate and the other pays a floating rate, both calculated on the same notional amount, say £100m, for a set number of years. The notional itself is never exchanged; only the interest payments are, and usually only the net difference. In sterling the floating leg is linked to SONIA, the overnight rate at which banks borrow from each other unsecured. The party paying fixed gains if rates rise, because the floating payments it receives go up while its own payments stay the same, so it is positioned much like someone who is short a bond. The receiver of fixed gains if rates fall, like a bondholder. Swaps matter because they let companies, pension funds, banks and investors change their exposure to interest rates without buying or selling bonds or refinancing loans, and without putting up the full notional in cash. They are the main tool for hedging rate risk and for expressing views on rates, which is why swap rates are watched as closely as government bond yields.",
+   "a": "An interest rate swap is a contract in which one party pays a fixed rate and the other pays a floating rate, both calculated on the same notional amount, say £100m, for a set number of years. The notional itself is never exchanged; only the interest payments are, and usually only the net difference. In sterling the floating leg is linked to SONIA, the average rate banks pay to borrow sterling overnight, unsecured, from other banks and institutional investors. The party paying fixed gains if rates rise, because the floating payments it receives go up while its own payments stay the same, so it is positioned much like someone who is short a bond. The receiver of fixed gains if rates fall, like a bondholder. Swaps matter because they let companies, pension funds, banks and investors change their exposure to interest rates without buying or selling bonds or refinancing loans, and without putting up the full notional in cash. They are the main tool for hedging rate risk and for expressing views on rates, which is why swap rates are watched as closely as government bond yields.",
    "diagram": "split('Pays fixed', ['Pays 4% fixed on £100m', 'Receives SONIA on £100m', 'Gains if rates rise', 'Like being short a bond'], 'Receives fixed', ['Receives 4% fixed on £100m', 'Pays SONIA on £100m', 'Gains if rates fall', 'Like owning a bond'])",
    "points": [
     "Only interest changes hands, usually netted; the notional is never exchanged.",
     "Payer of fixed gains when rates rise, like being short a bond.",
     "Swaps change rate exposure without buying bonds or refinancing loans."
+   ]
+  },
+  {
+   "id": "stswaps.03",
+   "q": "Why did sterling markets replace LIBOR with SONIA, and what did they give up in the switch?",
+   "takeaway": "SONIA is built from real overnight transactions, so it is hard to manipulate and carries little bank credit risk; the cost is that it is known only in arrears.",
+   "a": "SONIA, the Sterling Overnight Index Average, is the average rate paid on overnight unsecured sterling deposits between banks and other large institutions, calculated from actual transactions and published by the Bank of England the following business day. LIBOR, the rate it replaced for most sterling contracts in the early 2020s, was based on banks' own estimates of what they would pay to borrow for set terms such as three months. Those estimates were open to manipulation, as rigging scandals showed, and as interbank term lending dried up there were few real trades behind them. SONIA is much harder to game because it rests on a large volume of genuine trades, and because it is overnight it carries almost no bank credit risk. The trade-off is that it is backward-looking: a swap's floating payment is found by compounding daily SONIA over the period and is known only at the end, called compounding in arrears, whereas three-month LIBOR was known at the start. Swaps linked to SONIA are called overnight index swaps.",
+   "points": [
+    "Built from actual overnight transactions, so it is hard to manipulate.",
+    "LIBOR rested on banks' estimates, which were rigged and lacked real trades.",
+    "SONIA is compounded in arrears, so payments are known only at the end."
    ]
   },
   {
@@ -39,21 +50,10 @@
    ]
   },
   {
-   "id": "stswaps.03",
-   "q": "What is SONIA, and why did sterling markets move from LIBOR to it?",
-   "takeaway": "SONIA is an overnight rate built from real transactions, so it is hard to manipulate and nearly free of bank credit risk, unlike the panel-based LIBOR it replaced.",
-   "a": "SONIA, the Sterling Overnight Index Average, is the average rate paid on overnight unsecured sterling deposits between banks and other large institutions, calculated from actual transactions and published each business day by the Bank of England. LIBOR, the rate it replaced for most sterling contracts in the early 2020s, was based on banks' own estimates of what they would pay to borrow for set terms such as three months. Those estimates were open to manipulation, as rigging scandals showed, and as interbank term lending dried up there were few real trades behind them. SONIA is robust because it rests on a large volume of genuine trades, and because it is overnight it carries almost no bank credit risk. The trade-off is that it is backward-looking: a swap's floating payment is found by compounding daily SONIA over the period and is known only at the end, called compounding in arrears, whereas three-month LIBOR was known at the start. Swaps linked to SONIA are called overnight index swaps.",
-   "points": [
-    "Built from actual overnight transactions, so it is hard to manipulate.",
-    "LIBOR rested on banks' estimates, which were rigged and lacked real trades.",
-    "SONIA is compounded in arrears, so payments are known only at the end."
-   ]
-  },
-  {
    "id": "stswaps.04",
-   "q": "Two-year discount factors are 0.96 for year one and 0.92 for year two. What is the two-year annual par swap rate?",
-   "takeaway": "A par swap rate makes the fixed leg worth the same as the floating leg: one minus the final discount factor, divided by the sum of the discount factors.",
-   "a": "About 4.26%. At the start, a swap is priced so that neither side pays anything: the present value of the fixed payments equals the present value of the floating payments. A neat result makes this easy. If you add the notional at the end, the floating leg behaves like a floating-rate bond, which is worth par, 100% of face value, at each reset, so its present value is one minus the final discount factor. A discount factor is the value today of £1 received on a future date. The fixed leg is worth the swap rate times the sum of the discount factors, called the annuity. Setting the two equal, the swap rate is one minus 0.92, which is 0.08, divided by 0.96 plus 0.92, which is 1.88, giving 4.26%. Stopping at 8% forgets to divide by the annuity, 4.17% is just the one-year rate and 4.00% comes from using the first discount factor alone. The par rate is a weighted average of the zero-coupon rates along the curve, which is why it sits between them.",
+   "q": "Discount factors are 0.96 for one year and 0.92 for two years. What is the two-year annual par swap rate?",
+   "takeaway": "About 4.26%: (1 − 0.92) ÷ (0.96 + 0.92). The par rate makes the fixed leg worth the same as the floating leg, which is worth one minus the final discount factor.",
+   "a": "About 4.26%. At the start, a swap is priced so that neither side pays anything: the present value of the fixed payments equals the present value of the floating payments. A neat result makes this easy. If you add the notional at the end, the floating leg behaves like a floating-rate bond, which is worth par, 100% of face value, at each reset, so its present value is one minus the final discount factor. A discount factor is the value today of £1 received on a future date. The fixed leg is worth the swap rate times the sum of the discount factors, called the annuity. Setting the two equal, the swap rate is one minus 0.92, which is 0.08, divided by 0.96 plus 0.92, which is 1.88, giving 4.26%. Stopping at 8% forgets to divide by the annuity, 4.17% is just the one-year rate and 4.00% comes from using the first discount factor alone. The par rate is in fact an average of the one-year forward rates, 4.17% and 4.35% here, weighted by their discount factors, which is why it sits between them.",
    "diagram": "formula([('1 − 0.92\\n= 0.08', 'blue'), '÷', ('0.96 + 0.92\\n= 1.88', 'amber')], ('Swap rate\\n4.26%', 'green'), title='Pricing a two-year swap at par')",
    "choices": [
     "8.00%",
@@ -65,7 +65,7 @@
    "points": [
     "Floating leg plus notional is worth par, so its value is 1 minus the final discount factor.",
     "Fixed leg = swap rate × annuity; 0.08 ÷ 1.88 = 4.26%.",
-    "The par rate is a weighted average of zero rates."
+    "The par rate is a discount-factor-weighted average of forward rates."
    ]
   },
   {
@@ -99,10 +99,22 @@
    ]
   },
   {
+   "id": "stswaps.n1",
+   "q": "The central bank cuts rates by more than expected. Which clients would you expect to call a rates sales desk, and what will they want?",
+   "takeaway": "Borrowers lock in cheaper fixed rates, bank treasuries add hedges as deposit income falls, pension funds review hedge ratios, and funds reposition on the curve.",
+   "a": "A surprise cut moves the short end most, so expect calls from anyone whose costs, income or liabilities are tied to rates. Companies with floating-rate loans see their interest bills fall, and many treasurers use the rally to pay fixed on swaps, locking in cheaper funding or pre-hedging a bond issue; those already paying fixed see their swaps lose value, though their all-in cost is unchanged. Banks earn less on deposits when rates fall, so their treasuries, which often receive fixed to stabilise that income, may add or extend hedges. If long yields also fall, pension fund liabilities rise: well-hedged schemes are protected and their receiver swaps bring collateral back, while under-hedged schemes may add hedges or wait for better levels. Hedge funds and asset managers reposition, taking profit on receivers, adding steepeners if they expect more cuts or fading the move if they think the bank has gone too far. If sterling weakens, importers may revisit their FX hedges. The salesperson's job is to call each client with what the move means for them, quickly and with levels, rather than repeating the headline.",
+   "points": [
+    "A cut moves the short end most; borrowers often pay fixed to lock in.",
+    "Bank treasuries and pension funds adjust hedges as income and liabilities change.",
+    "Funds reposition on the curve; sales tailor the message to each client."
+   ],
+   "diagram": "table(['Client', 'Effect of the cut', 'Likely request'], [['Floating borrower', 'Interest bill falls', 'Pay fixed, lock in'], ['Bank treasury', 'Deposit income falls', 'Add or extend hedges'], ['Pension fund', 'Liabilities may rise', 'Review hedge ratio'], ['Hedge fund', 'Curve reprices', 'Steepeners, profit'], ['Importer', 'Sterling may fall', 'Revisit FX hedges']], title='WHO CALLS AFTER A SURPRISE CUT', widths=[140, 150, 150])"
+  },
+  {
    "id": "stswaps.07",
    "q": "What is a swap spread, and how can it be negative?",
    "takeaway": "The swap spread is the swap rate minus the government bond yield of the same maturity; it turns negative when holding bonds is costly or demand to receive fixed is heavy.",
-   "a": "A swap spread compares a swap rate with the yield on a government bond of the same maturity. In the illustrative example, a ten-year swap rate of 3.9% against a ten-year gilt yield of 4.1% gives a spread of minus 20 basis points. Intuition says it should be positive, because a government is a safer borrower than the banking system and swaps are tied to bank funding rates. Yet long-dated swap spreads have often been negative. Owning a gilt uses balance sheet: the buyer must fund it, usually in the repo market, and banks face capital and leverage rules that make holding bonds costly, while a swap needs no upfront cash. Heavy government borrowing adds to bond supply and pushes yields up relative to swaps. Meanwhile pension funds receiving fixed to hedge long liabilities push swap rates down. Traders express views with spread trades, for example buying a gilt and paying fixed on a matching swap, which gains if the spread widens. These trades are sized so both legs have the same DV01, leaving mainly spread exposure.",
+   "a": "A swap spread compares a swap rate with the yield on a government bond of the same maturity. In the illustrative example, a ten-year swap rate of 3.9% against a ten-year gilt yield of 4.1% gives a spread of minus 20 basis points. When swaps were tied to LIBOR, a rate carrying bank credit risk, intuition said the spread should be positive, since a government is a safer borrower than the banking system. With swaps now linked to SONIA, an overnight rate with little credit risk, that argument is weaker, and long-dated sterling swap spreads have often been negative. Owning a gilt uses balance sheet: the buyer must fund it, usually in the repo market, and banks face capital and leverage rules that make holding bonds costly, while a swap needs no upfront cash. Heavy government borrowing adds to bond supply and pushes yields up relative to swaps. Meanwhile pension funds receiving fixed to hedge long liabilities push swap rates down. Traders express views with spread trades, for example buying a gilt and paying fixed on a matching swap, which gains if the spread widens. These trades are sized so both legs have the same DV01, leaving mainly spread exposure.",
    "diagram": "formula([('10y swap rate\\n3.9%', 'blue'), '−', ('10y gilt yield\\n4.1%', 'amber')], ('Swap spread\\n−20bp', 'green'), title='A negative swap spread (illustrative)')",
    "points": [
     "Ten-year swap 3.9% minus ten-year gilt 4.1% gives −20bp.",
@@ -137,18 +149,18 @@
    "id": "stswaps.10",
    "q": "What is the cross-currency basis, and what does a negative basis tell you?",
    "takeaway": "The basis is the extra spread one side pays in a cross-currency swap; a negative basis means borrowing dollars synthetically costs more than borrowing them directly.",
-   "a": "In theory, borrowing dollars directly should cost the same as borrowing pounds and swapping them into dollars, which is covered interest parity. In practice there is a gap, quoted as the cross-currency basis, a spread added to the non-dollar leg. Say the basis on pounds against dollars is minus 20 basis points. A UK bank wanting dollars borrows pounds at SONIA and enters a swap in which it receives SONIA minus 20 basis points on the pounds and pays the dollar overnight rate on the dollars. Its net cost of dollars is the dollar rate plus 20 basis points: 5.2% instead of 5.0% in the illustrative example. A negative basis therefore says dollars are in demand: banks, insurers and companies outside the US need dollar funding for dollar assets, and the arbitrage that should close the gap needs balance sheet, which regulation has made costly. The basis widens in crises, when everyone scrambles for dollars, and narrows when central banks lend dollars through swap lines. Investors hedging dollar bonds back to pounds benefit, as they are on the receiving side.",
+   "a": "In theory, borrowing dollars directly should cost the same as borrowing pounds and swapping them into dollars, which is covered interest parity. In practice there is a gap, quoted as the cross-currency basis, a spread added to the non-dollar leg. Say the basis on pounds against dollars is minus 20 basis points. A UK bank wanting dollars borrows pounds at SONIA and enters a swap in which it receives SONIA minus 20 basis points on the pounds and pays the dollar overnight rate on the dollars. Its net cost of dollars is the dollar rate plus 20 basis points: 5.2% instead of 5.0% in the illustrative example. A negative basis therefore says dollars are in demand: banks, insurers and companies outside the US need dollar funding for dollar assets, and the arbitrage that should close the gap needs balance sheet, which regulation has made costly. The basis widens in crises, when everyone scrambles for dollars, and narrows when central banks lend dollars through swap lines. The same gap hits investors: a sterling investor hedging dollar bonds back into pounds is in effect borrowing dollars synthetically and pays the basis, while a dollar investor hedging sterling assets back into dollars earns it.",
    "diagram": "hbars([('Borrow $ directly', 5.0, 'blue', ''), ('Borrow £, swap to $', 5.2, 'amber', 'basis −20bp')], title='Cost of dollar funding, % (illustrative)', unit='%')",
    "points": [
     "The basis is quoted as a spread on the non-dollar leg.",
     "At −20bp, synthetic dollars cost the dollar rate plus 20bp: 5.2% against 5.0%.",
-    "It widens in crises as everyone scrambles for dollars."
+    "Sterling investors hedging dollar assets pay it; dollar investors hedging sterling assets earn it."
    ]
   },
   {
    "id": "stswaps.11",
-   "q": "A bank repos £100m of gilts at a 2% haircut and a repo rate of 4% for 7 days. What does it pay to get the gilts back?",
-   "takeaway": "Repo is a secured loan: you sell bonds for cash and buy them back later at a higher price, the difference being the interest on the cash lent.",
+   "q": "A bank repos gilts with a market value of £100m at a 2% haircut and a 4% repo rate for 7 days. What does it pay to get the gilts back?",
+   "takeaway": "About £98.08m: it borrows £98m after the haircut and repays it with 7 days' interest at 4% on an actual/365 basis, about £75,178.",
    "a": "About £98.08m. A repo, short for sale and repurchase agreement, is legally a sale of bonds with an agreement to buy them back on a set date at a set price, but economically it is a loan secured on the bonds. The cash lender protects itself with a haircut, lending less than the bonds' value: 2% off £100m means the bank receives £98m. Interest is charged on the cash at the repo rate for the actual days, using a 365-day year in sterling: £98m times 4% times 7 over 365 is about £75,178. So the bank pays back about £98,075,178 and receives its gilts. Ignoring the haircut gives about £100.08m, forgetting interest gives £98m and charging a full year's interest gives £101.92m. While the gilts are with the lender, the bank keeps the economic exposure: any coupon paid is passed back to it and it bears any price change. Repo is how dealers and hedge funds finance bond holdings, and it is one of the largest and most important funding markets in the financial system.",
    "diagram": "split('Start leg', ['Bank delivers £100m of gilts', 'Lender pays £98m cash', 'Haircut: 2%, or £2m', 'Repo rate: 4% for 7 days'], 'End leg', ['Bank repays £98m', 'Plus interest of about £75,178', 'Total about £98.08m', 'Lender returns the gilts'])",
    "choices": [
@@ -226,11 +238,11 @@
    "id": "stswaps.17",
    "q": "What is central clearing, and why were standard swaps moved onto clearing houses?",
    "takeaway": "A clearing house becomes the buyer to every seller and the seller to every buyer, replacing a web of bilateral exposures with one well-margined counterparty.",
-   "a": "Before the 2008 financial crisis, most swaps were bilateral: each bank faced each counterparty directly, so when a large dealer failed, nobody knew who was exposed to whom or how much. Afterwards, regulators in the major economies required standardised over-the-counter derivatives, such as plain interest rate swaps, to be cleared through central counterparties, or CCPs. When two firms agree a swap, the CCP steps between them through novation, replacing the one contract with two: each firm now faces the CCP. Members post initial margin, collateral against possible future losses, and pay or receive variation margin daily to settle changes in value. If a member defaults, the CCP uses that member's margin, then a default fund that all members contribute to, before its own capital. Clearing also allows netting: offsetting trades with different counterparties cancel out at the CCP, reducing the total exposure and the margin needed. The cost is concentration, since a CCP is now a single critical point of failure, so CCPs themselves are tightly regulated and stress-tested.",
+   "a": "Before the 2008 financial crisis, most swaps were bilateral: each bank faced each counterparty directly, so when a large dealer failed, nobody knew who was exposed to whom or how much. Afterwards, regulators in the major economies required standardised over-the-counter derivatives, such as plain interest rate swaps, to be cleared through central counterparties, or CCPs. When two firms agree a swap, the CCP steps between them through novation, replacing the one contract with two: each firm now faces the CCP. Members post initial margin, collateral against possible future losses, and pay or receive variation margin daily to settle changes in value. If a member defaults, the CCP uses that member's margin and its own default fund contribution first, then a slice of the CCP's own capital, and only then the default fund contributions of the other members. Clearing also allows netting: offsetting trades with different counterparties cancel out at the CCP, reducing the total exposure and the margin needed. The cost is concentration, since a CCP is now a single critical point of failure, so CCPs themselves are tightly regulated and stress-tested.",
    "diagram": "split('Bilateral', ['Each firm faces each other', 'Web of hidden exposures', 'Margin agreed trade by trade', 'Little netting across firms', 'Failure spreads unpredictably'], 'Centrally cleared', ['Every firm faces the CCP', 'Exposures visible to one body', 'Standard initial margin', 'Offsetting trades net out', 'Default fund absorbs losses'], rcol='green')",
    "points": [
     "Novation makes the CCP the counterparty to both sides.",
-    "Initial and variation margin plus a default fund absorb a member's failure.",
+    "Defaulter's margin and fund contribution go first, then CCP capital, then other members' contributions.",
     "Netting cuts exposure, but the CCP concentrates risk."
    ]
   },
@@ -305,7 +317,7 @@
      "idea": "The floating leg plus notional is worth par, so the rate is one minus the final discount factor over the annuity.",
      "match": [
       [
-       "par"
+       "worth par"
       ],
       [
        "annuity"
@@ -350,9 +362,6 @@
       ],
       [
        "basis point"
-      ],
-      [
-       "sensitivity"
       ]
      ]
     }
@@ -394,16 +403,15 @@
        "balance sheet"
       ],
       [
+       "funded",
        "repo"
       ],
       [
        "leverage rules"
       ],
       [
-       "capital"
-      ],
-      [
-       "funded"
+       "capital",
+       "rules"
       ]
      ]
     },
@@ -411,7 +419,7 @@
      "idea": "Heavy government bond supply lifts bond yields relative to swaps.",
      "match": [
       [
-       "supply"
+       "bond supply"
       ],
       [
        "issuance"
@@ -428,7 +436,7 @@
      "idea": "Pension funds receiving fixed to hedge long liabilities push swap rates down.",
      "match": [
       [
-       "pension"
+       "pension funds"
       ],
       [
        "receiving fixed"
@@ -482,9 +490,6 @@
       ],
       [
        "higher price"
-      ],
-      [
-       "interest"
       ]
      ]
     },
@@ -499,10 +504,7 @@
        "value"
       ],
       [
-       "default"
-      ],
-      [
-       "protect"
+       "borrower defaults"
       ]
      ]
     },
@@ -578,10 +580,8 @@
        "interest parity"
       ],
       [
-       "deviation"
-      ],
-      [
-       "basis"
+       "deviation",
+       "parity"
       ]
      ]
     },
@@ -595,10 +595,8 @@
        "demand for dollars"
       ],
       [
-       "synthetic"
-      ],
-      [
-       "costs more"
+       "synthetically",
+       "more"
       ]
      ]
     }
@@ -643,9 +641,6 @@
       ],
       [
        "default fund"
-      ],
-      [
-       "margin"
       ]
      ]
     },

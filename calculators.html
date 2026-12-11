@@ -821,6 +821,7 @@ html,body{overflow-x:clip;}
   function m(x){ var s = f1(Math.abs(x)); return (x < 0 && s !== '0.0' ? '−£' : '£') + s + 'm'; }
   function pc(x, d){ return (d === 2 ? f2(x) : f1(x)) + '%'; }
   function mx(x){ return f2(x) + 'x'; }
+  function ps(x){ var s = f2(Math.abs(x)); return (x < 0 && s !== '0.00' ? '−£' : '£') + s; }   // pounds per share
   function v(form, k){ var n = parseFloat(form.elements[k].value); return isFinite(n) ? n : NaN; }
 
   var CALC = {
@@ -916,13 +917,13 @@ html,body{overflow-x:clip;}
       var kdat = i.kd * (1 - i.t / 100), costMix = (i.stock / 100) * buyYield + (1 - i.stock / 100) * kdat;
       var flat = f2(Math.abs(chg)) === '0.00';
       return {
-        kpis: [['Pro forma EPS', '£' + f2(eps1)], ['Standalone EPS', '£' + f2(eps0)],
+        kpis: [['Pro forma EPS', ps(eps1)], ['Standalone EPS', ps(eps0)],
                [flat ? 'EPS change' : chg > 0 ? 'Accretive by' : 'Dilutive by', pc(Math.abs(chg), 2)]],
         work: [
           'Paid in shares ' + m(sv) + ' ÷ £' + f2(i.px) + ' = <b>' + f2(ns) + 'm new shares</b>; paid with debt ' + m(dv),
           'Interest after tax = ' + m(dv) + ' × ' + pc(i.kd) + ' × (1 − ' + pc(i.t) + ') = <b>' + m(intx) + '</b>' + (i.syn ? '; synergies after tax = <b>' + m(syn) + '</b>' : ''),
           'Combined net income = ' + m(i.ani) + ' + ' + m(i.tni) + (i.syn ? ' + ' + m(syn) : '') + ' − ' + m(intx) + ' = <b>' + m(ni) + '</b>',
-          'Pro forma EPS = ' + m(ni) + ' ÷ ' + f2(i.ash + ns) + 'm shares = <b>£' + f2(eps1) + '</b>',
+          'Pro forma EPS = ' + m(ni) + ' ÷ ' + f2(i.ash + ns) + 'm shares = <b>' + ps(eps1) + '</b>',
           'Shortcut: target earnings yield at this price' + (i.syn ? ' (with after-tax synergies)' : '') + ' ' + pc(tgtYield, 2) + ' vs blended cost of paying (buyer earnings yield ' + pc(buyYield, 2) + ' on the share part, ' + pc(kdat, 2) + ' after-tax interest on the debt part) = <b>' + pc(costMix, 2) + '</b>'
         ],
         note: 'A deal adds to EPS when the target earns more, at the price paid, than the money used to buy it costs. Accretion on its own does not mean the deal creates value: paying with cheap debt can lift EPS on a poor acquisition.'
