@@ -18,3 +18,19 @@
 - awmallocation.n1 ~ hfrisk.16.
 - awmperformance overlaps hfperformance .05 .07 .12.
 - awmallocation.08 overlaps awmclients .07 .10; CAPM card ~ ibdcf.08.
+- erforecast.12 ~ erratings.07, hfmodelling.16.
+- erearnings.13 ~ erquality.21; erearnings.07 ~ erquality.01.
+- erearnings intro results-day routine ~ erwriting.16/.17.
+- ermultiples.16 ~ ibfig.10-12.
+- ermultiples.14 ~ hfvaluation.15-16, pevaluation.13.
+- PEG: ermultiples.09, hfvaluation.06, awmstyles.09.
+- ermultiples.10 ~ hfvaluation.09.
+- erindustry.18 ~ ibsectors.15.
+- erindustry.05 (five forces) and .15 (sector KPIs) still list-style: sweep.
+- ibsectors.12 ~ ibcomps.10; ibadvacc.09 ~ ibcomps.14/ibprecedents.19; ibadvacc.19 ~ ibmna.17; ibaccounting.18 basic of ibmna.16.
+- ibspecial.19 ~ ibprecedents.06/.13; ibmarkets.08 ~ ibdcf.18; ibmarkets.14 ~ ibfig.n1.
+- erpitch.17 REMOVE points to erfit.18: check erfit.18 survives.
+- ercalls.17 ~ awmregulation.19 (market abuse); ercalls.18 ~ stdesk.16; ercalls.15 ~ hfmodelling.12.
+- erquality vs ibaccounting/ibadvacc/hfshort earnings quality - different career framing OK.
+- erratings.06/.07/.20 ~ hfvaluation.11/.18, hfmodelling.16.
+- erwriting.13 ~ erearnings.06; erratings.13 ~ erfit.16; erpitch.15 ~ erforecast.09.

@@ -119,9 +119,45 @@ def check(deck):
     return errs
 
 
-decks = sorted(SNAP['decks']) if '--all' in sys.argv else sys.argv[1:]
+QUIZ_IDS = {}
+for f in glob.glob(f'{V2}/quiz/*.json'):
+    qz = json.load(open(f, encoding='utf-8'))
+    QUIZ_IDS[qz['id']] = [q['id'] for q in qz.get('cards', qz.get('questions', []))]
+
+
+def check_quiz(qid):
+    """A quick-maths record: every original question listed once with a class,
+    a reason and a verification; questions keep their ids and positions."""
+    errs = []
+    E = errs.append
+    path = f'{V2}/audit/records/{qid}.json'
+    if not os.path.exists(path): return [f'no record file {path}']
+    try: R = json.load(open(path, encoding='utf-8'))
+    except Exception as ex: return [f'record does not parse: {ex}']
+    if R.get('quiz') != qid: E('quiz field does not match the file name')
+    want = [q['id'] for q in SNAP['quizzes'][qid]['questions']]
+    got = [r.get('id') for r in R.get('questions', [])]
+    if sorted(got) != sorted(want): E(f'questions must list every original question once; missing {sorted(set(want)-set(got))} extra {sorted(set(got)-set(want))}')
+    now = QUIZ_IDS.get(qid, [])
+    for r in R.get('questions', []):
+        i = r.get('id'); cl = r.get('class')
+        if cl not in CLASSES: E(f'{i}: class {cl!r} not one of {sorted(CLASSES)}')
+        if not r.get('reason'): E(f'{i}: needs a reason')
+        if not VERIFY.match(str(r.get('verification', ''))): E(f'{i}: verification must be checked | recomputed | source: ... | FLAG: ...')
+        if cl in ('KEEP', 'REFINE', 'REWRITE') and i not in now: E(f'{i}: {cl} but the question is not in the quiz file')
+        if cl in ('MERGE', 'MOVE', 'REMOVE', 'REPLACE') and i in now: E(f'{i}: {cl} but the question is still in the quiz file')
+    return errs
+
+
+decks = (sorted(SNAP['decks']) + sorted(SNAP['quizzes'])) if '--all' in sys.argv else sys.argv[1:]
 bad = 0
 for d in decks:
+    if d in SNAP['quizzes']:
+        errs = check_quiz(d)
+        for e in errs: print(f'ERROR {d}: {e}')
+        if errs: bad += 1
+        elif '--all' not in sys.argv: print(f'{d}: OK')
+        continue
     if d not in SNAP['decks']: print(f'ERROR {d}: unknown deck id (use the live id, e.g. ibaccounting)'); bad += 1; continue
     errs = check(d)
     for e in errs: print(f'ERROR {d}: {e}')
@@ -129,4 +165,5 @@ for d in decks:
     elif '--all' not in sys.argv: print(f'{d}: OK')
 if '--all' in sys.argv:
     done = [d for d in decks if os.path.exists(f'{V2}/audit/records/{d}.json')]
-    print(f'{len(done)}/{len(decks)} decks have records; {bad} with errors')
+    nd = sum(1 for d in done if d in SNAP['decks']); nq = len(done) - nd
+    print(f'{nd}/{len(SNAP["decks"])} decks and {nq}/{len(SNAP["quizzes"])} quick-maths sets have records; {bad} with errors')

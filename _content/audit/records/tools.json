@@ -1,0 +1,114 @@
+{
+ "calculators": [
+  {
+   "tool": "Terminal value",
+   "issue": "Zero free cash flow fell through to the generic 'not meaningful' message (0/0 in the implied multiple); a negative cash flow produced a negative terminal value and a note claiming '+x%' when the value got more negative.",
+   "fix": "Zero or negative final-year cash flow is refused with a specific message explaining that the perpetuity method needs a positive cash flow."
+  },
+  {
+   "tool": "Terminal value",
+   "issue": "Sensitivity table compared shifted rates exactly, so floating-point error (e.g. WACC 0.1%, growth -0.9%, where 0.1 - 1 is not exactly -0.9) printed terminal values of around £3 x 10^20m instead of n/a.",
+   "fix": "Cells where WACC minus growth is below 1e-9 show n/a."
+  },
+  {
+   "tool": "Terminal value",
+   "issue": "Default forecast length was 5 years, so 'Worth today' (£554.2m) disagreed with the card it claims to match (ibdcf.12/17: year 3, £670.5m). Note benchmarked growth against long-run inflation only; the card (and standard practice) uses long-run nominal growth.",
+   "fix": "Default set to 3 years (£892.5m, £670.5m today). Note now says growth must hold for ever, so it should sit below long-run nominal growth (roughly real growth plus inflation)."
+  },
+  {
+   "tool": "Terminal value / bond / LBO",
+   "issue": "Extreme but accepted inputs (rate near -100% over 100 years; absurd growth compounding) overflowed to Infinity and showed only the generic fallback.",
+   "fix": "Specific 'too large to calculate' messages."
+  },
+  {
+   "tool": "Paper LBO",
+   "issue": "When exit value was below remaining debt the tool showed negative equity out (e.g. £100m -> -£837.5m), a negative MOIC (-8.37x) and IRR 'n/a', ignoring limited liability; the value bridge then described a 'gain'.",
+   "fix": "Equity out floored at £0: MOIC 0.00x, IRR -100.0%, a line explaining the equity is wiped out, and no bridge (which would not add up). Bridge heading reads 'loss' when the change is negative."
+  },
+  {
+   "tool": "Paper LBO",
+   "issue": "Debt repaid above the debt raised was silently capped at the debt (an impossible input still produced a 3.19x MOIC); holding periods under a year were accepted although the message said 'at least one year' (0.5 years gave a 143.9% IRR).",
+   "fix": "Repaying more than the entry debt is refused with the debt figure; holding period must be 1 to 100 years, matching the message."
+  },
+  {
+   "tool": "Accretion and dilution",
+   "issue": "A loss-making buyer was accepted and the percentage change took the wrong sign (EPS from -£1.00 to -£0.56 reported as 'Dilutive by 43.95%'); a price of £0 gave a 0% target earnings yield in the shortcut.",
+   "fix": "Buyer net income and price paid must be positive, with messages explaining why."
+  },
+  {
+   "tool": "Accretion and dilution",
+   "issue": "Shortcut (target earnings yield vs blended cost) ignored synergies, so with synergies entered it could point the opposite way to the result.",
+   "fix": "Target earnings yield includes after-tax synergies (labelled); the shortcut is now exact and agrees with the result in 400 random deals."
+  },
+  {
+   "tool": "Accretion and dilution",
+   "issue": "A breakeven deal was labelled 'Accretive by 0.00%'; negative pro forma EPS printed as '£-2.98'.",
+   "fix": "Label 'EPS change' when the change rounds to 0.00%; per-share figures print as −£2.98."
+  },
+  {
+   "tool": "Covenant headroom",
+   "issue": "In breach, the working said 'a fall of -20.0%' and 'Extra debt before the leverage test breaks: -£50.0m'; exactly at the limit (cover 2.00x vs 2.00x) was called 'In breach'; net cash gave an EBITDA floor of -£10m and 'a fall of 120%'; zero interest still described a breach point.",
+   "fix": "Breach shown as the rise in EBITDA needed and the debt to repay; at the limit shown as 'Nothing: at the limit'; net cash and zero interest explained as tests that cannot be breached while EBITDA is positive; note names the failed test(s) or says neither can fail."
+  },
+  {
+   "tool": "Bond price and duration",
+   "issue": "Negative coupons were accepted; the at-par test used an absolute 1e-9 tolerance, so a £100m face bond with coupon = yield was not recognised as at par; note said duration overstates the fall 'slightly', which is not true for long bonds.",
+   "fix": "Coupon must be zero or more; par tolerance relative to face value; note says the gap grows with longer bonds and bigger moves."
+  },
+  {
+   "tool": "All calculators",
+   "issue": "Rounding showed '-0.0%' and '−£0.0m' for tiny negatives (e.g. IRR of -0.0005%).",
+   "fix": "Formatting rounds half away from zero and drops the sign on values that round to zero."
+  },
+  {
+   "tool": "Page text",
+   "issue": "Lede claimed these are 'the six formulas interviewers most often ask' and that all starting numbers match the cards; the LBO, A&D and bond defaults use different examples.",
+   "fix": "Lede: 'Six formulas that interviewers often ask...'; 'Where a card works through the same example, the starting numbers match it'. Module docstring updated to match."
+  }
+ ],
+ "mental_maths": [
+  {
+   "tool": "Getting faster (prose)",
+   "issue": "'one basis point of DV01' misdescribes DV01, which is already the P&L for a one basis point move.",
+   "fix": "Reworded: 'or the DV01, which is already the P&L for a one basis point move'."
+  },
+  {
+   "tool": "Compounding: rate to double",
+   "issue": "'(within 5%)' on an answer given in % could be read as five percentage points; marking is 5% of the exact rate.",
+   "fix": "Question now says '(within 5% of the exact rate)'."
+  }
+ ],
+ "market_making": [
+  {
+   "tool": "Feedback: reacting to information",
+   "issue": "When news left fair value unchanged (eight coins, two heads in the first four: 37.5% of those games) and the user did not move an off-centre quote, the verdict was 'Moved without reason'; moving the wrong way was labelled 'Did not react'; moving by exactly the change in fair value from an off-centre start was labelled 'Right way, too far'.",
+   "fix": "Verdicts now: 'Rightly held' when neither moved; 'Moved the wrong way'; 'Moved by the right amount' with a note that the first quote was off-centre. Detail says 'left fair value unchanged' instead of 'moved fair value from 4.00 to 4.00'."
+  },
+  {
+   "tool": "Stage 2 quote description",
+   "issue": "When the reveal makes the payout certain (die x coin with tails; highest of three dice with a 6) the standard deviation is zero and the page said the width was '200000000.00 standard deviations'.",
+   "fix": "Says the payout is now certain, so a narrow quote around it carries no risk."
+  },
+  {
+   "tool": "Feedback: width",
+   "issue": "'much wider and you trade very little' is false in this simulator: random counterparties trade 80% of the time whatever the width.",
+   "fix": "Now: 'much wider and, in a real market, other dealers would quote inside you and take the business (here the width limit stands in for that)'."
+  },
+  {
+   "tool": "Settlement note",
+   "issue": "'those trades cost −£14.00 against that edge' reads as a gain.",
+   "fix": "'cost you £14.00 against that edge'; the rare positive case (offer below or bid above fair value) is worded as such."
+  }
+ ],
+ "verified_ok": [
+  "Terminal value: TV = FCF x (1+g)/(r-g), discounted (1+r)^n at end of year n; sensitivity grid; +1 point growth note; card ibdcf.12 £892.5m and ibdcf.17 £670.5m reproduced",
+  "WACC: E/V x ke + D/V x kd x (1-t); card ibdcf.09 10.0% reproduced; note on cost of equity rising with leverage stated conditionally",
+  "Paper LBO: entry EV, equity cheque, exit EBITDA compounding, MOIC, IRR = MOIC^(1/n) - 1; value bridge (growth at entry multiple + multiple change on exit EBITDA + debt paydown) sums exactly to equity gain; rule-of-thumb 2x/2.5x/3x in 5 years = 14.9%/20.1%/24.6%",
+  "Accretion/dilution: new shares = stock consideration / buyer price; after-tax interest; pro forma EPS; earnings-yield vs blended cost test proved exact algebraically; card ibmna.13 (£2.15, +7.5%) reproduced",
+  "Covenant headroom: 1 - (net debt / max leverage)/EBITDA and 1 - (interest x min cover)/EBITDA; card pccovenants.08 20% reproduced",
+  "Bond: annual-coupon price, Macaulay and modified duration, duration estimate vs repriced change, premium/discount logic; 10-year zero at 5% = 61.39 and modified 9.52 (awmfixedincome.10); 5-year 4% at par Macaulay 4.63, modified 4.45 (awmfixedincome.07); recomputed in Python",
+  "Mental maths: all 17 generators (add, sub, mul, div, decimals, fractions, percentages, reverse percentages, squares, basis points both ways, pip P&L incl. JPY pips, FX crosses by multiplication and division, position P&L long/short/two legs, DV01 incl. per £1m, simple interest, compounding incl. rule of 72 and binomial shortcut, expected value incl. die and two-dice games); 'to N dp' tolerances are half a unit; no rounding ties; methods reach the marked answer; rule of 72 and the binomial shortcut fall within the stated tolerance for every parameter drawn",
+  "Market making: fair value and standard deviation of all six contracts by enumeration (7, 1.75, 1071/216, 12.25, 10.5, 4; sd sqrt(35/6), sqrt(2)); conditional values after reveals; informed traders trade only outside the quote; settlement P&L = cash + position x outcome = edge + informed cost + luck; inventory skew advice holds in the simulator via informed flow"
+ ],
+ "tests": "Existing suite scratchpad/drills/test.js: 341 passed, 0 failed. New scratchpad/tools_audit/calc_test.js (calculator regressions: card defaults, every fixed edge case, 400 random A&D deals checking the shortcut, 3,600 fuzzed awkward inputs): 121 passed, 0 failed on the new page; the same script against the original page fails 34 checks and finds 197 fuzz problems. New scratchpad/tools_audit/drill_check.js (methods reach answers and signs match across 76,500 generated questions; rule-of-72 and binomial tolerances; market-making news verdicts, zero-sd wording, settlement and width wording): 16 passed, 0 failed; against the original market-making page 7 fail. Values recomputed independently in Python where quoted."
+}
