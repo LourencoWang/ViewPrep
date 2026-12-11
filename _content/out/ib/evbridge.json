@@ -3,7 +3,7 @@
  "tag": "EV bridge",
  "name": "Enterprise and equity value",
  "description": "Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.",
- "intro": "Every valuation a banker runs ends with the same step: turning a value for the whole business into a value per share, or the reverse. That step is the bridge between enterprise value and equity value, and interviewers probe it hard because small slips, such as adding cash instead of subtracting it or ignoring options, produce large errors. This deck explains what each value measures and why cash is subtracted, then works through every item in the bridge: debt, preference shares, non-controlling interests, associates, leases, pensions and cash-like assets. It covers diluted shares, the treasury stock method and convertibles, which multiples pair with which value, and how share issues, dividends, acquisitions and buybacks move each number.",
+ "intro": "Every valuation a banker runs ends with the same step: turning a value for the whole business into a value per share, or the reverse. That step is the bridge between enterprise value and equity value, and interviewers probe it hard because small slips, such as adding cash instead of subtracting it or ignoring options, produce large errors. This deck explains what each value measures and why cash is subtracted, then works through every item in the bridge: debt, preference shares, non-controlling interests, associates, leases, pensions and cash-like assets. It covers diluted shares, the treasury stock method, dilution at a takeover offer price and convertibles, which multiples pair with which value, and how share issues, dividends, acquisitions and buybacks move each number.",
  "track": "ib",
  "level": "intermediate",
  "cards": [
@@ -115,15 +115,23 @@
    ]
   },
   {
-   "id": "ibevbridge.09",
-   "q": "How do you handle several option tranches with different strikes, plus restricted share units, in the diluted share count?",
-   "takeaway": "Test each tranche separately, ignore those out of the money, and count restricted share units in full because their strike is zero.",
-   "a": "Companies disclose options in tranches, each with its own strike price, so run the treasury stock method tranche by tranche. Say the share price is £10. A tranche of 4m options at £5 is in the money: exercise brings in £20m, which buys back 2m shares, so it adds 2m net. A tranche of 3m at £12 is out of the money, since no rational holder pays £12 for a £10 share, so it adds nothing. Restricted share units, awards that turn into shares with nothing to pay, have a strike of zero, so 1m units add the full 1m. Total dilution is 3m shares. Using a single weighted average strike across all tranches is a tempting shortcut and a mistake, because it can count out-of-the-money options or miss in-the-money ones. In a takeover, run the calculation at the offer price, since that is what option holders will receive.",
-   "diagram": "table(['Tranche', 'Strike', 'In the money?', 'Net new shares'], [['4m options', '£5', 'Yes', '2m'], ['3m options', '£12', 'No', '0'], ['1m RSUs', '£0', 'Yes', '1m'], ['Total', '', '', '3m']], title='TRANCHE BY TRANCHE AT A £10 SHARE PRICE', widths=[110, 90, 120, 120])",
+   "id": "ibadvacc.23",
+   "q": "An offer is £5.00 a share against an undisturbed £4.00. There are 200m shares, 10m options at £3, 4m at £6 and 2m nil-cost options. What is the equity value of the offer?",
+   "takeaway": "Run the treasury stock method at the offer price, include nil-cost awards in full, and cross-check against basic value plus each award's intrinsic value.",
+   "a": "In a takeover, option holders are paid out of the offer, so dilution is measured at the offer price, not the undisturbed price before the bid, and the treasury stock method is run tranche by tranche. At £5.00 the £3 options are in the money: exercise brings in £30m, which buys back 6m shares, adding 4m net. The £6 options are out of the money and add nothing. Nil-cost options, awards with a zero exercise price common in UK long-term incentive plans and similar to restricted share units, add the full 2m. Diluted shares are 206m, so the offer's equity value is 206m × £5.00 = £1,030m. The cross-check is intrinsic value: £1,000m for the basic shares, plus 10m × £2 for the options, plus 2m × £5 for the nil-cost awards, again £1,030m. Running the method at the £4.00 undisturbed price gives 204.5m shares and £1,022.5m; ignoring the buyback gives £1,060m; counting every option gives £1,080m. Averaging the two tranches into one £3.86 strike is a tempting shortcut that wrongly brings in the £6 options and gives 3.2m net instead of 4m. Plan rules often let unvested awards vest on a change of control, sometimes pro rata to time served, so read them before counting.",
+   "diagram": "table(['Award', 'Number', 'At £5.00 offer', 'Net new shares'], [['Options at £3', '10m', 'In the money', '4m'], ['Options at £6', '4m', 'Out of the money', '0'], ['Nil-cost options', '2m', 'Full value', '2m'], ['Diluted shares', '', '', '206m'], ['Equity value', '', '', '£1,030m']], title='Dilution at the offer price', widths=[120, 80, 120, 120])",
+   "choices": [
+    "£1,060m",
+    "£1,022.5m",
+    "£1,030m",
+    "£1,080m"
+   ],
+   "answer": 2,
    "points": [
-    "£5 tranche of 4m: £20m buys back 2m, adds 2m net.",
-    "£12 tranche is out of the money: adds nothing; 1m RSUs add 1m; total 3m.",
-    "A single weighted average strike can misclassify tranches; in takeovers use the offer price."
+    "Run each tranche separately; out-of-the-money tranches add nothing.",
+    "£3 options: £30m buys back 6m, so 4m net; nil-cost awards count in full.",
+    "206m × £5.00 = £1,030m; the intrinsic value check agrees.",
+    "Traps: the £4.00 undisturbed price gives £1,022.5m; no buyback gives £1,060m."
    ]
   },
   {
@@ -142,11 +150,11 @@
    "id": "ibevbridge.11",
    "q": "Under IFRS 16, should lease liabilities be included in enterprise value?",
    "takeaway": "Include lease liabilities in EV only when the EBITDA you pair it with is stated before rent; the two must match.",
-   "a": "Since 2019, IFRS 16 has put almost all leases on the balance sheet as a lease liability, the present value of future lease payments, with a matching right-of-use asset. Rent disappears from operating costs and is replaced by depreciation and interest, so reported EBITDA rises. Economically the lease is financing: a landlord has funded the shops the way a bank might. So if you use post-IFRS 16 EBITDA, which is before rent, include the lease liability in EV. If you deduct rent to get pre-IFRS 16 EBITDA, leave leases out of EV. Either is defensible; mixing them is not. Say a retailer has £100m of EBITDA after £40m of rent: putting £140m of EBITDA under an EV without leases inflates the denominator and makes it look cheap. US GAAP also puts operating leases on the balance sheet but keeps rent in operating costs, so US peers usually need the pre-IFRS 16 basis.",
+   "a": "Since 2019, IFRS 16 has put almost all leases on the balance sheet as a lease liability, the present value of future lease payments, with a matching right-of-use asset. Rent disappears from operating costs and is replaced by depreciation and interest, so reported EBITDA rises. Economically the lease is financing: a landlord has funded the shops the way a bank might. So if you use post-IFRS 16 EBITDA, which is before rent, include the lease liability in EV. If you deduct rent to get pre-IFRS 16 EBITDA, leave leases out of EV. Either is defensible; mixing them is not. Pairing EBITDA before rent with an EV that leaves leases out raises only the denominator, so a company with many leased sites looks far cheaper than it is; the reverse mistake makes it look expensive. US GAAP also puts operating leases on the balance sheet but keeps their cost in operating expenses, so US peers usually need the pre-IFRS 16 basis. Whichever basis you choose, apply it to every company in the set and to the net debt used in leverage ratios.",
    "points": [
     "IFRS 16 replaces rent with depreciation and interest, so reported EBITDA rises.",
     "Post-IFRS 16 EBITDA (before rent): include lease liability; pre-IFRS 16: leave it out.",
-    "Mismatch: £140m EBITDA over EV without leases looks cheap; US GAAP peers keep rent in costs."
+    "Mixing bases makes a store-heavy company look cheap; US GAAP peers need the pre-IFRS 16 basis."
    ]
   },
   {

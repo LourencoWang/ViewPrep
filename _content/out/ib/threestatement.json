@@ -3,7 +3,7 @@
  "tag": "Three statements",
  "name": "Three statements",
  "description": "How the statements link, walking changes through all three, and building and balancing a model.",
- "intro": "The classic technical question in a banking interview is some version of: depreciation goes up by £10, walk me through the three statements. It tests whether you understand how profit, cash and the balance sheet connect, which is the foundation of every model a junior banker builds. This deck covers the links between the income statement, cash flow statement and balance sheet, then drills the standard walk-throughs one at a time: operating costs, depreciation, inventory, credit sales, capex, interest, dividends and buybacks, accruals, deferred revenue, share-based pay, gains on sale, impairments and deferred tax. It finishes with building a three-statement model: the order of construction, forecasting working capital, finding balance errors and handling circular references.",
+ "intro": "The classic technical question in a banking interview is some version of: depreciation goes up by £10, walk me through the three statements. It tests whether you understand how profit, cash and the balance sheet connect, which is the foundation of every model a junior banker builds. This deck covers the links between the income statement, cash flow statement and balance sheet, then drills the standard walk-throughs one at a time: operating costs, depreciation, inventory, credit sales, capex, interest, dividends and buybacks, accruals, deferred revenue, share-based pay, gains on sale, impairments and deferred tax. Unless a card says otherwise, assume a 25% tax rate, that the charge is deductible and that tax is paid in cash within the year; say those assumptions out loud in an interview. The deck finishes with building a three-statement model: the order of construction, forecasting working capital, finding balance errors and handling circular references.",
  "track": "ib",
  "level": "intermediate",
  "cards": [
@@ -76,7 +76,7 @@
    "id": "ibthreestatement.06",
    "q": "Revenue of £40 is booked on credit and the customer has not paid by year end. Tax is 25%. Walk me through it.",
    "takeaway": "Profit rises £30, but cash falls £10, because the company pays tax on a sale it has not yet collected.",
-   "a": "Income statement: revenue up £40, and assuming no extra costs, pre-tax profit up £40, tax up £10 and net income up £30. Cash flow statement: start at plus £30, then subtract the £40 increase in accounts receivable, because the customer owes the money rather than having paid it. Cash falls £10, which is the tax on profit not yet collected. Balance sheet: cash minus £10 and receivables plus £40, so assets are up £30; liabilities are unchanged and retained earnings rises £30, so it balances. When the customer pays next year, nothing touches the income statement: receivables fall £40 and cash rises £40. Across both years profit and cash each total £30. That is the point of accrual accounting: it changes the timing of profit relative to cash, not the totals.",
+   "a": "Income statement: revenue up £40, and assuming no extra costs, pre-tax profit up £40, tax up £10 and net income up £30. Cash flow statement: start at plus £30, then subtract the £40 increase in accounts receivable, because the customer owes the money rather than having paid it. Cash falls £10, which is the tax on profit not yet collected, assuming the tax is paid within the year. Balance sheet: cash minus £10 and receivables plus £40, so assets are up £30; liabilities are unchanged and retained earnings rises £30, so it balances. If the tax were still unpaid at the year end, cash would be unchanged and a £10 tax liability would appear instead. When the customer pays next year, nothing touches the income statement: receivables fall £40 and cash rises £40. Across both years profit and cash each total £30. That is the point of accrual accounting: it changes the timing of profit relative to cash, not the totals.",
    "diagram": "table(['Line', 'Change, £'], [['Net income', '+30'], ['Increase in receivables', '−40'], ['Change in cash', '−10'], ['Assets (cash and receivables)', '+30'], ['Retained earnings', '+30']], widths=[260, 180])",
    "points": [
     "Revenue +£40, tax +£10, net income +£30.",
@@ -211,6 +211,19 @@
     "Profit without cash: D&A, impairments, stock-based pay, accrued expenses.",
     "Non-cash charges still move cash slightly through tax if deductible."
    ]
+  },
+  {
+   "id": "ibthreestatement.n1",
+   "q": "If you could see only one financial statement to judge a company, which would you choose, and why?",
+   "takeaway": "Usually the cash flow statement, as it shows real cash and is hardest to shape; given two, take the income statement and balance sheets, which rebuild it.",
+   "a": "There is no single right answer; the interviewer wants a reasoned choice. Most bankers pick the cash flow statement. It shows whether the operations actually produce cash, how much is reinvested through capex, and how the business is funded through borrowing, share issues and dividends, and it is much harder to shape with accounting judgements than profit is. A company can report rising profit for years while its cash flow shows receivables swelling or capex absorbing everything it earns. Its weakness is that it says little about what the company owns and owes, so you cannot judge leverage or solvency from it alone, and year-end working capital timing can flatter it. If you are allowed two, take the income statement and the balance sheet, with opening and closing balance sheets: the cash flow statement can be broadly rebuilt from them, because net income, adjusted for non-cash items and the change in every other balance sheet line, explains the change in cash. For a bank, an insurer or a company close to distress, the balance sheet comes first, because the question is whether its assets cover what it owes.",
+   "points": [
+    "Cash flow statement: operating cash, capex and funding, and least open to accounting judgement.",
+    "Blind spot: little on debt and assets, and year-end timing can flatter it.",
+    "With two: income statement plus opening and closing balance sheets rebuild the cash flow.",
+    "Banks, insurers and distressed companies: start with the balance sheet."
+   ],
+   "diagram": "table(['Statement', 'Best for', 'Blind spot'], [['Cash flow', 'Cash generation', 'Debt and assets'], ['Income statement', 'Margins and growth', 'Cash and accruals'], ['Balance sheet', 'Leverage, solvency', 'Performance']], widths=[140, 150, 150])"
   },
   {
    "id": "ibthreestatement.17",
@@ -461,6 +474,100 @@
       ],
       [
        "reverse"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibaccounting.t3",
+   "q": "Why is depreciation added back when moving from net income to operating cash flow?",
+   "a": "Depreciation is a non-cash charge. The cash left the business when the asset was bought, and that outflow was recorded as capex in investing cash flow. Depreciation then spreads the cost over the asset's life, reducing net income each year without any cash moving. The cash flow statement starts from net income, so it adds depreciation back to avoid counting the purchase twice. The only cash effect is through tax: interview answers assume the charge reduces taxable profit, although in the UK relief for depreciation actually comes through capital allowances.",
+   "key": [
+    "non-cash",
+    "capex",
+    "net income",
+    "tax"
+   ],
+   "ideas": [
+    {
+     "idea": "Depreciation is a non-cash charge that reduces net income.",
+     "match": [
+      [
+       "non cash"
+      ],
+      [
+       "noncash"
+      ],
+      [
+       "no cash"
+      ],
+      [
+       "not",
+       "cash"
+      ],
+      [
+       "accounting entry"
+      ],
+      [
+       "bookkeeping"
+      ]
+     ]
+    },
+    {
+     "idea": "The cash already left when the asset was bought, recorded as capex in investing cash flow.",
+     "match": [
+      [
+       "capex"
+      ],
+      [
+       "capital expenditure"
+      ],
+      [
+       "investing"
+      ],
+      [
+       "bought"
+      ],
+      [
+       "purchase"
+      ]
+     ]
+    },
+    {
+     "idea": "Adding it back stops the asset purchase being counted twice.",
+     "match": [
+      [
+       "twice"
+      ],
+      [
+       "double count"
+      ],
+      [
+       "double counting"
+      ],
+      [
+       "counted",
+       "again"
+      ],
+      [
+       "start",
+       "net income"
+      ],
+      [
+       "add",
+       "back"
+      ]
+     ]
+    },
+    {
+     "idea": "The only cash effect is via tax, though UK relief actually comes through capital allowances.",
+     "match": [
+      [
+       "tax"
+      ],
+      [
+       "capital allowance"
       ]
      ]
     }

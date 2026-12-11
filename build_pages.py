@@ -804,8 +804,36 @@ def _slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
+CURATED_GLOSSARY = os.path.join("_content", "glossary.json")
+
+
+def curated_glossary(decks):
+    """The hand-edited glossary: standalone definitions, each linked to the topics
+    that teach the term. Entries may list old anchors so links made to the earlier,
+    auto-extracted glossary keep landing on the right term."""
+    if not os.path.exists(CURATED_GLOSSARY):
+        return None
+    by_id = {d["id"]: d for d in decks}
+    out = {}
+    for e in json.load(open(CURATED_GLOSSARY, encoding="utf-8")):
+        links = [by_id[x] for x in e.get("decks", []) if x in by_id]
+        k = e["term"].lower()
+        assert k not in out, ("duplicate glossary term", e["term"])
+        out[k] = {"term": e["term"], "definition": e["definition"],
+                  "links": [(d["id"], d["name"]) for d in links],
+                  "aliases": e.get("aliases", []), "old_slugs": e.get("old_slugs", [])}
+    return out
+
+
 def glossary_page(decks):
-    terms = glossary_terms(decks)
+    curated = curated_glossary(decks)
+    if curated is None:
+        terms = glossary_terms(decks)
+        for e in terms.values():
+            e["links"] = [(e["deck"], e["deck_name"])]
+            e["aliases"], e["old_slugs"] = [], []
+    else:
+        terms = curated
     keys = sorted(terms, key=lambda k: terms[k]["term"].lower())
     letters = sorted({terms[k]["term"][0].upper() for k in keys})
 
@@ -817,9 +845,8 @@ def glossary_page(decks):
     out = [head(title, desc, canonical, section="glossary")]
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / Glossary</p>')
     out.append("  <h1>Finance glossary</h1>")
-    out.append(f'  <p class="lede">{len(terms)} terms, each explained in a single sentence and '
-               "linked to the topic where it is taught properly. Every definition is taken from "
-               "a card on this site, so nothing here is longer than it needs to be.</p>")
+    out.append(f'  <p class="lede">{len(terms)} finance terms, each defined in a sentence or two and '
+               "linked to the topics where it is taught properly.</p>")
     out.append('  <div class="gl-tools">'
                '<input class="gl-search" id="gl-search" type="search" '
                'placeholder="Search a term, e.g. EBITDA" aria-label="Search the glossary">'
@@ -835,13 +862,17 @@ def glossary_page(decks):
             cur = L
             out.append(f'  <h2 class="gl-letter" id="letter-{L}">{L}</h2>')
         sl = _slug(e["term"])
-        out.append(f'  <div class="gl-item" id="{sl}" data-term="{esc(e["term"].lower())} '
-                   f'{esc(e["definition"].lower())}">')
+        search = " ".join([e["term"].lower()] + [a.lower() for a in e["aliases"]] + [e["definition"].lower()])
+        out.append(f'  <div class="gl-item" id="{sl}" data-term="{esc(search)}">')
+        for old_sl in e["old_slugs"]:
+            if old_sl != sl: out.append(f'    <span id="{esc(old_sl)}"></span>')
         out.append(f'    <h3 class="gl-term">{esc(e["term"])}</h3>')
         out.append(f'    <p class="gl-def">{esc(e["definition"])}</p>')
-        out.append(f'    <p class="gl-src">Taught in '
-                   f'<a href="{SITE}/{OUT_DIR}/{e["deck"]}.html">{esc(e["deck_name"])}</a> '
-                   f'&middot; <a href="{SITE}/?deck={e["deck"]}">study these cards</a></p>')
+        if e["links"]:
+            first_id = e["links"][0][0]
+            taught = ", ".join(f'<a href="{SITE}/{OUT_DIR}/{did}.html">{esc(name)}</a>' for did, name in e["links"][:3])
+            out.append(f'    <p class="gl-src">Taught in {taught} '
+                       f'&middot; <a href="{SITE}/?deck={first_id}">study these cards</a></p>')
         out.append("  </div>")
     out.append('  <p class="gl-empty" id="gl-empty" hidden>No term matches that. '
                'Try a shorter word.</p>')

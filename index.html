@@ -3971,6 +3971,19 @@ html,body{overflow-x:clip;}
   // A track's decks in catalog order, as indices into decks.
   // A track's topics in path order: foundations first.
   function trackDeckIdx(trk){ return pathDecks(trk); }
+  // The career's essential questions (a curated subset of existing cards), so that a
+  // short preparation window covers the highest-value cards first.
+  function essentialRefs(trk){
+    var set = ESSENTIALS && ESSENTIALS[trk];
+    return set ? essentialsCards(set) : [];
+  }
+  function essentialsFirst(list, trk){
+    var ess = {}, front = [], rest = [];
+    essentialRefs(trk).forEach(function(r, k){ ess[r.d + ':' + r.c] = k + 1; });
+    list.forEach(function(r){ (ess[r.d + ':' + r.c] ? front : rest).push(r); });
+    front.sort(function(a, b){ return ess[a.d + ':' + a.c] - ess[b.d + ':' + b.c]; });
+    return front.concat(rest);
+  }
   function ivPlan(){
     var v = getInterview();
     if (!v || !decks.length) { return null; }
@@ -3986,6 +3999,7 @@ html,body{overflow-x:clip;}
         if (cs && isCardDue(cs, now)) { due.push({ d: i, c: c }); }
       }
     });
+    unseen = essentialsFirst(unseen, v.track);
     var cram = days >= 0 && days <= CRAM_DAYS;
     // Today counts as a learning day, so an interview in 10 days leaves 8 for
     // new cards and 2 for the cram.
@@ -3997,7 +4011,8 @@ html,body{overflow-x:clip;}
              cramN: cramQueue(v).length };
   }
   // Missed last time, then shaky (a lapse, or known only once), then starred,
-  // then the first two cards of each topic not yet opened: the core of each.
+  // then unseen essential questions (or, for a career without a curated set, the
+  // first two cards of each topic not yet opened: the core of each).
   function cramQueue(v){
     var seen = {}, q = [], lists = [[], [], [], []];
     trackDeckIdx(v.track).forEach(function(i){
@@ -4010,6 +4025,10 @@ html,body{overflow-x:clip;}
         if (!cs && fresh < 2) { lists[3].push([i, c]); fresh++; }
       }
     });
+    // With essentials for this career, unseen essentials replace "the first two
+    // cards of each unopened topic" as the core to cover in the last 48 hours.
+    var essUnseen = essentialRefs(v.track).filter(function(r){ return !getCardState(decks[r.d].id, r.c); });
+    if (essUnseen.length) { lists[3] = essUnseen.map(function(r){ return [r.d, r.c]; }); }
     lists.forEach(function(list){
       list.forEach(function(r){
         var k = r[0] + ':' + r[1];
