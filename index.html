@@ -1933,7 +1933,19 @@ html,body{overflow-x:clip;}
   // via the Supabase dashboard. visitor_id is a random id stored in this browser only,
   // not tied to any account, and only used to tell total loads apart from unique browsers.
   var VISITOR_ID_KEY = 'flashprep_visitor_id_v1';
+  // Automated browsers, crawlers and local test runs are not people: record nothing
+  // for them, so the numbers in the dashboard are real visitors only.
+  var NOT_A_PERSON = (function(){
+    try{
+      if (navigator.webdriver) return true;
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|quora link|pingdom|monitor/i.test(navigator.userAgent || '')) return true;
+      var h = location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '' || location.protocol === 'file:') return true;
+    }catch(e){}
+    return false;
+  })();
   function getVisitorId(){
+    if (NOT_A_PERSON) return null;
     try{
       var id = localStorage.getItem(VISITOR_ID_KEY);
       if (!id){
@@ -1982,6 +1994,46 @@ html,body{overflow-x:clip;}
       if (currentUser) { row.user_id = currentUser.id; }
       sb.from('events').insert(row).then(function(){}, function(){});
     }catch(e){ /* never let analytics break the page */ }
+  }
+
+  // Sends one event in a way that survives the tab closing (fetch keepalive), for
+  // the moment someone leaves mid-session. No user_id: the row has to insert
+  // without an auth header, so props.signed_in carries that instead.
+  function trackOnLeave(name, props){
+    try{
+      var visitorId = getVisitorId();
+      if (!visitorId || !window.fetch) return;
+      fetch(SUPABASE_URL + '/rest/v1/events', {
+        method: 'POST', keepalive: true,
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                   'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ visitor_id: visitorId, name: name, props: props || {} })
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  // --- Where visitors come from ---
+  // utm_* tags (e.g. ?utm_source=uni-finance-soc&utm_campaign=freshers) or a short
+  // ?ref= code, plus the referring site. Recorded once per page load as a "landing"
+  // event; the very first one a browser ever had is also kept, so later visits can
+  // still be credited to the channel that first brought the person in.
+  var ATTR_KEY = 'vp-first-touch-v1';
+  function landingSource(){
+    var q = {}; try{ new URLSearchParams(location.search).forEach(function(v, k){ q[k] = v; }); }catch(e){}
+    var ref = ''; try{ ref = document.referrer ? new URL(document.referrer).hostname : ''; }catch(e){}
+    if (ref === location.hostname) ref = '';
+    var src = {
+      source: q.utm_source || q.ref || '', medium: q.utm_medium || '', campaign: q.utm_campaign || '',
+      content: q.utm_content || '', referrer: ref, path: location.pathname + location.hash.split('?')[0]
+    };
+    var first = null;
+    try{
+      first = JSON.parse(localStorage.getItem(ATTR_KEY) || 'null');
+      if (!first){ first = Object.assign({ at: new Date().toISOString() }, src); localStorage.setItem(ATTR_KEY, JSON.stringify(first)); }
+    }catch(e){}
+    src.first_source = first ? (first.source || first.referrer || 'direct') : '';
+    src.first_campaign = first ? first.campaign : '';
+    return src;
   }
 
   // For events that should fire at most once per visit.
@@ -4069,7 +4121,7 @@ html,body{overflow-x:clip;}
     sessionEnded = true;
     var deck = decks[state.deckIndex];
     var reviewed = state.tally.again + state.tally.good + state.tally.easy;
-    track('session_end', {
+    (how === 'closed' ? trackOnLeave : track)('session_end', {
       how: how,
       deck: state.mixed ? 'all-due' : (deck ? deck.id : null),
       reviewed: reviewed,
@@ -5005,6 +5057,9 @@ html,body{overflow-x:clip;}
     syncFaces();
     els.ratingRow.hidden = !state.flipped;
     syncMoreBtn();
+    // Shows whether people who open a topic read any answers, as distinct from
+    // rating them: the step between deck_open and first_review.
+    if (state.flipped) { var fd = currentDeck(); trackOnce('first_flip', { deck: fd && fd.id }); }
   }
 
   function rate(quality){
@@ -5576,6 +5631,12 @@ html,body{overflow-x:clip;}
 
   init();
   logVisit();
+  track('landing', landingSource());
+  // Closing the tab mid-session never reached endSession before, so most abandoned
+  // sessions went unrecorded. pagehide fires on close, reload and mobile app-switch.
+  window.addEventListener('pagehide', function(){
+    if (els.study && !els.study.hidden) { endSession('closed'); }
+  });
 })();
 </script>
 

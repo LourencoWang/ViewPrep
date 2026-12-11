@@ -249,6 +249,7 @@ JS = r"""
 
   function start(seed){
     g = MK.newGame(seed); g.fvShown = false;
+    if (window.vpTrack) { vpTrack('mm_start', { game: g.c.name }); }
     $('mk-seed').textContent = String(seed);
     $('mk-name').textContent = g.c.name; $('mk-rule').textContent = g.c.rule;
     $('mk-info').hidden = true; $('mk-result').hidden = true; $('mk-result').innerHTML = '';
@@ -318,6 +319,7 @@ JS = r"""
   }
   function toStage5(){
     g.stage = 5; var r = MK.settle(g); setForm(false); fb('');
+    if (window.vpTrack) { vpTrack('mm_done', { game: g.c.name, rounds: g.round }); }
     stageText('Stage 5: settlement', 'The contract pays ' + r.X + '. ' + g.c.rule.split('.')[0] + ': the outcome was ' + g.vals.map(function(v, i){ return g.c.parts[i][1].coin ? (v ? 'H' : 'T') : v; }).join(', ') + '.');
     var rows = g.quotes.map(function(q){
       return '<tr><td>' + (q.stage === 1 ? 'First quote' : q.stage === 2 ? 'After the news' : 'Round ' + (q.round + 1)) + '</td><td class="n">' + f2(q.bid) + ' / ' + f2(q.ask) +
@@ -414,5 +416,6 @@ def body(esc, site):
              "small edge. That is why the feedback looks at the quotes themselves. For quick arithmetic practice, try the "
              f'<a href="{site}/mental-maths.html">mental maths trainer</a>.</p>')
     o.append("  </div>")
+    o.append('  <script src="/assets/vplog.js" defer></script>')
     o.append("  <script>" + JS + "</script>")
     return "\n".join(o)

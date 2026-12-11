@@ -576,6 +576,7 @@ JS = r"""
 
   function start(o){
     S = new Session(o || opts()).start();
+    if (window.vpTrack) { vpTrack('drill_start', { mode: S.mode, set: S.set, level: S.level }); }
     $('mm-what').textContent = describe(S);
     $('mm-timer').hidden = !S.deadline; $('mm-track').hidden = !S.deadline;
     $('mm-learn').hidden = true; $('mm-msg').textContent = ''; $('mm-late').hidden = true;
@@ -648,6 +649,7 @@ JS = r"""
     if (!S) { return; }
     S.finish();
     var st = S.stats(), rec = MM.saveSession(S), h = MM.loadHistory();
+    if (window.vpTrack) { vpTrack('drill_done', { mode: S.mode, set: S.set, level: S.level, attempted: st.attempted, correct: st.correct, net: st.net }); }
     $('mm-res-what').textContent = describe(S);
     var k = [['Correct', st.correct], ['Attempted', st.attempted], ['Accuracy', st.attempted ? Math.round(st.accuracy * 100) + '%' : '–'],
              ['Correct per minute', fmt(rd(st.perMin, 1), 1)], ['Skipped', st.skipped]];
@@ -796,5 +798,6 @@ def body(esc, site):
              f'pricing under uncertainty try <a href="{site}/market-making.html">market-making practice</a>.</p>')
     o.append("  <p>Your history is saved in this browser only. It does not touch your flashcard progress.</p>")
     o.append("  </div>")
+    o.append('  <script src="/assets/vplog.js" defer></script>')
     o.append("  <script>" + JS + "</script>")
     return "\n".join(o)

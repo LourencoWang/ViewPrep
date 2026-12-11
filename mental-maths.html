@@ -793,6 +793,7 @@ html,body{overflow-x:clip;}
   <p>Speed comes from a few habits: split numbers at a round value (47 &times; 6 is 40 &times; 6 plus 7 &times; 6), know the eighths and sixteenths as decimals, and turn percentages into fractions where you can. For the finance sums, anchor on one unit first: one basis point of the amount, one pip on the notional, one basis point of DV01. For the full formulas behind the bigger questions, see the <a href="https://viewprep.net/calculators.html">calculators</a>, and for pricing under uncertainty try <a href="https://viewprep.net/market-making.html">market-making practice</a>.</p>
   <p>Your history is saved in this browser only. It does not touch your flashcard progress.</p>
   </div>
+  <script src="/assets/vplog.js" defer></script>
   <script>
 (function(){
   'use strict';
@@ -1245,6 +1246,7 @@ html,body{overflow-x:clip;}
 
   function start(o){
     S = new Session(o || opts()).start();
+    if (window.vpTrack) { vpTrack('drill_start', { mode: S.mode, set: S.set, level: S.level }); }
     $('mm-what').textContent = describe(S);
     $('mm-timer').hidden = !S.deadline; $('mm-track').hidden = !S.deadline;
     $('mm-learn').hidden = true; $('mm-msg').textContent = ''; $('mm-late').hidden = true;
@@ -1317,6 +1319,7 @@ html,body{overflow-x:clip;}
     if (!S) { return; }
     S.finish();
     var st = S.stats(), rec = MM.saveSession(S), h = MM.loadHistory();
+    if (window.vpTrack) { vpTrack('drill_done', { mode: S.mode, set: S.set, level: S.level, attempted: st.attempted, correct: st.correct, net: st.net }); }
     $('mm-res-what').textContent = describe(S);
     var k = [['Correct', st.correct], ['Attempted', st.attempted], ['Accuracy', st.attempted ? Math.round(st.accuracy * 100) + '%' : '–'],
              ['Correct per minute', fmt(rd(st.perMin, 1), 1)], ['Skipped', st.skipped]];
