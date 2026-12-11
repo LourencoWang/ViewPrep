@@ -366,6 +366,10 @@
 - **stpitch**: hfpitch (stock pitch) parallels this deck for hedge funds: hfpitch.18 (pushback) mirrors stpitch.22, hfcatalysts.01 and .08 mirror stpitch.05 and .04, hfrisk.11 (stop-losses) and hfsizing touch stpitch.08, .10 and n2. Different products and jobs; left alone.
 - **stpitch**: strates.11 and stdesk.09 (bond carry) and stfx.12 (FX carry) define carry; stpitch.12 keeps only the timing angle for a pitch.
 - **stpitch**: stprob.23 (why not stake everything on a positive-EV bet) complements stpitch.11 and n1.
+- **stprob**: stprob.24 (Kelly on a 60% even-money bet) duplicates hfsizing.06 in the hedge fund track; shared fundamental framed for each job.
+- **stprob**: stpitch.09 (break-even hit rate) and stpitch.11 (expected value of a trade) apply expected value to trade pitches and complement this deck rather than duplicate it.
+- **stprob**: stprob.n1 mentions why protection against large falls trades at higher implied volatility, which stvol.07 (skew) explains in depth.
+- **stprob**: stprob.19 (variance of sums and diversification) is a shared fundamental with the asset management track.
 - **stquickmaths**: Questions 04, 05, 08 and 09 drill the same DV01 and duration arithmetic as stbonds.11/.13 and strates.15; question 10 mirrors stfx.08 with different rates; question 11 mirrors stoptions.17. Appropriate for a quick-maths set.
 - **strates**: hfmacro.06 duplicates strates.06 (bull and bear steepeners and flatteners) and hfmacro.03 / awmfixedincome.17 overlap strates.12 on breakevens: cross-career shared fundamentals, outside my assignment.
 - **strates**: stmacro.15 (real yield from nominal and breakeven moves) is close to strates.12 but tests a different calculation; fine as is.
@@ -385,6 +389,13 @@
 - **wmbusiness**: wmbusiness.09 (tiered fee total) teaches the same costs-in-pounds lesson as awmclients.17; the tiering trap is distinct, so both kept.
 - **wmbusiness**: wmbusiness.07 overlaps awmregulation.15 (RDR: independent and restricted advice).
 - **wmbusiness**: Outside the career: wmbusiness.18 mirrors awmbusiness.13 (organic growth) and wmbusiness.20 mirrors awmbusiness.12 (operating leverage), framed for asset managers there.
+- **wmhnw**: wmhnw.n2 builds on awmretirement.18 (transferable nil-rate and residence bands on a £1.2m estate); same mechanics, the new card's objective is the taper above £2m.
+- **wmhnw**: wmhnw.n1 overlaps awmretirement.19 on the seven-year rule, gifts out of surplus income and gifts with reservation; it is framed as a liquidity-versus-tax judgement for a wealthy client.
+- **wmhnw**: wmhnw.07 and 08 overlap awmclients.22 (founder with 70% of wealth in own shares). Kept as the specialist treatment; awmclients.22 could stay as the conversation card.
+- **wmhnw**: wmhnw.15 (now including heirs) overlaps awmclients.20 (relationships with clients' children).
+- **wmhnw**: wmbusiness.14 (identical LTV calculation) was merged into wmhnw.14.
+- **wmhnw**: wmhnw.22 (running an HNW review) is close to awmclients.12 (why reviews matter); different objectives.
+- **wmhnw**: awmretirement.17 already uses the £2.5m Business Relief allowance; figures agree with wmhnw.05 and n3.
 - **wmprotection**: wmprotection.01 overlaps awmplanning.05 (why protection belongs in a plan and the main types); that card could be trimmed to its planning-order angle or rely on this deck.
 - **wmprotection**: wmprotection.n1 uses the taper relief rules drilled in awmretirement.19; the card's objective is the insurance design, not the rule.
 - **wmprotection**: Death-in-service benefits stay outside inheritance tax from April 2027 (confirmed); awmretirement.22 already says so.

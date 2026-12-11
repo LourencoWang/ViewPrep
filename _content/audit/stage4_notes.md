@@ -60,3 +60,5 @@
 - ibdcm.n1/.n2 ~ pedebt.16/.17, pcstructure.10/.11 (cross-career). ibdealprocess.n1/.n3 ~ pesourcing.12, peexits.06.
 - hfsizing.06 = stprob.24 (same 60% even-money Kelly) - change numbers in one.
 - hfperformance.15 ~ hfstrategies.19; hfpitch.n1 ~ hfstrategies.18; hfcatalysts.13/.16 ~ ibspecial.12/.14/.22; hfcatalysts.05 ~ erearnings.03; hfpitch.15 ~ erpitch.13.
+- WM tax (verified by coordinator via search, Dec 2026): Oct 2026 Budget cut BADR lifetime limit to £500k from 6 April 2027 (18% rate unchanged); property income rates 24/44/49% from April 2027 with finance cost credit at 24% (raised from the Nov 2025 Budget's 22/42/47). Both subject to Finance Bill 2026-27. CHECK all other decks (awmplanning, awmretirement, awmclients, wmbusiness, pe/ib tax mentions) agree: BADR limit, dividend rates (+2pp from April 2026), property rates, BR/APR £2.5m allowance transferable.
+- awmclients.03/.02/.22/.20 overlap wmbusiness/wmhnw; awmplanning.05 ~ wmprotection.01; awmbusiness.12-13 ~ wmbusiness.18/.20.
