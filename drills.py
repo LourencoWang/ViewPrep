@@ -793,7 +793,7 @@ def body(esc, site):
     o.append("  <h2>Getting faster</h2>")
     o.append("  <p>Speed comes from a few habits: split numbers at a round value (47 &times; 6 is 40 &times; 6 plus 7 &times; 6), "
              "know the eighths and sixteenths as decimals, and turn percentages into fractions where you can. For the finance sums, "
-             "anchor on one unit first: one basis point of the amount, one pip on the notional, one basis point of DV01. "
+             "anchor on one unit first: one basis point of the amount, one pip on the notional, or the DV01, which is already the P&amp;L for a one basis point move. "
              f'For the full formulas behind the bigger questions, see the <a href="{site}/calculators.html">calculators</a>, and for '
              f'pricing under uncertainty try <a href="{site}/market-making.html">market-making practice</a>.</p>')
     o.append("  <p>Your history is saved in this browser only. It does not touch your flashcard progress.</p>")

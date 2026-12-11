@@ -173,7 +173,7 @@ JS = r"""
         wide = ratios.filter(function(r){ return r > 1.3; }).length, n = ratios.length;
     var wv = tight * 2 > n ? 'Tight for the uncertainty' : wide * 2 > n ? 'Wide for the uncertainty' : tight + wide === 0 ? 'Sensible for the uncertainty' : 'Mostly sensible';
     var wd = 'Your widths ran from ' + f2(Math.min.apply(null, all.map(function(q){ return q.width; }))) + ' to ' + f2(Math.max.apply(null, all.map(function(q){ return q.width; }))) +
-      ', against a standard deviation of ' + f2(q1.sd) + ' before the news and ' + f2(q2.sd) + ' after. Roughly a third to just over one standard deviation is a sensible range here: much tighter and better-informed traders pick you off; much wider and you trade very little. ';
+      ', against a standard deviation of ' + f2(q1.sd) + ' before the news and ' + f2(q2.sd) + ' after. Roughly a third to just over one standard deviation is a sensible range here: much tighter and better-informed traders pick you off; much wider and, in a real market, other dealers would quote inside you and take the business (here the width limit stands in for that). ';
     if (q2.sd < q1.sd * 0.9) { wd += q2.width < q1.width - 1e-9 ? 'You narrowed your quote when the news cut the uncertainty, which is right.' : 'The news cut the uncertainty, but your quote did not get narrower.'; }
     else if (q2.sd > q1.sd * 1.1) { wd += q2.width > q1.width + 1e-9 ? 'The news made the outcome less certain and you widened, which is right.' : 'The news made the outcome less certain; a wider quote would have been reasonable.'; }
     out.push({ key: 'width', aspect: 'Width against uncertainty', verdict: wv, detail: wd });
@@ -187,13 +187,16 @@ JS = r"""
         'When long, moving your mid below fair value makes buyers likelier and sellers less likely, which brings the position back; when short, move it above.' +
         (declined ? ' ' + declined + (declined === 1 ? ' trade was' : ' trades were') + ' declined because you were at your limit of ' + g.limit + '.' : '') });
     // 4. reaction to news
-    var move = q2.ev - q1.ev, yours = q2.mid - q1.mid, rv;
-    if (Math.abs(q2.mid - q2.ev) <= 0.25 * sdx(q2)) { rv = Math.abs(move) < 0.01 && Math.abs(yours) < 0.01 ? 'Rightly held' : 'Reacted well'; }
-    else if (Math.abs(move) < 0.01) { rv = 'Moved without reason'; }
-    else if (yours * move > 0) { rv = Math.abs(yours) < Math.abs(move) ? 'Right way, not far enough' : 'Right way, too far'; }
-    else { rv = 'Did not react'; }
+    var move = q2.ev - q1.ev, yours = q2.mid - q1.mid, near = 0.25 * sdx(q2), rv, extra = '';
+    if (Math.abs(q2.mid - q2.ev) <= near) { rv = Math.abs(move) < 0.01 && Math.abs(yours) < 0.01 ? 'Rightly held' : 'Reacted well'; }
+    else if (Math.abs(move) < 0.01) { rv = Math.abs(yours) < 0.01 ? 'Rightly held' : 'Moved without reason'; }
+    else if (Math.abs(yours) < 0.01) { rv = 'Did not react'; }
+    else if (yours * move < 0) { rv = 'Moved the wrong way'; }
+    else if (Math.abs(yours - move) <= near) { rv = 'Moved by the right amount';
+      extra = ' Your first quote was off-centre, though, so the new one is too: aim for the new fair value, not just the change.'; }
+    else { rv = Math.abs(yours) < Math.abs(move) ? 'Right way, not far enough' : 'Right way, too far'; }
     out.push({ key: 'news', aspect: 'Reacting to information', verdict: rv,
-      detail: MK.revealText(g) + ' That moved fair value from ' + f2(q1.ev) + ' to ' + f2(q2.ev) + '; your mid moved from ' + f2(q1.mid) + ' to ' + f2(q2.mid) + '.' });
+      detail: MK.revealText(g) + ' That moved fair value from ' + f2(q1.ev) + ' to ' + f2(q2.ev) + '; your mid moved from ' + f2(q1.mid) + ' to ' + f2(q2.mid) + '.' + extra });
     return out;
   };
   MK.settle = function(g){
@@ -261,7 +264,8 @@ JS = r"""
   function describeQuote(q, f){
     var off = q.mid - f.ev;
     return 'Your mid, ' + f2(q.mid) + ', is ' + (Math.abs(off) < 0.005 ? 'exactly on fair value' : f2(Math.abs(off)) + (off > 0 ? ' above' : ' below') + ' fair value') +
-      '; your width, ' + f2(q.width) + ', is ' + f2(q.width / Math.max(f.sd, 1e-9)) + ' standard deviations.';
+      '; your width, ' + f2(q.width) + (f.sd < 1e-9 ? ', is all margin: the payout is now certain, so a narrow quote around it carries no risk.'
+        : ', is ' + f2(q.width / f.sd) + ' standard deviations.');
   }
   function summary(ts){
     var b = ts.filter(function(t){ return t.side === 'buy' && !t.declined; }), s = ts.filter(function(t){ return t.side === 'sell' && !t.declined; });
@@ -330,7 +334,9 @@ JS = r"""
       '<div><dt>Cost of informed flow</dt><dd>' + money(r.adverse) + '</dd></div>' +
       '<div><dt>Luck on random flow</dt><dd>' + money(r.chance) + '</dd></div></dl>' +
       '<p class="dr-note">Edge is what your trades were worth at the fair value you knew when you made them. Informed counterparties traded ' + r.informed.n +
-      ' times with you, and those trades cost ' + money(r.adverse) + ' against that edge: that is adverse selection. The rest is the luck of the final outcome on ' +
+      ' times with you, and those trades ' + (r.adverse > 0.005
+        ? 'came out ' + money(r.adverse).slice(1) + ' better than that edge, which can happen only when your offer was below fair value or your bid above it; normally informed flow costs you money, and that cost is adverse selection.'
+        : 'cost you ' + money(-r.adverse).replace('+', '') + ' against that edge: that is adverse selection.') + ' The rest is the luck of the final outcome on ' +
       r.uninformed.n + ' random trades. The three add up to your realised P&amp;L.</p>' +
       '<p class="mk-luck">A well-reasoned quote can lose money by chance, and a poor one can make money. Judge this game by the four checks below rather than by the P&amp;L alone.</p>' +
       '<h3>Your quotes</h3><dl class="mk-fbk">' + r.feedback.map(function(x){

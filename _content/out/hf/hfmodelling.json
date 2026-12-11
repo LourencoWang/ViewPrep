@@ -3,22 +3,10 @@
  "tag": "Modelling",
  "name": "Financial modelling",
  "description": "How investors build driver-based models, test scenarios and turn forecasts into trading decisions.",
- "intro": "A hedge fund analyst models a company to decide whether to own it, short it or ignore it, not to support a deal. That changes everything about the model: it is built around the few drivers that move earnings, measured against consensus, stress-tested in scenarios and updated every time new information arrives. Interviewers test this because it shows whether you understand how a business makes money and where the market might be wrong. This deck covers driver-based and top-down forecasts, key drivers by sector, operating leverage, mix, interest, tax, share count and currency effects, cash flow, alternative data, consensus bridges, previews and post-results updates, scenarios and skew, sense checks, and how a model becomes a trade.",
+ "intro": "A hedge fund analyst models a company to decide whether to own it, short it or ignore it, not to support a deal. Unlike a banker's model, which must be complete and defensible for a transaction, it is built around the few drivers that move earnings and can stay light wherever detail would not change the decision. Its key output is the gap between your forecasts and consensus, the average forecast of the analysts who cover the company, because the share price already reflects consensus. Every sector has its own drivers: like-for-like sales and space for a retailer; load factor, yield and fuel for an airline; churn and net revenue retention for subscription software; loan growth, net interest margin and impairments for a bank. Interviewers test modelling because it shows whether you understand how a business makes money and where the market might be wrong. This deck covers driver-based and top-down forecasts, operating leverage, mix, interest, tax, share count and currency, cash flow, alternative data, the bridge to consensus, positioning into results and updating after them, scenarios and skew, sense checks, and how a model becomes a trade.",
  "track": "hf",
  "level": "intermediate",
  "cards": [
-  {
-   "id": "hfmodelling.01",
-   "q": "How does a hedge fund analyst's model differ from the model a banker builds for a deal?",
-   "takeaway": "A banker's model supports a price for a transaction; an investor's model exists to find where the market's expectations are wrong.",
-   "a": "A banker's model is built to support a transaction: a merger model, a leveraged buyout or a valuation for a sale, with a full three-statement structure, financing schedules and outputs a client and lawyers can rely on. It needs to be complete and defensible. A hedge fund analyst's model has a different job: to decide whether to own or short a share, and how much. It is built around the handful of drivers that move earnings, such as volumes, prices and margins, and its key output is the gap between your forecasts and consensus, the average forecast of the analysts who cover the company, because the share price already reflects consensus. It is updated every quarter and often every week as new data arrives, and it is usually lighter elsewhere: an investor rarely needs a detailed debt schedule for a company with little debt. A good investor model answers one question clearly: what does the market have to believe at today's price, and why is it wrong?",
-   "diagram": "split('BANKER MODEL', ['Supports a deal price', 'Complete three statements', 'Financing and structure', 'Built once per deal', 'Must be defensible'], 'INVESTOR MODEL', ['Supports a trade', 'Few key drivers', 'Gap versus consensus', 'Updated constantly', 'Must find the edge'])",
-   "points": [
-    "Banker: complete, defensible three-statement model with financing schedules for a client.",
-    "Investor: built around the few drivers of earnings; key output is the gap to consensus.",
-    "Updated quarterly or weekly; answers what the price implies and why that is wrong."
-   ]
-  },
   {
    "id": "hfmodelling.02",
    "q": "What is a driver-based forecast, and why is it better than growing last year's revenue by a percentage?",
@@ -40,18 +28,6 @@
     "Top-down: £3bn market × 10% share = £300m, £312m next year if share holds.",
     "15% growth for five years in a 4% market implies share rising from 10% to about 16.5%.",
     "Catches forecasts that quietly assume a company outgrows its market forever."
-   ]
-  },
-  {
-   "id": "hfmodelling.04",
-   "q": "Which drivers would you focus on when modelling a retailer, an airline, a software company and a bank?",
-   "takeaway": "Every sector has a few operating numbers that drive its profits; naming them, and knowing which one the market is debating, shows you understand the business.",
-   "a": "For a retailer, the drivers are like-for-like sales growth, the change in sales from stores open in both periods, which strips out openings; the change in selling space; and gross margin, which depends on pricing and discounting. For an airline, capacity, the seats and distance flown; load factor, the share of seats filled; yield, the average fare per passenger per kilometre; and fuel cost. For a subscription software company, annual recurring revenue, the yearly value of current subscriptions; new customer wins; churn, the share of customers who leave; and net revenue retention, how much existing customers spend this year compared with last. For a bank, loan growth; net interest margin, the interest it earns less the interest it pays, as a share of its loans and other interest-earning assets; and impairments, the losses it expects on bad loans. Interviewers ask this to see whether you think in drivers. Naming them is the start; knowing which one the market is currently debating for a given company is what makes a model useful.",
-   "diagram": "table(['Sector', 'Key drivers'], [['Retailer', 'Like-for-like sales, space, gross margin'], ['Airline', 'Capacity, load factor, yield, fuel'], ['Software', 'Recurring revenue, churn, retention'], ['Bank', 'Loan growth, interest margin, bad debts']], title='WHAT DRIVES EACH SECTOR', widths=[100, 340])",
-   "points": [
-    "Retailer: like-for-like sales, space, gross margin. Airline: capacity, load factor, yield, fuel.",
-    "Software: recurring revenue, wins, churn, net revenue retention. Bank: loan growth, net interest margin, impairments.",
-    "Know which driver the market is debating now."
    ]
   },
   {
@@ -160,13 +136,14 @@
   },
   {
    "id": "hfmodelling.12",
-   "q": "What are leading indicators and alternative data, and how do investors use them in a model?",
-   "takeaway": "Outside data that tracks a company's drivers before it reports lets an investor update forecasts ahead of consensus, provided it is lawfully obtained.",
-   "a": "Companies report quarterly or half-yearly, but their drivers move every day. Leading indicators are published figures that move ahead of, or with, a company's results: industry sales statistics, airport passenger numbers, housing transactions, commodity prices. Alternative data is less conventional information, such as aggregated and anonymised card spending, website traffic, app downloads, job adverts or prices scraped from websites. A fund modelling a retailer might track weekly card spending at its stores; if that points to like-for-like growth of 5% while consensus assumes 2%, the model shows how much earnings would beat. The data is noisy, so it is checked against past reported figures before it is trusted. It must also be lawfully sourced. In the UK, trading on inside information, precise information that has not been made public and would be likely to have a significant effect on the price if it were, is market abuse under rules the FCA enforces, so funds run compliance checks on data sources, for example to confirm that personal data has been anonymised and that the provider had the right to sell it.",
+   "q": "Card-spending data suggests a retailer's like-for-like sales are growing 5% while consensus expects 2%. How would you use it, and what must you check first?",
+   "takeaway": "Map the data to the model's drivers to size the likely beat, but first test it against past reported results and confirm it was lawfully obtained.",
+   "a": "Companies report quarterly or half-yearly, but their drivers move every day. Leading indicators are published figures that move ahead of, or with, a company's results, such as industry sales statistics or housing transactions. Alternative data is less conventional: aggregated and anonymised card spending, website traffic, app downloads, job adverts or prices scraped from websites. Here the card data points to like-for-like growth of 5% against consensus of 2%, so the model shows how much revenue and, through operating leverage, profit would beat. Before trusting it, test it against past reported figures: if the panel has overstated reported growth by about a point in recent quarters, the signal is nearer 4%. Check that it covers the right stores and channels, and ask whether the market already knows, since many funds buy the same data. It must also be lawfully sourced. In the UK, trading on inside information, precise information that has not been made public and would be likely to have a significant effect on the price if it were, is market abuse under rules the FCA enforces, so funds run compliance checks on data sources, for example to confirm that personal data has been anonymised and that the provider had the right to sell it.",
    "points": [
-    "Leading indicators: industry sales, airport passengers, housing transactions, commodity prices.",
-    "Alternative data: card spending, web traffic, app downloads, job adverts, scraped prices; test against past results.",
-    "Trading on inside information is market abuse, so funds check sources and anonymisation."
+    "Leading indicators and alternative data track drivers between reports: industry sales, card spending, web traffic.",
+    "Back-test the panel against reported sales; correct for its usual bias.",
+    "Ask whether the market already has the same data.",
+    "Trading on inside information is market abuse; check sources and anonymisation."
    ]
   },
   {
@@ -183,13 +160,14 @@
   },
   {
    "id": "hfmodelling.14",
-   "q": "What is an earnings preview, and how does a model feed into it?",
-   "takeaway": "A preview sets out what consensus expects, what the fund expects, and which numbers will move the shares, before results are published.",
-   "a": "Before a company reports, an analyst writes a preview for the portfolio manager. It sets out what consensus expects for the headline numbers and the key operating metrics; what the fund's own model expects; what management guided to; and, most importantly, which number the market will focus on. For a software company that might not be revenue but net revenue retention, because the debate is about whether existing customers are cutting spend. The model provides the forecasts and also the sensitivities, such as how much earnings change if that metric comes in a point higher. The preview then sets out a plan: whether to add, trim or hold into results, based on how the shares have moved and what is priced in, and what each likely outcome would mean for the thesis. Having that plan written down in advance stops the team reacting emotionally to the first headline on results morning.",
+   "q": "A company reports next week and its shares have risen 15% in a month. How do you decide whether to add, trim or hold into the results?",
+   "takeaway": "Compare your numbers with consensus and with what the rally implies the market now expects, find the metric that will move the shares, and weigh the skew of outcomes.",
+   "a": "Start with the preview you would write for the portfolio manager anyway: what consensus expects for the headline numbers and key operating metrics, what your model expects, and what management has guided to. Then ask what the share price is saying. A 15% rise in a month usually means investors expect a beat, so the bar the company has to clear is now above published consensus, and a result merely in line can send the shares down. Identify the number the market will focus on; for a software company it might be net revenue retention rather than revenue, because the debate is whether existing customers are cutting spend. Your model provides the sensitivities, such as how much earnings move if that metric comes in a point higher. Then map plausible outcomes to share price moves. If a beat on your numbers is likely but the rally has priced most of it in, the upside is small and the downside on a disappointment large, so trimming may be right even if you expect good results; add only if your view is still well ahead of what the price implies. Write the plan down in advance, so the first headline on results morning does not make the decision for you.",
    "points": [
-    "Covers consensus, the fund's model, guidance and which number the market will focus on.",
-    "Model provides forecasts and sensitivities, e.g. earnings impact of one point on retention.",
-    "Set a written plan to add, trim or hold, avoiding emotional reactions."
+    "A 15% run-up often means expectations have risen above published consensus.",
+    "Find the one metric the market will focus on, not just the headline.",
+    "Map likely outcomes to price moves; add only if the skew still favours you.",
+    "Write the plan down before the numbers arrive."
    ]
   },
   {

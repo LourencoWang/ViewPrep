@@ -1,0 +1,308 @@
+{
+ "deck": "stvol",
+ "career": "st",
+ "summary": "An accurate advanced deck whose main problem was overlap: its gamma scalping card repeated the options deck and its rule-of-16 card repeated the mental maths deck. Gamma scalping merged into stoptions.12, the gamma-versus-theta P&L card absorbed the average-delta intuition from stoptions.14, the generic opener moved to the intro, and the volatility-scaling card was rewritten to a weekly move plus the conditions under which square-root-of-time scaling misleads. The risk-premium card no longer repeats the short-volatility card, and the event-move card now gives the precise straddle-to-standard-deviation link. Order unchanged otherwise: definitions, premium, surface, hedged P&L, selling vol, products, dispersion, expressing a view.",
+ "cards": [
+  {
+   "id": "stvol.01",
+   "original_q": "What does it mean to trade volatility, and why do markets desks treat it as an asset in its own right?",
+   "class": "MOVE",
+   "moved_to": "intro",
+   "outcome_id": null,
+   "revised_q": null,
+   "reason": "A generic 'what does it mean and why does it matter' opener: the idea that a delta-hedged option is a position in volatility is background read once, and .02, .12 and the options deck test it properly. Now the intro.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.02",
+   "original_q": "What is the difference between implied volatility and realised volatility?",
+   "class": "KEEP",
+   "outcome_id": "stvol.02",
+   "revised_q": null,
+   "reason": "Core distinction, precisely explained (how each is computed); the illustrative chart matches the text.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.03",
+   "original_q": "A share has an annualised volatility of 32%. Roughly how big is a typical daily move?",
+   "class": "REWRITE",
+   "outcome_id": "stvol.03",
+   "revised_q": "A share has annualised volatility of 32%. What is a typical one-week move, and when does scaling volatility by the square root of time mislead?",
+   "reason": "The daily-move calculation duplicated stmaths.12 (24% annual to a daily move). Kept the same objective, scaling volatility with the square root of time, but now asks for a weekly move, names the two real mistakes (dividing by 52, adding standard deviations) and explains when the scaling misleads, which is the advanced point.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.04",
+   "original_q": "Why is implied volatility usually higher than the volatility that is later realised?",
+   "class": "REFINE",
+   "outcome_id": "stvol.04",
+   "revised_q": "Why is implied volatility usually higher than the volatility that is later realised?",
+   "reason": "Its second half repeated .13 (steady gains, then a crash). Replaced with the correlation-with-the-portfolio reason sellers demand a premium and the index versus single-stock gap, which links to dispersion in .19.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.05",
+   "original_q": "How can you read the size of move the options market expects from an upcoming event, such as an earnings announcement?",
+   "class": "REFINE",
+   "outcome_id": "stvol.05",
+   "revised_q": "How can you read the size of move the options market expects from an upcoming event, such as an earnings announcement?",
+   "reason": "Added the precise link: an at-the-money straddle prices the average absolute move, about 0.8 standard deviations, so £6 on £100 implies roughly a 7.5% one-standard-deviation move; and that non-event days inflate the straddle.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.06",
+   "original_q": "What is the volatility smile, and why does it exist?",
+   "class": "KEEP",
+   "outcome_id": "stvol.06",
+   "revised_q": null,
+   "reason": "Precise and well reasoned: constant-volatility model versus fat tails; diagram matches the 10% and 14% in the text.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.07",
+   "original_q": "Why do equity index options show a skew, with low-strike puts trading at much higher implied volatility than high-strike calls?",
+   "class": "KEEP",
+   "outcome_id": "stvol.07",
+   "revised_q": null,
+   "reason": "Explains skew with three distinct forces; chart numbers (30, 21, 17) agree with the text.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.08",
+   "original_q": "The 25-delta put trades at 24% implied volatility, at the money at 20% and the 25-delta call at 18%. What is the 25-delta butterfly?",
+   "class": "KEEP",
+   "outcome_id": "stvol.08",
+   "revised_q": null,
+   "reason": "Recomputed: risk reversal 18 - 24 = -6, butterfly (24 + 18) / 2 - 20 = 1; each distractor is a named slip and the table agrees.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.09",
+   "original_q": "What is the volatility term structure, and how does its shape change in a crisis?",
+   "class": "KEEP",
+   "outcome_id": "stvol.09",
+   "revised_q": null,
+   "reason": "Clear on normal upward slope and crisis inversion; chart values match the text (14 to 20, 40 to 26).",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.10",
+   "original_q": "What is gamma scalping, and how does a trader long an option make money from it?",
+   "class": "MERGE",
+   "outcome_id": "stoptions.12",
+   "revised_q": null,
+   "reason": "Gamma scalping repeated stoptions.12 (long gamma buys low and sells high, paying theta). The mechanics, with a worked round trip, are now taught once in the options deck; the volatility-specific P&L stays here in .11 and .12.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.11",
+   "original_q": "A delta-hedged position has gamma of 2,000 shares per £1 move and theta of −£4,000 a day. The share moves £3 today. What is the day's P&L?",
+   "class": "REFINE",
+   "outcome_id": "stvol.11",
+   "revised_q": "A delta-hedged position has gamma of 2,000 shares per £1 move and theta of −£4,000 a day. The share moves £3 today. What is the day's P&L?",
+   "reason": "Absorbed the average-delta intuition from stoptions.14 (delta builds from 0 to 6,000 shares, average 3,000 x £3 = £9,000). Recomputed: 9,000 - 4,000 = 5,000; breakeven 2 since 1,000 x m^2 = 4,000; 2% x 16 = 32%.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.12",
+   "original_q": "Why does a delta-hedged option make money if realised volatility beats implied volatility, whichever way the price goes?",
+   "class": "KEEP",
+   "outcome_id": "stvol.12",
+   "revised_q": null,
+   "reason": "The key advanced idea (theta charges implied, gamma pays realised), stated with the correct variance form and the path-dependence caveat.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.13",
+   "original_q": "Why does systematically selling volatility make steady profits most of the time, and what is the risk?",
+   "class": "KEEP",
+   "outcome_id": "stvol.13",
+   "revised_q": null,
+   "reason": "Strong on short gamma, margin and risk controls; chart (15 then -10) matches the text.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.14",
+   "original_q": "A book is long £50,000 of vega in one-month options and short £50,000 in one-year options. In a sell-off, one-month vol rises 8 points and one-year vol 3. What is the P&L?",
+   "class": "KEEP",
+   "outcome_id": "stvol.14",
+   "revised_q": null,
+   "reason": "Recomputed: 50,000 x 8 - 50,000 x 3 = 250,000; teaches why vega is bucketed by expiry.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.15",
+   "original_q": "What is a volatility index, and what does a reading of 16 tell you?",
+   "class": "KEEP",
+   "outcome_id": "stvol.15",
+   "revised_q": null,
+   "reason": "A technical concept with an applied number (16 means about 1% a day); accurate on construction and why the index cannot be bought.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.16",
+   "original_q": "Why does a long position in volatility index futures tend to lose money over time?",
+   "class": "KEEP",
+   "outcome_id": "stvol.16",
+   "revised_q": null,
+   "reason": "Accurate on contango in volatility futures and the roll cost, with a correct 2-point example.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.17",
+   "original_q": "A variance swap has a vega notional of £100,000 and a strike of 20. Realised volatility comes in at 25%. What does the buyer receive?",
+   "class": "REFINE",
+   "outcome_id": "stvol.17",
+   "revised_q": "A variance swap has a vega notional of £100,000 and a strike of 20. Realised volatility comes in at 25%. What does the buyer receive?",
+   "reason": "Answer and table were right, but the takeaway mixed two comparisons (rise versus fall, variance versus volatility swap). Rewritten to state the calculation directly.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.18",
+   "original_q": "Why does a variance swap's strike usually sit above at-the-money implied volatility, and why are short variance positions often capped?",
+   "class": "KEEP",
+   "outcome_id": "stvol.18",
+   "revised_q": null,
+   "reason": "Correct on 1/K-squared replication, skew lifting the strike and the usual 2.5 times cap on single-stock variance swaps.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "stvol.19",
+   "original_q": "Why is index implied volatility usually lower than the average implied volatility of its member stocks, and what is a dispersion trade?",
+   "class": "KEEP",
+   "outcome_id": "stvol.19",
+   "revised_q": null,
+   "reason": "Recomputed: 0.4 x 900 = 360, square root about 19%; dispersion and correlation risk well explained.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "stvol.20",
+   "original_q": "If you thought implied volatility was too cheap, what trades could express the view, and how do they differ?",
+   "class": "KEEP",
+   "outcome_id": "stvol.20",
+   "revised_q": null,
+   "reason": "Good judgement card: distinguishes realised from implied views and the instruments for each.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  }
+ ],
+ "new_cards": [],
+ "tests": [
+  {
+   "id": "stvol.t1",
+   "original_q": "Explain the difference between implied and realised volatility, and why the first is usually higher.",
+   "class": "KEEP",
+   "outcome_id": "stvol.t1",
+   "revised_q": null,
+   "reason": "Tests both definitions and the reason for the premium."
+  },
+  {
+   "id": "stvol.t2",
+   "original_q": "How does gamma scalping work, and what determines whether it makes money?",
+   "class": "KEEP",
+   "outcome_id": "stvol.t2",
+   "revised_q": null,
+   "reason": "Tests the hedged P&L mechanism and the realised-versus-implied condition; the options deck question was reframed so the two no longer duplicate."
+  },
+  {
+   "id": "stvol.t3",
+   "original_q": "Describe the shape of the equity index volatility surface across strikes and expiries, and what drives it.",
+   "class": "KEEP",
+   "outcome_id": "stvol.t3",
+   "revised_q": null,
+   "reason": "Tests the surface across strikes and expiries with its drivers."
+  },
+  {
+   "id": "stvol.t4",
+   "original_q": "A variance swap has a vega notional of £100,000 and a strike of 20. What is the payoff if realised volatility is 15%, and how does it compare with a volatility swap?",
+   "class": "KEEP",
+   "outcome_id": "stvol.t4",
+   "revised_q": null,
+   "reason": "Recomputed: 2,500 x (225 - 400) = -437,500 against -500,000 for a volatility swap."
+  },
+  {
+   "id": "stvol.t5",
+   "original_q": "Why can selling volatility look like an excellent strategy for years and then fail, and how should a desk manage it?",
+   "class": "KEEP",
+   "outcome_id": "stvol.t5",
+   "revised_q": null,
+   "reason": "Tests the failure mode of selling volatility and the controls."
+  }
+ ],
+ "new_tests": [],
+ "essentials": [
+  "stvol.02",
+  "stvol.03",
+  "stvol.04",
+  "stvol.07",
+  "stvol.12"
+ ],
+ "glossary": [
+  {
+   "term": "Volatility",
+   "definition": "The annualised standard deviation of an asset's returns: a measure of how widely its price moves, whichever direction."
+  },
+  {
+   "term": "Rule of 16",
+   "definition": "Because √252 trading days is about 16, an annual volatility divided by 16 gives the typical one-day move: 16% annual volatility is about 1% a day."
+  },
+  {
+   "term": "Variance risk premium",
+   "definition": "The tendency of implied volatility to exceed the volatility later realised, the compensation option sellers earn for bearing crash risk."
+  },
+  {
+   "term": "Volatility skew",
+   "definition": "The pattern in which implied volatility differs by strike; in equity indices, low-strike puts trade at higher implied volatility than high-strike calls."
+  },
+  {
+   "term": "Vega notional",
+   "definition": "The size of a variance or volatility swap expressed as the approximate gain or loss per volatility point near the strike."
+  },
+  {
+   "term": "Dispersion trade",
+   "definition": "Selling index volatility and buying volatility on the index's members, a bet that stocks move a lot but independently; effectively short correlation."
+  }
+ ],
+ "cross_career": [
+  "stmaths.12 (24% annual volatility to a daily move) duplicated the old stvol.03; I reframed stvol.03 to weekly scaling and its limits, so stmaths.12 can stay as the arithmetic drill.",
+  "hfrisk.02 and awmperformance.07 (annualising daily or monthly volatility) use the same square-root-of-time rule from the other direction; framed for different jobs, left alone.",
+  "hfcatalysts.04 (implied move from an at-the-money straddle) overlaps stvol.05; the hedge fund card is a calculation, this one the interpretation.",
+  "ibmarkets.12 (what equity market volatility measures, for an ECM banker) overlaps stvol.15 at a lighter level."
+ ],
+ "examples": [
+  {
+   "before": "A share has an annualised volatility of 32%. Roughly how big is a typical daily move?",
+   "after": "A share has annualised volatility of 32%. What is a typical one-week move, and when does scaling volatility by the square root of time mislead?",
+   "why": "Removes a duplicate of a mental maths card and tests the assumption behind the rule, which is what an advanced interviewer probes."
+  },
+  {
+   "before": "What is gamma scalping, and how does a trader long an option make money from it?",
+   "after": "(merged into stoptions.12) What does it mean to be long or short gamma, and what is gamma scalping?",
+   "why": "The same mechanism was taught in two decks; it now sits once at the level where it is first needed."
+  },
+  {
+   "before": "What does it mean to trade volatility, and why do markets desks treat it as an asset in its own right?",
+   "after": "(moved to the intro)",
+   "why": "Generic framing that is read once; the cards on realised versus implied and hedged P&L test the substance."
+  }
+ ]
+}
