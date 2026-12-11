@@ -3443,7 +3443,7 @@ html,body{overflow-x:clip;}
       ids.forEach(function(id){ var i = deckIndexById(id); if (i !== -1) { ul.appendChild(deckRow(i)); } });
       if (stage.id === 'prep') {
         ul.id = 'prep-list';
-        if (state.track !== 'ib') { var cr = essentialsRow('competency'); if (cr) { ul.appendChild(cr); } }
+        if (state.track !== 'ib') { var cr = essentialsRow('competency'); if (cr) { ul.insertBefore(cr, ul.firstChild); } }
         (STAGE_TOOLS[state.track] || []).forEach(function(t){
           var go = function(){ location.href = t.href; };
           ul.appendChild(topicRow({ title: t.title, desc: t.desc, size: t.size, level: t.level, pct: null,
@@ -3462,7 +3462,11 @@ html,body{overflow-x:clip;}
   var ESSENTIALS = null;
   function loadEssentials(){
     fetch('essentials.json').then(function(r){ return r.ok ? r.json() : {}; })
-      .then(function(data){ ESSENTIALS = data || {}; if (!els.mainView.hidden) { renderCatalog(); } })
+      .then(function(data){
+        ESSENTIALS = data || {};
+        if (!els.mainView.hidden) { renderCatalog(); }
+        if (!els.reviewsView.hidden) { renderReviews(); }   // the interview plan counts essentials
+      })
       .catch(function(err){ ESSENTIALS = {}; console.error('Essential technicals:', err); });
   }
   // Cards whose question no longer matches are skipped rather than shown wrongly.
