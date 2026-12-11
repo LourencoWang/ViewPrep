@@ -3,20 +3,20 @@
  "tag": "Credit",
  "name": "Credit trading",
  "description": "Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets.",
- "intro": "Credit desks trade the risk that companies fail to pay their debts, through corporate bonds, credit default swaps and credit indices. Interviews test whether you understand what a spread pays for, can turn a spread into a default probability or a loss on a position, and know how a CDS works. This deck covers investment grade and high yield, what drives spreads, recovery, the credit triangle, spread duration and the main spread measures, then credit default swaps, upfront payments, credit events, indices and index defaults. It ends with fallen angels, bond liquidity, how desks make markets, the credit cycle, the CDS-bond basis, CDS curves and why a bond is like a short put.",
+ "intro": "Credit desks trade the risk that companies fail to pay their debts, through corporate bonds, credit default swaps and credit indices. Interviews test whether you understand what a spread pays for, can turn a spread into a default probability or a loss on a position, and know how a CDS works. This deck covers credit spreads, investment grade and high yield, what drives spreads, recovery, the credit triangle, spread duration and how rate and spread moves combine in a sell-off, then the benchmarks spreads are measured against, credit default swaps, upfront payments, credit events, indices and index defaults. It ends with fallen angels, bond liquidity, how desks make markets, why spreads lead the default cycle, the CDS-bond basis, CDS curves and why a bond is like a short put.",
  "track": "st",
  "level": "intermediate",
  "cards": [
   {
    "id": "stcredit.01",
-   "q": "What does a credit trading desk trade, and what is a credit spread?",
-   "takeaway": "Credit desks trade the risk that borrowers fail to pay; the credit spread is the extra yield over a government bond that pays investors for that risk.",
-   "a": "Credit trading covers corporate bonds, loans, credit default swaps and credit indices: instruments whose value depends on whether a borrower, usually a company, pays its debts. A corporate bond's yield can be split into two parts. The first is the yield on a government bond of the same maturity, treated as free of default risk, which moves with interest rates. The second is the credit spread, the extra yield investors demand for lending to the company instead. If a five-year gilt, a UK government bond, yields 4.0% and the company's five-year bond yields 5.5%, the spread is 1.5%, or 150 basis points, where a basis point is a hundredth of a percentage point. Credit traders focus mainly on the spread, because the interest-rate part is easy to hedge with government bonds or swaps. A widening spread means investors see more risk or want more pay for it, and bond prices fall; tightening means the opposite. Credit is a large business for banks because companies borrow heavily in bond markets and investors want to trade that debt.",
+   "q": "What is a credit spread, and why do credit traders focus on it rather than on a bond's yield?",
+   "takeaway": "The spread is the extra yield over a same-maturity government bond that pays for credit risk; traders hedge the rate part away and trade the spread.",
+   "a": "A corporate bond's yield can be split into two parts. The first is the yield on a government bond of the same maturity, treated as free of default risk, which moves with interest rates. The second is the credit spread, the extra yield investors demand for lending to the company instead. If a five-year gilt, a UK government bond, yields 4.0% and the company's five-year bond yields 5.5%, the spread is 1.5%, or 150 basis points, a basis point being a hundredth of a percentage point. Credit traders focus on the spread because the interest-rate part is easy to hedge with government bonds or swaps and is the rates desk's specialism; what they are paid to judge is the risk that the company does not pay. A widening spread means investors see more risk or want more pay for bearing it, and the bond's price falls even if gilt yields are unchanged; tightening means the opposite. A credit desk trades this risk through corporate bonds, loans, credit default swaps and credit indices, all of which move with a borrower's ability to pay.",
    "diagram": "formula([('5-year gilt\\nyield 4.0%', 'blue'), '+', ('Credit spread\\n1.5% (150bp)', 'amber')], ('Corporate bond\\nyield 5.5%', 'green'), title='WHAT A CORPORATE BOND YIELD IS MADE OF')",
    "points": [
-    "Products: corporate bonds, loans, CDS and credit indices.",
     "Yield = government yield + credit spread: 4.0% + 1.5% = 5.5%.",
-    "Rates risk is hedged away, so traders focus on spread."
+    "Rate risk is easy to hedge, so credit traders focus on the spread.",
+    "A wider spread lowers the price even with gilt yields unchanged."
    ]
   },
   {
@@ -93,15 +93,35 @@
    ]
   },
   {
-   "id": "stcredit.07",
-   "q": "What are G-spread, Z-spread and asset swap spread, and why do credit traders use them?",
-   "takeaway": "All measure a bond's extra yield, against different benchmarks: government bonds for the G-spread, the swap curve for the Z-spread and asset swap spread.",
-   "a": "A spread only means something against a benchmark, and credit desks use several. The G-spread is the bond's yield minus the yield of a government bond of the same maturity: simple and intuitive, and the basis of sterling quotes against gilts. The Z-spread, or zero-volatility spread, is the constant amount that must be added to every point of the swap curve, the market's curve of interest rate swap rates, for the bond's discounted cash flows to equal its price; it uses the whole curve rather than one point. The asset swap spread is the margin over a floating rate that an investor earns by buying the bond and swapping its fixed coupons into floating payments through an interest rate swap. Banks and many hedge funds fund themselves at floating rates, so for them asset swap spreads are the natural measure, and they are the right comparison with CDS spreads. For bonds the issuer can repay early, traders use the option-adjusted spread, which strips out the value of that call option.",
+   "id": "stcredit.n1",
+   "q": "In a sell-off, gilt yields fall 20bp and a bond's spread widens 30bp. With duration 6 on £10m, what is the P&L unhedged, and with its rate risk hedged?",
+   "takeaway": "Unhedged, the yield rises a net 10bp: about −£60,000. Rate-hedged, the gilt hedge gives back the rally, leaving the full 30bp spread loss: about −£180,000.",
+   "a": "Treat the bond's yield as the gilt yield plus its credit spread, and assume a market value of about £10m, so each basis point is worth £10m × 6 × 0.0001 = £6,000, for rate and spread moves alike. Unhedged, the yield changes by −20 + 30 = +10bp, so the bond loses about 10 × £6,000 = £60,000: the gilt rally cushions the spread widening. A trader who hedged the rate risk by selling gilts with £6,000 of DV01 gains £120,000 on the bond's rate component but loses £120,000 on the short gilts, so only the spread move is left: 30 × £6,000 = £180,000 lost. That is what the hedge is for, not a mistake: it isolates the credit view. In a sell-off rates and spreads often move in opposite directions as investors buy government bonds and sell risk, so the rate hedge stops helping just when credit hurts. Unhedged holders rely on that offset as a cushion; credit desks and relative value funds hedge it out and feel the full spread move. Swapping the two answers mixes up which position keeps the rate move, −£300,000 adds the moves instead of netting them, and +£60,000 gets the sign of the net change wrong.",
+   "choices": [
+    "−£60,000 and −£180,000",
+    "−£180,000 and −£60,000",
+    "+£60,000 and −£180,000",
+    "−£300,000 and −£180,000"
+   ],
+   "answer": 0,
    "points": [
-    "G-spread: yield minus a same-maturity government bond yield.",
-    "Z-spread: constant spread over the whole swap curve.",
-    "Asset swap spread: floating margin earned; compare it with CDS."
-   ]
+    "£6,000 per basis point; net yield change +10bp unhedged.",
+    "Hedged, only the 30bp spread move remains: −£180,000.",
+    "In sell-offs rates and spreads often move in opposite directions."
+   ],
+   "diagram": "table(['', 'Unhedged', 'Rate-hedged'], [['Gilts −20bp', '+£120,000', '+£120,000'], ['Gilt hedge', '', '−£120,000'], ['Spread +30bp', '−£180,000', '−£180,000'], ['Total', '−£60,000', '−£180,000']], title='£10M BOND, £6,000 PER BASIS POINT', widths=[160, 140, 140])"
+  },
+  {
+   "id": "stcredit.07",
+   "q": "Why can a corporate bond's spread over gilts differ from its spread over swaps, and which would you compare with its CDS?",
+   "takeaway": "The gap is roughly the swap spread at that maturity. Compare CDS with a spread over swaps, such as the asset swap spread, as both are measured against floating funding.",
+   "a": "A spread only means something against a benchmark. The G-spread is the bond's yield minus the yield of a gilt of the same maturity, the usual quoting convention for sterling corporate bonds. A spread over swaps measures the same yield against the swap curve instead: the I-spread against the swap rate of the same maturity, or the Z-spread, the constant amount added to every zero-coupon rate on the swap curve so that the bond's discounted cash flows equal its price. The gap between the G-spread and a spread over swaps is roughly the swap spread at that maturity. Say a ten-year bond yields 5.6%, the ten-year gilt 4.1% and the ten-year swap rate 3.9%: the G-spread is 150bp but the spread over swaps is 170bp, because swaps sit 20bp below gilts. To compare with CDS, use a spread over swaps, usually the asset swap spread, the floating-rate margin an investor earns by buying the bond and paying fixed on a matching swap. CDS is in effect a floating-rate credit position, so both are measured against floating-rate funding, which is also how banks and many hedge funds fund themselves. For bonds the issuer can repay early, traders use the option-adjusted spread, which strips out the value of that call.",
+   "points": [
+    "G-spread is over gilts; I-spread, Z-spread and asset swap spread are over swaps.",
+    "The gap is about the swap spread: 150bp over gilts is 170bp over swaps here.",
+    "Compare CDS with the asset swap spread."
+   ],
+   "diagram": "table(['Measure', 'Benchmark', 'Spread'], [['G-spread', 'Ten-year gilt 4.1%', '150bp'], ['Over swaps', 'Ten-year swap 3.9%', '170bp']], title='ONE BOND YIELDING 5.6%, TWO BENCHMARKS', widths=[140, 180, 120])"
   },
   {
    "id": "stcredit.08",
@@ -222,13 +242,13 @@
   },
   {
    "id": "stcredit.17",
-   "q": "How do credit spreads behave over the economic cycle?",
-   "takeaway": "Spreads tighten slowly in expansions as defaults stay low and leverage builds, then widen fast in downturns, usually before default rates rise.",
-   "a": "Credit follows a cycle. Early in a recovery, defaults are falling and companies are repairing their balance sheets, so spreads tighten quickly from wide levels. In a mature expansion spreads are tight, investors chase yield and companies borrow more, with weaker covenants, the promises lenders extract to protect themselves, and more aggressive deals such as debt-funded buyouts. When growth slows, spreads widen ahead of actual defaults, because markets anticipate them; by the time default rates peak, spreads have often already started to recover. High yield moves more than investment grade at each stage, and lower ratings more than higher ones. Spreads also tend to rise with equity market volatility, since both reflect fear about company values. For a trader, knowing where you are in the cycle often matters more than any single company's news. Asked whether spreads are tight or wide, the right approach is to compare them with expected defaults and the pay for bearing risk, not just with past levels.",
+   "q": "Why do credit spreads usually start widening before defaults rise, and recover before defaults peak?",
+   "takeaway": "Spreads price expected defaults and the pay for risk, so they move on the outlook: wider as growth slows, before defaults rise, and tighter once the worst is priced.",
+   "a": "Spreads are prices, so they move on expected defaults and on how much investors want to be paid for bearing risk, not on today's default rate. Early in a recovery, defaults are falling and companies are repairing their balance sheets, so spreads tighten quickly from wide levels. In a mature expansion spreads are tight, investors chase yield and companies borrow more, with weaker covenants, the promises lenders extract to protect themselves, and more aggressive deals such as debt-funded buyouts. When growth slows, spreads widen ahead of actual defaults, because markets anticipate them; by the time default rates peak, spreads have often already started to recover. High yield moves more than investment grade at each stage, and lower ratings more than higher ones. Spreads also tend to rise with equity market volatility, since both reflect fear about company values. For a trader, knowing where you are in the cycle often matters more than any single company's news. Asked whether spreads are tight or wide, the right approach is to compare them with expected defaults and the pay for bearing risk, not just with past levels.",
    "points": [
-    "Recovery: spreads tighten fast. Late cycle: tight spreads, weak covenants.",
-    "Spreads widen before defaults rise and recover before they peak.",
-    "High yield and lower ratings move most."
+    "Spreads move on the outlook for defaults, not the current default rate.",
+    "They widen before defaults rise and recover before defaults peak.",
+    "High yield and lower ratings move most; late cycle brings weak covenants."
    ]
   },
   {
@@ -300,19 +320,16 @@
      "idea": "Spreads widen with weaker growth, higher leverage, poor results and heavy supply.",
      "match": [
       [
-       "leverage"
-      ],
-      [
-       "recession"
+       "higher leverage"
       ],
       [
        "weaker growth"
       ],
       [
-       "supply"
+       "heavy supply"
       ],
       [
-       "fearful"
+       "fearful markets"
       ]
      ]
     },
@@ -327,9 +344,6 @@
       ],
       [
        "one minus recovery"
-      ],
-      [
-       "divided by"
       ]
      ]
     },
@@ -364,7 +378,7 @@
      "idea": "The seller receives a quarterly premium quoted as an annual spread.",
      "match": [
       [
-       "premium"
+       "regular premium"
       ],
       [
        "quarterly"
@@ -480,9 +494,6 @@
       ],
       [
        "before the downgrade"
-      ],
-      [
-       "widen"
       ]
      ]
     },
@@ -490,7 +501,7 @@
      "idea": "High-yield buyers step in and spreads partly recover.",
      "match": [
       [
-       "recover"
+       "recover part"
       ],
       [
        "high yield investors"
@@ -543,6 +554,7 @@
        "buy cds"
       ],
       [
+       "buy",
        "protection"
       ],
       [
@@ -554,13 +566,15 @@
      "idea": "Funding the bond through repo or balance sheet can eat the profit.",
      "match": [
       [
-       "funding"
+       "funding costs"
       ],
       [
-       "repo"
-      ],
-      [
+       "repo",
        "balance sheet"
+      ],
+      [
+       "funding",
+       "carry"
       ]
      ]
     },
@@ -653,9 +667,75 @@
       ],
       [
        "index cds"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcredit.tn1",
+   "q": "Why can a corporate bond position with its interest rate risk hedged lose more in a sell-off than the same position unhedged?",
+   "a": "In a sell-off investors buy government bonds and sell risk, so gilt yields often fall while credit spreads widen. An unhedged bond's yield is the gilt yield plus its spread, so the gilt rally offsets part of the spread widening. A trader who has sold gilts to hedge the rate risk gives that offset back on the hedge, leaving the full spread move. With £6,000 per basis point, gilt yields down 20bp and the spread 30bp wider, the unhedged bond loses about £60,000 and the hedged position about £180,000. That is not a failed hedge: the hedge isolates the credit view, and it was never meant to cushion a sell-off.",
+   "key": [
+    "spread",
+    "hedge",
+    "rally",
+    "isolates"
+   ],
+   "ideas": [
+    {
+     "idea": "In a sell-off gilt yields often fall while credit spreads widen.",
+     "match": [
+      [
+       "spreads widen"
       ],
       [
-       "hedge"
+       "opposite directions"
+      ],
+      [
+       "yields",
+       "fall",
+       "spread"
+      ]
+     ]
+    },
+    {
+     "idea": "Unhedged, the gilt rally offsets part of the spread move.",
+     "match": [
+      [
+       "offsets part"
+      ],
+      [
+       "gilt rally"
+      ],
+      [
+       "cushion"
+      ]
+     ]
+    },
+    {
+     "idea": "The rate hedge gives that offset back, leaving the full spread move.",
+     "match": [
+      [
+       "full spread"
+      ],
+      [
+       "gives that offset back"
+      ],
+      [
+       "hedge",
+       "spread move"
+      ]
+     ]
+    },
+    {
+     "idea": "The hedge isolates the credit view by design.",
+     "match": [
+      [
+       "isolates"
+      ],
+      [
+       "credit view"
       ]
      ]
     }

@@ -148,6 +148,7 @@ JS = r"""
       if (g >= r) { return { err: 'The growth rate must be below the discount rate, or the formula gives an infinite (or negative) value.' }; }
       if (i.fcf <= 0) { return { err: 'Enter a positive free cash flow. The perpetuity method assumes the business produces cash for ever; on zero or negative cash flow the terminal value is not meaningful.' }; }
       var tv = i.fcf * (1 + g) / (r - g), pv = tv / Math.pow(1 + r, i.n);
+      if (!isFinite(pv) || !isFinite(tv)) { return { err: 'At these rates the value is too large to calculate. Enter a realistic discount rate and growth rate.' }; }
       var rows = [], gs = [i.g - 1, i.g, i.g + 1], rs = [i.r - 1, i.r, i.r + 1];
       var sens = '<div class="calc-sens-wrap"><table class="calc-sens"><caption>Terminal value at other rates</caption><tr><th scope="col">WACC ↓ / growth →</th>' +
         gs.map(function(x){ return '<th>' + pc(x) + '</th>'; }).join('') + '</tr>' +
@@ -200,6 +201,7 @@ JS = r"""
       // Limited liability: if the exit value does not cover the debt, the equity is worth nothing, not less than nothing.
       var wiped = rawEq <= 0, xeq = Math.max(0, rawEq);
       var moic = xeq / eq, irr = (Math.pow(moic, 1 / i.yrs) - 1) * 100;
+      if (!isFinite(xev) || !isFinite(irr)) { return { err: 'This growth rate over this many years gives a value too large to calculate. Enter realistic numbers.' }; }
       var b1 = (xe - i.ebitda) * i.em, b2 = (i.xm - i.em) * xe, b3 = debt - xd, tot = b1 + b2 + b3;
       var work = [
         'Entry: ' + m(i.ebitda) + ' × ' + mx(i.em) + ' = <b>' + m(ev) + '</b>, funded by ' + m(debt) + ' of debt and <b>' + m(eq) + '</b> of equity',
@@ -292,6 +294,7 @@ JS = r"""
       var y = i.y / 100, p = price(y), cpn = i.face * i.c / 100, wsum = 0;
       for (var t = 1; t <= i.yrs; t++){ wsum += t * (cpn + (t === i.yrs ? i.face : 0)) / Math.pow(1 + y, t); }
       var mac = wsum / p, mod = mac / (1 + y), est = -mod * 0.01 * p, act = price(y + 0.01) - p;
+      if (!isFinite(p) || !isFinite(mac) || !isFinite(act)) { return { err: 'At a yield this close to −100% the price is too large to calculate. Enter a realistic yield.' }; }
       var tol = 1e-9 * i.face;
       var tag = p > i.face + tol ? 'above face value (a premium), because the coupon is higher than the yield'
         : p < i.face - tol ? 'below face value (a discount), because the coupon is lower than the yield' : 'at face value, because the coupon equals the yield';

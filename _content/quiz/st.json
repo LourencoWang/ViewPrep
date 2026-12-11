@@ -54,7 +54,7 @@
     "−£30,000"
    ],
    "answer": 1,
-   "takeaway": "DV01 is nominal × price × duration × 0.0001; multiply by the move, and remember a long bond loses when yields rise.",
+   "takeaway": "DV01 is nominal × (price ÷ 100) × modified duration × 0.0001; multiply by the move, and remember a long bond loses when yields rise.",
    "a": "You lose about £240,000. Modified duration is the percentage change in a bond's price for a one percentage point change in its yield, so a duration of 8 means a 1% rise in yield takes about 8% off the price. DV01, the pound value of one basis point, is the desk's way of saying this per bp: £20m × 8 × 0.0001 = £16,000 for every bp. Yields up 15bp is therefore 15 × £16,000 = £240,000, and it is a loss, because bond prices fall when yields rise. The +£240,000 answer gets the sign backwards, the most common error with bonds. −£2.4m reads 15bp as 1.5%. −£30,000 multiplies the nominal by 0.15% and forgets duration, which would be right only for a bond with a duration of one year. Duration is a straight-line estimate, so for very large moves it slightly overstates losses, but for 15bp it is close.",
    "diagram": "formula([('DV01\\n£20m × 8 × 0.0001', 'blue'), '×', ('Move\\n+15bp', 'amber')], ('P&L\\n−£240,000', 'green'), title='LONG GILT, YIELDS UP 15BP')"
   },
@@ -122,7 +122,7 @@
    ],
    "answer": 0,
    "takeaway": "A fixed-rate payer is short rates like a short bond: it loses when swap rates fall. Scale DV01 to the full notional.",
-   "a": "The client loses £376,000. In an interest rate swap one side pays a fixed rate and the other pays a floating rate, such as SONIA, the sterling overnight rate. Paying fixed is like being short a bond: you have locked in paying a rate, so if market rates fall, you are paying more than the new going rate and the swap is worth less to you. The DV01 is £470 for each £1m, so on £100m it is £47,000 per bp, and 8bp is 8 × £47,000 = £376,000, a loss. The +£376,000 answer has the payer gaining when rates fall, the sign error. −£47,000 is one basis point's worth and forgets the size of the move. −£3,760 multiplies the per-million DV01 by 8 and forgets to scale it up to £100m. Receiving fixed is the mirror image, gaining when rates fall, which is why receivers are how clients usually bet on rate cuts."
+   "a": "The client loses £376,000. In an interest rate swap one side pays a fixed rate and the other pays a floating rate, such as SONIA, the sterling overnight rate. Paying fixed is like being short a bond: you have locked in paying a rate, so if market rates fall, you are paying more than the new going rate and the swap is worth less to you. The DV01 is £470 for each £1m, so on £100m it is £47,000 per bp, and 8bp is 8 × £47,000 = £376,000, a loss. The +£376,000 answer has the payer gaining when rates fall, the sign error. −£47,000 is one basis point's worth and forgets the size of the move. −£3,760 multiplies the per-million DV01 by 8 and forgets to scale it up to £100m. Receiving fixed is the mirror image, gaining when rates fall, which is why receiving fixed is the usual way for clients to bet on rate cuts."
   },
   {
    "id": "stquickmaths.10",
@@ -176,7 +176,7 @@
    ],
    "answer": 2,
    "takeaway": "Delta is shares of exposure per option: contracts × shares per contract × delta, with the sign of your position.",
-   "a": "You buy 40,000 shares. Delta is how much an option's price moves for a one-unit move in the stock, so a call with a delta of 0.40 behaves, for small moves, like 0.40 of a share. 1,000 contracts of 100 shares each are options on 100,000 shares, worth 0.40 × 100,000 = 40,000 shares of exposure. You sold the calls, so you are short that exposure: you lose if the stock rises. Buying 40,000 shares cancels it. Selling 40,000 doubles the risk instead, the sign error. Buying 400 forgets the 100 shares per contract. Buying 60,000 uses one minus the delta, which is the delta of the matching put, not of the call. The hedge does not stay right: as the stock rises the call's delta climbs, so a short-option position must keep buying into rallies and selling into falls, and that cost of rebalancing is what the option premium pays for."
+   "a": "You buy 40,000 shares. Delta is how much an option's price moves for a one-unit move in the stock, so a call with a delta of 0.40 behaves, for small moves, like 0.40 of a share. 1,000 contracts of 100 shares each are options on 100,000 shares, worth 0.40 × 100,000 = 40,000 shares of exposure. You sold the calls, so you are short that exposure: you lose if the stock rises. Buying 40,000 shares cancels it. Selling 40,000 doubles the risk instead, the sign error. Buying 400 forgets the 100 shares per contract. Buying 60,000 uses one minus the delta, the size of the matching put's delta, not the call's. The hedge does not stay right: as the stock rises the call's delta climbs, so a short-option position must keep buying into rallies and selling into falls, and that cost of rebalancing is what the option premium pays for."
   },
   {
    "id": "stquickmaths.14",
@@ -189,7 +189,7 @@
    ],
    "answer": 1,
    "takeaway": "Volatility scales with the square root of time: with about 256 trading days a year, divide annual vol by 16 for a day.",
-   "a": "About 1% a day. Implied volatility is the market's estimate of how much a price will move, quoted as one standard deviation over a year. Because daily moves are roughly independent, variance adds up over time, so volatility grows with the square root of time, not in proportion to it. A year has about 256 trading days, and the square root of 256 is 16, so a day's volatility is the annual figure divided by 16: 16% ÷ 16 = 1%. Using 252 days gives 1.01%, the same for desk purposes. 0.06% divides by the number of days instead of its square root, as if volatility added up like interest. 1.3% divides by 12, giving a monthly figure, not a daily one. 4% takes the square root of the vol itself. The rule of 16 works both ways: a stock that keeps moving 2% a day is realising about 32% volatility, and comparing that with implied is how options traders judge whether options are cheap or dear."
+   "a": "About 1% a day. Implied volatility is the market's estimate of how much a price will move, quoted as one standard deviation over a year. Because daily moves are roughly independent, variance adds up over time, so volatility grows with the square root of time, not in proportion to it. A year has about 256 trading days, and the square root of 256 is 16, so a day's volatility is the annual figure divided by 16: 16% ÷ 16 = 1%. Using 252 days gives 1.01%, the same for desk purposes. 0.06% divides by the number of days instead of its square root, as if volatility added up like interest. 1.3% divides by 12, as if volatility were shared out evenly across months; even a monthly figure would be 16% ÷ √12, about 4.6%, and the question asks for a day. 4% takes the square root of the vol itself. The rule of 16 works both ways: a stock that keeps moving 2% a day is realising about 32% volatility, and comparing that with implied is how options traders judge whether options are cheap or dear."
   }
  ]
 }

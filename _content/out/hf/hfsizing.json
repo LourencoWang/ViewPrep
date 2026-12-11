@@ -3,20 +3,20 @@
  "tag": "Position sizing",
  "name": "Position sizing",
  "description": "How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.",
- "intro": "Two funds can own the same stocks and produce very different results because of how much they put in each one. Position sizing is where analysis turns into a portfolio, and interviewers use it to see whether you think like a portfolio manager. This deck covers why conviction alone is not enough, sizing by volatility and by the bear-case downside, expected return per unit of downside and the intuition behind the Kelly criterion, including why practitioners bet a fraction of it. It then moves to the portfolio: diversification and breadth, liquidity caps, correlations and risk contribution, starter positions, binary events, volatility targeting and trimming winners, ending with how a whole book is built.",
+ "intro": "Two funds can own the same stocks and produce very different results because of how much they put in each one. Position sizing is where analysis turns into a portfolio, and interviewers use it to see whether you think like a portfolio manager. This deck covers why conviction alone is not enough, sizing by volatility and by the bear-case downside, expected return per unit of downside, and the Kelly criterion, including why practitioners bet only a fraction of it. It then moves to the portfolio: diversification and breadth, liquidity caps, correlations and risk contribution, starter positions, adding after a fall, binary events, volatility targeting and trimming winners, ending with how a whole book is built.",
  "track": "hf",
  "level": "advanced",
  "cards": [
   {
    "id": "hfsizing.01",
-   "q": "What is position sizing, and why can it matter as much as picking the right stocks?",
+   "q": "Two managers hold the same two ideas: one rises 30% and the other falls 10%. How can one manager earn more than twice the other's return?",
    "takeaway": "Returns are weights times outcomes: the same ideas sized differently produce very different results.",
-   "a": "Position sizing is deciding how much of the fund to put into each idea, usually expressed as a percentage of NAV, the fund's net asset value or capital. It matters because a portfolio's return is the sum of each position's weight times its return, so being right on a tiny position adds little and being wrong on a huge one can wipe out a year. Take two managers with the same two ideas, one that rises 30% and one that falls 10%. The first puts 5% of the fund in each and makes 1.5% minus 0.5%, a 1.0% return. The second, more confident in the first idea, puts 8% in it and 2% in the other, making 2.4% minus 0.2%, or 2.2%. Same picks, more than double the return. The reverse is also true: sizing up the wrong idea is how good stock pickers produce bad results. Interviewers ask about sizing to see whether you think like a portfolio manager, not only an analyst.",
+   "a": "By sizing them differently. A portfolio's return is the sum of each position's weight times its return, so the same picks can produce very different results. The first manager puts 5% of NAV, the fund's net asset value or capital, in each idea and makes 5% × 30% = 1.5% minus 5% × 10% = 0.5%, a 1.0% contribution to the fund. The second, more confident in the first idea, puts 8% in it and 2% in the other, making 2.4% minus 0.2%, or 2.2%: same picks, more than double the return. The reverse is just as true. Had the second manager put 8% in the idea that fell and 2% in the one that rose, the same two picks would have lost 0.2%, which is how good stock pickers produce bad results. This is why position sizing, deciding how much of the fund to put into each idea, can matter as much as picking: being right on a tiny position adds little, and being wrong on a huge one can wipe out a year. Interviewers ask about it to see whether you think like a portfolio manager, who owns the sizing decision, and not only like an analyst.",
    "diagram": "table(['', 'Idea A +30%', 'Idea B −10%', 'Fund return'], [['Equal sizing', '5%', '5%', '+1.0%'], ['Sized by conviction', '8%', '2%', '+2.2%']], title='Same ideas, different sizes', widths=[140, 100, 100, 100])",
    "points": [
-    "Same ideas, +30% and −10%: 5% each gives 1.5% − 0.5% = 1.0%.",
-    "8% and 2% gives 2.4% − 0.2% = 2.2%, more than double.",
-    "Sizing up the wrong idea is how good stock pickers get bad results."
+    "5% each: 1.5% − 0.5% = 1.0% of NAV.",
+    "8% and 2%: 2.4% − 0.2% = 2.2%; the same sizes the wrong way round lose 0.2%.",
+    "Being right on a tiny position adds little; wrong on a huge one can wipe out a year."
    ]
   },
   {
@@ -101,25 +101,14 @@
   },
   {
    "id": "hfsizing.07",
-   "q": "What does the Kelly criterion imply for a stock with an expected excess return of 8% and volatility of 40%, and why is that answer not used directly?",
-   "takeaway": "For investments, Kelly is roughly expected excess return over variance; it often suggests huge sizes because the inputs are uncertain.",
-   "a": "For a continuously traded investment, the Kelly fraction is approximately the expected return above the risk-free rate divided by the variance, the square of volatility. Here that is 8% divided by 40% squared, 0.08 divided by 0.16, or 50% of capital in a single stock. No sensible fund would do that, for several reasons. The expected return is an estimate, and analysts tend to overestimate their edge; if the true excess return is 4%, the Kelly fraction halves, and if it is zero, any position is a cost. The formula treats the bet in isolation, while a real portfolio has many correlated positions that must share the risk. It also assumes returns follow a well-behaved distribution, ignoring fat tails, gaps and liquidity. Finally, full Kelly produces drawdowns that most investors would not tolerate. The useful lessons are directional: size should rise with edge, fall with the square of volatility, and be cut sharply when estimates are uncertain.",
-   "points": [
-    "8% ÷ 0.40² = 0.08 ÷ 0.16 = 50% of capital in one stock.",
-    "Edge is overestimated: at 4% true excess return, Kelly halves; ignores correlation, fat tails and liquidity.",
-    "Lessons: size rises with edge, falls with volatility squared."
-   ]
-  },
-  {
-   "id": "hfsizing.08",
-   "q": "Why do investors who use Kelly usually bet half of it or less?",
-   "takeaway": "Half-Kelly keeps about three-quarters of the growth with half the volatility, and protects against overestimating your edge.",
-   "a": "Under the standard approximation, long-run growth plotted against bet size is an upside-down curve with its peak at the Kelly fraction. Betting half of Kelly gives about 75% of the maximum growth rate with half the volatility and much smaller drawdowns. On the other side the curve falls quickly: betting 1.5 times Kelly also gives only 75% of the growth but with more volatility, and betting twice Kelly gives zero long-run growth despite a positive edge. Because the true edge is never known, an investor who thinks they are at full Kelly may already be overbetting, which is costly, whereas underbetting is cheap. That asymmetry is why practitioners use fractional Kelly, often a quarter to a half, and treat the formula as a ceiling on aggression rather than a target. In interviews, showing you know that overbetting can destroy growth even with a real edge is more valuable than reciting the formula.",
+   "q": "For a stock with an expected excess return of 8% and volatility of 40%, what does Kelly suggest, and why do funds bet half of it or less?",
+   "takeaway": "Kelly is roughly excess return over variance, here 50% of capital; funds bet a fraction because edge is overestimated and overbetting hurts growth more than underbetting.",
+   "a": "For a continuously traded investment, the Kelly fraction, the size that maximises long-run growth, is roughly the expected return above the risk-free rate divided by the variance, the square of volatility. Here that is 0.08 divided by 0.40 squared, 0.16, or 50% of capital in a single stock. No sensible fund would do that. The expected return is an estimate, and analysts tend to overestimate their edge: if the true excess return is 4%, the Kelly fraction halves, and if it is zero, any position is a cost. The formula also treats the bet in isolation, ignoring the correlated positions that must share the risk, and assumes well-behaved returns, ignoring fat tails, gaps and liquidity. The shape of the growth curve explains the usual answer. Under the same approximation, betting half of Kelly keeps about 75% of the maximum growth rate with half the volatility; betting 1.5 times Kelly also gives only 75% of the growth, with more volatility; and twice Kelly gives no long-run growth at all despite a real edge. An investor who thinks they are at full Kelly may already be overbetting, so practitioners use a quarter to a half and treat Kelly as a ceiling, not a target. The lasting lessons are that size should rise with edge, fall with the square of volatility and be cut sharply when estimates are uncertain.",
    "diagram": "line([('Growth, % of maximum', [0, 75, 100, 75, 0], 'blue')], ['0', '0.5x', '1x', '1.5x', '2x'], title='Long-run growth by fraction of Kelly')",
    "points": [
-    "Growth versus bet size is an upside-down curve peaking at full Kelly.",
-    "1.5 times Kelly also gives 75% of growth but more volatility; twice Kelly gives zero growth.",
-    "Practitioners use a quarter to a half; Kelly is a ceiling, not a target."
+    "0.08 ÷ 0.40² = 0.08 ÷ 0.16 = 50% of capital: far too much in practice.",
+    "Half Kelly keeps about 75% of growth with half the volatility; twice Kelly gives zero growth.",
+    "Edge is overestimated and positions correlate, so bet a quarter to a half: a ceiling, not a target."
    ]
   },
   {
@@ -149,12 +138,12 @@
    "id": "hfsizing.11",
    "q": "A £2bn fund can trade 20% of a stock's £10m daily value and wants to be able to exit any position within ten days. What is the largest position it should hold?",
    "takeaway": "Liquidity caps size: the largest position is daily tradeable value times the days you allow for exit, whatever your conviction.",
-   "a": "The cap is £20m, or 1% of the fund. The stock trades £10m a day; at 20% of that volume the fund can sell £2m a day without moving the price too much, and over ten days that is £20m. On a £2bn fund that is 1% of NAV, however attractive the idea. This shows why fund size and sizing interact. A £200m fund could hold the same £20m as a 10% position, while for the £2bn fund the stock can never be meaningful, so large funds focus on larger, more liquid companies and smaller funds have an advantage in less liquid ones. Funds also cap their ownership of a company's shares, because large holdings must be disclosed publicly above set thresholds and an exit would take longer still. In practice the liquidity cap is often the binding constraint in small and mid-sized companies, and analysts should check it before spending weeks on an idea the fund cannot own in size.",
+   "a": "The cap is £20m, or 1% of the fund. The stock trades £10m a day; at 20% of that volume, the participation rate, the fund can sell £2m a day without moving the price too much, and over ten days that is £20m. On a £2bn fund that is 1% of NAV, however attractive the idea. Run the other way, the same arithmetic is the risk manager's days-to-liquidate report: 2m shares in a stock trading 500,000 shares a day, sold at 20% of volume, take 2m ÷ 100,000 = 20 days, and funds report the share of the book they could sell within one, five and twenty days against their own redemption terms. Fund size and sizing interact. A £200m fund could hold the same £20m as a 10% position, while for the £2bn fund the stock can never be meaningful, so large funds focus on larger, more liquid companies and smaller funds have an edge in less liquid ones. Volume also tends to shrink in a sell-off, just when everyone wants to sell, so caps are best set on cautious volumes, and large holdings must be disclosed publicly above set thresholds, which adds another limit. In small and mid-sized companies the liquidity cap is often the binding constraint, so check it before spending weeks on an idea the fund cannot own in size.",
    "diagram": "formula([('£2m a day\\n20% of volume', 'blue'), '×', ('10 days\\nto exit', 'amber')], ('Max size £20m\\n1% of NAV', 'green'), title='Liquidity cap on a £2bn fund')",
    "points": [
-    "20% × £10m = £2m a day; × 10 days = £20m.",
-    "£20m ÷ £2bn = 1% of NAV; a £200m fund could hold it at 10%.",
-    "Ownership disclosure thresholds add a cap; check liquidity before weeks of work."
+    "20% × £10m = £2m a day; × 10 days = £20m, 1% of a £2bn fund.",
+    "Inverted, it is days to liquidate: 2m shares at 100,000 a day take 20 days.",
+    "A £200m fund could hold it at 10%; volume shrinks in sell-offs, so set caps cautiously."
    ]
   },
   {
@@ -194,9 +183,9 @@
   },
   {
    "id": "hfsizing.15",
-   "q": "What is a starter position, and why do portfolio managers often build positions in stages?",
-   "takeaway": "A starter position buys a seat while the work finishes; adding as evidence arrives ties size to confidence rather than to first enthusiasm.",
-   "a": "A starter position is a deliberately small initial holding, often a quarter to a third of the intended full size. Portfolio managers use it for several reasons. It lets the fund begin owning a stock before the research is complete, when a price or event makes waiting costly. It forces the analyst to watch the position closely, which often sharpens the thesis. And it leaves room to add as evidence arrives: a results update that confirms the thesis, a meeting with management, or a better price. Building in stages also helps in less liquid stocks, where buying the full size at once would move the price. The discipline matters: each addition should rest on new information or a better risk-reward, not on the wish to feel more involved. Conversely, if the evidence goes against the thesis, the starter is small enough to exit at a modest cost. Many funds codify this with sizing tiers, such as starter, core and high-conviction positions, each with a target range of NAV.",
+   "q": "Why would a portfolio manager buy only a quarter of the intended position before the research is finished?",
+   "takeaway": "A starter position buys a seat while the work finishes; adding as evidence arrives ties size to confidence, not first enthusiasm, and a wrong idea costs little.",
+   "a": "This is a starter position, a deliberately small first holding, often a quarter to a third of the intended full size. It lets the fund begin owning a stock before the research is complete, when a price fall or an approaching event makes waiting costly. It forces the analyst to watch the position closely, which often sharpens the thesis. And it leaves room to add as evidence arrives: results that confirm the thesis, a meeting with management, or a better price. Building in stages also helps in less liquid stocks, where buying the full size at once would move the price against the fund. The discipline matters: each addition should rest on new information or a better risk-reward, not on the wish to feel more involved or to average down a loss. If the evidence goes against the thesis, the starter is small enough to exit at a modest cost. Many funds codify this with sizing tiers, such as starter, core and high-conviction positions, each with a target range as a share of NAV.",
    "points": [
     "Often a quarter to a third of full size; lets the fund start before research is finished.",
     "Add on new evidence: confirming results, management meetings, a better price; helps in illiquid stocks.",
@@ -286,9 +275,6 @@
        "expected return"
       ],
       [
-       "conviction"
-      ],
-      [
        "scenario"
       ],
       [
@@ -297,6 +283,10 @@
       ],
       [
        "risk reward"
+      ],
+      [
+       "reward",
+       "downside"
       ]
      ]
     },
@@ -304,10 +294,14 @@
      "idea": "Size for risk with a volatility budget divided by the stock's volatility.",
      "match": [
       [
-       "volatil"
+       "volatility budget"
       ],
       [
        "risk budget"
+      ],
+      [
+       "divid",
+       "volatil"
       ],
       [
        "vol target"
@@ -330,16 +324,13 @@
        "acceptable loss"
       ],
       [
-       "max loss"
+       "loss the fund will accept"
       ],
       [
        "maximum loss"
       ],
       [
        "stop loss"
-      ],
-      [
-       "downside case"
       ]
      ]
     },
@@ -354,9 +345,6 @@
       ],
       [
        "liquidity"
-      ],
-      [
-       "limit"
       ],
       [
        "rest of the book"
@@ -397,9 +385,6 @@
       ],
       [
        "long run"
-      ],
-      [
-       "optimal"
       ]
      ]
     },
@@ -416,10 +401,7 @@
        "excess return"
       ],
       [
-       "proportion"
-      ],
-      [
-       "odds"
+       "proportion to"
       ]
      ]
     },
@@ -433,16 +415,14 @@
        "over bet"
       ],
       [
-       "twice"
+       "twice kelly"
       ],
       [
-       "zero growth"
+       "zero",
+       "growth"
       ],
       [
-       "uncertain"
-      ],
-      [
-       "estimate"
+       "uncertain estimate"
       ],
       [
        "overestimat"
@@ -453,7 +433,7 @@
      "idea": "So practitioners use a fraction, often half, keeping about three-quarters of growth with half the volatility.",
      "match": [
       [
-       "half"
+       "half kelly"
       ],
       [
        "fraction"
@@ -465,7 +445,7 @@
        "75%"
       ],
       [
-       "drawdown"
+       "half the volatility"
       ]
      ]
     }
@@ -499,7 +479,7 @@
        "correlat"
       ],
       [
-       "not just",
+       "as well as",
        "weight"
       ]
      ]
@@ -523,9 +503,6 @@
      "idea": "So a small but very volatile position can dominate, e.g. 10% at 60% volatility gives about 53%.",
      "match": [
       [
-       "volatil"
-      ],
-      [
        "53%"
       ],
       [
@@ -535,7 +512,10 @@
        "most of the risk"
       ],
       [
-       "60%"
+       "60% volatil"
+      ],
+      [
+       "small but"
       ]
      ]
     },
@@ -558,9 +538,6 @@
       ],
       [
        "real bet"
-      ],
-      [
-       "match"
       ]
      ]
     }
@@ -592,11 +569,11 @@
        "limit"
       ],
       [
-       "liquid"
-      ],
-      [
        "cap",
        "size"
+      ],
+      [
+       "caps how large"
       ]
      ]
     },
@@ -627,6 +604,7 @@
      "idea": "The largest position is the daily tradeable amount times the days allowed to exit.",
      "match": [
       [
+       "days",
        "exit"
       ],
       [
@@ -639,8 +617,7 @@
        "liquidat"
       ],
       [
-       "sell",
-       "days"
+       "times the days"
       ]
      ]
     },

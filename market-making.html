@@ -916,7 +916,8 @@ html,body{overflow-x:clip;}
       extra = ' Your first quote was off-centre, though, so the new one is too: aim for the new fair value, not just the change.'; }
     else { rv = Math.abs(yours) < Math.abs(move) ? 'Right way, not far enough' : 'Right way, too far'; }
     out.push({ key: 'news', aspect: 'Reacting to information', verdict: rv,
-      detail: MK.revealText(g) + ' That moved fair value from ' + f2(q1.ev) + ' to ' + f2(q2.ev) + '; your mid moved from ' + f2(q1.mid) + ' to ' + f2(q2.mid) + '.' + extra });
+      detail: MK.revealText(g) + (Math.abs(move) < 0.005 ? ' That left fair value unchanged at ' + f2(q2.ev) : ' That moved fair value from ' + f2(q1.ev) + ' to ' + f2(q2.ev)) +
+        '; your mid moved from ' + f2(q1.mid) + ' to ' + f2(q2.mid) + '.' + extra });
     return out;
   };
   MK.settle = function(g){
@@ -984,8 +985,8 @@ html,body{overflow-x:clip;}
   function describeQuote(q, f){
     var off = q.mid - f.ev;
     return 'Your mid, ' + f2(q.mid) + ', is ' + (Math.abs(off) < 0.005 ? 'exactly on fair value' : f2(Math.abs(off)) + (off > 0 ? ' above' : ' below') + ' fair value') +
-      '; your width, ' + f2(q.width) + (f.sd < 1e-9 ? ', is all margin: the payout is now certain, so a narrow quote around it carries no risk.'
-        : ', is ' + f2(q.width / f.sd) + ' standard deviations.');
+      (f.sd < 1e-9 ? '; your width is ' + f2(q.width) + ', and the payout is now certain, so a narrow quote around it carries no risk.'
+        : '; your width, ' + f2(q.width) + ', is ' + f2(q.width / f.sd) + ' standard deviations.');
   }
   function summary(ts){
     var b = ts.filter(function(t){ return t.side === 'buy' && !t.declined; }), s = ts.filter(function(t){ return t.side === 'sell' && !t.declined; });

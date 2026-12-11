@@ -3,68 +3,57 @@
  "tag": "Recovery",
  "name": "Downside and recovery analysis",
  "description": "How lenders stress a business, value it in distress and work out what each tranche gets back.",
- "intro": "A lender's upside is fixed at its interest, so credit investing is mostly about the downside: what happens, and what the lender gets back, if the business fails. Interviewers at credit funds often ask candidates to walk through a recovery analysis or run a quick waterfall by hand. This deck covers building a downside case, valuing a business in distress, expected loss, recovery rates by seniority, attachment points, waterfalls and the fulcrum security, liquidation analysis, discounting recoveries, the restructuring toolkit from waivers to debt-for-equity swaps, share pledge enforcement, UK schemes and restructuring plans, deviations from absolute priority, liability management exercises and how recovery analysis shapes structure and pricing.",
+ "intro": "A lender's upside is fixed at its interest, so credit investing is mostly about the downside: what happens, and what the lender gets back, if the business fails. Interviewers at credit funds often ask candidates to walk through a recovery analysis or run a quick waterfall by hand. Most of this deck follows one running case: EBITDA falling from £50m to £30m, a lower distressed multiple, and a super senior revolver, senior loan and junior loan sharing what is left. It covers expected loss, choosing the default EBITDA and multiple, claims at default, waterfalls, the fulcrum and attachment points, recovery by seniority, liquidation value and discounting, then the restructuring toolkit from waivers to debt-for-equity swaps, share pledge enforcement, UK schemes and restructuring plans, departures from absolute priority, liability management exercises and how recovery analysis shapes structure and pricing.",
  "track": "pc",
  "level": "advanced",
  "cards": [
   {
    "id": "pcrecovery.01",
-   "q": "What is recovery analysis, and why do lenders spend so much time on the downside?",
-   "takeaway": "A lender's upside is capped at its interest, so its job is to know what it gets back if the business fails.",
-   "a": "A lender's best outcome is being repaid with interest; it does not share in the upside if the business triples in value. Its worst outcome is losing most of the loan. With a capped upside and a large possible downside, the decision to lend rests on what happens when things go wrong. Recovery analysis answers that question in steps. Build a downside case for earnings, value the business on those stressed earnings, deduct the costs of a restructuring or sale, then run the remaining value down the ranking of claims, each paid in full before the next receives anything, to see what each lender gets back. The output is a recovery rate for each tranche, the percentage of its claim it can expect to recover. Lenders use it to decide whether to lend at all, how much leverage to accept, where in the structure to sit and what margin to charge, and interviewers expect a candidate to walk through the steps without prompting.",
-   "diagram": "flow(['Downside\\ncase', 'Stressed\\nEBITDA', 'Distressed\\nvalue', 'Less costs', 'Waterfall\\nby rank', 'Recovery\\nby tranche'], title='THE STEPS OF A RECOVERY ANALYSIS')",
+   "q": "Walk me through a recovery analysis.",
+   "takeaway": "Stress EBITDA to the point of default, value the business on it, deduct costs, then run what is left down the ranking of claims to get each tranche's recovery.",
+   "a": "Recovery analysis asks what each lender gets back if the borrower fails, and because a lender's upside is capped at its interest, the decision to lend rests on it. First, build a downside case for EBITDA at the point of default, not a mild stress in which the company keeps paying. Second, value the business on those earnings, usually at a lower multiple than was paid, cross-checked against prices for distressed sales and, for asset-heavy businesses, a liquidation value. Third, deduct the costs of a restructuring or sale. Fourth, set out the claims as they will look at default, with the revolver fully drawn and any PIK interest added, and run the remaining value down the ranking, each class paid in full before the next receives anything. Dividing what reaches each tranche by its claim gives its recovery rate, which is then discounted for the time a workout takes. Lenders use the output to decide whether to lend at all, how much leverage to accept, where in the structure to sit and what margin to charge, and interviewers expect the steps in order without prompting.",
    "points": [
-    "Capped upside and large downside mean the lending decision rests on what happens in failure.",
-    "Steps: downside earnings, value on them, deduct costs, run value down the ranking of claims.",
-    "Output: a recovery rate per tranche, driving leverage, position, margin and whether to lend."
-   ]
+    "Downside EBITDA at the point of default, then a distressed multiple, cross-checked.",
+    "Deduct costs; use claims as they will be at default, revolver fully drawn.",
+    "Run value down the ranking; recovery = value reaching a tranche / its claim, discounted for time."
+   ],
+   "diagram": "flow(['Downside\\ncase', 'Stressed\\nEBITDA', 'Distressed\\nvalue', 'Less costs', 'Waterfall\\nby rank', 'Recovery\\nby tranche'], title='THE STEPS OF A RECOVERY ANALYSIS')"
   },
   {
    "id": "pcrecovery.02",
    "q": "What do probability of default, loss given default and exposure at default mean, and how do they combine?",
    "takeaway": "Expected loss is the chance of default, times the share lost if it happens, times the amount owed at that moment.",
    "a": "Probability of default, PD, is the chance that a borrower defaults over a period, usually a year. Loss given default, LGD, is the share of the claim lost if it does, equal to one minus the recovery rate. Exposure at default, EAD, is the amount owed at the moment of default, which can differ from today's balance because revolvers get drawn, PIK interest is added to the loan and unpaid interest accumulates. Multiplied together they give expected loss. Take a £25m exposure with a 2% PD and a 70% recovery rate, so LGD is 30%: expected loss is 2% times 30% times £25m, or £0.15m a year. The split matters because the levers differ. Credit analysis of the business mainly drives PD, while seniority, security and structure mainly drive LGD. Two loans with the same PD can carry very different expected losses, which is why senior secured lenders can accept a lower margin than junior lenders to the same company.",
-   "diagram": "formula([('PD\\n2%', 'blue'), '×', ('LGD\\n30%', 'amber'), '×', ('EAD\\n£25m', 'blue')], ('EL\\n£0.15m', 'green'), title='EXPECTED LOSS, ONE YEAR')",
    "points": [
     "PD: chance of default; LGD: one minus recovery; EAD: amount owed at default.",
     "2% × 30% × £25m = £0.15m expected loss a year.",
     "Business analysis drives PD; seniority, security and structure drive LGD."
-   ]
+   ],
+   "diagram": "formula([('PD\\n2%', 'blue'), '×', ('LGD\\n30%', 'amber'), '×', ('EAD\\n£25m', 'blue')], ('EL\\n£0.15m', 'green'), title='EXPECTED LOSS, ONE YEAR')"
   },
   {
    "id": "pcrecovery.03",
    "q": "Which EBITDA should a recovery analysis use, and how do you get there from today's figure?",
    "takeaway": "Use EBITDA at the point of default, not a mild stress: the business must have deteriorated enough to actually fail.",
    "a": "A recovery analysis asks what lenders get back if the borrower defaults, so it needs the earnings the business would have at the point of default, not those of a mild stress in which it keeps paying. A useful test is to ask what EBITDA would leave the company unable to pay its interest or refinance, then check that the story behind that figure is plausible. Build it from the drivers. Operating leverage, the effect of fixed costs, means profit falls faster than revenue: on £200m of revenue, a 15% volume fall loses £30m of sales, and at a 40% contribution margin, the share of each pound of revenue left after variable costs, that removes £12m of EBITDA. Add £5m of price pressure and £6m of cost inflation, offset by £3m of cost cuts, and EBITDA falls from £50m to £30m, a 40% fall while revenue fell by under 18%. With £250m of debt at 10%, £30m of EBITDA means leverage above 8x and interest cover of 1.2x, a credible point of default. Anchor the severity in history, such as the company's worst year or peers in the last recession.",
-   "diagram": "waterfall(('Base\\nEBITDA', 50), [('Lost\\nvolume', -12, 'amber'), ('Price\\npressure', -5, 'amber'), ('Cost\\ninflation', -6, 'amber'), ('Cost\\ncuts', 3, 'green')], ('Downside\\nEBITDA', 30), title='FROM BASE TO DOWNSIDE EBITDA, £M')",
    "points": [
     "Use EBITDA at the point of default: where interest or refinancing fails, with a plausible story.",
     "15% volume fall on £200m at 40% contribution loses £12m; with price and costs, £50m falls to £30m.",
     "Anchor severity in the worst year or peers in a recession."
-   ]
+   ],
+   "diagram": "waterfall(('Base\\nEBITDA', 50), [('Lost\\nvolume', -12, 'amber'), ('Price\\npressure', -5, 'amber'), ('Cost\\ninflation', -6, 'amber'), ('Cost\\ncuts', 3, 'green')], ('Downside\\nEBITDA', 30), title='FROM BASE TO DOWNSIDE EBITDA, £M')"
   },
   {
    "id": "pcrecovery.04",
    "q": "Why do recovery analyses use both a lower EBITDA and a lower multiple than the price paid for the business?",
    "takeaway": "In distress, earnings fall and buyers pay less for each pound of them, so value takes a double hit.",
-   "a": "A private equity buyer may pay 10 times EBITDA for a healthy, growing company. If that business defaults, two things have usually happened. Earnings have fallen, which is why it defaulted, and the multiple a buyer will pay has fallen too, because the business now looks riskier, its growth story has been damaged, it may need investment, and the sale often happens when the whole sector or market is weak. Buying at 10 times £50m is £500m. Valuing the downside at 6 times £30m gives £180m, a 64% fall in value from a 40% fall in earnings. Using the entry multiple on stressed earnings, 10 times £30m or £300m, would badly overstate recovery. Analysts cross-check the distressed multiple against prices paid for troubled companies in the sector, a discounted cash flow, the value of future cash flows in today's money, on the downside forecast, and for asset-heavy businesses a liquidation value, then choose a figure they can defend.",
-   "diagram": "bars([('Entry value\\n10x £50m', 500, 'blue'), ('Stressed EBITDA\\nat entry 10x', 300, 'faint'), ('Downside value\\n6x £30m', 180, 'amber')], title='ENTERPRISE VALUE, £M')",
+   "a": "A private equity buyer may pay 10 times EBITDA for a healthy, growing company. If that business defaults, two things have usually happened. Earnings have fallen, which is why it defaulted, and the multiple a buyer will pay has fallen too, because the business now looks riskier, its growth story has been damaged, it may need investment, and the sale often happens when the whole sector or market is weak. Buying at 10 times £50m is £500m. Valuing the downside at 6 times £30m gives £180m, a 64% fall in value from a 40% fall in earnings. Using the entry multiple on stressed earnings, 10 times £30m or £300m, would badly overstate recovery. Analysts cross-check the distressed multiple against prices paid for troubled companies in the sector, a discounted cash flow valuation of the downside forecast, which puts future cash flows into present-value terms, and for asset-heavy businesses a liquidation value, then choose a figure they can defend.",
    "points": [
     "At default, earnings and the multiple have both fallen: riskier, broken growth story, weak sector.",
     "10x £50m = £500m entry versus 6x £30m = £180m, a 64% fall.",
     "Cross-check with distressed deal prices, downside DCF and liquidation value."
-   ]
-  },
-  {
-   "id": "pcrecovery.05",
-   "q": "How do recovery rates typically differ by seniority, and why should historical averages be used with care?",
-   "takeaway": "Recoveries fall with rank, but published averages depend on the cushion beneath each loan and on how recovery is measured.",
-   "a": "Because each class is paid only after the classes above it, recovery falls as you move down the capital structure. Long-run studies by rating agencies have generally found first-lien loans recovering well over half of their claim on average, senior unsecured bonds under half, and subordinated debt less still. The ordering is reliable; the exact figures are not, for three reasons. Measurement differs: some studies use the trading price shortly after default, others the ultimate recovery when the restructuring completes, which is usually higher, and some discount that back to the default date. Structure has changed: a first-lien loan with a thick layer of bonds beneath it recovers far more than one that is the only debt, as in many recent loan-only and unitranche deals, and average first-lien recoveries have fallen as such structures spread. And averages hide wide dispersion, from near full recovery to almost nothing. A lender therefore uses history only as a sense check and underwrites recovery from its own deal-specific waterfall: downside value, less costs, run down the actual claims ranking ahead of and alongside it.",
-   "points": [
-    "Recovery falls down the structure: first-lien well over half, senior unsecured under half, subordinated less.",
-    "Figures vary: trading price versus ultimate recovery, thinner cushions in loan-only deals, wide dispersion.",
-    "Underwrite from a deal-specific waterfall; history is a sense check."
-   ]
+   ],
+   "diagram": "bars([('Entry value\\n10x £50m', 500, 'blue'), ('Stressed EBITDA\\nat entry 10x', 300, 'faint'), ('Downside value\\n6x £30m', 180, 'amber')], title='ENTERPRISE VALUE, £M')"
   },
   {
    "id": "pcrecovery.06",
@@ -82,6 +71,11 @@
    "q": "Downside value is £180m and costs are £10m. A £20m super senior RCF ranks ahead of £180m of senior debt and £50m of junior debt. What does the senior debt recover?",
    "takeaway": "Take off costs, pay each class in order of rank, and divide what reaches a class by its claim: £150m ÷ £180m is 83%.",
    "a": "Start with the £180m of downside value and deduct £10m of restructuring and sale costs, leaving £170m to distribute. The super senior revolver, assumed fully drawn, is paid first in full: £20m, leaving £150m. The senior debt is owed £180m and receives the whole £150m, a recovery of about 83%. Nothing is left for the £50m of junior debt, which recovers zero, and the shareholders are wiped out. The usual slips are forgetting the costs, which gives 89%, forgetting the revolver ahead, which gives 94%, or treating senior and junior debt as ranking equally, which spreads £150m over £230m and gives 65%. The answer shows why lenders negotiate over the size of anything ranking ahead of them and why the junior debt beneath the senior loan matters: it absorbed the first £50m of losses. Had it not existed and the senior loan been £230m, the senior recovery would have fallen to 65%.",
+   "points": [
+    "£180m − £10m costs = £170m; less £20m revolver = £150m.",
+    "£150m ÷ £180m ≈ 83%; junior gets nothing.",
+    "Traps: forgetting costs gives 89%, the revolver 94%, ranking senior and junior equally 65%."
+   ],
    "diagram": "waterfall(('Downside\\nvalue', 180), [('Costs', -10, 'faint'), ('Super senior\\nRCF', -20, 'blue'), ('Senior\\ndebt', -150, 'amber')], ('Left for\\njunior', 0), title='DISTRIBUTING DOWNSIDE VALUE, £M')",
    "choices": [
     "About 83%",
@@ -89,46 +83,41 @@
     "About 94%",
     "About 65%"
    ],
-   "answer": 0,
-   "points": [
-    "£180m − £10m costs = £170m; less £20m revolver = £150m.",
-    "£150m ÷ £180m ≈ 83%; junior gets nothing.",
-    "Traps: forgetting costs gives 89%, the revolver 94%, ranking senior and junior equally 65%."
-   ]
+   "answer": 0
   },
   {
    "id": "pcrecovery.08",
    "q": "What is the fulcrum security, and why does identifying it matter in a restructuring?",
    "takeaway": "The fulcrum is the class where value runs out: partly repaid, it usually becomes the new owner and drives the negotiation.",
-   "a": "Run value down the waterfall and the classes fall into three groups. Those above the point where value runs out are covered in full and largely unaffected. Those below get nothing and have little power, other than to delay. The class where value runs out, partly covered, is the fulcrum security. In the example of £170m of value after costs, a £20m revolver recovers in full, the £180m senior loan recovers 83% and the £50m junior loan recovers nothing: the senior loan is the fulcrum. It matters because in a restructuring the fulcrum class usually swaps its debt for most of the equity, so its holders become the new owners and control the terms. That is why distressed investors try to buy the fulcrum, a strategy called loan-to-own, and why valuation is fought over so hard. If the junior lenders can argue value is £250m rather than £170m, they become the fulcrum instead and the balance of power shifts.",
-   "diagram": "hbars([('Super senior RCF', 100, 'blue', 'Paid in full'), ('Senior loan', 83, 'amber', 'Fulcrum'), ('Junior loan', 0, 'faint', 'Out of the money')], title='RECOVERY BY CLASS, %', unit='%', mx=100)",
+   "a": "Run value down the waterfall and the classes fall into three groups. Those above the point where value runs out are covered in full and largely unaffected. Those below get nothing and have little power, other than to delay. The class where value runs out, partly covered, is the fulcrum security. In the example of £170m of value after costs, a £20m revolver recovers in full, the £180m senior loan recovers 83% and the £50m junior loan recovers nothing: the senior loan is the fulcrum. It matters because in a restructuring the fulcrum class usually swaps its debt for most of the equity, so its holders become the new owners and control the terms. That is why distressed investors try to buy the fulcrum, a strategy called loan-to-own, and why valuation is fought over so hard. If the junior lenders can argue that £225m is available rather than £170m, the revolver and senior loan are covered in full, the junior loan recovers half and becomes the fulcrum, and the balance of power shifts.",
    "points": [
     "Classes above are covered in full; classes below get nothing; the fulcrum is partly covered.",
     "The fulcrum usually swaps debt for most of the equity and controls terms.",
     "Hence loan-to-own investing and fights over valuation."
-   ]
+   ],
+   "diagram": "hbars([('Super senior RCF', 100, 'blue', 'Paid in full'), ('Senior loan', 83, 'amber', 'Fulcrum'), ('Junior loan', 0, 'faint', 'Out of the money')], title='RECOVERY BY CLASS, %', unit='%', mx=100)"
   },
   {
    "id": "pcrecovery.09",
    "q": "What are attachment and detachment points, and how do they show where a lender's risk sits?",
    "takeaway": "A tranche attaches where its first pound sits and detaches at its last; it starts losing once value falls below the detachment point.",
    "a": "Lenders describe a tranche by the slice of value it occupies, in turns of EBITDA counted from the most senior claim down. With base EBITDA of £50m, a £20m super senior revolver occupies the first 0.4x. The £180m senior loan attaches at 0.4x, where its first pound sits, and detaches at 4.0x, where its last pound sits, a figure also called last-dollar leverage. The £50m junior loan runs from 4.0x to 5.0x, with equity above it, worth up to 10x at the £500m price paid. Losses hit from the top down, so a tranche is safe while value stays above its detachment point, starts losing below it and is wiped out below its attachment point. The senior lender therefore loses money if the business is worth less than 4.0x base EBITDA, or £200m. A downside value of £180m, 3.6x, less £10m of costs, leaves 3.4x, inside the senior slice, so the senior loan is the impaired, fulcrum class. The framing makes risk easy to compare across deals.",
-   "diagram": "ranges([('Super senior RCF', 0, 0.4, 'blue'), ('Senior loan', 0.4, 4.0, 'amber'), ('Junior loan', 4.0, 5.0, 'ink'), ('Equity', 5.0, 10.0, 'green')], 0, 11, title='SLICES OF VALUE IN TURNS OF BASE EBITDA')",
    "points": [
     "Tranches are slices of value in turns of EBITDA from the most senior claim.",
     "Senior attaches at 0.4x and detaches at 4.0x (last-dollar leverage); junior runs 4.0x to 5.0x.",
     "Downside 3.4x after costs sits inside the senior slice, so senior is the fulcrum."
-   ]
+   ],
+   "diagram": "ranges([('Super senior RCF', 0, 0.4, 'blue'), ('Senior loan', 0.4, 4.0, 'amber'), ('Junior loan', 4.0, 5.0, 'ink'), ('Equity', 5.0, 10.0, 'green')], 0, 11, title='SLICES OF VALUE IN TURNS OF BASE EBITDA')"
   },
   {
-   "id": "pcrecovery.10",
-   "q": "Why do recovery rates vary so much between loans, beyond simple seniority?",
-   "takeaway": "Recovery depends on rank, but also on the cushion beneath, the type of assets, how much ranks ahead, and value lost before default.",
-   "a": "Seniority sets the order of payment, but the recovery a lender actually achieves depends on more. The size of the cushion beneath it matters most: a senior loan with a large junior tranche and equity below recovers far better than a senior loan that is itself the whole debt stack. The type of business matters, since an asset-heavy manufacturer has machinery and property with resale value, while an asset-light software or services company is worth only what its customers and staff are worth as a going concern, and that can evaporate quickly. How much debt ranks ahead or alongside, including super senior revolvers and debt allowed by baskets in the documents, dilutes the recovery. Timing in the cycle matters too, because defaults bunch in recessions when buyers are scarce. Finally, value often leaks out before default through dividends, asset transfers or delays in acting. Lenders with maintenance covenants tend to recover more partly because they get to the table while there is still value to save.",
+   "id": "pcrecovery.05",
+   "q": "How do recovery rates differ by seniority, and why do they vary so much between loans of the same rank?",
+   "takeaway": "Recoveries fall with rank, but the cushion beneath, the type of assets, debt ranking ahead and the point in the cycle matter as much as the label.",
+   "a": "Because each class is paid only after the classes above it, recovery falls down the capital structure. Long-run studies by rating agencies have generally found first-lien loans recovering well over half of their claim on average, senior unsecured bonds under half and subordinated debt less still. The ordering is reliable; the figures are not, and loans of the same rank recover anything from almost nothing to par. The biggest driver is the cushion beneath: a first-lien loan with a thick layer of bonds or junior debt below it recovers far more than one that is the whole debt stack, as in many loan-only and unitranche deals, which is one reason average first-lien recoveries have fallen. Then the assets: a manufacturer has machinery and property with resale value, while a software or services business is worth only what its customers and staff are worth as a going concern. Debt ranking ahead or alongside, such as a super senior revolver or debt allowed by baskets in the documents, dilutes recovery, and defaults bunch in recessions, when buyers are scarce. Measurement differs too: some studies use the trading price soon after default, others the ultimate recovery, which is usually higher. So a lender uses history as a sense check and underwrites recovery from its own deal-specific waterfall.",
    "points": [
-    "Cushion beneath matters most; asset-heavy businesses recover more than asset-light ones.",
-    "Debt ranking ahead or alongside, including basket debt, dilutes recovery; recessions mean scarce buyers.",
-    "Value leaks pre-default; maintenance covenants get lenders in earlier."
+    "Recovery falls with rank: first lien well over half on average, senior unsecured under half, subordinated less.",
+    "Same rank, different outcomes: cushion beneath, asset type, debt ahead, timing in the cycle.",
+    "Use history as a sense check; underwrite from a deal-specific waterfall."
    ]
   },
   {
@@ -136,53 +125,64 @@
    "q": "When would a lender use a liquidation analysis rather than a going-concern valuation, and how is one built?",
    "takeaway": "If the business is worth more broken up, value each asset at what it would fetch in a sale, then deduct wind-down costs.",
    "a": "A going-concern valuation assumes the business keeps trading and is sold or restructured whole. A liquidation analysis assumes it stops, and values each asset at what it would fetch if sold off, which matters when the business has no viable future, as a floor value for a restructuring negotiation, and in asset-based lending, where loans are sized against a borrowing base of eligible assets. Apply a recovery rate to each asset class. Receivables, money owed by customers, might recover 80%, since most customers still pay; inventory perhaps 50%, depending on how saleable it is; plant and equipment perhaps 30%, as specialist machinery sells at a deep discount. So £40m of receivables gives £32m, £30m of inventory £15m and £50m of equipment £15m, a total of £62m before the costs of winding down, such as the insolvency practitioner's fees and staff paid during the sale. Intangibles like brands and software usually recover little in liquidation, which is why asset-light businesses have low liquidation values.",
-   "diagram": "hbars([('Receivables £40m', 32, 'blue', '80% recovered'), ('Inventory £30m', 15, 'amber', '50% recovered'), ('Equipment £50m', 15, 'amber', '30% recovered'), ('Total', 62, 'green', 'before wind-down costs')], title='LIQUIDATION VALUE, £M')",
    "points": [
     "Used when no viable future, as a negotiation floor, and in asset-based lending.",
     "£40m receivables at 80% = £32m, £30m inventory at 50% = £15m, £50m equipment at 30% = £15m: £62m.",
     "Deduct wind-down costs; intangibles recover little."
-   ]
+   ],
+   "diagram": "hbars([('Receivables £40m', 32, 'blue', '80% recovered'), ('Inventory £30m', 15, 'amber', '50% recovered'), ('Equipment £50m', 15, 'amber', '30% recovered'), ('Total', 62, 'green', 'before wind-down costs')], title='LIQUIDATION VALUE, £M')"
   },
   {
    "id": "pcrecovery.12",
    "q": "A lender expects to recover 80p in the pound, but only after two years. At a 10% discount rate, what is that recovery worth today?",
    "takeaway": "Recoveries arrive late, so discount them: 80p ÷ 1.1² is about 66p, well below the headline 80p.",
    "a": "Restructurings and insolvencies take time, often one to three years, during which the lender usually receives no interest. A recovery should therefore be discounted back to today. Here 80p divided by 1.1 squared, or 1.21, is about 66p. Discounting for one year only gives about 73p, and knocking 20% off in a single step gives 64p, which is the right idea with the wrong arithmetic. Using the headline 80p ignores the time entirely. The gap explains why defaulted loans often trade below their expected recovery, which confuses newcomers: buyers need a return for waiting and for the uncertainty, and a recovery worth 80p at emergence, when the restructuring completes, is worth far less on the day of default. For a lender deciding whether to sell a troubled loan or hold it through a workout, the comparison is between today's sale price and the discounted value of the expected recovery, less the cost and effort of the process.",
+   "points": [
+    "80p ÷ 1.1² = 80p ÷ 1.21 ≈ 66p.",
+    "Traps: one year gives 73p; a flat 20% cut gives 64p.",
+    "Explains why defaulted loans trade below expected recovery."
+   ],
    "choices": [
     "About 73p",
     "80p",
     "64p",
     "About 66p"
    ],
-   "answer": 3,
-   "points": [
-    "80p ÷ 1.1² = 80p ÷ 1.21 ≈ 66p.",
-    "Traps: one year gives 73p; a flat 20% cut gives 64p.",
-    "Explains why defaulted loans trade below expected recovery."
-   ]
+   "answer": 3
   },
   {
    "id": "pcrecovery.13",
-   "q": "What options do a struggling borrower and its lenders have, from the mildest to the most severe?",
+   "q": "How do you decide whether a struggling borrower needs time and new money, or a cut in its debt?",
    "takeaway": "Match the tool to the problem: time and new money fix a liquidity problem; only cutting the debt fixes a solvency problem.",
-   "a": "The right tool depends on whether the problem is liquidity or solvency. A liquidity problem, where the business is worth more than its debt but is short of cash or faces a maturity it cannot refinance, is usually fixed with time and money: a covenant waiver or reset, an amend and extend that pushes out maturity, new equity from the private equity owner, or some interest switched to PIK, added to the loan instead of paid in cash. A solvency problem, where the debt exceeds what the business is worth, needs the debt itself cut. A debt-for-equity swap converts part of the loan into ownership, diluting or wiping out the existing owner. If the parties cannot agree, lenders can enforce their security, in Europe often by taking the shares of the holding company, so the group changes hands without the operating companies entering insolvency. Court processes, such as a UK scheme of arrangement or restructuring plan, administration, or Chapter 11 in the US, bind dissenting creditors or protect the company while a deal is done. The classic error is treating a solvency problem with liquidity tools, which only delays the loss.",
-   "diagram": "flow(['Waiver or\\nreset', 'Amend and\\nextend', 'Sponsor\\nnew money', 'Debt for\\nequity', 'Share pledge\\nenforcement', 'Court\\nprocess'], title='FROM MILDEST TO MOST SEVERE')",
+   "a": "Compare what the business is worth with what it owes. A liquidity problem means the business is worth more than its debt but is short of cash or faces a maturity it cannot refinance: worth £300m with £250m of debt due next year, say. Time and money fix that: a covenant waiver or reset, an amend and extend that pushes out the maturity, new equity from the private equity owner, or some interest switched to PIK, added to the loan instead of paid in cash. A solvency problem means the debt exceeds the value, say £250m owed by a business worth £180m. No amount of time closes that gap, so the debt itself must be cut. A debt-for-equity swap converts part of the loan into ownership, diluting or wiping out the existing owner. If the parties cannot agree, lenders can enforce their security, in the UK and Europe often by taking the shares of the holding company so the group changes hands without the operating companies entering insolvency, and court processes such as a UK scheme of arrangement or restructuring plan, administration or US Chapter 11 can bind dissenting creditors or protect the company while a deal is done. The classic error is treating a solvency problem with liquidity tools, which only delays the loss.",
    "points": [
-    "Liquidity problem: waiver or reset, amend and extend, new equity, PIK switch.",
-    "Solvency problem: debt-for-equity swap or share pledge enforcement.",
-    "Court routes bind dissenters; liquidity tools on a solvency problem only delay the loss."
-   ]
+    "Liquidity: worth more than the debt but short of cash or facing a maturity; fix with time and money.",
+    "Solvency: debt exceeds value, so cut the debt: debt-for-equity, enforcement or a court process.",
+    "Liquidity tools on a solvency problem only delay the loss."
+   ],
+   "diagram": "split('LIQUIDITY PROBLEM', ['Worth £300m, owes £250m', 'Covenant waiver or reset', 'Amend and extend', 'Sponsor new equity', 'Some interest switched to PIK'], 'SOLVENCY PROBLEM', ['Worth £180m, owes £250m', 'Debt-for-equity swap', 'Share pledge enforcement', 'Scheme or restructuring plan', 'Administration'])"
   },
   {
    "id": "pcrecovery.14",
    "q": "In a debt-for-equity swap, how do you work out what a lender actually recovers?",
    "takeaway": "Recovery is the new debt plus the value of the equity received; the equity part is uncertain but carries the upside.",
    "a": "In a debt-for-equity swap, lenders exchange part of what they are owed for ownership of the business. Say lenders are owed £200m and the business is worth £160m. Leaving £200m of debt in place would keep it insolvent, so the deal reinstates £100m as new debt the business can service and converts the rest into 100% of the equity. The equity is worth the enterprise value less the new debt, £160m minus £100m, or £60m. The lenders' recovery is £100m plus £60m, £160m, or 80% of their claim. Two things make this different from a cash recovery. The equity part is uncertain, since it depends on a valuation, and illiquid, since it cannot easily be sold. But it also carries upside: if the business recovers and is later sold for £220m, the equity is worth £120m and the lenders recover £220m in total, more than they were owed. The lender also has to be allowed and equipped to own a company, including appointing a board.",
-   "diagram": "formula([('New debt\\n£100m', 'blue'), '+', ('Equity value\\n£60m', 'amber')], ('Recovery\\n£160m = 80%', 'green'), title='LENDERS OWED £200M, BUSINESS WORTH £160M')",
    "points": [
     "Owed £200m, worth £160m: reinstate £100m and convert the rest to 100% of equity.",
     "Equity = £160m − £100m = £60m; recovery £160m, 80%.",
     "Equity is uncertain and illiquid but has upside: a £220m sale returns £220m."
+   ],
+   "diagram": "formula([('New debt\\n£100m', 'blue'), '+', ('Equity value\\n£60m', 'amber')], ('Recovery\\n£160m = 80%', 'green'), title='LENDERS OWED £200M, BUSINESS WORTH £160M')"
+  },
+  {
+   "id": "pcrecovery.17",
+   "q": "What is the absolute priority rule, and why do junior creditors and shareholders often still receive something?",
+   "takeaway": "Priority says seniors are paid in full first, but juniors are often paid to cooperate because delay and litigation cost everyone.",
+   "a": "The absolute priority rule says each class must be paid in full before any class below it receives anything, so in a strict waterfall out-of-the-money junior creditors and shareholders get nothing. In practice they often receive a small amount, such as a slice of the new equity, warrants or cash. The reasons are practical. A contested process takes time and money, and value can drain away while the business is in limbo, so seniors may pay a modest sum to buy consent and speed. Valuation is uncertain, and juniors can argue the business is worth more, which creates litigation risk. The existing private equity owner may contribute new money in exchange for keeping some equity. And management often keeps an incentive plan because the new owners need them to run the business. Courts and creditors scrutinise these payments, since value given to juniors comes out of senior recoveries, but a deal that is slightly unfair and quick often beats one that is perfectly fair and slow.",
+   "points": [
+    "Strictly, juniors and shareholders get nothing until seniors are paid in full.",
+    "In practice seniors pay for consent and speed, and to avoid valuation litigation.",
+    "Sponsors may keep equity for new money; management keeps incentives."
    ]
   },
   {
@@ -200,36 +200,25 @@
    "id": "pcrecovery.16",
    "q": "How do a UK scheme of arrangement and a restructuring plan differ, and why does cross-class cram down matter?",
    "takeaway": "A restructuring plan can bind a dissenting class of creditors if it is no worse off than the alternative; a scheme cannot.",
-   "a": "Both are court processes under UK company law that let a company bind creditors to a restructuring even if some vote against it. Creditors vote in classes grouped by similar rights. At the time of writing, a scheme of arrangement needs, in every class, a majority in number representing at least 75% by value of those voting, and if any class rejects it the scheme fails. A restructuring plan, introduced in 2020 for companies in financial difficulty, needs 75% by value of those voting in a class, with no headcount test, and crucially allows cross-class cram down: the court can impose the plan on a dissenting class if its members would be no worse off than in the relevant alternative, usually an administration or liquidation, and at least one class with a genuine economic interest in that alternative has voted in favour. A senior class can push a deal through over a junior class that is out of the money, and hold-outs lose much of their leverage. The court still has discretion to refuse sanction, and recent cases have scrutinised whether the benefits of a plan are fairly shared.",
-   "diagram": "table(['Feature', 'Scheme', 'Restructuring plan'], [['Value test per class', '75%', '75%'], ['Headcount test', 'Majority', 'None'], ['Cross-class cram down', 'No', 'Yes'], ['Court sanction', 'Required', 'Required']], title='UK COURT TOOLS, AT THE TIME OF WRITING', widths=[180, 120, 140])",
+   "a": "Both are court processes under UK company law that let a company bind creditors to a restructuring even if some vote against it. Creditors vote in classes grouped by similar rights. At the time of writing, a scheme of arrangement needs, in every class, a majority in number representing at least 75% by value of those voting, and if any class rejects it the scheme fails. A restructuring plan, introduced in 2020 for companies in financial difficulty, needs 75% by value of those voting in a class, with no headcount test, and it allows cross-class cram down: the court can impose the plan on a dissenting class if its members would be no worse off than in the relevant alternative, usually an administration or liquidation, and at least one class with a genuine economic interest in that alternative has voted in favour. A senior class can push a deal through over a junior class that is out of the money, and hold-outs lose much of their leverage. The court still has discretion to refuse sanction, and recent cases have scrutinised whether the benefits of a plan are fairly shared.",
    "points": [
     "Scheme: every class needs majority in number and 75% by value; one rejecting class kills it.",
     "Plan: 75% by value, no headcount test, and cross-class cram down.",
     "Cram down needs no worse off than the relevant alternative and an in-the-money class in favour."
-   ]
-  },
-  {
-   "id": "pcrecovery.17",
-   "q": "What is the absolute priority rule, and why do junior creditors and shareholders often still receive something?",
-   "takeaway": "Priority says seniors are paid in full first, but juniors are often paid to cooperate because delay and litigation cost everyone.",
-   "a": "The absolute priority rule says each class must be paid in full before any class below it receives anything, so in a strict waterfall out-of-the-money junior creditors and shareholders get nothing. In practice they often receive a small amount, such as a slice of the new equity, warrants or cash. The reasons are practical. A contested process takes time and money, and value can drain away while the business is in limbo, so seniors may pay a modest sum to buy consent and speed. Valuation is uncertain, and juniors can argue the business is worth more, which creates litigation risk. The existing private equity owner may contribute new money in exchange for keeping some equity. And management often keeps an incentive plan because the new owners need them to run the business. Courts and creditors scrutinise these payments, since value given to juniors comes out of senior recoveries, but a deal that is slightly unfair and quick often beats one that is perfectly fair and slow.",
-   "points": [
-    "Strictly, juniors and shareholders get nothing until seniors are paid in full.",
-    "In practice seniors pay for consent and speed, and to avoid valuation litigation.",
-    "Sponsors may keep equity for new money; management keeps incentives."
-   ]
+   ],
+   "diagram": "table(['Feature', 'Scheme', 'Restructuring plan'], [['Value test per class', '75%', '75%'], ['Headcount test', 'Majority', 'None'], ['Cross-class cram down', 'No', 'Yes'], ['Court sanction', 'Required', 'Required']], title='UK COURT TOOLS, AT THE TIME OF WRITING', widths=[180, 120, 140])"
   },
   {
    "id": "pcrecovery.18",
    "q": "What is a liability management exercise, and why does it worry lenders in loosely documented deals?",
    "takeaway": "Borrowers use gaps in the documents to raise new money ahead of existing lenders, cutting the recoveries of those left out.",
    "a": "A liability management exercise is a transaction where a struggling borrower uses flexibility in its documents to restructure its debt without everyone's consent. In an uptier, the borrower and a majority of lenders amend the documents to create new debt ranking ahead of the existing loan, and the majority roll their own loans into it, leaving the minority behind them. In a drop-down, valuable assets such as intellectual property are moved into a subsidiary outside the lenders' security, which then raises new debt against them. Either way, the lenders left out lose value. Say the business is worth £120m and £150m of loans rank equally: each recovers 80%. If £60m of new debt is placed ahead, those loans share only £60m and recover 40%. These deals became common in covenant-lite US syndicated loans, where majority votes and generous baskets allow them. Lenders defend themselves with sacred rights protecting ranking and pro rata sharing, and with blockers on moving material assets out of the security net.",
-   "diagram": "table(['£m', 'Equal ranking', '£60m put ahead'], [['Business value', '120', '120'], ['New debt ranking ahead', '0', '60'], ['Left for £150m of loans', '120', '60'], ['Recovery on the loans', '80%', '40%']], title='WHAT PRIMING DOES TO THOSE LEFT OUT', widths=[190, 120, 130])",
    "points": [
     "Uptier: majority creates priming debt and rolls into it, leaving the minority behind.",
     "Drop-down: assets moved outside the security to back new debt.",
     "£120m value for £150m loans: 80% falls to 40% with £60m ahead; defend with sacred rights and blockers."
-   ]
+   ],
+   "diagram": "table(['£m', 'Equal ranking', '£60m put ahead'], [['Business value', '120', '120'], ['New debt ranking ahead', '0', '60'], ['Left for £150m of loans', '120', '60'], ['Recovery on the loans', '80%', '40%']], title='WHAT PRIMING DOES TO THOSE LEFT OUT', widths=[190, 120, 130])"
   },
   {
    "id": "pcrecovery.19",
@@ -240,24 +229,6 @@
     "Low last-dollar leverage gives a bigger cushion; protect rank with security, guarantees, caps on super senior.",
     "Leakage controls on dividends, unrestricted subsidiaries and asset transfers.",
     "Maintenance covenants, amortisation, sweeps, information rights and sacred rights."
-   ]
-  },
-  {
-   "id": "pcrecovery.20",
-   "q": "A loan trades at 60 and you expect it to recover 75 in one year. What return do you earn, and what are the main risks?",
-   "takeaway": "Return is gain over the price paid: (75 − 60) ÷ 60 is 25%, but it depends entirely on the recovery estimate and the timing.",
-   "a": "Distressed debt trades at a percentage of face value, so buying at 60 means paying £60 for each £100 of claim. If it recovers 75 in a year, the gain is 15 on an outlay of 60, a 25% return. Treating the 15 points as a 15% return, or dividing by the recovery of 75 to get 20%, are both wrong-base errors, and 80% is just the price divided by the recovery, not a return. The return is only as good as the inputs. If the restructuring takes two years instead of one, the annualised return falls to about 11.8%, since 1.25 spread over two years compounds to roughly 1.118 a year. If the valuation behind the 75 is too optimistic, or new money is placed ahead in a liability management exercise, the recovery can fall below the purchase price. Investors who buy the fulcrum class aiming to own the business, called loan-to-own, also take equity risk and must be able to run or sell a company. The edge comes from better valuation work and understanding the documents and the process.",
-   "choices": [
-    "25%",
-    "15%",
-    "20%",
-    "80%"
-   ],
-   "answer": 0,
-   "points": [
-    "Gain 15 on 60 outlay = 25%.",
-    "Traps: 15 points as 15%, or dividing by 75 to get 20%.",
-    "Over two years it falls to about 11.8% a year; valuation or priming risk can push recovery below price."
    ]
   },
   {
@@ -275,111 +246,88 @@
  "test": [
   {
    "id": "pcrecovery.t1",
-   "q": "Walk through how you would estimate a senior lender's recovery in a downside scenario.",
-   "a": "Build a downside case for EBITDA, flexing volume, price and costs and anchoring severity in history. Apply a distressed multiple, lower than the entry multiple, to get a downside enterprise value, cross-checked against a liquidation value for asset-heavy businesses. Deduct restructuring and sale costs. Then run the remaining value down the waterfall: claims ranking ahead, such as a fully drawn super senior revolver, are paid first, then the senior loan, and so on. The senior recovery is what reaches it divided by its claim. Finally, consider timing and discount the recovery for the years a restructuring takes.",
+   "q": "Downside EBITDA is £40m and a distressed buyer would pay 5x. Costs are £15m, a £25m super senior revolver is fully drawn and the senior loan is £200m. Walk through the senior recovery and what could make it worse.",
+   "a": "Downside enterprise value is 5 times £40m, or £200m. Deducting £15m of restructuring and sale costs leaves £185m to run down the waterfall. The super senior revolver, fully drawn, ranks first and takes £25m, leaving £160m for the senior loan, a recovery of £160m out of £200m, or 80%. Several things could make it worse: a lower distressed multiple, since each turn of EBITDA is worth £40m; more debt ranking ahead or alongside, such as a larger revolver or new money placed ahead in a liability management exercise; value leaking out before default; and time, since a recovery that arrives two years later is worth less once discounted.",
    "key": [
-    "downside case",
     "distressed multiple",
+    "fully drawn",
     "waterfall",
-    "fully drawn"
+    "discounted"
    ],
    "ideas": [
     {
-     "idea": "Build a downside EBITDA case, flexing volume, price and costs, anchored in history.",
+     "idea": "Downside value is the multiple times downside EBITDA: £200m.",
      "match": [
       [
-       "downside case"
-      ],
-      [
-       "downside",
+       "multiple",
        "ebitda"
-      ],
-      [
-       "stress"
-      ],
-      [
-       "volume"
-      ],
-      [
-       "recession"
-      ],
-      [
-       "worst"
-      ]
-     ]
-    },
-    {
-     "idea": "Apply a distressed multiple lower than entry to get downside enterprise value, cross-checked against liquidation value.",
-     "match": [
-      [
-       "distressed multiple"
-      ],
-      [
-       "multiple"
       ],
       [
        "enterprise value"
       ],
       [
-       "liquidation"
-      ],
-      [
-       "valu"
+       "200m",
+       "value"
       ]
      ]
     },
     {
-     "idea": "Deduct restructuring and sale costs, then run value down the waterfall, a fully drawn super senior revolver first.",
+     "idea": "Deduct costs and the fully drawn super senior revolver, leaving £160m.",
      "match": [
-      [
-       "waterfall"
-      ],
       [
        "fully drawn"
       ],
       [
-       "revolver"
+       "160m"
       ],
       [
-       "rcf"
+       "185m"
       ],
       [
        "super senior"
       ],
       [
-       "rank"
-      ],
-      [
-       "priority"
-      ],
-      [
-       "sale cost"
-      ],
-      [
-       "restructuring cost"
+       "revolver",
+       "first"
       ]
      ]
     },
     {
-     "idea": "Senior recovery is value reaching it divided by its claim, discounted for the time a restructuring takes.",
+     "idea": "Senior recovery is £160m of £200m, 80%.",
      "match": [
+      [
+       "80%"
+      ],
+      [
+       "80 percent"
+      ],
+      [
+       "recover",
+       "160m"
+      ]
+     ]
+    },
+    {
+     "idea": "Worse with a lower multiple, more debt ahead, leakage or a longer workout.",
+     "match": [
+      [
+       "lower",
+       "multiple"
+      ],
+      [
+       "ranking ahead"
+      ],
+      [
+       "liability management"
+      ],
+      [
+       "leak"
+      ],
       [
        "discount"
       ],
       [
-       "timing"
-      ],
-      [
-       "time value"
-      ],
-      [
-       "divided by"
-      ],
-      [
-       "claim"
-      ],
-      [
-       "years"
+       "two years"
       ]
      ]
     }
