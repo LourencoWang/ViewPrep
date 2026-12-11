@@ -68,6 +68,8 @@
 - **erearnings**: erearnings.07 (beat quality) is close to erquality.01 (what quality of earnings means), owned by the other ER auditor.
 - **erearnings**: The old results-day routine now in this intro overlaps erwriting.16 and erwriting.17 (preparing the note, morning meeting), owned by the other ER auditor.
 - **erearnings**: erearnings.04 mentions options-implied moves, the subject of hfcatalysts.04 in the HF track.
+- **erfit**: erratings.17 (how research independence is protected) and ercalls.21 (a hint of inside information in a meeting) sit alongside erfit.n1, which is the behavioural version; erwriting.19 explains unbundling in detail, while erfit.n2 uses it only as context for motivation.
+- **erfit**: Outside my assignment: erratings.13 and erwriting.17 both also describe leading a downgrade with the change and admitting the earlier call; acceptable overlap with erfit.16, which is about the client conversation.
 - **erforecast**: erforecast.12 (probability-weighted scenarios) overlaps erratings.07 (scenarios feeding a price target), owned by the other ER auditor, and hfmodelling.16 in the HF track.
 - **erforecast**: erforecast.06 (operating leverage) overlaps erquickmaths.09 in my quiz audit; the card teaches the concept, the quiz drills it.
 - **erforecast**: erforecast.19 (cyclical turning points) and erindustry.14 (leading indicators) share the indicator list; different objectives, both kept.
@@ -255,6 +257,11 @@
 - **pcdirect**: pcdirect.17 sits next to pcanalysis.04 (break-even default rate) and pcrecovery.02 (PD × LGD × EAD), both with the other auditor: same expected-loss idea, different questions.
 - **pcdirect**: pcdirect.n1 complements pcrecovery.09 (attachment and detachment points, other auditor) with a unitranche-specific calculation.
 - **pcfit**: pcmemos.20 covers how to frame whether you would lend to a business (outside my assignment); pcfit.16 now points to it rather than repeating it.
+- **pcmemos**: pcmemos.n1 and pcmemos.06 overlap pcanalysis.20 (why a lender might turn down a company equity investors like; other auditor): n1 is the committee decision with numbers, pcanalysis.20 the general principle.
+- **pcmemos**: pcmemos.09 links to pccashflow.13 (judging refinancing ability at maturity; other auditor); pcmemos.19 overlaps pcrecovery.13 (amend and extend as a liquidity remedy) and ibrx.08.
+- **pcmemos**: pcmemos.11 and .12 overlap pcrecovery.07 and .21 (recovery waterfall; recovery feeding pricing; other auditor), framed here as memo sections.
+- **pcmemos**: pcmemos.10 (pro forma leverage for an add-on) parallels pccovenants.07 (pro forma incurrence test); kept as different uses.
+- **pcmemos**: pcmemos.03/.02 (moved to intro) paralleled pethesis.02/.03 (PE investment committee and memo sections).
 - **pcratios**: pcratios.10 and t2 (cover = 1 / (leverage x rate)) overlap the quick-maths questions pcquickmaths.03 and .04; kept, as the deck teaches the shortcut and the quiz drills it.
 - **pcratios**: pcratios.15 (LTV = leverage / multiple) and pcquickmaths.11 (junior LTV through the stack) are a progression, not a duplicate.
 - **pcratios**: pcratios.17 (PIK in cover) overlaps pcterms.19 (PIK compounding, other auditor) and pelbo.10 (PIK in an LBO model); framed for cover, kept.
