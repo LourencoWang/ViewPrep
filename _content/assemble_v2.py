@@ -123,6 +123,7 @@ for tr, v in ES.items():
         seen_e.add((loc[0], loc[1]))
         steps.append({'deck': loc[0], 'card': loc[1], 'q': loc[2]})
     ess[tr] = {'id': v['id'], 'title': v['title'].replace('{n}', str(len(steps))), 'intro': v['intro'], 'steps': steps}
+    if v.get('label'): ess[tr]['label'] = v['label']
 json.dump(ess, open(f'{REPO}/essentials.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print(len(ess), 'essential sets,', sum(len(v['steps']) for v in ess.values()), 'cards')
 

@@ -52,3 +52,6 @@
 - Performance fees: hfperformance.17 ~ hfstrategies.19. Cost stack: awmclients.17 ~ wmbusiness.09.
 - VERIFY: awmfunds.08 claims "FCA's October 2026 consultation" on LTAF-like terms for retail funds - confirm real.
 - awmstewardship.03 listing reforms July 2024; .15 UK ETS/CBAM 2027; .07 2026 Stewardship Code; awmbusiness.19 AoV 2026 - spot-verify.
+- hfstrategies.13 fulcrum ~ ibrx.18, pcrecovery.08 (cross-career ok if framed).
+- hfvaluation.11 SOTP ~ erratings.06; hfvaluation.17 bank P/B ~ ibfig, ermultiples.16; hfmacro.09 ~ ermultiples.19.
+- hfstrategies.06 ~ hfrisk.07/.19; hfstrategies.20 ~ hfrisk.18; hfshort.12 ~ hfsizing.13; hfvaluation.10 & hfmodelling.14 ~ hfcatalysts.07-08.

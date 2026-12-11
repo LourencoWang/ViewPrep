@@ -1,0 +1,391 @@
+# Cross-career notes from every audit record
+
+- **awmallocation**: awmallocation.n1 overlaps hfrisk.16 (why correlations rise in a crisis) in hedge funds; mine is framed around multi-asset protection by crisis type.
+- **awmallocation**: awmallocation.11 overlaps hfmacro.18 (why bonds sometimes hedge equities and sometimes fall with them); different job framing, left alone.
+- **awmallocation**: awmallocation.08 overlaps awmclients.07 and awmclients.10 (attitude to risk, capacity for loss, need for return) in wealth management.
+- **awmallocation**: awmallocation.14 (CAPM) repeats ibdcf.08 (CAPM cost of equity) in investment banking; shared fundamental framed for allocators.
+- **awmallocation**: awmallocation.t2 and awmassets.t2 both test why diversification lowers volatility; see awmassets record.
+- **awmassets**: awmassets.15 (sterling return on US shares) and quiz amquickmaths.07 (euro shares) are the same calculation; kept as card plus drill.
+- **awmassets**: awmassets.05 overlaps awmplanning.06 (real value of cash over ten years) in wealth management; different horizon, left alone.
+- **awmassets**: awmassets.t2 and awmallocation.t2 both test why diversification lowers volatility; assets.t2 adds the crisis failure, allocation.t2 the weighted-average maths.
+- **awmassets**: awmassets.10 and awmassets.t4 test the same building blocks (card then written answer), deliberately.
+- **awmbusiness**: awmbusiness.04 (trade lifecycle, roles) overlaps awmportfolio.01 (what a portfolio manager does), other auditor.
+- **awmbusiness**: awmbusiness.07 (segregated versus pooled mandates) complements awmportfolio.02 (what a mandate contains), other auditor.
+- **awmbusiness**: awmbusiness.n1 (2022 LDI crisis) touches awmallocation.18 (DB pension allocation) and awmfixedincome; if the other auditor also adds an LDI card, keep one.
+- **awmbusiness**: awmbusiness.16 (performance fee with carry-forward) overlaps hfperformance.17 and hfstrategies.19 (hedge fund fee arithmetic), different career.
+- **awmbusiness**: awmbusiness.19 (assessment of value, Consumer Duty fair value) overlaps awmregulation (wealth management track) and wmbusiness.08/09 on fees.
+- **awmbusiness**: awmbusiness.06 moved to the intro; awmfit covers motivation questions.
+- **awmclients**: wmbusiness.19 relies on the segment definitions; awmclients.03 moved them to the glossary and intro, so the coordinator may want one line on segments in wmbusiness.19 (outside my assignment).
+- **awmclients**: wmfit.12 and wmfit.13 (angry client after a fall, giving unwelcome news) overlap awmclients.18 from the candidate's perspective; outside my assignment.
+- **awmclients**: wmhnw.07 and wmhnw.08 cover concentrated positions; awmclients.22 now focuses on the conversation rather than the techniques.
+- **awmclients**: wmhnw.16 (preparing the next generation) and wmhnw.22 (annual review) overlap awmclients.20 and .12; outside my assignment.
+- **awmclients**: awmregulation.10 (suitability against appropriateness) overlaps awmclients.02 and .11; kept because the regulation card is about the two tests themselves.
+- **awmfixedincome**: awmfixedincome.10 (convexity) is close to stbonds.15 in sales and trading; shared fundamental, left in both.
+- **awmfixedincome**: awmfixedincome.08 was word-for-word stbonds.12; reframed here to the long, low-coupon gilt point.
+- **awmfixedincome**: awmfixedincome.17 overlaps strates.12 and hfmacro.03 (real yields and breakeven).
+- **awmfixedincome**: awmfixedincome.09 and quiz amquickmaths.05 both drill duration × yield change; card plus drill.
+- **awmfixedincome**: awmfixedincome.13 overlaps ibmarkets.10 and stcredit.03 (what makes up a credit spread).
+- **awmfunds**: awmfunds.11 (ETF creation and redemption) overlaps stequities.13 and t2 overlaps stequities.13/14 (sales and trading); shared fundamental, framed here for fund selection.
+- **awmfunds**: awmfunds.14 (cost stack) overlaps awmclients.17 and wmbusiness.09 (wealth management cost calculations); this one is the product view.
+- **awmfunds**: awmfunds.17 (closet trackers) leans on active share, which awmportfolio.08 calculates and awmperformance.12 discusses (other auditor).
+- **awmfunds**: awmfunds.18 (smart beta due diligence) sits alongside awmstyles.19 (hidden tilts of weighting rules) and awmstyles.20 (factor evidence); kept distinct by angle.
+- **awmfunds**: awmstyles.16 (multi-asset funds) and awmstyles.17 (absolute return funds) moved into this deck from awmstyles.
+- **awmperformance**: awmperformance.09 overlaps hfperformance.07-09 (Sharpe ratio calculation and weaknesses) in hedge funds; different framing (private client needs).
+- **awmperformance**: awmperformance.13 and quiz amquickmaths.04 overlap hfperformance.12 (information ratio calculation).
+- **awmperformance**: awmperformance.14 overlaps hfperformance.05 (alpha given beta) in hedge funds.
+- **awmperformance**: awmperformance.10 overlaps hfrisk.09 (maximum drawdown calculation).
+- **awmperformance**: awmperformance.12 (tracking error concept) pairs with awmstyles.21 (tracking error calculation), outside my assignment.
+- **awmperformance**: awmperformance.n1 and awmperformance.19 are complementary: judging skill in a good record versus diagnosing a bad year.
+- **awmplanning**: awmassets.05 (awm career) uses the same 2% cash, 4% inflation example; awmplanning.06 now frames it as a planning judgement instead.
+- **awmplanning**: Protection planning removed from this deck (awmplanning.05) because wmprotection.01 and wmprotection.02 cover it; outside my assignment.
+- **awmplanning**: awmfixedincome.19 (low-coupon gilts outside wrappers) overlaps the gilt point in awmplanning.18; outside my assignment.
+- **awmportfolio**: awmstyles.22 (active share calculation) overlaps awmportfolio.n1, which keeps the formula but tests interpretation; the styles auditor may wish to keep theirs as the drill.
+- **awmportfolio**: Growth/value and factor material removed from this deck relies on awmstyles.02, .03, .11, .12 and .18-.20 remaining.
+- **awmportfolio**: awmportfolio.09 (top-down v bottom-up) overlaps awmstyles.13 (top-down and bottom-up applied to styles).
+- **awmportfolio**: awmportfolio.15 (rebalancing £100,000 after a 20% equity rise) and quiz amquickmaths.09 (£1m after a 25% rise) are the same calculation; card plus drill.
+- **awmportfolio**: awmportfolio.03 closet-tracker point overlaps awmfunds.17 (closet trackers).
+- **awmportfolio**: awmportfolio.n2 touches awmstewardship.09 (arguments for and against exclusions); mine is the tracking error mechanics only.
+- **awmretirement**: wmquickmaths.13 (sequence of returns) and wmquickmaths.09 (second-death IHT) drill the same calculations as awmretirement.11 and .18 with different numbers; kept as deliberate practice.
+- **awmretirement**: wmhnw.18 (trustees and letters of wishes) overlaps awmretirement.20; outside my assignment.
+- **awmretirement**: wmprotection.15 and .16 (policies in trust, whole of life for IHT) touch the estate planning cards; outside my assignment.
+- **awmretirement**: Several awm career cards cover pensions from the institutional side (awmallocation.18, awmbusiness.21); no change needed.
+- **awmstewardship**: awmportfolio.20 (how ESG changes portfolio construction) overlaps awmstewardship.08, 09 and 10 (other auditor).
+- **awmstewardship**: pediligence.13, pevalue.18 and pcdiligence.19 cover ESG in private equity and credit due diligence; different angle, no change needed.
+- **awmstewardship**: hfcatalysts.16 (activist stake building) touches awmstewardship.05 escalation; different career.
+- **awmstyles**: awmportfolio.10 (growth versus value, why they take turns) and awmportfolio.11 (other factors) overlap awmstyles.02, 03, 04, 07, 11 and 18; suggest the other auditor trims them or points to this deck.
+- **awmstyles**: awmportfolio.08 (active share calculation) is now the only active share calculation in awm; awmstyles.22 was replaced so the two do not duplicate. Please keep awmportfolio.08.
+- **awmstyles**: awmportfolio.09 (top-down versus bottom-up) overlapped the first half of awmstyles.13, which now covers rotation only.
+- **awmstyles**: awmportfolio.12 (style drift) and awmportfolio.13 (number of holdings and sizing) sit close to awmstyles.13 and 14.
+- **awmstyles**: awmstyles.09 (PEG) overlaps hfvaluation.06 and ermultiples.09 in other careers; kept because it is framed for the GARP style.
+- **awmstyles**: awmstyles.n2 (out-of-favour manager) is the style-adjusted counterpart of awmperformance.19 (judging three years of outperformance).
+- **ercalls**: ercalls.18 (information barriers, research side) overlaps stdesk.16 (the markets division's barrier from investment banking); different angle, left alone.
+- **ercalls**: ercalls.17 overlaps awmregulation.19 (market abuse for asset managers); framed for different jobs, outside my assignment.
+- **ercalls**: ercalls.15 (alternative data) overlaps hfmodelling.12 (leading indicators and alternative data); outside my assignment.
+- **ercalls**: ercalls.07 (outlook wording) sits close to erearnings.03 (trading updates and 'in line with expectations' language), which belongs to the other ER auditor; ercalls.07 is the wording-comparison card, erearnings.03 the reporting-calendar card.
+- **ercalls**: ercalls.06 (capital markets day targets) and hfcatalysts.06 (investor day as a catalyst) overlap a little; different questions.
+- **erearnings**: erearnings.04 (gauging the real bar) and erearnings.11 (shares fall on a beat) share the run-up logic; 04 is before results, 11 is the diagnosis after, so both kept with different examples.
+- **erearnings**: erearnings.13 (cash conversion on results day) overlaps erquality.21 (profit growing, free cash flow flat), owned by the other ER auditor.
+- **erearnings**: erearnings.07 (beat quality) is close to erquality.01 (what quality of earnings means), owned by the other ER auditor.
+- **erearnings**: The old results-day routine now in this intro overlaps erwriting.16 and erwriting.17 (preparing the note, morning meeting), owned by the other ER auditor.
+- **erearnings**: erearnings.04 mentions options-implied moves, the subject of hfcatalysts.04 in the HF track.
+- **erforecast**: erforecast.12 (probability-weighted scenarios) overlaps erratings.07 (scenarios feeding a price target), owned by the other ER auditor, and hfmodelling.16 in the HF track.
+- **erforecast**: erforecast.06 (operating leverage) overlaps erquickmaths.09 in my quiz audit; the card teaches the concept, the quiz drills it.
+- **erforecast**: erforecast.19 (cyclical turning points) and erindustry.14 (leading indicators) share the indicator list; different objectives, both kept.
+- **erforecast**: erforecast.09 (using guidance) is close to erpitch.15 (defending a forecast above guidance), owned by the other ER auditor.
+- **erindustry**: erindustry.18 (regulated returns) overlaps ibsectors.15 (regulated asset base) in the IB track; framed for an ER utilities analyst here.
+- **erindustry**: erindustry.02 (top-down and bottom-up sizing) is close to hfmodelling.03 (top-down and bottom-up revenue forecast).
+- **erindustry**: erindustry.15 (sector KPIs) touches ercalls.08 (dropped or redefined KPIs), which belongs to the other ER auditor.
+- **erindustry**: erindustry.n1 (peer margin gap) shares its accounting-alignment step with ibaccounting.20 (near-identical operations, different profits).
+- **ermodelling**: ermodelling.20 (debt-funded acquisition) overlaps erquickmaths.13 (debt-funded accretion), which is in my quiz audit; kept both as the card covers timing and return on price paid.
+- **ermodelling**: ermodelling.12 (updating after results) and erearnings.16 (which beats persist) share the persistence step; different objectives, both kept.
+- **ermodelling**: ermodelling.19 (EPS basis versus consensus) touches erquality.03 (adjusted versus statutory profit), which belongs to the other ER auditor.
+- **ermodelling**: ermodelling.13 (phasing and implied second half) is close to erearnings.10 (raise smaller than the beat); different calculations, both kept.
+- **ermultiples**: ermultiples.09 (PEG) overlaps hfvaluation.06 and awmstyles.09 in other tracks, and erquickmaths.05 in my quiz audit.
+- **ermultiples**: ermultiples.14 (cyclical multiples) overlaps hfvaluation.15 and hfvaluation.16 (HF) and pevaluation.13 (PE).
+- **ermultiples**: ermultiples.16 (bank P/TBV) overlaps ibfig.10, ibfig.11 and ibfig.12 in the IB track.
+- **ermultiples**: ermultiples.10 (stock against its own history) is close to hfvaluation.09 (12x against a 15x average); I kept the conceptual question rather than copying that numerical framing.
+- **ermultiples**: ermultiples.17 (growth a P/E implies) touches erratings.09 (sanity-checking a target via implied growth), owned by the other ER auditor.
+- **erpitch**: erpitch.01 overlaps hfpitch.01 and hffit.08; the ER card is framed on the differences.
+- **erpitch**: erpitch.03 and hfpitch.05 (first thirty seconds) cover the same idea for different jobs.
+- **erpitch**: erpitch.06 now holds the thesis-to-model framework formerly duplicated in erwriting.11 (merged into it); erpitch.t3 tests it.
+- **erpitch**: erpitch.15 overlaps erforecast.09 (using guidance), owned by the other ER auditor; this card is the interview pushback.
+- **erpitch**: erpitch.17 removed as a duplicate of erfit.18 (other ER auditor) and hffit.18.
+- **erpitch**: erpitch.20 overlaps hfpitch.20 (pitch in two minutes); left alone.
+- **erquality**: erquality.07 overlaps ibaccounting.08 (IFRS 15 five steps); ER card is framed on where it can be stretched. Outside my assignment.
+- **erquality**: erquality.11 and erquality.03 overlap ibaccounting.16, ibadvacc.06, hfshort.16 (capitalising costs) and ibadvacc.02, hfshort.17 (adjusted versus statutory profit); each framed for its job.
+- **erquality**: erquality.06 overlaps ibadvacc.22 (share-based pay in valuation) and ibthreestatement.12.
+- **erquality**: erquality.13 overlaps ibadvacc.04 (provisions and smoothing) and erearnings.18 (kitchen-sink results and later releases, other ER auditor).
+- **erquality**: erquality.n1 touches pcdiligence.11 (net revenue retention calculation); different question.
+- **erquality**: erquality.01 sits close to erearnings.07 (quality of an earnings beat), owned by the other ER auditor: that card is about results day, this one about valuation.
+- **erratings**: erratings.06 (SOTP) overlaps hfvaluation.11 and ibspecial SOTP cards; ER framing kept.
+- **erratings**: erratings.07 overlaps hfmodelling.16 (probability-weighted value) and hfpitch.12.
+- **erratings**: erratings.20 overlaps hfvaluation.18 (valuing a loss-making growth company).
+- **erratings**: erratings.13 sits beside erfit.16 (explaining a downgrade to a fund manager who owns the stock), owned by the other ER auditor: that card is about the conversation, this one about the decision.
+- **erratings**: erratings.12 and erpitch.19 (upside after the price has risen) are related within my assignment: one is the analyst's response, the other the pitch arithmetic.
+- **erratings**: erratings.19 and ercalls.18 both mention restricted lists; ercalls.18 is about information barriers, erratings.19 about when publication stops.
+- **erwriting**: erwriting.13 is close to erearnings.06 (describe a result against consensus), owned by the other ER auditor; erwriting.13 adds the own-forecast versus consensus judgement.
+- **erwriting**: erwriting.12 (risks in a note) overlaps erpitch.13 (what would change your rating) and hfpitch.14; kept, different job.
+- **erwriting**: erwriting.03 (headline-first) and erpitch.03 (open the pitch with the front page) reinforce each other.
+- **erwriting**: erwriting.19 (paying for research) touches awmregulation.08 (MiFID II and whether it still applies in the UK) and stdesk.18 (research on a trading floor); different questions, left alone.
+- **hfcatalysts**: hfcatalysts.13 overlaps ibspecial.12 and ibspecial.14 (Takeover Code, put up or shut up); hfcatalysts.16 overlaps ibspecial.22 (activists); cross-career, framed here as trading catalysts.
+- **hfcatalysts**: hfcatalysts.12 overlaps stequities.17 (index rebalancing flows); hfcatalysts.20's fallen-angel material overlaps stcredit.14.
+- **hfcatalysts**: hfcatalysts.05 overlaps erearnings.03 (UK trading updates) and erearnings.19 (after a profit warning).
+- **hfcatalysts**: hfcatalysts.15 is close to hfmodelling.16 (probability-weighted value) and hfcatalysts.20 to hfstrategies.08-11 (event-driven and merger arbitrage); outside my assignment.
+- **hfcatalysts**: hfcatalysts.17 overlaps hfshort.13 and hfshort.19 (risks and catalysts for shorts); outside my assignment.
+- **hfcatalysts**: hfcatalysts.n1 links to hfvaluation.19 (value traps); outside my assignment.
+- **hffit**: hfpitch.03 and hfpitch.18 cover what interviewers judge in a pitch (outside my assignment); ercalls.17 to .21 hold the equity research version of inside-information conduct.
+- **hfmacro**: hfmacro.13 previously duplicated stfx.08 exactly; now reframed with new numbers, but stfx.07-08 still teach the same forward mechanics.
+- **hfmacro**: hfmacro.06 overlaps strates.06 (curve moves); hfmacro.07 overlaps stbonds.11 and stbonds.13 (duration, DV01); hfmacro.12 overlaps stfx.12-13 (carry).
+- **hfmacro**: hfmacro.03 overlaps stmacro.15 and awmfixedincome.17 (breakevens); hfmacro.14 overlaps strates.19 (QE/QT); hfmacro.19 overlaps stmacro.13, stcredit.03 and ibmarkets.10 (credit spreads).
+- **hfmacro**: hfmacro.09 (rates and growth stocks) is close to ermultiples.19.
+- **hfmacro**: hfmacro.01 (macro bets in a stock pair) complements hfstrategies.06 (residual exposures of a dollar-neutral book).
+- **hfmodelling**: hfmodelling.13 (consensus bridge) and the new hfmodelling.tn1 overlap erforecast.11 (variant perception) and erpitch.05 (where forecasts differ from consensus); hf framing is about owning or shorting, so kept.
+- **hfmodelling**: hfmodelling.12 (alternative data) overlaps ercalls.15-16; hfmodelling.14 (positioning into results) touches hfcatalysts.07-08 (outside my assignment).
+- **hfmodelling**: hfmodelling.03 (top-down vs bottom-up) overlaps erindustry.02; hfmodelling.02 overlaps ermodelling.06 (drivers).
+- **hfmodelling**: hfmodelling.16 (probability-weighted value) is close to hfcatalysts.15 and hfpitch.12 (outside my assignment); different numbers and purpose.
+- **hfperformance**: hfperformance.15 overlaps hfstrategies.19 (2 and 20 with a hurdle); outside my assignment.
+- **hfperformance**: hfperformance.02 overlaps awmperformance.04 and .05 (time- and money-weighted returns, average versus compound); hfperformance.12 overlaps awmperformance.13; hfperformance.19 overlaps awmperformance.19 (skill versus luck); cross-career, framed for a hedge fund here.
+- **hfperformance**: hfperformance.09 and hfrisk.03 both use option selling as an example of hidden tail risk; kept in both with different angles (performance ratio against risk measure).
+- **hfperformance**: hfperformance.13 overlaps stpitch.09 (break-even hit rate); cross-career.
+- **hfpitch**: hffit.08 (pitch me a stock: what the interviewer judges) overlaps the material moved into this deck's intro; outside my assignment.
+- **hfpitch**: hfpitch.06 and hfpitch.08 sit close to hfvaluation.13 (what is priced in) and hfvaluation.19 (value traps); different angle, no change made.
+- **hfpitch**: hfpitch.16 overlaps hfshort.04, hfshort.11 and hfshort.19 on short economics and limits; kept here as the pitch-specific checklist.
+- **hfpitch**: hfpitch.15 parallels erpitch.13 (what would make you change your rating) and hfpitch.18 parallels stpitch.22; cross-career, framed for each job.
+- **hfpitch**: hfpitch.12 overlaps hfmodelling.17 (skew) on upside against downside; outside my assignment.
+- **hfpitch**: hfpitch.n1 is related to hfstrategies.18 (leverage turning a sound trade into a forced loss); outside my assignment.
+- **hfrisk**: hfrisk.02 overlaps awmperformance.07 (annualising volatility); cross-career, framed for a hedge fund here.
+- **hfrisk**: hfrisk.05 and hfrisk.19 overlap hfstrategies.06 (crowding and hidden factor bets) and hfstrategies.18 (leverage); outside my assignment.
+- **hfrisk**: hfrisk.16 is related to hfmacro.18 (when bonds stop hedging equities); outside my assignment.
+- **hfrisk**: hfrisk.03 and hfperformance.09 both discuss option selling's hidden tail; I kept the risk card on volatility as a measure and moved the Sharpe card to a different angle.
+- **hfshort**: hfshort.14-17 (cash conversion, DSO, capitalisation, adjusted profit) overlap hfmodelling.11 and the er earnings-quality cards; kept because finding shorts in the accounts is core to this deck.
+- **hfshort**: hfshort.12 (hedge choice, beta sizing) touches hfsizing.13 (beta-sized pair legs, outside my assignment).
+- **hfshort**: hfshort.09-10 overlap hfstrategies.06 (crowding and squeezes in a dollar-neutral book) at a lower level of detail.
+- **hfshort**: hfshort.11 and t4 overlap hfpitch.16 (pitching a short) and hfcatalysts.17 (short catalysts), both outside my assignment.
+- **hfsizing**: hfsizing.06 duplicates stprob.24 (same 60% even-money Kelly bet) and hfsizing.07 overlaps stprob.23; cross-career, kept because Kelly is a staple of hedge fund interviews.
+- **hfsizing**: hfsizing.09 and hfsizing.20 overlap awmportfolio.13 (number and size of holdings); framed here for a hedge fund book.
+- **hfsizing**: hfsizing.13 overlaps hfstrategies.05 (pair trade P&L); outside my assignment.
+- **hfsizing**: hfsizing.17 complements hfcatalysts.15 (binary event expected value) in my own assignment; kept in both decks as sizing versus valuing the event.
+- **hfstrategies**: hfstrategies.13 (fulcrum security) overlaps ibrx.18 and pcrecovery.08; the hf card keeps an investor framing (buying the fulcrum below recovery), so it is a shared fundamental, not a duplicate.
+- **hfstrategies**: hfstrategies.06 (beta, factor and crowding exposure of a dollar-neutral book) overlaps hfrisk.07 and hfrisk.19 (outside my assignment); different numbers used, and 06 is framed as a strategy question.
+- **hfstrategies**: hfstrategies.20 (redemption terms and stayers) overlaps hfrisk.18 (funding liquidity, outside my assignment).
+- **hfstrategies**: hfstrategies.19 (hurdles) sits alongside hfperformance.16-17 (high-water mark, net return after fees; outside my assignment).
+- **hfvaluation**: hfvaluation.11 (sum of the parts MCQ) closely mirrors erratings.06 and ibspecial.02; hf framing kept, numbers differ.
+- **hfvaluation**: hfvaluation.06 (PEG) overlaps ermultiples.09 and awmstyles.09; hfvaluation.19 (value trap) overlaps awmstyles.08.
+- **hfvaluation**: hfvaluation.17 (bank price to book) overlaps ibfig.03, ibfig.10 and ermultiples.16.
+- **hfvaluation**: hfvaluation.15 (cyclical P/E) overlaps ermultiples.14; hfvaluation.04 overlaps ibcomps.09; hfvaluation.07 overlaps ermultiples.05.
+- **hfvaluation**: hfvaluation.10 (right on earnings, lost money) touches hfcatalysts.08 (shares falling on good news, outside my assignment); 10 is about the multiple, 08 about expectations.
+- **ibaccounting**: ibaccounting.09 (deferred revenue concept) and ibthreestatement.11 (deferred revenue walk-through) are kept deliberately as concept then walk-through.
+- **ibaccounting**: ibaccounting.18 is the basic version of ibmna.16 (goodwill with a property write-up and deferred tax): a progression, not a duplicate.
+- **ibaccounting**: ibaccounting.15 overlaps pccashflow.02 (why EBITDA is not cash) in private credit; framed for different jobs, left alone.
+- **ibadvacc**: ibadvacc.09 and ibsectors.14 (EBITDAR and lease-adjusted leverage) and ibcomps.14 (accounting differences between peers) overlap on leases; each takes a different angle, left alone.
+- **ibadvacc**: ibadvacc.03 overlaps ibdcm.20 (how adjusted EBITDA flatters credit ratios); different use of the same idea.
+- **ibadvacc**: Cross-career parallels: erquality.15 is close to ibadvacc.07; pcdiligence.03 to ibadvacc.01; pediligence.19 and pcdiligence.17 to ibadvacc.15; pccashflow.19 to ibadvacc.08.
+- **ibcomps**: ibcomps.12 removed in favour of ibsectors.01 (outside my assignment); ibsectors.12 (software revenue multiples) overlaps ibcomps.10 but is framed for software specifically.
+- **ibcomps**: ibcomps.14 (IFRS 16 consistency) overlaps ibadvacc.09 (post-IFRS 16 EV/EBITDA worked example, other auditor): concept here, worked numbers there.
+- **ibcomps**: ibcomps.18 applies the bridge that ibevbridge.02/14 teach; ibevbridge.20 (diluted shares in a comps sheet) is a complementary data-error card.
+- **ibcomps**: ibcomps.n1 overlaps hfvaluation.15/16 and pevaluation.13 (cyclicals and mid-cycle EBITDA) in other careers; framed here for a banker applying comps.
+- **ibcomps**: ibcomps.11 and ibcomps.t4 overlap hfvaluation.05 (capital-intensive EV/EBITDA) in hedge funds; shared fundamental, left alone.
+- **ibdcf**: ibdcf.22 and ibdcf.n1 point to bank valuation, covered in depth by ibfig.03/ibfig.13.
+- **ibdcf**: ibdcf.n1 overlaps ibsectors.09/12 (ARR and software revenue multiples, outside my assignment) and pevaluation.16 (sponsor view of a loss-making software company).
+- **ibdcf**: ibdcf.18 sensitivity overlaps ibmarkets.08 (WACC rise on a growing perpetuity, outside my assignment); different numbers and purpose.
+- **ibdcf**: ibdcf.22 / tn1 overlap ibsectors.19 (no terminal value for finite-life assets): complementary.
+- **ibdcf**: Leases in a DCF are handled by ibadvacc.10 (other auditor); not repeated here.
+- **ibdcm**: ibdcm.n1 overlaps pedebt.16 and pcdirect.19 (private credit versus syndicated loans) from the sponsor and lender sides.
+- **ibdcm**: ibdcm.n2 overlaps pedebt.17, pcstructure.10 and pcstructure.11 on structural subordination.
+- **ibdcm**: ibdcm.13 and ibdcm.14 overlap pedebt.15 and pcterms.09 (OID, fees and call protection); ibdcm.19 overlaps pedebt.10 and pccovenants.12 on cov-lite.
+- **ibdcm**: ibdcm.22 overlaps ibmarkets.09, ibmarkets.11 and iblbo.07 on rates, credit conditions and debt sizing (outside my assignment).
+- **ibdcm**: ibdcm.02 (fallen angels) overlaps stcredit.14 and hfcatalysts.18.
+- **ibdealprocess**: ibdealprocess.12 overlaps ibspecial.12 to ibspecial.18, which cover the Takeover Code in depth (outside my assignment); kept here as the beginner public-versus-private contrast, with its scheme-versus-offer table removed.
+- **ibdealprocess**: The team structure moved to the intro overlaps ibfit.07 on what an analyst does.
+- **ibdealprocess**: ibdealprocess.n1 (pre-emptive bid) covers similar ground to pesourcing.12 from the bidder's side; ibdealprocess.n3 (dual track) overlaps peexits.06 and peexits.09.
+- **ibdealprocess**: ibdealprocess.19 (bond versus loan) touches pcterms.02 on floating-rate loan pricing.
+- **ibecm**: ibecm.18 (TERP) overlaps hfcatalysts.10, which runs a similar rights issue calculation for hedge funds.
+- **ibecm**: ibecm.22 and ibecm.23 (convertibles) overlap ibevbridge.10 on convertibles in the diluted share count and hfstrategies.15 on convertible arbitrage.
+- **ibecm**: ibecm.11 (sponsor IPO proceeds) is close in spirit to peexits.09 (IPO versus trade sale for a sponsor).
+- **ibecm**: ibmarkets.13 (what opens and shuts the IPO window) complements this deck and is outside my assignment.
+- **ibevbridge**: ibprecedents.08 (TSM at the offer price) overlaps ibadvacc.23, now in this deck; precedents applies it to a multiple paid, so left alone (outside my assignment).
+- **ibevbridge**: ibcomps.18 (implied share price from a multiple) repeats the reverse bridge in ibevbridge.14; different purpose, left alone.
+- **ibevbridge**: ermultiples.15 (consistency, associates and leases) parallels ibevbridge.07 and .11 in the ER pathway.
+- **ibexcel**: ibexcel.03 (football field) overlaps the valuation summary cards in ibdcf and ibcomps only lightly; left alone.
+- **ibexcel**: ibexcel.13 (model checks) and ibthreestatement.19 (finding a balance error) are related but distinct.
+- **ibexcel**: pelbo.19 (checks on an LBO model) and ibexcel.21 (inheriting a model) overlap in the PE pathway; different framing.
+- **ibfig**: ibfig.03 and t1 overlap hfvaluation.17 (banks on price to book) and ibcomps.09; ibdcf.22 points here for bank valuation.
+- **ibfig**: ibfig.n1 overlaps ibmarkets.14 (sector responses to rising rates, outside my assignment) at a general level; this card is the bank-specific version.
+- **ibfig**: ibfig.23 links to ibspecial and ibdealprocess (UK takeovers) only through regulatory approval; no duplicate found.
+- **ibfig**: ibfig.15 regulatory capital may overlap any st or pc cards on bank capital; none found in the current index.
+- **ibfit**: ibdealprocess.02 also lists what an analyst does on a deal (outside my assignment); ibfit.07 keeps only the motivation and hours angle.
+- **ibfit**: erpitch.17 repeats the cannot-answer advice of ibfit.18 in a pitch setting (outside my assignment).
+- **ibfit**: hfstrategies.22 is a fit question (which strategy interests you) sitting in a technical deck (outside my assignment).
+- **iblbo**: iblbo.13-.17 overlap pelbo.05/.12 and peirr.04 (paper LBO and IRR maths) in private equity; same mechanics, different numbers.
+- **iblbo**: iblbo.06 overlaps pedebt.01/.04/.05 and ibdcm.08 (debt instruments, outside my assignment).
+- **iblbo**: iblbo.08 overlaps pedebt.10/.11, pemonitoring.09/.10 and ibdcm.17/.19 (covenants and cures).
+- **iblbo**: iblbo.n1 overlaps the PE focus example "improving IRR without a higher exit multiple" (pelbo.14, pevaluation.05).
+- **iblbo**: iblbo.19 overlaps peirr.10 and peexits.11 (dividend recaps).
+- **ibmarkets**: ibmarkets.09 overlaps ibdcm.22 (rates, spreads, interest cover and deal activity), outside my assignment; the DCM card is issuance-focused and this one deal-activity-focused, but the interest cover examples are close.
+- **ibmarkets**: ibmarkets.13 (IPO window) and .12 (volatility) sit close to the ECM deck; ibecm has no dedicated window card, so they stay here.
+- **ibmarkets**: Inflation, yield curve and FX translation also appear in stmacro, strates, hfmacro and ermodelling.16/hfmodelling.10 (cross-career, framed differently).
+- **ibmna**: ibmna.16 progresses from ibaccounting.18 (basic goodwill, other auditor) and overlaps ibadvacc.19 (PPA intangibles, other auditor).
+- **ibmna**: ibmna.17 overlaps ibadvacc.19 on amortisation of acquired intangibles and adjusted EPS.
+- **ibmna**: ibmna.02 and t5 overlap ibprecedents.11 and peexits.03 (trade versus financial buyers).
+- **ibmna**: ibmna.20 overlaps ibprecedents.16 (earn-outs in precedent multiples) and peexits.19 (valuing an earn-out).
+- **ibmna**: ibmna.01 overlaps ibspecial.04 (conglomerate discount, outside my assignment) on why diversification rarely helps shareholders.
+- **ibprecedents**: ibprecedents.06 and .13 overlap ibspecial.19 (UK takeover premium and Code minimum price rules), outside my assignment; that card adds Rules 6 and 11.
+- **ibprecedents**: ibprecedents.08 overlaps ibadvacc.23 (equity value of an offer with several option tranches, other auditor): same treasury stock method at the offer price, different complexity.
+- **ibprecedents**: ibprecedents.19 overlaps ibadvacc.09 (pre/post-IFRS 16 multiples, other auditor) and ibcomps.14.
+- **ibprecedents**: ibprecedents.16 (earn-out in a precedent multiple) complements ibmna.20 (earn-out as a deal tool) and peexits.19 (valuing an earn-out).
+- **ibprecedents**: ibprecedents.11 overlaps ibmna.02 (strategic vs financial buyers) by design: here for applying multiples, there for who can pay more.
+- **ibrx**: ibrx.n1 overlaps pcrecovery.18 (liability management exercises) from the lender side.
+- **ibrx**: ibrx.18 (fulcrum) overlaps pcrecovery.08 and hfstrategies.13; ibrx.13 and ibrx.14 overlap pcrecovery.16; ibrx.15 overlaps pcrecovery.17 on absolute priority.
+- **ibrx**: ibrx.20 overlaps pcrecovery.11 (liquidation analysis) and ibrx.21 overlaps pcrecovery.14 (debt-for-equity recovery).
+- **ibrx**: ibrx.n2 overlaps pccashflow.01 on debt capacity; ibrx.13 uses the same legal tool as ibspecial.17 (takeover schemes, outside my assignment).
+- **ibsectors**: ibsectors.01 overlaps ibcomps.12 (why sectors use their own multiples), outside my assignment; ibcomps.12 could be cut back to a pointer to this deck.
+- **ibsectors**: ibsectors.14 overlaps ibadvacc.09 (post-IFRS 16 EV/EBITDA for a retailer); the angles differ (leverage versus valuation multiple), so both kept.
+- **ibsectors**: ibsectors.n1 covers ground similar to hfvaluation.15/.16 and pevaluation.13 (cyclicals at mid-cycle), framed here for a banker.
+- **ibsectors**: ibsectors.n2 overlaps pevaluation.16 (sponsor valuing a software company) and draws on ibcomps.10 and ibdcf.05/.22, which cover EV/Revenue and long forecasts generically.
+- **ibsectors**: ibsectors.21 merged into ibspecial.04; sum-of-the-parts also appears in hfvaluation.11/.12 and erratings.06 (cross-career, acceptable).
+- **ibspecial**: ibdealprocess.12 summarises the Takeover Code, put up or shut up, cash confirmation and scheme versus offer thresholds, overlapping ibspecial.13 to .18 (outside my assignment); it could be trimmed to a pointer.
+- **ibspecial**: ibrx.13 covers schemes of arrangement in restructuring; different use, but candidates should not confuse the creditor and shareholder schemes.
+- **ibspecial**: SOTP and conglomerate discount also appear in hfvaluation.11/.12 and erratings.06; spin-offs, UK takeover catalysts and activists in hfcatalysts.11/.13/.16; carve-outs in pevaluation.18 and pesourcing.14 (cross-career, framed differently).
+- **ibspecial**: ibsectors.21 (towers SOTP) merged into ibspecial.04.
+- **ibthreestatement**: Moved ibaccounting.t3 (why depreciation is added back) into this deck; recorded in the ibaccounting record.
+- **ibthreestatement**: pelbo.09 (circular reference in an LBO model) overlaps ibthreestatement.20 in the PE pathway; framed for a different job, left alone.
+- **ibthreestatement**: ibexcel.13 (model checks) and ibthreestatement.19 (finding a balance error) are related but distinct: building checks versus debugging.
+- **pcanalysis**: pcanalysis.n1 (how a profitable company defaults) is the lender version of ibaccounting.17 (why a profitable company runs short of cash): framed for different jobs, both kept.
+- **pcanalysis**: pcanalysis.04 (break-even default rate) sits beside pcdirect.17 (loss-adjusted yield, other auditor) and stcredit.05 (default probability implied by a spread): related arithmetic, different questions.
+- **pcanalysis**: pcanalysis.06 (sponsor and management character) overlaps pcdiligence.13 and pcdiligence.14 (other auditor); the diligence cards cover what is checked, this one why character matters to a lender.
+- **pcanalysis**: pcanalysis.n2 (declining a high-margin loan) touches pcfit.16 (a business you would not lend to, other auditor) and pcrecovery.21 (price cannot fix a bad downside, mine): different angles, kept.
+- **pcanalysis**: pcanalysis.19 (use of proceeds) and pcmemos.10 (pro forma leverage after an acquisition, other auditor) use similar arithmetic; worth checking the memos card does not repeat the dividend recap point.
+- **pccashflow**: pccashflow.02 (why EBITDA is not cash) overlaps ibaccounting.15 and pcdiligence.06 (proof of cash, other auditor): framed for different jobs, kept.
+- **pccashflow**: pccashflow.10 (debt from interest cover) and the quick-maths question pcquickmaths.12 previously had the same £40m EBITDA and £167m answer; the quiz question now uses different numbers.
+- **pccashflow**: pccashflow.18 (liquidity runway) is close to pemonitoring.11 (runway with minimum cash, private equity): kept, lender framing.
+- **pccashflow**: pccashflow.13 (refinancing risk, bullets and sweeps) touches pcterms.10 (excess cash flow sweep mechanics, other auditor): this card covers why, that one how the sweep is calculated.
+- **pccashflow**: pccashflow.19 (IFRS 16) overlaps ibsectors.14 (EBITDAR and lease-adjusted leverage) and pcratios.12 (fixed charge cover): consistent figures, different questions.
+- **pccovenants**: pccovenants.05 and .12 overlap pedebt.10 (maintenance, incurrence, cov-lite) and ibdcm.17/.19 (bond incurrence covenants, springing revolver tests); framed here for the lender, left alone.
+- **pccovenants**: pccovenants.18 (equity cure) covers the same mechanics as pedebt.11 and pemonitoring.10 from the sponsor side; pccovenants.09 parallels pemonitoring.09 (step-down headroom).
+- **pccovenants**: pccovenants.n1 builds on pccashflow.17 and pcratios.10 (rates and interest cover, other auditor): it adds the covenant-headroom and hedging angle rather than repeating the ratio.
+- **pccovenants**: pccovenants.20 overlaps pcrecovery.13 (options by severity, liquidity versus solvency; other auditor). pccovenants.15 overlaps ibrx.08 (waivers and amend-and-extend).
+- **pccovenants**: pccovenants.11 (add-backs in covenants) and pcdiligence.03/.04 (add-backs in diligence) are kept as different uses of the same adjustments.
+- **pcdiligence**: pcdiligence.01 (moved to intro) was a near-duplicate of pcanalysis.02 (how a lender looks at a company differently from an equity investor; other auditor).
+- **pcdiligence**: pcdiligence.06 overlaps pccashflow.05 (cash conversion; other auditor) and ibaccounting.tn1 (profit up, cash down); framed here as a diligence diagnosis.
+- **pcdiligence**: pcdiligence.10 overlaps pcanalysis.11 (features of a low-risk business) and pcdiligence.11 overlaps pccashflow.14 (recurring revenue loans); both other auditor, different angles.
+- **pcdiligence**: pcdiligence.17 links to pcstructure.20 (ranking a pension deficit claim) and ibadvacc.14 (pension accounting).
+- **pcdiligence**: pcdiligence.03/.04 and pccovenants.11 treat add-backs in diligence and in covenants respectively; kept as distinct uses.
+- **pcdirect**: pcdirect.04 overlaps ibdcm.08 (leveraged loans versus high-yield bonds) and ibdcm.09/.10 (syndication and CLOs); framed here for the direct lender.
+- **pcdirect**: pcdirect.10 overlaps pedebt.03 (unitranche from the sponsor side) and pcstructure.13 (super senior revolver, other auditor).
+- **pcdirect**: pcdirect.17 sits next to pcanalysis.04 (break-even default rate) and pcrecovery.02 (PD × LGD × EAD), both with the other auditor: same expected-loss idea, different questions.
+- **pcdirect**: pcdirect.n1 complements pcrecovery.09 (attachment and detachment points, other auditor) with a unitranche-specific calculation.
+- **pcfit**: pcmemos.20 covers how to frame whether you would lend to a business (outside my assignment); pcfit.16 now points to it rather than repeating it.
+- **pcratios**: pcratios.10 and t2 (cover = 1 / (leverage x rate)) overlap the quick-maths questions pcquickmaths.03 and .04; kept, as the deck teaches the shortcut and the quiz drills it.
+- **pcratios**: pcratios.15 (LTV = leverage / multiple) and pcquickmaths.11 (junior LTV through the stack) are a progression, not a duplicate.
+- **pcratios**: pcratios.17 (PIK in cover) overlaps pcterms.19 (PIK compounding, other auditor) and pelbo.10 (PIK in an LBO model); framed for cover, kept.
+- **pcratios**: pcratios.05 (which EBITDA) sits close to pcdiligence.04 and pccovenants.11 (add-backs, other auditor); this card is about LTM versus pro forma, those about adjustments.
+- **pcratios**: pcratios.01 to .20 overlap ibdcm.20 (credit ratios and adjusted EBITDA) in investment banking at headline level only.
+- **pcrecovery**: pcrecovery.07, .08, .11 and .14 overlap ibrx.17, .18, .20 and .21 (waterfall, fulcrum, liquidation and debt-for-equity in investment banking restructuring) with different numbers: same concepts, different jobs, kept.
+- **pcrecovery**: pcrecovery.02 (PD, LGD, EAD) overlaps pcquickmaths.02 and pcanalysis.04; stcredit.04 (what determines recovery) overlaps pcrecovery.05 at headline level.
+- **pcrecovery**: pcrecovery.13 (liquidity versus solvency) overlaps ibrx.03 and pccovenants.20 (options before a covenant breach, other auditor): this card is the restructuring decision, that one the covenant negotiation.
+- **pcrecovery**: pcrecovery.21 and pcanalysis.n2 both make the point that price cannot fix a bad downside, from the committee and the screening angle respectively.
+- **pcstructure**: pcstructure.n1 (first-out/last-out recoveries) complements pcdirect.12 (first-out/last-out margin split, other auditor): this card covers recovery, that one pricing.
+- **pcstructure**: pcstructure.04, .05, .10 overlap pedebt.04, .05 and .17 (second lien, mezzanine, structural subordination in private equity): framed for the lender, kept.
+- **pcstructure**: pcstructure.15 (waterfall) and pcrecovery.07 and pcquickmaths.09 are three waterfalls with different numbers and twists (no costs; costs and super senior; quick drill): a progression, kept.
+- **pcstructure**: pcstructure.16 (intercreditor) overlaps pcterms.03 (financing documents, other auditor) at headline level only.
+- **pcstructure**: pcstructure.18 and .20 (UK insolvency ranking) overlap ibrx (restructuring) in investment banking; consistent facts.
+- **pcterms**: pcterms.05 and .09 overlap ibdcm.13/.14 and pedebt.15 (OID, fees, call protection) in other careers; framed for the lender, left alone.
+- **pcterms**: pcterms.10 overlaps pelbo.07 and iblbo.14 (cash sweep in an LBO model); pcterms.19 overlaps pelbo.10 (PIK) and pcratios.17 (PIK in coverage, other auditor).
+- **pcterms**: pcterms.12 touches pcstructure.18 (fixed versus floating charges in UK insolvency, other auditor) and pcdiligence.16 (checking the security package); this card owns why each layer of the package exists.
+- **pcterms**: pcterms.20 links to pcrecovery.18 (liability management exercises, other auditor), which depend on the same voting thresholds.
+- **pcterms**: pcterms.14 was refocused on cross-default versus cross-acceleration so that it no longer repeats pccovenants.14.
+- **pedebt**: pedebt.11 (equity cure: £5m via EBITDA vs £30m via debt) duplicates the method of pemonitoring.10 (outside my assignment); one of the two should probably go, or pemonitoring.10 should be reframed around the decision to cure.
+- **pedebt**: pedebt.t5 (covenant headroom) overlaps pemonitoring.09.
+- **pedebt**: iblbo.06/.07/.08 cover layers, debt sizing and covenants for IB; pc decks cover covenants, unitranche and recoveries from the lender side (cross-career, acceptable).
+- **pedebt**: pelbo.10 (PIK mechanics) and pelbo.16 (PIK in the exit bridge) complement pedebt.04 and .17.
+- **pediligence**: pediligence.n2 overlaps pethesis.16 (EBITDA lost when a 25% customer leaves) and pethesis.12/t4 (writing the risk up in a memo): diligence card tests what to find out, thesis cards size and present it.
+- **pediligence**: pediligence.04 and pediligence.n1 overlap ibsectors.09/10 and pcdiligence.11 on net revenue retention; framed for different jobs.
+- **pediligence**: pediligence.06 overlaps pevaluation.14 (add-backs are worth the multiple) and pedebt.13 (covenant EBITDA), both outside my assignment.
+- **pediligence**: pediligence.18 (buyer's reliance on vendor reports) pairs with peexits.15 (why sellers commission them); not a duplicate.
+- **pediligence**: pediligence.19 (UK DB pensions) and pcdiligence.17 cover the same regime from equity and lender sides.
+- **peexits**: ibdealprocess covers locked box vs completion accounts and W&I insurance for IB; peexits.n1 frames them for a fund seller.
+- **peexits**: iblbo.10 (exit routes) and iblbo.09 (staple financing) overlap peexits.02 and .16.
+- **peexits**: pesourcing.16 (buying from another PE fund) is the buyer’s side of peexits.04; pediligence.18 (relying on VDD) is the buyer’s side of peexits.15 (outside my assignment).
+- **peexits**: pethesis.14 (why the memo explains the exit) overlaps the intro’s point that the memo names buyers.
+- **peexits**: pevaluation.08/.09 carry the debt-capacity-sets-price mechanism; peexits.07 now only applies it to timing.
+- **pefit**: pesourcing.20 and pesourcing.07 carry the company-to-buy and screening content that pefit.15 and pefit.14 duplicated (removed here; outside my assignment).
+- **peirr**: iblbo.11 (MOIC, IRR and rules of thumb) overlaps peirr.01/.03; iblbo.19 (dividend recap returns) overlaps peirr.10.
+- **peirr**: pequickmaths.01, .02, .09, .10, .11 and .14 drill the same arithmetic as peirr.03, .07/.08, .14, .10 and .15 in quiz form (intended).
+- **peirr**: pevaluation.10 and pevaluation.t5 (minimum multiple vs target IRR) share the theme of peirr.07 from the pricing side; both kept, different questions.
+- **peirr**: peexits.11 covers the dividend recap as an exit decision; the IRR/MOIC arithmetic stays only here.
+- **pelbo**: iblbo.05, iblbo.13, iblbo.14, iblbo.15, iblbo.16 and iblbo.17 test the same mechanics as pelbo.03, .05, .06, .12, .n1 and .15 (sources and uses, cash for debt, sweep, MOIC/IRR, attribution, exit multiple sensitivity); acceptable cross-career, but the IB deck could point PE candidates here.
+- **pelbo**: iblbo.02 overlaps pelbo.14 (why leverage magnifies returns).
+- **pelbo**: pethesis.15 (returns sensitivity table) overlaps pelbo.15; pethesis.11 (base, upside, downside) overlaps pelbo.18 (outside my assignment).
+- **pelbo**: pesourcing.07 (strong LBO candidate) duplicated the first half of the old pelbo.20, now removed from this deck.
+- **pelbo**: pevalue.13/.14 explain management equity in depth; pelbo.17 keeps only the sponsor dilution arithmetic.
+- **pelbo**: pevalue.01 lists the three sources of return; pelbo.n1 now carries the worked split. pesourcing.19 and pevalue.16 touch the add-on point in pelbo.n3.
+- **pelbo**: pequickmaths.03, .05, .06, .08 and .12 drill the same arithmetic as pelbo.03, .12, .n1 and .15 in quiz form (intended).
+- **pemonitoring**: Removed pemonitoring.10 because it duplicated pedebt.11 (equity cure arithmetic, outside my assignment); pccovenants.18 drills the same calculation for lenders.
+- **pemonitoring**: pemonitoring.n1 and pemonitoring.t3 cover the sponsor's view of a looming breach; pccovenants.20 and ibrx.08 cover the lender's view.
+- **pemonitoring**: pemonitoring.11 (liquidity runway) duplicates the method of ibrx.05 and pccashflow.18 in other careers; kept as the sponsor's tool.
+- **pemonitoring**: pemonitoring.09 builds on pccovenants.08/09 (headroom and step-downs) in private credit.
+- **pesourcing**: pesourcing.20 (pitch me a company) is close to pefit.15 (choosing and preparing a company to discuss), outside my assignment; one of the two could go.
+- **pesourcing**: pesourcing.14 and pesourcing.15 overlap pevaluation.18 (valuing a carve-out) and pevaluation.19 (valuing a take-private): sourcing cards cover why and what is different, valuation cards the numbers.
+- **pesourcing**: pesourcing.16 (buying from another sponsor) pairs with peexits.04 (secondary buyouts as an exit).
+- **pesourcing**: pesourcing.07 overlaps iblbo.04 (good LBO candidate) in the IB career; framed here around debt service and why growth is not enough.
+- **pesourcing**: pesourcing.10 defines cash conversion before tax, while pevaluation.11 defines it after tax; both conventions are used, but the PE decks could align.
+- **pethesis**: pethesis.11 (which case matters to the committee) overlaps pelbo.18 (building a downside case), and pethesis.15 overlaps pelbo.15 (entry versus exit sensitivity): different angles, both outside my assignment for the pelbo side.
+- **pethesis**: pethesis.n1 overlaps pevaluation.12 (valuing growth versus mature buyouts) in part: that card is the valuation arithmetic, this one the business-quality judgement.
+- **pethesis**: pethesis.16 is close to pcdiligence.09 (same customer-loss calculation for lenders, 40% contribution margin).
+- **pethesis**: pethesis.18-20 (case study approach) and pcmemos.15-17 cover the same ground for credit interviews.
+- **pevaluation**: pelbo.15 and pequickmaths.12 also show the cost of one extra turn at entry; pevaluation.04 keeps the auction-discipline angle.
+- **pevaluation**: iblbo.18 (maximum price at a target IRR) and iblbo.20 (WACC vs sponsor hurdle) overlap pevaluation.07 and .15.
+- **pevaluation**: pediligence.05/.06 and pedebt.13 cover add-backs from the diligence and lender angles; pevaluation.14 keeps the price effect.
+- **pevaluation**: pesourcing.14 and .15 cover carve-outs and take-privates from the sourcing angle (outside my assignment); pevaluation.18/.19 keep the valuation mechanics.
+- **pevalue**: pevalue.01 (returns attribution) parallels iblbo.16 in the IB career and the attribution check in pelbo.19; if the other PE auditor adds an attribution card to pelbo, one should go.
+- **pevalue**: pevalue.n1 touches peirr.09/10 (interim cash flows and recaps), outside my assignment; this card owns the operating levers, peirr the IRR mechanics.
+- **pevalue**: pevalue.n2 overlaps pevaluation.05 (why relying on multiple expansion is risky) from the other side; both kept as they test different directions.
+- **pevalue**: pevalue.07 is close to erquality.16 (supplier days release cash) in ER; different framing.
+- **stbonds**: awmfixedincome.08 asks the identical question to stbonds.12 ('What makes one bond's duration longer than another's?') and awmfixedincome.10 matches stbonds.15 on convexity: shared fundamentals across careers, outside my assignment.
+- **stbonds**: hfmacro.07 (modified duration 8, yields +0.5 points) is a near-duplicate of stbonds.11, outside my assignment.
+- **stbonds**: stquickmaths.04 and .05 drill the same duration and DV01 arithmetic; acceptable as quick-maths practice.
+- **stbonds**: stpitch.10 reuses DV01 sizing (another S&T auditor's deck).
+- **stcommod**: stmacro.14 (how oil, copper and gold respond to the economy) overlaps stcommod.14, .16 and .17 at a lighter level; outside my assignment.
+- **stcommod**: stvol.16 (contango and roll cost in volatility index futures) uses the same roll yield idea as stcommod.11; a deliberate link, both within my assignment.
+- **stcommod**: ibsectors.07 and .08 (commodity price decks for mining and oil valuations) and awmassets.08 (why hold gold or commodities) touch the same drivers for other jobs.
+- **stcommod**: Level: the deck file now says intermediate; topics.json still lists stcommod as beginner and needs the coordinator to align it if agreed.
+- **stcredit**: stmacro.13 asks 'How do credit spreads behave over the economic cycle?', which was word for word the original stcredit.17; I reframed stcredit.17, but stmacro.13 still covers much the same ground (another auditor's deck).
+- **stcredit**: ibmarkets.10 and awmfixedincome.13 cover what a credit spread is for their careers; hfcatalysts.18 covers fallen angels as an event-driven opportunity; hfmacro.19 links spreads to equities. Shared fundamentals, outside my assignment.
+- **stcredit**: stbonds.14 (hedging a corporate bond's rate risk leaves credit risk) is the prerequisite for stcredit.n1, inside my assignment and deliberately consistent (DV01 matching).
+- **stdesk**: stdesk.02 (roles around a bespoke hedge) overlaps stfit.04, which describes the same four roles; stfit.04 could keep only the how-to-choose angle (outside my assignment).
+- **stdesk**: stdesk.21 (trade lifecycle and front/middle/back office) is close to stfit.13 (how sales, trading and the rest of the bank work together on a client trade); one of them could go (outside my assignment).
+- **stdesk**: stmaths.20, now in stdesk, is the generic version of stfx.19 (skewing after a large FX fill) and of the inventory point in stcredit.16; product versions left to those decks.
+- **stdesk**: stdesk.n1 touches stcredit.15 (why bonds are illiquid and trade OTC) and stswaps.17 (central clearing) at a basic level only.
+- **stdesk**: stdesk.13 overlaps stequities.03 (electronic trading in cash equities) in general terms.
+- **stequities**: stequities.02 (agency vs risk trade) overlaps stsales.20 (risk trade vs agency trade and advising a client); outside my assignment. The equities deck is the natural home of the mechanics; stsales could keep only the advice angle.
+- **stequities**: stequities.19 (best execution, lit and dark venues) overlaps stsales.21 (best execution and information leakage); outside my assignment.
+- **stequities**: stequities.13 (ETF creation and redemption) overlaps awmfunds.11 (why an ETF stays close to NAV) in asset management: same mechanism framed for a different job.
+- **stequities**: stequities.16 (stock lending) overlaps hfshort.02 (how a hedge fund borrows shares); stequities.17 (index additions) overlaps hfcatalysts.12 (days of volume for index funds).
+- **stequities**: stdesk.10 (why a large trade gets a wider price) is the beginner version of the risk-price reasoning in stequities.02 and .15.
+- **stfit**: stpitch.19 and stsales.08 both teach the structure of a market commentary (outside my assignment); stfit.07 now only uses it as the follow-up to how you follow markets.
+- **stfit**: stdesk.02 and stdesk.21 cover the floor roles and trade lifecycle that stfit.04 and stfit.13 duplicated (removed here).
+- **stfx**: hfmacro.13 asks the same forward calculation as stfx.08 with identical numbers (1.25, 5% UK, 4% US); outside my assignment.
+- **stfx**: stsales.05 (explain an FX forward to a client) and stsales.11 (sales credit in pips) overlap stfx.15 and stfx.04 in a sales framing; not duplicates.
+- **stfx**: stmacro.11 (how interest rates affect a currency) overlaps the rewritten stfx.14; stmacro.16 covers yields rising while the currency falls.
+- **stfx**: stquickmaths.03 and .10 drill FX P&L and forwards; fine as quick-maths practice.
+- **stmacro**: stmacro.13 was removed because stcredit.17 asks the same question in more depth: the credit deck should keep stcredit.17 (if it is removed, this record will fail its check and flag the gap).
+- **stmacro**: stmacro.18 now carries the 'what moved markets this week' method, which stfit.08 and stpitch.19 also teach; keeping one of those two would remove a triple overlap (outside my assignment).
+- **stmacro**: stmacro.02 (QE/QT and the curve) overlaps strates.19 and hfmacro.14; stmacro.15 (real yield split) overlaps strates.12; framed here for macro reasoning.
+- **stmacro**: stmacro.10 (shares and bonds falling together) is a shared fundamental with the asset management track.
+- **stmaths**: stmaths.12 overlaps stvol.03 (annual 32% vol to about 2% a day); stmaths.12 now teaches the general square-root-of-time method, so stvol.03 could be trimmed to the volatility-trading point (outside my assignment).
+- **stmaths**: stmaths.10 (rule of 72) overlaps peirr.05 in private equity; shared fundamental framed for each job.
+- **stmaths**: stmaths.n1 touches stfx.16 (why overseas investors hedge currency risk) only at the arithmetic level.
+- **stmaths**: stmaths.04 mentions DV01 with different numbers from stbonds.13, which owns the DV01 calculation.
+- **stmaths**: hfrisk.02 and awmperformance.07 annualise volatility the other way; shared fundamental across careers.
+- **stoptions**: stoptions.14 merged into stvol.11 and stvol.10 merged into stoptions.12: both within my assignment, to remove the options/volatility duplication.
+- **stoptions**: stcredit.20 and pcanalysis.21 (a bond or loan as a short put on the company) use the payoff ideas in stoptions.03 and .04; a link, not a duplicate.
+- **stoptions**: hfcatalysts.04 (implied move from an at-the-money straddle) overlaps stvol.05 and uses the straddle in stoptions.17; framed for a hedge fund job, left alone.
+- **stoptions**: stmaths.12 converts annual volatility to a daily move; stoptions.13 uses the same square-root-of-time idea for option values, which is a link rather than a duplicate.
+- **stpitch**: Market commentary: stmacro.19 and stfit.08 have already been removed or merged by their auditors, and the stfit record says the structure is taught in stpitch.19, which I removed. It is still covered by stsales.08 (morning update structure) and stfit.07 (what moved markets this week); the stfit record note needs updating to point to stsales.08.
+- **stpitch**: stsales.07 (one rates idea for a pension fund and a hedge fund) and stsales.04 cover what stpitch.20 did; removed here. stdesk.06 repeats the client-type list as well.
+- **stpitch**: hfpitch (stock pitch) parallels this deck for hedge funds: hfpitch.18 (pushback) mirrors stpitch.22, hfcatalysts.01 and .08 mirror stpitch.05 and .04, hfrisk.11 (stop-losses) and hfsizing touch stpitch.08, .10 and n2. Different products and jobs; left alone.
+- **stpitch**: strates.11 and stdesk.09 (bond carry) and stfx.12 (FX carry) define carry; stpitch.12 keeps only the timing angle for a pitch.
+- **stpitch**: stprob.23 (why not stake everything on a positive-EV bet) complements stpitch.11 and n1.
+- **stquickmaths**: Questions 04, 05, 08 and 09 drill the same DV01 and duration arithmetic as stbonds.11/.13 and strates.15; question 10 mirrors stfx.08 with different rates; question 11 mirrors stoptions.17. Appropriate for a quick-maths set.
+- **strates**: hfmacro.06 duplicates strates.06 (bull and bear steepeners and flatteners) and hfmacro.03 / awmfixedincome.17 overlap strates.12 on breakevens: cross-career shared fundamentals, outside my assignment.
+- **strates**: stmacro.15 (real yield from nominal and breakeven moves) is close to strates.12 but tests a different calculation; fine as is.
+- **strates**: stpitch.16 pitches a two-year receiver trade using the same forwards logic as strates.10; not a duplicate.
+- **strates**: ibmarkets.03 and hfmacro.04 cover the yield curve's shape for their own careers.
+- **stswaps**: stsales.06 (explain an interest rate swap to a finance director) overlaps stswaps.06 in a sales framing; not a duplicate.
+- **stswaps**: stdesk.09 and stquickmaths.06 drill bond carry, close to stswaps.15 (which adds haircut funding); strates.11 covers carry plus roll-down.
+- **stswaps**: strates.20 and stswaps.18 both use the UK LDI collateral episode, from different angles (long-end flows versus margin mechanics); acceptable.
+- **stswaps**: pcterms and pccovenants cards use SONIA-plus-margin loans in a lender framing; no overlap in substance.
+- **stvol**: stmaths.12 (24% annual volatility to a daily move) duplicated the old stvol.03; I reframed stvol.03 to weekly scaling and its limits, so stmaths.12 can stay as the arithmetic drill.
+- **stvol**: hfrisk.02 and awmperformance.07 (annualising daily or monthly volatility) use the same square-root-of-time rule from the other direction; framed for different jobs, left alone.
+- **stvol**: hfcatalysts.04 (implied move from an at-the-money straddle) overlaps stvol.05; the hedge fund card is a calculation, this one the interpretation.
+- **stvol**: ibmarkets.12 (what equity market volatility measures, for an ECM banker) overlaps stvol.15 at a lighter level.
+- **wmbusiness**: wmbusiness.06 overlaps awmclients.02 on defining execution-only, advisory and discretionary service; I trimmed the definitions so this card keeps only the firm-economics angle.
+- **wmbusiness**: Segment definitions now live only in awmclients.03; wmbusiness.19 carries the economics. If awmclients.03 is removed, consider adding one line on segments to wmbusiness.19.
+- **wmbusiness**: wmfit.05 (what a junior does day to day) is the only card on the junior role now that wmbusiness.05 moved to the intro.
+- **wmbusiness**: wmbusiness.09 (tiered fee total) teaches the same costs-in-pounds lesson as awmclients.17; the tiering trap is distinct, so both kept.
+- **wmbusiness**: wmbusiness.07 overlaps awmregulation.15 (RDR: independent and restricted advice).
+- **wmbusiness**: Outside the career: wmbusiness.18 mirrors awmbusiness.13 (organic growth) and wmbusiness.20 mirrors awmbusiness.12 (operating leverage), framed for asset managers there.
+- **wmprotection**: wmprotection.01 overlaps awmplanning.05 (why protection belongs in a plan and the main types); that card could be trimmed to its planning-order angle or rely on this deck.
+- **wmprotection**: wmprotection.n1 uses the taper relief rules drilled in awmretirement.19; the card's objective is the insurance design, not the rule.
+- **wmprotection**: Death-in-service benefits stay outside inheritance tax from April 2027 (confirmed); awmretirement.22 already says so.
+- **wmprotection**: wmprotection.16 and n1 rely on the nil-rate band and seven-year rules drilled in awmretirement.17-19; figures agree (nil-rate band £325,000 frozen to April 2031; Business Relief allowance £2.5m in awmretirement.17).
