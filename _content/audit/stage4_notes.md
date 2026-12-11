@@ -34,3 +34,10 @@
 - erquality vs ibaccounting/ibadvacc/hfshort earnings quality - different career framing OK.
 - erratings.06/.07/.20 ~ hfvaluation.11/.18, hfmodelling.16.
 - erwriting.13 ~ erearnings.06; erratings.13 ~ erfit.16; erpitch.15 ~ erforecast.09.
+- stcommod level changed to intermediate in out file; align topics.json.
+- stfit record mentions stpitch.19 (removed) for market commentary; stsales.08 / stfit.07 still cover it - update stfit record text.
+- stsales.20/.21 duplicate stequities.02/.19.
+- hfcatalysts.04 ~ stvol.05; awmfunds.11 ~ stequities.13; hfshort.02 ~ stequities.16; hfcatalysts.12 ~ stequities.17.
+- pedebt.11 ~ pccovenants.18 equity cure (different career; ok?).
+- pesourcing.20 ~ pefit.15; pesourcing.10 cash conversion pre-tax vs pevaluation.11 after tax - align.
+- pediligence.06 ~ pevaluation.14; pesourcing.14/.15 ~ pevaluation.18/.19.
