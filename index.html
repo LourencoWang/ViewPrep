@@ -564,20 +564,20 @@ html,body{overflow-x:clip;}
 
   /* eight real cards on a slow wheel, turning counter-clockwise: the band shows the top
      of the wheel. Each card turns about a point --fan-r below its top edge; the
-     staggered delays space the cards 6deg apart, so one sits in the centre at rest and
+     staggered delays space the cards 6deg apart, so one sits in the centre at rest, and
      each card leaves past the left edge and re-enters from the right out of view. The
      radius keeps neighbouring cards from overlapping at any width. */
   .fan-wrap{position:relative;margin:var(--s-8) calc(50% - 50vw) 0;}
-  .fan{position:relative;height:15rem;overflow:hidden;--fan-r:max(191vw,165rem);--fan-step:3s;}
+  .fan{position:relative;height:15rem;overflow:hidden;--fan-r:max(191vw,165rem);--fan-step:3.25s;}
   .hero-sub{text-wrap:balance;}
   .fan-card{position:absolute;top:1.5rem;left:calc(50% - 7.5rem);width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
     display:flex;flex-direction:column;gap:var(--s-3);text-align:left;text-decoration:none;
     border-radius:18px;border:1px solid #262626;background:#161616;color:#FAFAFA;
-    transform-origin:50% var(--fan-r);
+    transform-origin:50% var(--fan-r);will-change:transform;backface-visibility:hidden;
     animation:fan-turn calc(var(--fan-step) * 8) linear infinite;
     animation-delay:calc(var(--i) * var(--fan-step) * -1);
     transition:translate .35s cubic-bezier(.3,.7,.2,1);}
-  @keyframes fan-turn{from{rotate:24deg;}to{rotate:-24deg;}}
+  @keyframes fan-turn{from{transform:rotate(24deg);}to{transform:rotate(-24deg);}}
   .fc-k{font-size:var(--fs-xs);color:#A3A3A3;line-height:1.35;}
   .fc-q{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em;}
   .fc-f{margin-top:auto;font-family:var(--serif);font-style:italic;font-size:1.125rem;color:#A3A3A3;}
@@ -601,7 +601,7 @@ html,body{overflow-x:clip;}
     .fan-toggle{right:var(--s-4);bottom:var(--s-3);}
   }
   /* reduced motion: the wheel stays still as the original fan, with no control */
-  @media (prefers-reduced-motion:reduce){ .fan-card{animation:none;rotate:calc(24deg - var(--i) * 6deg);transition:none;} .fan-toggle{display:none;} }
+  @media (prefers-reduced-motion:reduce){ .fan-card{animation:none;transform:rotate(calc(24deg - var(--i) * 6deg));will-change:auto;transition:none;} .fan-toggle{display:none;} }
 
   .resume{
     display:flex;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);flex-wrap:wrap;
