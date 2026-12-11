@@ -1,0 +1,792 @@
+{
+ "id": "erforecast",
+ "tag": "Forecasting",
+ "name": "Forecasting",
+ "description": "How analysts forecast revenue and margins: price, volume and mix, operating leverage, guidance and scenarios.",
+ "intro": "An equity research analyst is paid for a view on future earnings, because share prices move when expectations change. Interviewers test forecasting to see whether a candidate can break a company's revenue and profit into drivers, reason about how they interact and judge where the market's expectations may be wrong. This deck covers price, volume and mix, subscription forecasting, cost pass-through and margins, operating leverage and drop-through, cost savings programmes, using guidance and consensus, variant perception, base, bull and bear cases, macro sensitivities, forecast horizons and fade, the sources of EPS growth, forecast bias, the link between growth and investment, and forecasting at a cyclical turning point.",
+ "track": "er",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "erforecast.01",
+   "q": "What does forecasting mean in equity research, and why is it the heart of the job?",
+   "takeaway": "Share prices move when expectations change, so an analyst's value lies in forecasting earnings better than the market and explaining why.",
+   "a": "Forecasting is estimating a company's future revenue, profit, cash flow and earnings per share, usually for the next two or three years. It sits at the centre of equity research because share prices are set by expectations: today's price already reflects what investors collectively think the company will earn. A stock moves when those expectations change, so the most useful thing an analyst can offer a fund manager is a well-argued view of where earnings will land relative to what the market expects, before the company confirms it. A forecast in line with everyone else's adds little, however carefully built. A forecast 8% above consensus, the average of analysts' estimates, with a clear reason such as a price increase others have not modelled, is an investment idea. The forecast must also be built from identifiable drivers, so that when results arrive the analyst can see at once which assumption was wrong and what that means for the years ahead.",
+   "points": [
+    "Estimating revenue, profit, cash flow and EPS, usually two or three years ahead.",
+    "The price already reflects expectations, so value lies in a well-argued gap to consensus.",
+    "Build from drivers, so results show which assumption was wrong."
+   ]
+  },
+  {
+   "id": "erforecast.02",
+   "q": "A company sells 3% more units and raises its prices by 5%. By how much does revenue grow, and why forecast the two separately?",
+   "takeaway": "Revenue is price times volume, so growth compounds: 1.03 × 1.05 = 1.0815, or 8.2%, slightly more than simply adding the two.",
+   "a": "Revenue equals the number of units sold times the average price per unit. If volume rises 3% and price 5%, revenue rises by 1.03 × 1.05 − 1 = 8.15%, call it 8.2%. Adding the two gives 8.0%, close enough for a quick answer, though the gap widens with bigger numbers and over several years. The split matters more than the total. Volume growth usually reflects real demand or share gains. Price growth may be genuine pricing power or simply passing on cost inflation, in which case margins may not benefit at all. Price rises can also hurt future volumes if customers trade down or switch. So analysts forecast the two separately, using different evidence: industry volume data, market share trends and order books for volume; announced price rises, input cost inflation and competitors' behaviour for price. Many companies report the split in their results, and it is one of the first things analysts look for.",
+   "diagram": "formula([('Volume\\n× 1.03','blue'),'×',('Price\\n× 1.05','amber')], ('Revenue\\n× 1.0815','green'), title='REVENUE = PRICE × VOLUME')",
+   "points": [
+    "1.03 × 1.05 − 1 = 8.15%, about 8.2%; adding gives 8.0%.",
+    "Volume reflects demand or share gains; price may just pass on inflation.",
+    "Use different evidence for each: industry volumes and order books versus price announcements."
+   ]
+  },
+  {
+   "id": "erforecast.03",
+   "q": "What is mix, and how can it raise revenue and margins when no individual price changes?",
+   "takeaway": "Mix is the shift in what customers buy; selling more of the premium product lifts average price and margin with no price rise at all.",
+   "a": "Mix is the effect on averages of a change in the proportion of products sold. Say a drinks company sells a standard product at £1.00 with a 30% gross margin and a premium one at £2.00 with a 50% margin. Last year it sold 80 standard units and 20 premium, an average price of £1.20 and revenue of £120. This year it sells 70 and 30: the same 100 units at unchanged prices, but revenue is £130, up 8.3%. Gross profit rises from £24 + £20 = £44 to £21 + £30 = £51, so gross margin goes from 36.7% to 39.2%. That is why analysts often split growth into price, volume and mix rather than just two parts. Mix can work against a company too. In a downturn, customers trade down to cheaper products, so average revenue per unit and margins fall even though list prices hold, a common cause of margin misses in consumer sectors.",
+   "diagram": "table(['Product','Price','Margin','Last year','This year'], [['Standard','£1.00','30%','80 units','70 units'],['Premium','£2.00','50%','20 units','30 units'],['Average price','','','£1.20','£1.30'],['Gross margin','','','36.7%','39.2%']], widths=[110,70,70,95,95])",
+   "points": [
+    "Same 100 units, shifting 80/20 to 70/30 standard/premium: revenue £120 to £130.",
+    "Gross profit £44 to £51; margin 36.7% to 39.2%.",
+    "In downturns, trading down hurts revenue per unit and margins."
+   ]
+  },
+  {
+   "id": "erforecast.04",
+   "q": "A subscription business starts the year with 1.0m customers, adds 250,000 and loses 15% of its opening base. At £10 a month, what revenue does it make in the year?",
+   "takeaway": "Forecast customers, then revenue per customer: an average of 1.05m customers × £120 a year = £126m. Use the average base, not the year-end one.",
+   "a": "Subscription revenue is forecast from customer numbers and average revenue per user, or ARPU. Customers end the year at 1.0m + 0.25m gross additions − 0.15m cancellations = 1.10m. Revenue is earned through the year, so use the average base, (1.0m + 1.10m) ÷ 2 = 1.05m, assuming additions and losses are spread evenly. At £10 a month, or £120 a year, revenue is 1.05m × £120 = £126m. Using the year-end base gives £132m and overstates revenue; using the opening base gives £120m; forgetting churn, the share of customers who leave, gives £135m. The method works because each driver can be debated separately. Gross additions depend on marketing spend and competition, churn on product quality and price rises, and ARPU on pricing and the mix of plans. A price rise lifts ARPU but may raise churn, so the two must be forecast together, and a business whose additions come mostly late in the year will earn less than the simple average suggests.",
+   "diagram": "waterfall(('Opening',1000), [('Gross adds',250,'green'),('Churn',-150,'amber')], ('Closing',1100), title='CUSTOMERS, THOUSANDS; AVERAGE 1,050')",
+   "choices": [
+    "£135m",
+    "£132m",
+    "£120m",
+    "£126m"
+   ],
+   "answer": 3,
+   "points": [
+    "Closing base: 1.0m + 0.25m − 0.15m = 1.10m; average 1.05m.",
+    "1.05m × £120 a year = £126m.",
+    "Traps: closing base £132m, opening base £120m, ignoring churn £135m."
+   ]
+  },
+  {
+   "id": "erforecast.05",
+   "q": "Revenue is £100m and cost of goods £60m. Input costs rise 10% and the company raises prices 6%. What happens to gross margin?",
+   "takeaway": "Passing on cost inflation pound for pound protects gross profit but not gross margin: £40m on £106m is 37.7%, down from 40.0%.",
+   "a": "Cost of goods sold rises 10%, from £60m to £66m, an extra £6m. A 6% price rise lifts revenue from £100m to £106m, also £6m, assuming volumes hold. Gross profit stays at £40m, but gross margin, gross profit as a share of revenue, falls from 40.0% to 40 ÷ 106 = 37.7%. The company has passed on the cost in pounds but not in percentage terms; keeping a 40% margin would need revenue of £66m ÷ 0.6 = £110m, a 10% price rise. Forgetting the price rise altogether gives 34.0%. This matters in inflationary periods, when companies say they have fully offset cost increases and analysts must check whether they mean profit or margin. It works in reverse too: when input costs fall and prices stick, margins rebound sharply. Forecasting margins in sectors such as food, packaging or chemicals therefore needs three assumptions: input costs, how much and how fast the company can pass changes on, and whether volumes suffer when it does.",
+   "diagram": "table(['£m','Before','After'], [['Revenue','100','106'],['Cost of goods','60','66'],['Gross profit','40','40'],['Gross margin','40.0%','37.7%']], widths=[180,130,130])",
+   "choices": [
+    "Stays at 40.0%",
+    "Falls to 37.7%",
+    "Falls to 36.0%",
+    "Falls to 34.0%"
+   ],
+   "answer": 1,
+   "points": [
+    "Costs £60m to £66m; revenue £100m to £106m; gross profit stays £40m.",
+    "Margin 40 ÷ 106 = 37.7%.",
+    "Holding 40% needs £110m revenue, a 10% rise; no price rise gives 34.0%."
+   ]
+  },
+  {
+   "id": "erforecast.06",
+   "q": "Revenue is £1,000m, variable costs are 50% of revenue and fixed costs are £400m. If revenue rises 10%, what happens to operating profit?",
+   "takeaway": "With high fixed costs, profit moves several times faster than revenue: 10% more sales lifts operating profit 50%, from £100m to £150m.",
+   "a": "Operating profit is revenue minus variable costs, which move with sales, minus fixed costs, which do not. Today that is £1,000m − £500m − £400m = £100m, a 10% margin. With revenue up 10% to £1,100m, variable costs rise to £550m while fixed costs stay at £400m, so operating profit is £150m, up 50%, and the margin rises to 13.6%. Every extra pound of revenue drops through at the 50% contribution margin, the share of revenue left after variable costs, far above the 10% average margin. The ratio of profit growth to revenue growth, here 5x, is operating leverage. It works both ways: a 10% fall in revenue halves profit. Assuming all costs grow with revenue gives just 10% growth and badly underestimates the swing, while forgetting that variable costs rise gives 100%. For forecasting, small revenue errors become large profit errors in businesses such as airlines, hotels and software, which is why their estimates are revised so sharply at turning points.",
+   "diagram": "bars([('Revenue growth',10,'blue'),('Profit growth',50,'green')], unit='%', title='OPERATING LEVERAGE OF 5X')",
+   "choices": [
+    "Up 25% to £125m",
+    "Up 10% to £110m",
+    "Up 100% to £200m",
+    "Up 50% to £150m"
+   ],
+   "answer": 3,
+   "points": [
+    "Now: £1,000m − £500m − £400m = £100m.",
+    "After: £1,100m − £550m − £400m = £150m, up 50%; drop-through at 50% contribution margin.",
+    "Traps: all costs variable gives 10%; fixed variable costs give 100%."
+   ]
+  },
+  {
+   "id": "erforecast.07",
+   "q": "What is an incremental or drop-through margin, and how do you use it to test a forecast?",
+   "takeaway": "The change in profit divided by the change in revenue; a forecast implying one far above history or the cost structure has a hidden error.",
+   "a": "The incremental margin, often called drop-through, is the extra operating profit earned on each extra pound of revenue: change in profit divided by change in revenue. Say revenue rises from £800m to £850m and operating profit from £80m to £95m. The incremental margin is £15m ÷ £50m = 30%, while the average margin moves from 10.0% to 11.2%. It is a powerful check because it ties the forecast to the cost structure. If variable costs take about 60% of revenue, at most around 40% can drop through, so a forecast implying 60% contains an error, perhaps fixed costs held flat for too long. Equally, a forecast with strong revenue growth but drop-through of only 5% implies heavy cost growth, which should be explained by investment, wage inflation or price cuts. Some companies, especially industrials in a recovery, guide to drop-through directly, and analysts compare it across peers and with past cycles.",
+   "diagram": "table(['£m', 'This year', 'Next year', 'Change'], [['Revenue', '800', '850', '+50'], ['Operating profit', '80', '95', '+15'], ['Margin', '10.0%', '11.2%', '30% drop-through']], title='DROP-THROUGH ON EXTRA REVENUE', widths=[130, 90, 90, 130])",
+   "points": [
+    "Drop-through = change in profit ÷ change in revenue, e.g. £15m ÷ £50m = 30%.",
+    "With 60% variable costs, more than about 40% signals an error.",
+    "Very low drop-through implies cost growth needing explanation."
+   ]
+  },
+  {
+   "id": "erforecast.08",
+   "q": "A company announces £50m of cost savings over three years. How much of it should you put into your profit forecasts?",
+   "takeaway": "Credit only net savings that are specific and phased; much of any headline figure is absorbed by inflation or reinvested in prices.",
+   "a": "A headline savings target is gross: it ignores the cost inflation running alongside it and the share management intends to reinvest in prices, marketing or wages. Say a company has £1,000m of overheads and announces £50m of savings over three years, while its costs inflate at 3% a year. Over three years inflation adds about £93m, since 1.03 cubed is 1.093, so overheads still rise by about £43m even if every pound of savings arrives. An analyst who adds £50m to profit has double counted. The right question is what happens to the net cost base. Check how specific the plan is, a site closure or a systems change rather than an efficiency drive; when the one-off costs to achieve it fall, often similar in size to the first year's savings; and whether competitors are cutting costs too, in which case savings tend to be passed on to customers through lower prices. Many analysts phase savings in more slowly than guided until delivery is proven.",
+   "diagram": "waterfall(('Overheads now',1000), [('Inflation',93,'amber'),('Savings',-50,'green')], ('In 3 years',1043), title='OVERHEADS, £M, ILLUSTRATIVE')",
+   "points": [
+    "Headline savings are gross of inflation and reinvestment.",
+    "E.g. 3% inflation on £1,000m adds about £93m over three years; overheads still rise £43m.",
+    "Check specificity, costs to achieve and competitors; phase in slowly."
+   ]
+  },
+  {
+   "id": "erforecast.09",
+   "q": "How should an analyst use management guidance when building forecasts?",
+   "takeaway": "Treat guidance as a well-informed but managed starting point: study the track record and the assumptions behind it, then form your own view.",
+   "a": "Guidance is management's published expectation for a coming period, typically a range for revenue growth, margin or profit. It is valuable because management knows its order book, pricing and costs far better than any outsider. But it is shaped by incentives: missing guidance damages credibility, so many companies guide cautiously and then beat, while others under pressure guide too high and later cut. Start with the record: over the last five years, has the company usually finished near the top of its range, the middle or below it? Then unpick the assumptions: what does the range assume for volumes, prices, currency and costs, and do you agree? If guidance is £480m to £520m of operating profit and the company has beaten the midpoint by 3% to 5% in each of the last four years, a forecast of £515m to £525m is defensible. What you should not do is copy the midpoint without thought, since consensus often clusters there already and your forecast would add nothing.",
+   "diagram": "ranges([('Guidance',480,520,'blue'),('Track record',515,525,'green')], 470, 530, title='OPERATING PROFIT, £M', unit='')",
+   "points": [
+    "Management knows most, but incentives push guidance cautious or, under pressure, too high.",
+    "Check the record: top, middle or bottom of the range?",
+    "Unpick assumptions; do not copy the midpoint, where consensus clusters."
+   ]
+  },
+  {
+   "id": "erforecast.10",
+   "q": "How should you use consensus when building your own forecasts?",
+   "takeaway": "Consensus is roughly what the price assumes; your forecast earns attention only where it differs, for a reason you can state.",
+   "a": "Consensus is the average of other analysts' forecasts, and in forecasting it plays two roles. It is a check: if your forecast is far from consensus, find out why, because the gap might be an error, such as a missed acquisition or a different definition of adjusted profit, rather than insight. And it is a benchmark: the share price broadly reflects it, so the investment case lies in where and why you differ. Know its weaknesses. Consensus can be stale, since some analysts update rarely; it tends to cluster around company guidance; and the average can hide a wide range with outliers on each side. Analysts therefore look at the spread and at the most recent estimates, not just the mean. The aim is not to be different for its own sake. A forecast 1% above consensus is noise. One 10% above, built on a specific driver such as a price rise others have not modelled, is a call worth making and worth defending.",
+   "points": [
+    "A check: big gaps may be errors, such as missed acquisitions or definitions.",
+    "A benchmark: the price reflects it, so the case lies in the difference.",
+    "Weaknesses: stale, clusters around guidance, hides spread; 1% above is noise."
+   ]
+  },
+  {
+   "id": "erforecast.11",
+   "q": "What is a variant perception, and how do you turn one into a forecast?",
+   "takeaway": "A well-founded view that differs from the market's, expressed as a forecast above or below consensus on a specific driver, with a test and a date.",
+   "a": "A variant perception is a view about a company that differs from consensus and that the analyst can support with evidence. It is the basis of most good recommendations, because a view everyone shares is already in the price. In forecasting terms it usually comes down to one or two drivers. The market expects margins to stay at 12%, but you think a new plant will lift them to 14%; or the market assumes volumes recover next year, but your checks with distributors suggest their stock levels are still too high. Translate the view into numbers. On £1bn of revenue, consensus operating profit at a 12% margin is £120m; a two-point margin gain adds £20m, putting your estimate about 17% above consensus. Then state what would prove you wrong and when the market will find out, such as the next results or an industry price announcement. A variant perception without a catalyst or a way of testing it is just an opinion.",
+   "diagram": "bars([('Consensus, 12%',120,'faint'),('Your view, 14%',140,'green')], title='OPERATING PROFIT ON £1BN REVENUE, £M')",
+   "points": [
+    "A view differing from consensus, supported by evidence, usually on one or two drivers.",
+    "E.g. 14% versus 12% margin on £1bn adds £20m, about 17% above consensus.",
+    "State what would prove it wrong and the catalyst."
+   ]
+  },
+  {
+   "id": "erforecast.12",
+   "q": "How do you build base, bull and bear cases, and what makes them useful rather than decorative?",
+   "takeaway": "Each case should flex the few drivers that matter, by amounts grounded in evidence, and carry a probability and a valuation.",
+   "a": "The base case is the analyst's central forecast. Bull and bear cases show what happens if the key uncertainties go the other way, and they are useful only if built properly. First, flex the drivers that matter rather than applying a blanket 10% haircut: for a housebuilder, volumes and selling prices; for an airline, fuel costs and fares. Second, size the moves from evidence, such as the last downturn or what the best competitor achieves, so the range is realistic rather than symmetrical by default. Third, let the model work through: in a bear case lower volumes hit margins through operating leverage, cash flow weakens and debt rises. Fourth, value each case. Say the bull case is worth 150p, the base 110p and the bear 60p, with probabilities of 30%, 50% and 20%. The weighted value is 45p + 55p + 12p = 112p. The spread shows clients the size of the upside and downside, which is often asymmetric and matters as much as the central number.",
+   "diagram": "hbars([('Bull, 30%',150,'green',''),('Base, 50%',110,'blue',''),('Bear, 20%',60,'amber',''),('Probability-weighted',112,'ink','')], title='VALUE PER SHARE BY SCENARIO', unit='p')",
+   "points": [
+    "Flex the key drivers, sized from evidence such as the last downturn, not a blanket haircut.",
+    "Let the model flow through margins, cash flow and debt.",
+    "Value each: 30% × 150p + 50% × 110p + 20% × 60p = 112p."
+   ]
+  },
+  {
+   "id": "erforecast.13",
+   "q": "An airline's fuel bill is £1bn and 60% of next year's fuel is hedged. If fuel prices rise 10%, what happens to next year's operating profit of £400m?",
+   "takeaway": "Only the unhedged share moves: 40% of £1bn × 10% = £40m, cutting profit 10%. Hedges delay a cost shock rather than cancel it.",
+   "a": "Hedging, here fixing the price of fuel in advance through derivative contracts, locks in the cost of 60% of next year's fuel, so only the unhedged 40%, £400m of fuel, is exposed. A 10% rise adds £40m of cost, cutting operating profit from £400m to £360m, down 10%, before any fare rises to recover it. Ignoring the hedge gives £100m and a 25% fall; applying the rise to the hedged portion instead gives £60m. Analysts build sensitivities like this into models for every major external driver: commodity prices, exchange rates, interest rates and wage inflation. They let you update forecasts quickly when markets move and tell clients how exposed a stock is to a macro view. Two cautions apply. Hedges roll off, so the following year carries much more exposure unless prices fall back. And competitors hedged differently face the same rise at different times, which affects how quickly the industry can push fares up.",
+   "choices": [
+    "No change: it is hedged",
+    "Falls 25% to £300m",
+    "Falls 10% to £360m",
+    "Falls 15% to £340m"
+   ],
+   "answer": 2,
+   "points": [
+    "Only the unhedged 40% is exposed: £400m of fuel.",
+    "10% × £400m = £40m; profit £400m to £360m, down 10%.",
+    "Traps: ignoring the hedge gives £100m. Hedges roll off next year."
+   ]
+  },
+  {
+   "id": "erforecast.14",
+   "q": "How far ahead should an analyst forecast in detail, and what happens beyond that?",
+   "takeaway": "Detailed forecasts for two or three years where information exists, then simpler long-run assumptions; precision should fall as uncertainty rises.",
+   "a": "Most research models forecast the next two or three financial years in detail, because that is where analysts have real information: guidance, order books, announced prices and costs, and visible industry trends. Consensus and the most quoted valuation multiples also focus on these years, so they are where estimates are compared. Beyond that, detail becomes false precision. A discounted cash flow valuation needs forecasts for perhaps ten years plus a terminal value, the value of all cash flows after the forecast period, so analysts extend the model with simpler assumptions: revenue growth fading towards the long-run growth of the economy and margins converging on a sustainable level, often a mid-cycle or peer average. What matters is that these long-run assumptions are explicit and defensible, because they usually account for most of the valuation. An analyst who forecasts year eight to the nearest million but has not asked whether margins can stay at a record high has put the effort in the wrong place.",
+   "points": [
+    "Detail for two or three years, where real information and consensus sit.",
+    "Beyond that, fade growth to the economy and margins to a sustainable level.",
+    "Long-run assumptions drive most of the valuation, so make them explicit."
+   ]
+  },
+  {
+   "id": "erforecast.15",
+   "q": "Why is it dangerous to extrapolate a company's recent growth or margins, and what is fade?",
+   "takeaway": "Exceptional growth and margins attract competition and tend to drift back towards normal; good forecasts build in that fade unless there is a reason not to.",
+   "a": "Extrapolation assumes that what happened recently will keep happening. It feels safe, but history argues against it. Very high revenue growth slows as a company gets bigger, because each percentage point needs more absolute growth, and as its market matures. Unusually high margins attract competitors, customers push back on price and cost savings run out; unusually low margins attract restructuring or consolidation. This drift towards the average is mean reversion, and building it into forecasts is called fade. Say a company has grown 25% a year. A sensible forecast might fade that to 18%, 13% and then 9%, rather than holding 25%, unless there is specific evidence, such as a contracted order book, that the high rate continues. Fade also stops a valuation becoming absurd, since five more years at 25% would roughly triple revenue. Judging which companies genuinely resist fade is where much of the value in stock picking lies.",
+   "diagram": "line([('Extrapolated',[25,25,25,25],'amber'),('With fade',[25,18,13,9],'green')], ['Actual','Y1','Y2','Y3'], title='REVENUE GROWTH, ACTUAL THEN FORECAST, %')",
+   "points": [
+    "High growth slows with size and maturity; high margins attract competition.",
+    "Mean reversion built into forecasts is fade, e.g. 25% to 18%, 13%, 9%.",
+    "Holding 25% for five years would roughly triple revenue."
+   ]
+  },
+  {
+   "id": "erforecast.16",
+   "q": "Net profit grows 5% and the company buys back 3% of its shares. Roughly how fast does EPS grow, and why separate the two sources?",
+   "takeaway": "EPS growth combines profit growth and the fall in shares: 1.05 ÷ 0.97 = 8.2%, but only the 5% reflects the business getting better.",
+   "a": "EPS is net profit divided by the number of shares. If profit rises 5% and the share count falls 3% through buybacks, EPS rises by 1.05 ÷ 0.97 − 1 = 8.2%. Adding the two gives about 8%; ignoring the buyback gives 5%. Analysts separate the sources because they are worth different amounts. Profit growth reflects the business: demand, pricing and costs. Buyback-driven growth reflects how the company uses its cash, and its value depends on the price paid: buying shares below their intrinsic value helps remaining shareholders, while buying above it destroys value even as EPS rises. Buybacks also carry a cost that the simple sum hides, the interest lost on the cash spent or paid on money borrowed to fund them, which is why the profit figure should already reflect it. Other non-operating sources of EPS growth, such as a falling tax rate or cheaper refinancing, should be shown separately too, because they rarely repeat.",
+   "choices": [
+    "About 8.2%",
+    "About 8.0%",
+    "About 5.0%",
+    "About 2.0%"
+   ],
+   "answer": 0,
+   "points": [
+    "1.05 ÷ 0.97 − 1 = 8.2%; adding gives 8%, ignoring the buyback 5%.",
+    "Buyback value depends on price versus intrinsic value.",
+    "Show non-operating sources, such as tax or refinancing, separately."
+   ]
+  },
+  {
+   "id": "erforecast.17",
+   "q": "Why have analysts' earnings forecasts historically tended to start too high, and how do you guard against it?",
+   "takeaway": "Anchoring on guidance, extrapolating good conditions and slow revisions mean forecasts often drift down; base rates and pre-mortems help.",
+   "a": "A long-observed pattern is that consensus forecasts for a given year, made a year or more in advance, tend to start too high and are revised down as the year approaches. Several forces push that way. Analysts anchor on management guidance, which tends to be optimistic at companies under pressure. Models extrapolate good conditions and leave out the bad events that, across a sector, always happen somewhere: a lost contract, a cost overrun, a weaker economy. Analysts may be reluctant to sit far below peers, or to upset companies whose management access they value. And revisions are sticky, made in small steps rather than all at once. To guard against it, compare your forecasts with base rates, how often companies in the sector have actually achieved the growth you are assuming. Run a pre-mortem, writing down what would have to go wrong for the forecast to fail. And update promptly and fully when evidence changes, rather than trimming estimates a little each quarter.",
+   "points": [
+    "Causes: anchoring on guidance, extrapolating good conditions, omitting bad events, herding, sticky revisions.",
+    "Guard: compare with base rates and run a pre-mortem.",
+    "Update promptly and fully when evidence changes."
+   ]
+  },
+  {
+   "id": "erforecast.18",
+   "q": "How do you check that a revenue forecast is consistent with the investment it requires?",
+   "takeaway": "Growth needs capital in capacity, stock and receivables. If revenue rises fast while capex and working capital stay flat, the forecast does not hang together.",
+   "a": "A business rarely grows sales without spending money to do it. It needs more capacity, so capital spending must rise; more stock and more money owed by customers, so working capital grows; and often more staff before the revenue arrives. A useful tool is the sales-to-capital ratio, the revenue each pound of invested capital supports. Say a manufacturer has historically generated £1.50 of revenue per £1 of capital. If the forecast adds £300m of revenue, roughly £200m of extra capital should appear, through capex above depreciation and working capital outflows. If the model shows £300m more revenue with only £20m more capital, either the company has found a far more efficient way to grow, which you should be able to explain, or the forecast overstates free cash flow. Return on capital is the companion check: an implied return that climbs steeply while the company is supposedly investing heavily usually means the inputs are inconsistent.",
+   "diagram": "formula([('£300m more\\nrevenue','blue'),'÷',('£1.50 sales\\nper £1 capital','amber')], ('£200m more\\ncapital','green'), title='CAPITAL NEEDED FOR GROWTH')",
+   "points": [
+    "Growth needs capex and working capital.",
+    "Sales-to-capital: £300m extra revenue at £1.50 per £1 needs about £200m of capital.",
+    "A steeply rising implied return on capital suggests inconsistent inputs."
+   ]
+  },
+  {
+   "id": "erforecast.19",
+   "q": "How do you forecast earnings for a cyclical company when the cycle looks to be turning?",
+   "takeaway": "Lean on leading indicators, forecast volume and price separately, apply operating leverage honestly, and expect consensus to lag at the turn.",
+   "a": "Turning points are where forecasts go most wrong, because consensus tends to extrapolate the recent trend. Start with the sector's leading indicators: order intake, customer inventories, industry pricing and purchasing managers' surveys. If orders have fallen for two quarters while revenue is still growing on the backlog of earlier orders, revenue will follow them down. Forecast volume and price separately, since prices often fall later and further than volumes. Apply the company's operating leverage honestly. With high fixed costs, a 10% revenue fall might cut operating profit by 40%, and the decremental margin, the profit lost per pound of revenue lost, in previous downturns is the best guide. Allow for what management can do, such as cutting capacity or temporary costs, and how fast. Then compare your result with past troughs. Analysts who wait for the company to confirm the turn are usually late, and share prices, which tend to move well before earnings do, will already have moved.",
+   "points": [
+    "Watch leading indicators: orders, customer inventories, pricing, purchasing managers' surveys.",
+    "Forecast volume and price separately; apply operating leverage using past decremental margins.",
+    "Allow for management action; compare with past troughs; do not wait for confirmation."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "erforecast.t1",
+   "q": "Why does an analyst's forecast only add value when it differs from consensus, and what makes that difference credible?",
+   "a": "The share price broadly reflects consensus, the average of analysts' forecasts, so a forecast in line with it says nothing the market has not already priced in. Value comes from a well-founded difference. To be credible it should rest on a specific driver, such as a margin gain from a new plant or a price rise others have not modelled, translated into numbers. It should also come with a catalyst, the event that will reveal who was right, and a statement of what evidence would prove the view wrong.",
+   "key": [
+    "consensus",
+    "priced",
+    "driver",
+    "catalyst"
+   ],
+   "ideas": [
+    {
+     "idea": "The share price already reflects consensus, so a forecast in line with it adds nothing.",
+     "match": [
+      [
+       "priced in"
+      ],
+      [
+       "already",
+       "price"
+      ],
+      [
+       "reflect",
+       "consensus"
+      ],
+      [
+       "in line"
+      ],
+      [
+       "expectation"
+      ]
+     ]
+    },
+    {
+     "idea": "A credible difference rests on a specific driver, translated into numbers.",
+     "match": [
+      [
+       "driver"
+      ],
+      [
+       "specific"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "price rise"
+      ],
+      [
+       "evidence"
+      ],
+      [
+       "number"
+      ]
+     ]
+    },
+    {
+     "idea": "It needs a catalyst: the event that will reveal who was right.",
+     "match": [
+      [
+       "catalyst"
+      ],
+      [
+       "trigger"
+      ],
+      [
+       "event"
+      ],
+      [
+       "results",
+       "reveal"
+      ],
+      [
+       "when",
+       "market",
+       "find"
+      ]
+     ]
+    },
+    {
+     "idea": "State what evidence would prove the view wrong.",
+     "match": [
+      [
+       "prove",
+       "wrong"
+      ],
+      [
+       "wrong"
+      ],
+      [
+       "falsif"
+      ],
+      [
+       "disprove"
+      ],
+      [
+       "invalidat"
+      ],
+      [
+       "stop loss"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erforecast.t2",
+   "q": "Explain operating leverage and why it matters for forecasting profit.",
+   "a": "Operating leverage arises when a business has high fixed costs, so profit moves proportionally more than revenue. Each extra pound of sales drops through at the contribution margin, the share left after variable costs, which is far higher than the average margin. It works both ways: a modest fall in revenue can cut profit sharply. For forecasting, it means small revenue errors become large profit errors, and estimates for such companies need big revisions at turning points in the cycle.",
+   "key": [
+    "fixed costs",
+    "contribution margin",
+    "both ways",
+    "revisions"
+   ],
+   "ideas": [
+    {
+     "idea": "High fixed costs make profit move proportionally more than revenue.",
+     "match": [
+      [
+       "fixed cost"
+      ],
+      [
+       "proportional"
+      ],
+      [
+       "more than revenue"
+      ],
+      [
+       "fixed",
+       "variable"
+      ],
+      [
+       "magnif"
+      ],
+      [
+       "amplif"
+      ]
+     ]
+    },
+    {
+     "idea": "Extra sales drop through at the contribution margin, well above the average margin.",
+     "match": [
+      [
+       "contribution"
+      ],
+      [
+       "drop through"
+      ],
+      [
+       "incremental"
+      ],
+      [
+       "variable cost"
+      ],
+      [
+       "average margin"
+      ]
+     ]
+    },
+    {
+     "idea": "It works both ways: a modest revenue fall can cut profit sharply.",
+     "match": [
+      [
+       "both ways"
+      ],
+      [
+       "either way"
+      ],
+      [
+       "downside"
+      ],
+      [
+       "revenue",
+       "fall"
+      ],
+      [
+       "cut",
+       "profit"
+      ],
+      [
+       "sharply"
+      ],
+      [
+       "two way"
+      ]
+     ]
+    },
+    {
+     "idea": "Small revenue errors become large profit errors, so estimates need big revisions at turning points.",
+     "match": [
+      [
+       "revision"
+      ],
+      [
+       "error"
+      ],
+      [
+       "turning point"
+      ],
+      [
+       "cycl"
+      ],
+      [
+       "revise"
+      ],
+      [
+       "sensitiv"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erforecast.t3",
+   "q": "How should management guidance feed into your forecasts?",
+   "a": "Guidance is a well-informed starting point but it is shaped by incentives, since many companies guide conservatively to protect credibility. I would study the track record, whether the company usually lands at the top, middle or bottom of its range, and unpick the assumptions about volume, price, currency and costs. My forecast should reflect my own view of those assumptions rather than copying the midpoint, which consensus often clusters around already.",
+   "key": [
+    "track record",
+    "assumptions",
+    "conservative",
+    "midpoint"
+   ],
+   "ideas": [
+    {
+     "idea": "Guidance is a well-informed starting point, but incentives often make it conservative.",
+     "match": [
+      [
+       "conservat"
+      ],
+      [
+       "cautious"
+      ],
+      [
+       "incentiv"
+      ],
+      [
+       "credib"
+      ],
+      [
+       "sandbag"
+      ],
+      [
+       "starting point"
+      ],
+      [
+       "prudent"
+      ]
+     ]
+    },
+    {
+     "idea": "Study the track record: does the company usually land at the top, middle or bottom of its range?",
+     "match": [
+      [
+       "track record"
+      ],
+      [
+       "history"
+      ],
+      [
+       "histor"
+      ],
+      [
+       "past",
+       "beat"
+      ],
+      [
+       "top",
+       "range"
+      ],
+      [
+       "usually"
+      ]
+     ]
+    },
+    {
+     "idea": "Unpick the assumptions on volume, price, currency and costs and form your own view.",
+     "match": [
+      [
+       "assumption"
+      ],
+      [
+       "volume"
+      ],
+      [
+       "currency"
+      ],
+      [
+       "unpick"
+      ],
+      [
+       "own view"
+      ]
+     ]
+    },
+    {
+     "idea": "Do not copy the midpoint, where consensus often clusters already.",
+     "match": [
+      [
+       "midpoint"
+      ],
+      [
+       "mid point"
+      ],
+      [
+       "middle"
+      ],
+      [
+       "copy"
+      ],
+      [
+       "cluster"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erforecast.t4",
+   "q": "Describe how you would construct bull, base and bear cases for a stock.",
+   "a": "I would flex the few drivers that really move earnings, such as volume and price for a housebuilder, rather than applying a flat haircut. The size of each move should come from history, for example the last downturn, so the range is realistic. The model should flow through margins, cash and debt in each case. I would then value each scenario and attach a probability to get a weighted value, which shows clients whether the upside and downside are asymmetric.",
+   "key": [
+    "drivers",
+    "history",
+    "probability",
+    "asymmetric"
+   ],
+   "ideas": [
+    {
+     "idea": "Flex the few drivers that really move earnings, not a flat haircut.",
+     "match": [
+      [
+       "driver"
+      ],
+      [
+       "haircut"
+      ],
+      [
+       "flex"
+      ],
+      [
+       "volume"
+      ],
+      [
+       "key",
+       "variable"
+      ]
+     ]
+    },
+    {
+     "idea": "Size each move from history, such as the last downturn, so the range is realistic.",
+     "match": [
+      [
+       "histor"
+      ],
+      [
+       "last downturn"
+      ],
+      [
+       "previous",
+       "cycle"
+      ],
+      [
+       "past"
+      ],
+      [
+       "realistic"
+      ],
+      [
+       "evidence"
+      ]
+     ]
+    },
+    {
+     "idea": "Let each case flow through margins, cash and debt in the model.",
+     "match": [
+      [
+       "flow through"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "cash flow"
+      ],
+      [
+       "net debt"
+      ],
+      [
+       "debt",
+       "rise"
+      ],
+      [
+       "leverage"
+      ]
+     ]
+    },
+    {
+     "idea": "Value each scenario and weight by probability, showing whether upside and downside are asymmetric.",
+     "match": [
+      [
+       "probabilit"
+      ],
+      [
+       "weight"
+      ],
+      [
+       "asymmetr"
+      ],
+      [
+       "skew"
+      ],
+      [
+       "upside",
+       "downside"
+      ],
+      [
+       "risk reward"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erforecast.t5",
+   "q": "Why can a company that fully passes on cost inflation still report a lower margin?",
+   "a": "Passing on a cost increase pound for pound keeps gross profit unchanged, but revenue is now higher, so gross margin, gross profit as a share of revenue, falls. If costs of £60m on £100m of revenue rise 10%, a 6% price rise keeps gross profit at £40m but the margin drops from 40.0% to 37.7%. Holding the margin would need a 10% price rise, which risks lower volumes. Analysts must check whether a company means it has protected profit or margin.",
+   "key": [
+    "gross profit",
+    "gross margin",
+    "price rise",
+    "volumes"
+   ],
+   "ideas": [
+    {
+     "idea": "Passing on the cost pound for pound keeps gross profit unchanged.",
+     "match": [
+      [
+       "gross profit"
+      ],
+      [
+       "pound for pound"
+      ],
+      [
+       "same",
+       "profit"
+      ],
+      [
+       "absolute"
+      ],
+      [
+       "unchanged"
+      ]
+     ]
+    },
+    {
+     "idea": "Revenue is now higher, so gross margin, profit as a share of revenue, falls.",
+     "match": [
+      [
+       "margin"
+      ],
+      [
+       "percentage"
+      ],
+      [
+       "share of revenue"
+      ],
+      [
+       "denominator"
+      ],
+      [
+       "higher revenue"
+      ]
+     ]
+    },
+    {
+     "idea": "Holding the margin needs a bigger price rise, matching cost inflation in percentage terms, which risks volumes.",
+     "match": [
+      [
+       "10%"
+      ],
+      [
+       "price rise"
+      ],
+      [
+       "bigger",
+       "price"
+      ],
+      [
+       "volume"
+      ],
+      [
+       "larger",
+       "price"
+      ],
+      [
+       "demand"
+      ]
+     ]
+    },
+    {
+     "idea": "Analysts must check whether a company means it protected profit or margin.",
+     "match": [
+      [
+       "profit or margin"
+      ],
+      [
+       "protect"
+      ],
+      [
+       "fully offset"
+      ],
+      [
+       "check",
+       "whether"
+      ],
+      [
+       "offset"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,775 @@
+{
+ "id": "hfsizing",
+ "tag": "Position sizing",
+ "name": "Position sizing",
+ "description": "How funds decide how much to put in each idea: conviction against risk, volatility, Kelly and limits.",
+ "intro": "Two funds can own the same stocks and produce very different results because of how much they put in each one. Position sizing is where analysis turns into a portfolio, and interviewers use it to see whether you think like a portfolio manager. This deck covers why conviction alone is not enough, sizing by volatility and by the bear-case downside, expected return per unit of downside and the intuition behind the Kelly criterion, including why practitioners bet a fraction of it. It then moves to the portfolio: diversification and breadth, liquidity caps, correlations and risk contribution, starter positions, binary events, volatility targeting and trimming winners, ending with how a whole book is built.",
+ "track": "hf",
+ "level": "advanced",
+ "cards": [
+  {
+   "id": "hfsizing.01",
+   "q": "What is position sizing, and why can it matter as much as picking the right stocks?",
+   "takeaway": "Returns are weights times outcomes: the same ideas sized differently produce very different results.",
+   "a": "Position sizing is deciding how much of the fund to put into each idea, usually expressed as a percentage of NAV, the fund's net asset value or capital. It matters because a portfolio's return is the sum of each position's weight times its return, so being right on a tiny position adds little and being wrong on a huge one can wipe out a year. Take two managers with the same two ideas, one that rises 30% and one that falls 10%. The first puts 5% of the fund in each and makes 1.5% minus 0.5%, a 1.0% return. The second, more confident in the first idea, puts 8% in it and 2% in the other, making 2.4% minus 0.2%, or 2.2%. Same picks, more than double the return. The reverse is also true: sizing up the wrong idea is how good stock pickers produce bad results. Interviewers ask about sizing to see whether you think like a portfolio manager, not only an analyst.",
+   "diagram": "table(['', 'Idea A +30%', 'Idea B −10%', 'Fund return'], [['Equal sizing', '5%', '5%', '+1.0%'], ['Sized by conviction', '8%', '2%', '+2.2%']], title='Same ideas, different sizes', widths=[140, 100, 100, 100])",
+   "points": [
+    "Same ideas, +30% and −10%: 5% each gives 1.5% − 0.5% = 1.0%.",
+    "8% and 2% gives 2.4% − 0.2% = 2.2%, more than double.",
+    "Sizing up the wrong idea is how good stock pickers get bad results."
+   ]
+  },
+  {
+   "id": "hfsizing.02",
+   "q": "Why is sizing purely by conviction a mistake?",
+   "takeaway": "Conviction tells you how attractive an idea is; size must also reflect how much it can lose, how volatile it is and what else you own.",
+   "a": "Conviction, your confidence that an idea will work and how much it might make, is half the input. The other half is risk. A 5% position in a stable consumer goods company that moves 20% a year carries far less risk than a 5% position in a biotech company that can halve on a single trial result. If both get the same size because they feel equally good, the biotech will dominate the fund's results. Risk also depends on the rest of the portfolio: two high-conviction ideas in the same sector, driven by the same factor, are closer to one large bet than two separate ones. And liquidity caps size regardless of conviction, because a position you cannot exit in a reasonable time is riskier than its volatility suggests. Good sizing therefore asks two questions for each idea: what is the expected return relative to the downside, and how much risk does it add to this particular book. Conviction alone answers only the first.",
+   "diagram": "split('Conviction asks', ['How likely is the thesis?', 'How large is the upside?', 'Is there a catalyst?', 'What is the expected return?'], 'Risk asks', ['How volatile is the stock?', 'How bad is the bear case?', 'How liquid is it?', 'How does it fit the book?'], lcol='blue', rcol='amber')",
+   "points": [
+    "5% in a stable consumer stock is far safer than 5% in a biotech that can halve.",
+    "Two ideas in one sector driven by one factor are nearly one bet.",
+    "Liquidity caps size: positions you can't exit are riskier than volatility suggests."
+   ]
+  },
+  {
+   "id": "hfsizing.03",
+   "q": "A fund wants each position to contribute 2% of NAV in annual volatility. How large should a position be in a stock with 40% annual volatility?",
+   "takeaway": "Volatility sizing sets position size equal to the risk budget divided by the stock's volatility, so riskier stocks get smaller weights.",
+   "a": "The position should be 5% of NAV. Volatility-based sizing gives each position a risk budget, here 2% of NAV in annualised volatility, and sets the weight so that weight times the stock's volatility equals that budget. So the weight is 2% divided by 40%, which is 5%. A calmer stock with 20% volatility would get 10%, and a very volatile one at 80% would get only 2.5%. Each then has a similar standalone risk, so no single name dominates the swings in the fund's value. The approach removes a common bias, in which exciting and volatile stocks quietly take over a portfolio, and it can be updated automatically as volatility changes. Its limits are that volatility is backward-looking and can understate event risk, and it ignores correlation, so funds layer conviction on top, for instance scaling the risk budget between 1% and 3% for low and high conviction ideas, and then check how positions combine.",
+   "diagram": "formula([('Risk budget\\n2% of NAV', 'blue'), '÷', ('Stock vol\\n40%', 'amber')], ('Position\\n5% of NAV', 'green'), title='Sizing to a volatility budget')",
+   "choices": [
+    "0.8% of NAV",
+    "20% of NAV",
+    "5% of NAV",
+    "80% of NAV"
+   ],
+   "answer": 2,
+   "points": [
+    "Weight × volatility = risk budget, so 2% ÷ 40% = 5% of NAV.",
+    "A 20% volatility stock gets 10%; 80% gets 2.5%.",
+    "Limits: backward-looking, misses event risk and correlation; scale budget 1-3% by conviction."
+   ]
+  },
+  {
+   "id": "hfsizing.04",
+   "q": "How can you size a position using the downside in your bear case?",
+   "takeaway": "Decide how much of the fund you are willing to lose if you are wrong, then divide by how far the stock falls in your bear case.",
+   "a": "An intuitive alternative to volatility sizing is to start from the loss you can accept. The analyst estimates a bear case, a plausible bad outcome rather than the worst imaginable one, for example the stock falling 25% if margins disappoint. The portfolio manager sets the maximum loss acceptable on that idea, say 1% of NAV. The position size is then the loss budget divided by the bear-case fall: 1% divided by 25% is 4% of NAV. If the bear case is a 50% fall, the position shrinks to 2%. A stop-loss works the same way: a position stopped out 20% below entry and risking 1% of NAV can be 5%. The appeal is that it ties size directly to the investment case and makes the cost of being wrong explicit before the trade is placed. The risks are that analysts are often too optimistic about their bear cases, and that a stop may not execute at its level if the stock gaps down on news.",
+   "diagram": "formula([('Loss budget\\n1% of NAV', 'blue'), '÷', ('Bear case\\n−25%', 'amber')], ('Position\\n4% of NAV', 'green'), title='Sizing from the downside')",
+   "points": [
+    "Loss budget 1% ÷ 25% bear-case fall = 4% of NAV; a 50% fall gives 2%.",
+    "Stops work the same: 1% risk with a 20% stop allows 5%.",
+    "Risks: optimistic bear cases and stocks gapping through stops."
+   ]
+  },
+  {
+   "id": "hfsizing.05",
+   "q": "Idea A has an expected return of 20% and a bear case of −40%; idea B, 12% and −15%. If each may lose at most 1% of NAV in its bear case, which adds more expected return to the fund?",
+   "takeaway": "Rank ideas by expected return per unit of downside: a modest idea with a shallow bear case can earn the fund more than an exciting one with a deep one.",
+   "a": "B adds more, about 0.8% of NAV against 0.5%. The loss budget sets each size: the position is the 1% budget divided by the bear-case fall. A can be 1% divided by 40%, or 2.5% of NAV; B can be 1% divided by 15%, about 6.7%. The expected return is the probability-weighted average of the analyst's scenarios, and the fund's expected gain from each idea is size times that return: 2.5% times 20% is 0.5% of NAV for A, and 6.7% times 12% is 0.8% for B. Both lose the same 1% if the bear case arrives, but B earns more for that risk because its return is large relative to its downside, 12 against 15, while A offers 20 against 40. The common mistake is giving both the same weight, say 5%, which makes A look better at 1.0% against 0.6% but quietly risks 2% of NAV on A's bear case. Ranking ideas by expected return per unit of downside, rather than by expected return alone, is how a portfolio manager decides where a limited risk budget should go.",
+   "diagram": "table(['', 'Idea A', 'Idea B'], [['Expected return', '+20%', '+12%'], ['Bear case', '−40%', '−15%'], ['Size for 1% loss', '2.5% of NAV', '6.7% of NAV'], ['Expected gain', '0.5% of NAV', '0.8% of NAV']], title='Same loss budget, different payoffs', widths=[160, 140, 140])",
+   "choices": [
+    "B, about 0.8% of NAV against 0.5%",
+    "A, because 20% beats 12%",
+    "A, about 1.0% of NAV against 0.6%",
+    "They are equal: both risk 1% of NAV"
+   ],
+   "answer": 0,
+   "points": [
+    "Sizes: A = 1% ÷ 40% = 2.5%; B = 1% ÷ 15% ≈ 6.7%.",
+    "Gains: 2.5% × 20% = 0.5% of NAV; 6.7% × 12% = 0.8%.",
+    "Trap: equal 5% weights favour A but risk 2% of NAV on its bear case."
+   ]
+  },
+  {
+   "id": "hfsizing.06",
+   "q": "A bet wins 60% of the time and pays even money. What fraction of capital does the Kelly criterion say to stake?",
+   "takeaway": "Kelly stakes the edge over the odds: for an even-money bet, the win probability minus the loss probability.",
+   "a": "Kelly says to stake 20% of capital each time. The Kelly criterion is a formula for the bet size that maximises the long-run growth rate of capital when the same favourable bet is repeated. For a bet that pays b for every 1 staked and wins with probability p, the Kelly fraction is p minus the probability of losing divided by b. With even money, b is 1, so the fraction is 0.6 minus 0.4, or 20%; a common slip is to plug in decimal odds of 2, which gives 40%. Betting everything, though the odds favour you, is ruinous, because a single loss ends the game. Betting the win probability of 60% is far too much: the swings are so large that long-run growth turns negative. Betting less than 20% is safer but grows capital more slowly. The point for an investor is not the formula itself but the idea behind it: there is an optimal size, and overbetting costs more than underbetting.",
+   "choices": [
+    "60%",
+    "100%, the odds are favourable",
+    "20%",
+    "40%"
+   ],
+   "answer": 2,
+   "points": [
+    "Kelly = p − (1 − p) ÷ b; even money, b = 1, so 0.6 − 0.4 = 20%.",
+    "Trap: using decimal odds of 2 gives 40%.",
+    "Betting all is ruinous; betting 60% turns long-run growth negative; overbetting costs more than underbetting."
+   ]
+  },
+  {
+   "id": "hfsizing.07",
+   "q": "What does the Kelly criterion imply for a stock with an expected excess return of 8% and volatility of 40%, and why is that answer not used directly?",
+   "takeaway": "For investments, Kelly is roughly expected excess return over variance; it often suggests huge sizes because the inputs are uncertain.",
+   "a": "For a continuously traded investment, the Kelly fraction is approximately the expected return above the risk-free rate divided by the variance, the square of volatility. Here that is 8% divided by 40% squared, 0.08 divided by 0.16, or 50% of capital in a single stock. No sensible fund would do that, for several reasons. The expected return is an estimate, and analysts tend to overestimate their edge; if the true excess return is 4%, the Kelly fraction halves, and if it is zero, any position is a cost. The formula treats the bet in isolation, while a real portfolio has many correlated positions that must share the risk. It also assumes returns follow a well-behaved distribution, ignoring fat tails, gaps and liquidity. Finally, full Kelly produces drawdowns that most investors would not tolerate. The useful lessons are directional: size should rise with edge, fall with the square of volatility, and be cut sharply when estimates are uncertain.",
+   "points": [
+    "8% ÷ 0.40² = 0.08 ÷ 0.16 = 50% of capital in one stock.",
+    "Edge is overestimated: at 4% true excess return, Kelly halves; ignores correlation, fat tails and liquidity.",
+    "Lessons: size rises with edge, falls with volatility squared."
+   ]
+  },
+  {
+   "id": "hfsizing.08",
+   "q": "Why do investors who use Kelly usually bet half of it or less?",
+   "takeaway": "Half-Kelly keeps about three-quarters of the growth with half the volatility, and protects against overestimating your edge.",
+   "a": "Under the standard approximation, long-run growth plotted against bet size is an upside-down curve with its peak at the Kelly fraction. Betting half of Kelly gives about 75% of the maximum growth rate with half the volatility and much smaller drawdowns. On the other side the curve falls quickly: betting 1.5 times Kelly also gives only 75% of the growth but with more volatility, and betting twice Kelly gives zero long-run growth despite a positive edge. Because the true edge is never known, an investor who thinks they are at full Kelly may already be overbetting, which is costly, whereas underbetting is cheap. That asymmetry is why practitioners use fractional Kelly, often a quarter to a half, and treat the formula as a ceiling on aggression rather than a target. In interviews, showing you know that overbetting can destroy growth even with a real edge is more valuable than reciting the formula.",
+   "diagram": "line([('Growth, % of maximum', [0, 75, 100, 75, 0], 'blue')], ['0', '0.5x', '1x', '1.5x', '2x'], title='Long-run growth by fraction of Kelly')",
+   "points": [
+    "Growth versus bet size is an upside-down curve peaking at full Kelly.",
+    "1.5 times Kelly also gives 75% of growth but more volatility; twice Kelly gives zero growth.",
+    "Practitioners use a quarter to a half; Kelly is a ceiling, not a target."
+   ]
+  },
+  {
+   "id": "hfsizing.09",
+   "q": "How quickly does adding positions reduce stock-specific risk?",
+   "takeaway": "Stock-specific risk falls with the square root of the number of positions, so the first few names diversify most and benefits fade after that.",
+   "a": "Stock-specific, or idiosyncratic, risk is the part of a stock's movement driven by its own news rather than the market. If positions are equally sized and their specific risks are unrelated, that risk in the portfolio falls in proportion to one over the square root of the number of positions. With each stock carrying 30% specific volatility, one stock gives 30%, four give 15%, nine give 10%, 25 give 6% and 100 give 3%. The first few additions do most of the work; going from 25 to 100 names removes only another three points while making each idea far less important. Market risk is not diversified away at all, which is why hedge funds hedge it separately. This trade-off shapes portfolio construction. Concentrated funds holding 15 to 30 names accept more specific risk because they believe each idea carries real edge; diversified funds hold hundreds of smaller positions so that results depend on being right slightly more often than wrong, across many bets.",
+   "diagram": "bars([('1 stock', 30, 'amber'), ('4', 15, 'blue'), ('9', 10, 'blue'), ('25', 6, 'blue'), ('100', 3, 'green')], title='Stock-specific vol of an equal-weight book', unit='%')",
+   "points": [
+    "Specific risk falls with 1 ÷ √n: 30% for one stock, 15% for four, 10% for nine.",
+    "25 names give 6%, 100 give 3%; market risk is not diversified and is hedged separately.",
+    "Concentrated funds hold 15-30 names; diversified funds hold hundreds."
+   ]
+  },
+  {
+   "id": "hfsizing.10",
+   "q": "How does the number of independent bets affect a manager's risk-adjusted return?",
+   "takeaway": "Skill per bet times the square root of the number of independent bets: a small edge on many bets can beat a big edge on a few.",
+   "a": "A useful rule, often called the fundamental law of active management, says a manager's information ratio, excess return per unit of risk taken against a benchmark, is roughly their information coefficient times the square root of breadth. The information coefficient measures skill, the correlation between forecasts and outcomes, and breadth is the number of independent bets made each year. A manager with a modest skill score of 0.05 making 400 independent bets has an information ratio of about 0.05 times 20, or 1.0. One with three times the skill, 0.15, making only 16 bets gets 0.15 times 4, or 0.6. This explains why systematic and multi-manager funds pursue breadth, many small, uncorrelated positions, while concentrated funds must have unusually high skill per idea to compete. The catch is independence: 400 positions that are all really one bet on interest rates or momentum provide a breadth of one, so a large book is only broad if its bets are genuinely different.",
+   "points": [
+    "Information ratio ≈ information coefficient × √breadth.",
+    "0.05 × √400 = 1.0 beats 0.15 × √16 = 0.6.",
+    "400 positions that are really one rates or momentum bet give breadth of one."
+   ]
+  },
+  {
+   "id": "hfsizing.11",
+   "q": "A £2bn fund can trade 20% of a stock's £10m daily value and wants to be able to exit any position within ten days. What is the largest position it should hold?",
+   "takeaway": "Liquidity caps size: the largest position is daily tradeable value times the days you allow for exit, whatever your conviction.",
+   "a": "The cap is £20m, or 1% of the fund. The stock trades £10m a day; at 20% of that volume the fund can sell £2m a day without moving the price too much, and over ten days that is £20m. On a £2bn fund that is 1% of NAV, however attractive the idea. This shows why fund size and sizing interact. A £200m fund could hold the same £20m as a 10% position, while for the £2bn fund the stock can never be meaningful, so large funds focus on larger, more liquid companies and smaller funds have an advantage in less liquid ones. Funds also cap their ownership of a company's shares, because large holdings must be disclosed publicly above set thresholds and an exit would take longer still. In practice the liquidity cap is often the binding constraint in small and mid-sized companies, and analysts should check it before spending weeks on an idea the fund cannot own in size.",
+   "diagram": "formula([('£2m a day\\n20% of volume', 'blue'), '×', ('10 days\\nto exit', 'amber')], ('Max size £20m\\n1% of NAV', 'green'), title='Liquidity cap on a £2bn fund')",
+   "points": [
+    "20% × £10m = £2m a day; × 10 days = £20m.",
+    "£20m ÷ £2bn = 1% of NAV; a £200m fund could hold it at 10%.",
+    "Ownership disclosure thresholds add a cap; check liquidity before weeks of work."
+   ]
+  },
+  {
+   "id": "hfsizing.12",
+   "q": "Why should correlations between positions change how you size them?",
+   "takeaway": "Correlated positions add up to one larger bet, so size clusters together and watch the total risk of each theme, not just each name.",
+   "a": "The risk a position adds depends on how it moves with the rest of the book. Two 5% positions in banks that both benefit from higher interest rates are, in practice, close to a single 10% bet on rates; if rates fall, both lose together. A third bank would make the theme 15% without any single position looking large. Risk managers therefore group positions into clusters by sector, theme or factor and set limits on each cluster. When a new idea is highly correlated with existing holdings, the portfolio manager has three choices: size it smaller, trim the others to make room, or hedge the shared exposure, for example by shorting a sector basket so that only the stock-specific view remains. The reverse also holds: an idea with low or negative correlation to the book can be sized larger for the same total risk, because it diversifies. This is why the best addition to a portfolio is not always the best standalone idea.",
+   "points": [
+    "Two 5% bank positions both helped by higher rates are close to one 10% rate bet.",
+    "Risk managers set limits on clusters by sector, theme or factor.",
+    "For correlated ideas: size smaller, trim others or hedge; uncorrelated ideas can be larger."
+   ]
+  },
+  {
+   "id": "hfsizing.13",
+   "q": "You go long one stock with a beta of 1.5 and short a competitor with a beta of 1.0. How do you size the two legs?",
+   "takeaway": "Match the legs on the risk you want to cancel: equal pounds removes little if betas differ, so size the short by the ratio of betas.",
+   "a": "A pair trade aims to profit from one company beating another while cancelling the exposure both share to the market. The simplest approach is dollar-neutral, equal amounts in each leg, say £10m long and £10m short. But if the long has a beta of 1.5 and the short a beta of 1.0, a 10% market rise adds about £1.5m to the long and costs about £1m on the short, so the pair is still net long the market by the equivalent of £5m. To be beta-neutral, the short must be 1.5 times the long: £10m long against £15m short, so each leg carries £15m of market exposure. Some funds go further and size to equal volatility, so that each leg's stock-specific swings are similar. Each method cancels a different risk, and the choice matters most when the two companies differ in leverage, size or business mix. The cost of beta-neutral sizing is a larger gross position, and the beta estimates themselves can drift, so the hedge ratio needs regular review.",
+   "diagram": "formula([('Long £10m\\nbeta 1.5', 'blue'), '×', ('Beta ratio\\n1.5 ÷ 1.0', 'amber')], ('Short £15m\\nbeta-neutral', 'green'), title='Sizing a beta-neutral pair')",
+   "points": [
+    "Dollar-neutral £10m each way: a 10% rise gives +£1.5m long, −£1m short, still net long.",
+    "Beta-neutral: short 1.5 times the long, £10m against £15m.",
+    "Costs: bigger gross position; betas drift, so review the hedge ratio."
+   ]
+  },
+  {
+   "id": "hfsizing.14",
+   "q": "A book holds A at 10% of capital with 60% volatility, and B and C at 20% each with 20% volatility, all uncorrelated. What share of the risk does A contribute?",
+   "takeaway": "A position's share of risk can be far larger than its share of capital when it is more volatile than the rest.",
+   "a": "A contributes about 53% of the portfolio's risk, measured by variance, while making up only 20% of the capital invested. With uncorrelated positions, each one's contribution to portfolio variance is its weight squared times its volatility squared. For A that is 0.10 squared times 0.60 squared, or 0.0036. For B and C it is 0.20 squared times 0.20 squared, or 0.0016 each. Total variance is 0.0068, so portfolio volatility is about 8.2%, and A's share is 0.0036 divided by 0.0068, about 53%, with B and C about 23.5% each. Looking only at capital weights, the book seems dominated by B and C; looking at risk, it is mostly a bet on A. Risk contribution, the share of portfolio risk attributable to each position once correlations are included, is how portfolio managers check whether their real bets match their intended ones. Here, halving A to 5% would cut its share of the risk to about 22%.",
+   "diagram": "table(['Position', 'Weight', 'Volatility', 'Share of risk'], [['A', '10%', '60%', '53%'], ['B', '20%', '20%', '23.5%'], ['C', '20%', '20%', '23.5%']], title='Capital weight against risk contribution', widths=[110, 110, 110, 110])",
+   "points": [
+    "Variance: A = 0.10² × 0.60² = 0.0036; B and C 0.0016 each.",
+    "Total 0.0068, about 8.2% volatility; A's share 0.0036 ÷ 0.0068 ≈ 53%.",
+    "Halving A to 5% cuts its risk share to about 22%."
+   ]
+  },
+  {
+   "id": "hfsizing.15",
+   "q": "What is a starter position, and why do portfolio managers often build positions in stages?",
+   "takeaway": "A starter position buys a seat while the work finishes; adding as evidence arrives ties size to confidence rather than to first enthusiasm.",
+   "a": "A starter position is a deliberately small initial holding, often a quarter to a third of the intended full size. Portfolio managers use it for several reasons. It lets the fund begin owning a stock before the research is complete, when a price or event makes waiting costly. It forces the analyst to watch the position closely, which often sharpens the thesis. And it leaves room to add as evidence arrives: a results update that confirms the thesis, a meeting with management, or a better price. Building in stages also helps in less liquid stocks, where buying the full size at once would move the price. The discipline matters: each addition should rest on new information or a better risk-reward, not on the wish to feel more involved. Conversely, if the evidence goes against the thesis, the starter is small enough to exit at a modest cost. Many funds codify this with sizing tiers, such as starter, core and high-conviction positions, each with a target range of NAV.",
+   "points": [
+    "Often a quarter to a third of full size; lets the fund start before research is finished.",
+    "Add on new evidence: confirming results, management meetings, a better price; helps in illiquid stocks.",
+    "Tiers such as starter, core and high conviction."
+   ]
+  },
+  {
+   "id": "hfsizing.16",
+   "q": "Should you add to a position that has fallen since you bought it?",
+   "takeaway": "Only if a fresh look still supports the thesis and the risk-reward has improved; averaging down to recover a loss is anchoring, not analysis.",
+   "a": "There is no single answer, which is why interviewers ask. The case for adding is that if the thesis is unchanged and the price is lower, the expected return is higher and the downside to the bear case smaller, so a rational sizing process would say the position deserves more capital. The case against is that a falling price is often information: the market may know something you do not, and investors are prone to anchoring, fixating on their purchase price and adding to get back to even rather than because the idea is better. The discipline is to re-underwrite the position as if seeing it fresh. Has anything in the thesis broken? Is the fall explained by the market or the sector rather than the company? Where does the stock now sit against the bull and bear cases? If the work still holds, adding within the position's limits can be right. If you would not buy it today at this size, you should probably be selling, not adding.",
+   "points": [
+    "For: unchanged thesis at a lower price means higher expected return and smaller downside.",
+    "Against: the fall may be information; anchoring on the purchase price.",
+    "Re-underwrite fresh: check the thesis, whether the fall is market-driven, and bull and bear cases."
+   ]
+  },
+  {
+   "id": "hfsizing.17",
+   "q": "How should you size a position going into a binary event, such as a court ruling or a clinical trial result?",
+   "takeaway": "Size binary events by the loss in the bad outcome, not by volatility, because the move will be a jump, not a drift.",
+   "a": "Volatility sizing assumes prices move continuously, but a binary event produces a jump in one direction or the other overnight, and no stop-loss can protect against it. So the right starting point is the loss in the bad outcome. Suppose a drug company's shares would rise 80% if a trial succeeds and fall 60% if it fails, and the fund will accept losing at most 1.5% of NAV on the event. The position can then be no more than 1.5% divided by 60%, or 2.5% of NAV, however confident the analyst is in the trial. If the probability of success is high enough, expected return can be very attractive, but the size stays capped by the downside. Funds also consider options, which can express the view with a known maximum loss, though option prices are usually high just before such events because everyone knows the move is coming. An alternative is to cut the position before the event and rebuild afterwards, giving up some upside for certainty.",
+   "points": [
+    "No stop-loss protects against an overnight jump.",
+    "Example: +80% or −60%, with a 1.5% loss budget: 1.5% ÷ 60% = 2.5% of NAV.",
+    "Options cap the loss but are pricey before events; or cut and rebuild afterwards."
+   ]
+  },
+  {
+   "id": "hfsizing.18",
+   "q": "A fund targets 8% annual volatility. Its forecast volatility rises from 8% to 12% while the positions stay the same. How should it adjust its exposure?",
+   "takeaway": "Volatility targeting scales exposure by target over forecast volatility, cutting risk when markets become more turbulent.",
+   "a": "It should cut exposure to about two-thirds of its current level, because 8% divided by 12% is 0.67. Volatility targeting means sizing the whole book so that its expected volatility stays close to a target. When forecast volatility rises, the fund reduces gross exposure in proportion; when it falls, it can add. A fund running £300m of gross exposure would cut to about £200m. The appeal is that risk, rather than the amount invested, stays steady, which keeps drawdowns more predictable and stops the fund taking its biggest risks in the most turbulent markets. Many systematic funds and multi-manager platforms work this way. The drawbacks are that volatility forecasts lag reality, so cuts often come after the worst day, and that if many funds follow the same rule they all sell together into falling markets, adding to the move. Some funds therefore cap the speed of de-risking or blend in judgement about whether the rise in volatility is likely to persist.",
+   "choices": [
+    "Cut to 50% of current exposure",
+    "Raise it to 150% of current exposure",
+    "Leave it unchanged",
+    "Cut to about 67% of current exposure"
+   ],
+   "answer": 3,
+   "points": [
+    "8% ÷ 12% = 0.67, so cut to about two-thirds; £300m gross becomes about £200m.",
+    "Keeps risk and drawdowns steady instead of peaking in turbulent markets.",
+    "Drawbacks: forecasts lag, and herd de-risking adds to falls."
+   ]
+  },
+  {
+   "id": "hfsizing.19",
+   "q": "Should a portfolio manager trim a position that has risen sharply, or let the winner run?",
+   "takeaway": "Trim when the risk-reward has worsened or the position has outgrown its limits, not simply because it has gone up.",
+   "a": "A winning position grows as a share of the fund, so a 5% position that doubles while the rest of the book is flat becomes about 9.5% of NAV, and its risk grows with it. Two things should drive the decision. First, the risk-reward: if the price is now close to the analyst's target, the remaining upside is small relative to the downside and the position deserves less capital, however well it has done. If the thesis has strengthened and the target has risen with good evidence, the position may still merit its size. Second, the limits: a position that has grown past its maximum weight, its share of risk or its liquidity cap should be trimmed back regardless of conviction. Many funds trim gradually, taking some profit while keeping exposure to further upside. The mistake on one side is selling winners too early to lock in gains, which caps the big successes that drive long-run returns; on the other, letting one name quietly dominate the fund's risk.",
+   "points": [
+    "A 5% position that doubles while the rest is flat becomes about 9.5% of NAV.",
+    "Near the target, little upside remains; trim past position, risk or liquidity limits.",
+    "Trim gradually: avoid capping big winners and letting one name dominate."
+   ]
+  },
+  {
+   "id": "hfsizing.20",
+   "q": "Walk through how a hedge fund turns a set of ideas into a portfolio.",
+   "takeaway": "Ideas become positions through expected return, risk-based sizing, limits, a check on correlations and factors, hedging and constant rebalancing.",
+   "a": "Portfolio construction starts with ideas, each with a target price, bull and bear cases and an expected return. Each idea gets a size from a combination of conviction and risk: a risk budget scaled by volatility or by the downside in the bear case, often in tiers such as starter, core and high conviction. Those sizes are then tested against limits: maximum position size, sector and country caps, liquidity in days to exit and ownership thresholds. Next comes the portfolio view. The risk manager checks how the positions combine: correlations and clusters, factor exposures such as momentum or value, and each position's share of total risk, adjusting sizes where the real bets differ from the intended ones. Hedges, such as index futures or sector baskets, remove market and factor exposure the fund does not want. Finally, the book is monitored and rebalanced: winners trimmed, losers re-underwritten, risk scaled with volatility. A strong interview answer moves from the single idea to the portfolio in this order.",
+   "diagram": "flow(['Ideas and\\nreturns', 'Risk-based\\nsizing', 'Position\\nlimits', 'Correlations\\nand factors', 'Hedges', 'Monitor and\\nrebalance'], title='From ideas to a portfolio')",
+   "points": [
+    "Each idea: target, bull and bear cases, expected return; size by risk budget in tiers.",
+    "Test limits: position, sector, country, days to exit, ownership; check correlations, factors and risk shares.",
+    "Hedge unwanted exposures, then monitor and rebalance."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "hfsizing.t1",
+   "q": "How would you decide how large a position to take in a new idea?",
+   "a": "Start with conviction: the expected return across bull, base and bear scenarios and the reward relative to the downside. Then size for risk, either by giving the position a volatility budget and dividing by the stock's volatility, or by dividing the loss the fund will accept by the fall in the bear case. Check the result against limits on position size and liquidity, then look at its correlation with the rest of the book, and size smaller if it adds to an existing cluster.",
+   "key": [
+    "expected return",
+    "volatility",
+    "bear case",
+    "correlation"
+   ],
+   "ideas": [
+    {
+     "idea": "Start with conviction: expected return across scenarios and reward relative to downside.",
+     "match": [
+      [
+       "expected return"
+      ],
+      [
+       "conviction"
+      ],
+      [
+       "scenario"
+      ],
+      [
+       "upside",
+       "downside"
+      ],
+      [
+       "risk reward"
+      ]
+     ]
+    },
+    {
+     "idea": "Size for risk with a volatility budget divided by the stock's volatility.",
+     "match": [
+      [
+       "volatil"
+      ],
+      [
+       "risk budget"
+      ],
+      [
+       "vol target"
+      ],
+      [
+       "standard deviation"
+      ]
+     ]
+    },
+    {
+     "idea": "Or divide the loss the fund will accept by the fall in the bear case.",
+     "match": [
+      [
+       "bear case"
+      ],
+      [
+       "loss budget"
+      ],
+      [
+       "acceptable loss"
+      ],
+      [
+       "max loss"
+      ],
+      [
+       "maximum loss"
+      ],
+      [
+       "stop loss"
+      ],
+      [
+       "downside case"
+      ]
+     ]
+    },
+    {
+     "idea": "Check limits on size and liquidity, and size smaller if it is correlated with existing holdings.",
+     "match": [
+      [
+       "correlat"
+      ],
+      [
+       "cluster"
+      ],
+      [
+       "liquidity"
+      ],
+      [
+       "limit"
+      ],
+      [
+       "rest of the book"
+      ],
+      [
+       "portfolio fit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfsizing.t2",
+   "q": "Explain the intuition behind the Kelly criterion and why practitioners rarely use it in full.",
+   "a": "The Kelly criterion gives the bet size that maximises the long-run growth rate of capital: bet in proportion to your edge, roughly expected excess return over variance for an investment. Practitioners use a fraction of it, often half, because their edge is an uncertain estimate and overbetting is costly: twice Kelly gives zero long-run growth, while half-Kelly keeps about three-quarters of the growth with half the volatility. Full Kelly also implies drawdowns most investors would not accept.",
+   "key": [
+    "growth",
+    "edge",
+    "overbetting",
+    "half"
+   ],
+   "ideas": [
+    {
+     "idea": "Kelly gives the bet size that maximises long-run growth of capital.",
+     "match": [
+      [
+       "growth",
+       "long"
+      ],
+      [
+       "growth rate"
+      ],
+      [
+       "maximis"
+      ],
+      [
+       "maximiz"
+      ],
+      [
+       "long run"
+      ],
+      [
+       "optimal"
+      ]
+     ]
+    },
+    {
+     "idea": "Bet in proportion to your edge, roughly expected excess return over variance.",
+     "match": [
+      [
+       "edge"
+      ],
+      [
+       "variance"
+      ],
+      [
+       "excess return"
+      ],
+      [
+       "proportion"
+      ],
+      [
+       "odds"
+      ]
+     ]
+    },
+    {
+     "idea": "Overbetting is costly: twice Kelly gives zero long-run growth, and the edge is only an estimate.",
+     "match": [
+      [
+       "overbet"
+      ],
+      [
+       "over bet"
+      ],
+      [
+       "twice"
+      ],
+      [
+       "zero growth"
+      ],
+      [
+       "uncertain"
+      ],
+      [
+       "estimate"
+      ],
+      [
+       "overestimat"
+      ]
+     ]
+    },
+    {
+     "idea": "So practitioners use a fraction, often half, keeping about three-quarters of growth with half the volatility.",
+     "match": [
+      [
+       "half"
+      ],
+      [
+       "fraction"
+      ],
+      [
+       "three quarters"
+      ],
+      [
+       "75%"
+      ],
+      [
+       "drawdown"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfsizing.t3",
+   "q": "Why might a position that is only 10% of a fund's capital account for most of its risk?",
+   "a": "Risk contribution depends on volatility and correlation as well as capital weight. With uncorrelated positions, each one's contribution to variance is its weight squared times its volatility squared, so a small but very volatile position can dominate. A 10% position with 60% volatility alongside two 20% positions with 20% volatility contributes about 53% of the variance. Portfolio managers check risk contribution so that their real bets match their intended ones, and trim positions whose share of risk is too high.",
+   "key": [
+    "risk contribution",
+    "volatility",
+    "variance",
+    "weight"
+   ],
+   "ideas": [
+    {
+     "idea": "Risk contribution depends on volatility and correlation, not just capital weight.",
+     "match": [
+      [
+       "risk contribution"
+      ],
+      [
+       "contribution",
+       "risk"
+      ],
+      [
+       "share of risk"
+      ],
+      [
+       "correlat"
+      ],
+      [
+       "not just",
+       "weight"
+      ]
+     ]
+    },
+    {
+     "idea": "With uncorrelated positions, each adds weight squared times volatility squared to variance.",
+     "match": [
+      [
+       "variance"
+      ],
+      [
+       "squared"
+      ],
+      [
+       "weight",
+       "volatil"
+      ]
+     ]
+    },
+    {
+     "idea": "So a small but very volatile position can dominate, e.g. 10% at 60% volatility gives about 53%.",
+     "match": [
+      [
+       "volatil"
+      ],
+      [
+       "53%"
+      ],
+      [
+       "dominat"
+      ],
+      [
+       "most of the risk"
+      ],
+      [
+       "60%"
+      ]
+     ]
+    },
+    {
+     "idea": "Managers check risk contribution so real bets match intended ones, trimming positions with too much risk.",
+     "match": [
+      [
+       "trim"
+      ],
+      [
+       "intended"
+      ],
+      [
+       "reduce",
+       "position"
+      ],
+      [
+       "cut",
+       "position"
+      ],
+      [
+       "real bet"
+      ],
+      [
+       "match"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfsizing.t4",
+   "q": "What role does liquidity play in position sizing, and why does fund size matter?",
+   "a": "Liquidity caps how large a position can be regardless of conviction. A fund limits its trading to a participation rate, a share of daily volume, so the largest position is the daily amount it can trade times the days it allows for an exit. Fund size matters because the same cap in pounds is a much smaller share of a large fund than of a small one, so large funds favour liquid companies and smaller funds can own less liquid ones in meaningful size. Ownership disclosure thresholds add a further limit.",
+   "key": [
+    "participation rate",
+    "daily volume",
+    "exit",
+    "fund size"
+   ],
+   "ideas": [
+    {
+     "idea": "Liquidity caps position size regardless of conviction.",
+     "match": [
+      [
+       "regardless of conviction"
+      ],
+      [
+       "liquidity",
+       "cap"
+      ],
+      [
+       "liquidity",
+       "limit"
+      ],
+      [
+       "liquid"
+      ],
+      [
+       "cap",
+       "size"
+      ]
+     ]
+    },
+    {
+     "idea": "Funds trade only a participation rate, a share of daily volume, to limit price impact.",
+     "match": [
+      [
+       "participation"
+      ],
+      [
+       "daily volume"
+      ],
+      [
+       "adv"
+      ],
+      [
+       "share of volume"
+      ],
+      [
+       "percent of volume"
+      ],
+      [
+       "price impact"
+      ]
+     ]
+    },
+    {
+     "idea": "The largest position is the daily tradeable amount times the days allowed to exit.",
+     "match": [
+      [
+       "exit"
+      ],
+      [
+       "days to"
+      ],
+      [
+       "days allowed"
+      ],
+      [
+       "liquidat"
+      ],
+      [
+       "sell",
+       "days"
+      ]
+     ]
+    },
+    {
+     "idea": "The same cap is a smaller share of a big fund, so big funds favour liquid stocks.",
+     "match": [
+      [
+       "fund size"
+      ],
+      [
+       "large fund"
+      ],
+      [
+       "larger fund"
+      ],
+      [
+       "small fund"
+      ],
+      [
+       "smaller fund"
+      ],
+      [
+       "disclosure"
+      ],
+      [
+       "ownership"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfsizing.t5",
+   "q": "Discuss the trade-off between running a concentrated and a diversified portfolio.",
+   "a": "Diversification reduces stock-specific risk roughly with the square root of the number of positions, so the first few names do most of the work. The fundamental law says the information ratio is roughly skill times the square root of breadth, the number of independent bets. A concentrated fund needs high skill per idea to compensate for fewer bets and more specific risk, while a diversified fund can succeed with a small edge on many bets, but only if those bets are genuinely independent rather than one shared factor.",
+   "key": [
+    "square root",
+    "breadth",
+    "skill",
+    "independent"
+   ],
+   "ideas": [
+    {
+     "idea": "Diversification cuts stock-specific risk roughly with the square root of the number of positions.",
+     "match": [
+      [
+       "square root"
+      ],
+      [
+       "specific risk"
+      ],
+      [
+       "idiosyncratic"
+      ],
+      [
+       "first few"
+      ],
+      [
+       "diminishing"
+      ]
+     ]
+    },
+    {
+     "idea": "The fundamental law: information ratio is roughly skill times the square root of breadth.",
+     "match": [
+      [
+       "breadth"
+      ],
+      [
+       "fundamental law"
+      ],
+      [
+       "information ratio"
+      ],
+      [
+       "number of bets"
+      ],
+      [
+       "many bets"
+      ]
+     ]
+    },
+    {
+     "idea": "A concentrated fund needs high skill per idea to make up for fewer bets and more specific risk.",
+     "match": [
+      [
+       "skill"
+      ],
+      [
+       "high conviction"
+      ],
+      [
+       "edge per"
+      ],
+      [
+       "concentrat"
+      ],
+      [
+       "fewer bets"
+      ],
+      [
+       "information coefficient"
+      ]
+     ]
+    },
+    {
+     "idea": "A diversified fund can win with a small edge, but only if its bets are truly independent.",
+     "match": [
+      [
+       "independent"
+      ],
+      [
+       "uncorrelated"
+      ],
+      [
+       "shared factor"
+      ],
+      [
+       "one factor"
+      ],
+      [
+       "same factor"
+      ],
+      [
+       "small edge"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

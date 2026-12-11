@@ -1,0 +1,855 @@
+{
+ "id": "dcf",
+ "tag": "DCF",
+ "name": "DCF",
+ "description": "Unlevered free cash flow, WACC, terminal value and the checks that keep a DCF honest.",
+ "intro": "A discounted cash flow analysis values a business on the cash it will generate, brought back to today at a rate that reflects its risk. It is the most common technical topic in banking interviews because it tests everything at once: accounting, the cost of capital, judgement about growth and the bridge to a share price. This deck builds the model piece by piece, from unlevered free cash flow and CAPM through WACC, beta relevering and both terminal value methods, then moves to the mid-year convention, sensitivity tables and the checks a reviewer applies when a DCF looks too good. The worked numbers carry through from card to card so you can follow one valuation end to end.",
+ "track": "ib",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "ibdcf.01",
+   "q": "What is a DCF, and why do bankers build one when comparable companies are quicker?",
+   "takeaway": "A DCF values a business on the cash it will generate, discounted to today, so it measures intrinsic value rather than market mood.",
+   "a": "A discounted cash flow analysis, or DCF, values a company from the inside out. You forecast the cash the business will generate for its funders over the next five to ten years, estimate a terminal value for everything after that, and discount the lot back to today at a rate that reflects the risk. The result is enterprise value, the value of the operating business to lenders and shareholders together. Comparable companies and precedent transactions tell you what the market is paying for similar businesses, and those prices can be inflated or depressed by the mood of the moment. A DCF instead asks what this business is worth on its own cash flows, and it forces every assumption into the open: growth, margins, investment and risk. That is why it appears on nearly every valuation page, usually as one bar of the football field alongside the market-based methods.",
+   "diagram": "formula([('PV of forecast\\ncash flows', 'blue'), '+', ('PV of\\nterminal value', 'amber')], ('Enterprise\\nvalue', 'green'), title='WHAT A DCF ADDS UP')",
+   "points": [
+    "Forecast funders' cash for five to ten years, add a terminal value, discount at a risk-based rate.",
+    "Result is enterprise value, for lenders and shareholders together.",
+    "Comps reflect market mood; a DCF forces growth, margin, investment and risk assumptions into the open."
+   ]
+  },
+  {
+   "id": "ibdcf.02",
+   "q": "Walk me through a DCF.",
+   "takeaway": "Forecast unlevered free cash flow, discount it at WACC, add a discounted terminal value, then bridge from enterprise value to value per share.",
+   "a": "Start by projecting revenue, margins and investment for five to ten years, and turn each year into unlevered free cash flow, the cash the operations produce after tax and reinvestment but before any payment to lenders or shareholders. Next work out the discount rate, the weighted average cost of capital or WACC, which blends the returns lenders and shareholders each require. Then estimate a terminal value for the years beyond the forecast, either by growing the final cash flow at a modest rate forever or by applying an exit multiple to final-year EBITDA, earnings before interest, tax, depreciation and amortisation. Discount each year's cash flow and the terminal value back to today and add them up to get enterprise value. Finally subtract net debt, borrowings less cash, to reach equity value, and divide by the diluted share count for a value per share to set against the market price.",
+   "diagram": "flow(['Forecast\\nUFCF', 'Discount\\nat WACC', 'Add PV of\\nterminal value', 'Enterprise\\nvalue', 'Less\\nnet debt', 'Value per\\nshare'], title='WALKING THROUGH A DCF')",
+   "points": [
+    "Project revenue, margins and investment; convert to unlevered free cash flow.",
+    "Terminal value by perpetuity growth or exit multiple on final-year EBITDA.",
+    "Sum discounted flows for EV, subtract net debt, divide by diluted shares."
+   ]
+  },
+  {
+   "id": "ibdcf.03",
+   "q": "EBIT is £100m, the tax rate 25%, D&A £20m, capex £30m and working capital rises by £5m. What is unlevered free cash flow?",
+   "takeaway": "UFCF = EBIT × (1 − tax) + D&A − capex − increase in working capital, which here is £60m.",
+   "a": "EBIT, earnings before interest and tax, is operating profit. Tax it as if the company had no debt: £100m less 25% leaves £75m, often called NOPAT, net operating profit after tax. Depreciation and amortisation (D&A) were deducted to reach EBIT but no cash left the business, so add back £20m to reach £95m. Capex, the cash spent on plant and equipment, is real money out, so subtract £30m to reach £65m. Net working capital is stock plus money owed by customers less money owed to suppliers; when it grows by £5m that cash is tied up in the business, so subtract it too. Unlevered free cash flow is £60m. Adding the working capital increase instead of subtracting it gives £70m, ignoring it gives £65m, and forgetting the D&A add-back gives £40m.",
+   "diagram": "waterfall(('EBIT', 100), [('Tax', -25, 'amber'), ('D&A', 20, 'blue'), ('Capex', -30, 'amber'), ('NWC', -5, 'amber')], ('UFCF', 60), title='FROM EBIT TO UNLEVERED FCF, £M')",
+   "choices": [
+    "£70m",
+    "£60m",
+    "£40m",
+    "£65m"
+   ],
+   "answer": 1,
+   "points": [
+    "£100m × (1 - 25%) = £75m NOPAT; + £20m D&A - £30m capex - £5m = £60m.",
+    "£70m adds the working capital increase; £65m ignores it.",
+    "£40m forgets to add back D&A."
+   ]
+  },
+  {
+   "id": "ibdcf.04",
+   "q": "Why does a DCF tax EBIT at the full rate instead of using the tax the company actually paid?",
+   "takeaway": "Unlevered means debt-free, so you tax EBIT as if no interest existed and let the after-tax cost of debt in WACC carry the interest tax saving.",
+   "a": "Unlevered free cash flow is the cash the business would produce if it had no debt at all. A company's actual tax bill is lower than 25% of EBIT because interest is deducted before tax: with £100m of EBIT and £28m of interest, taxable profit is £72m and tax is £18m rather than £25m. That £7m saving, the interest tax shield, exists because of how the company is financed, not how it operates. In a WACC-based DCF the shield is already counted in the discount rate, because the cost of debt enters WACC after tax. Using the lower actual bill as well would count the same saving twice and overstate value. So you apply a normalised rate, usually the statutory or expected long-run effective rate, to EBIT, and keep every financing effect inside WACC.",
+   "diagram": "table(['£m', 'Actual tax', 'DCF (unlevered)'], [['EBIT', '100', '100'], ['Interest', '−28', 'ignored'], ['Taxable profit', '72', '100'], ['Tax at 25%', '18', '25']], title='THE £7M GAP IS THE INTEREST TAX SHIELD', widths=[160, 140, 140])",
+   "points": [
+    "E.g. £100m EBIT, £28m interest: actual tax £18m, not £25m; £7m is the interest tax shield.",
+    "The shield is already in WACC via the after-tax cost of debt.",
+    "Using actual tax counts the saving twice; apply a normalised long-run rate."
+   ]
+  },
+  {
+   "id": "ibdcf.05",
+   "q": "How long should the explicit forecast in a DCF run, and what should its final year look like?",
+   "takeaway": "Forecast until the business reaches a steady state, usually five to ten years, so the final year can sensibly be grown at a constant rate forever.",
+   "a": "The terminal value assumes the final forecast year repeats forever at a constant growth rate, so the forecast must run long enough for the business to settle down. For a mature industrial company five years is often enough. For a fast-growing software company, whose margins are still expanding and whose growth is far above the economy's, you may need ten years so that growth can fade gradually rather than drop off a cliff. The final year should be a plausible steady state: revenue growth close to the terminal rate, margins at a level competitors will allow to persist, reinvestment consistent with the growth assumed, which for a capital-heavy business means capex at or slightly above depreciation, and working capital moving in line with sales. If the final year still shows 15% growth or a one-off item, the terminal value inherits that distortion forever, and since it is usually most of the answer, the error is large.",
+   "points": [
+    "Mature industrials: often five years; fast-growing software: ten, so growth fades gradually.",
+    "Final year: growth near the terminal rate, sustainable margins, reinvestment that funds the growth.",
+    "Any distortion in the final year is inherited forever by the terminal value."
+   ]
+  },
+  {
+   "id": "ibdcf.06",
+   "q": "What is a discount factor, and what is £60m received in three years worth today at 10%?",
+   "takeaway": "Discount factor = 1 ÷ (1 + r) to the power n, so £60m in year 3 at 10% is worth 60 × 0.751 = £45.1m today.",
+   "a": "Money today is worth more than money later, because it can be invested in the meantime and because future cash is uncertain. The discount rate is the annual return investors require for waiting and bearing that risk; for a whole company it is usually WACC. The discount factor for year n is 1 divided by (1 + r) to the power n. At 10%, 1.10 cubed is 1.331, so the year-3 factor is 1 ÷ 1.331 = 0.751, and £60m × 0.751 = £45.1m. Read it backwards to see what it means: £45.1m invested today at 10% a year grows to £60m in three years, so an investor demanding 10% is indifferent between the two. A DCF is this same sum repeated for every forecast year and for the terminal value, with the results added up.",
+   "points": [
+    "Money today can be invested and future cash is uncertain; for a company, r is usually WACC.",
+    "1.10³ = 1.331; 1 ÷ 1.331 = 0.751; £60m × 0.751 = £45.1m.",
+    "Check: £45.1m invested at 10% grows to £60m in three years."
+   ]
+  },
+  {
+   "id": "ibdcf.07",
+   "q": "What is WACC, and why is it the right rate for discounting unlevered free cash flow?",
+   "takeaway": "WACC blends the after-tax cost of debt and the cost of equity by market-value weights, matching a cash flow that belongs to all funders.",
+   "a": "The weighted average cost of capital, WACC, is the return a company must earn to satisfy everyone who funds it. Lenders want their interest rate; shareholders want more, because they are paid last and promised nothing. WACC averages the two in proportion to how much of each the company uses: WACC = E/V × cost of equity + D/V × cost of debt × (1 − tax rate), where E is the market value of equity, D is debt and V is the two combined. The rate has to match the cash flow. Unlevered free cash flow is earned before any payment to lenders or shareholders, so it belongs to both groups, and the right discount rate is the blended return both require. Discounting it at WACC gives enterprise value. A cash flow that belongs only to shareholders, measured after interest, is discounted at the cost of equity instead.",
+   "points": [
+    "WACC = E/V × cost of equity + D/V × after-tax cost of debt, at market values.",
+    "Shareholders want more: paid last, promised nothing.",
+    "UFCF belongs to all funders, so WACC gives EV; levered cash flow uses cost of equity."
+   ]
+  },
+  {
+   "id": "ibdcf.08",
+   "q": "The risk-free rate is 4.5%, beta is 1.3 and the equity risk premium is 5%. What is the cost of equity under CAPM?",
+   "takeaway": "Cost of equity = risk-free rate + beta × equity risk premium = 4.5% + 1.3 × 5% = 11.0%.",
+   "a": "The cost of equity is the return shareholders need to hold the shares, and the capital asset pricing model, CAPM, builds it in three parts. The risk-free rate is the yield on a government bond in the same currency with a life similar to the cash flows, such as a ten-year gilt for a sterling business. The equity risk premium is the extra return investors expect from the stock market as a whole over that safe rate, usually a long-run historical or house figure. Beta measures how strongly the share moves with the market: 1.3 means it tends to swing 30% more than the index, so it carries more of the risk that diversification cannot remove. The sum is 4.5% + 1.3 × 5% = 4.5% + 6.5% = 11.0%. Multiplying beta by the full 9.5% gives 12.35%, and dropping the risk-free rate gives 6.5%; both are common slips.",
+   "diagram": "formula([('Risk-free\\n4.5%', 'blue'), '+', ('Beta 1.3 ×\\nERP 5%', 'amber')], ('Cost of equity\\n11.0%', 'green'), title='CAPM')",
+   "choices": [
+    "9.5%",
+    "11.0%",
+    "12.35%",
+    "6.5%"
+   ],
+   "answer": 1,
+   "points": [
+    "1.3 × 5% = 6.5%; 4.5% + 6.5% = 11.0%.",
+    "Risk-free: government bond in the same currency and similar life, e.g. ten-year gilt.",
+    "Traps: 1.3 × 9.5% = 12.35%; dropping the risk-free rate gives 6.5%."
+   ]
+  },
+  {
+   "id": "ibdcf.09",
+   "q": "Equity is worth £800m and debt £200m. Cost of equity is 11%, pre-tax cost of debt 8% and tax 25%. What is WACC?",
+   "takeaway": "After-tax cost of debt is 8% × (1 − 25%) = 6%, so WACC = 80% × 11% + 20% × 6% = 10.0%.",
+   "a": "Interest is deducted before tax, so each £1 of interest cuts the tax bill by 25p and borrowing at 8% really costs 8% × (1 − 0.25) = 6%. Next, the weights: equity is £800m of £1,000m of total capital, or 80%, and debt is 20%. WACC is 0.8 × 11% + 0.2 × 6% = 8.8% + 1.2% = 10.0%. Forgetting the tax shield gives 0.8 × 11% + 0.2 × 8% = 10.4%, which understates value. Swapping the weights gives 7.0%, and a simple average of 11% and 6% gives 8.5%, which ignores how the company is actually funded. Debt is cheaper than equity for two reasons visible here: lenders rank ahead of shareholders, so they accept a lower return, and the tax system relieves interest but not dividends.",
+   "choices": [
+    "10.4%",
+    "7.0%",
+    "10.0%",
+    "8.5%"
+   ],
+   "answer": 2,
+   "points": [
+    "Weights: £800m / £1,000m = 80% equity, 20% debt.",
+    "0.8 × 11% + 0.2 × 6% = 8.8% + 1.2% = 10.0%.",
+    "No tax shield gives 10.4%; swapped weights give 7.0%; a simple average gives 8.5%."
+   ]
+  },
+  {
+   "id": "ibdcf.10",
+   "q": "Why do you weight WACC using market values rather than balance sheet values?",
+   "takeaway": "Investors price risk on what their stake is worth today, so weights use market value; book equity is history and usually understates it.",
+   "a": "Book equity is an accounting figure: share capital raised years ago plus retained profits, less buybacks and dividends. It says nothing about what shareholders have at stake now. Take the company with £800m of market equity and £200m of debt: investors demand their 11% on the £800m they could sell the shares for today, so that is the weight equity deserves, giving a WACC of 10.0%. If book equity were £300m, book weights would be 60% equity and 40% debt, and WACC would fall to 0.6 × 11% + 0.4 × 6% = 9.0%, a full point lower and a much higher valuation. For a profitable company book equity usually sits well below market value, so book weights overweight the cheaper debt and flatter the answer. Debt is the one place book value is usually an acceptable proxy, since a loan's carrying value stays close to its market value unless rates have moved sharply or the borrower is in distress.",
+   "diagram": "table(['Weights used', 'Equity', 'Debt', 'WACC'], [['Market value', '80%', '20%', '10.0%'], ['Book value', '60%', '40%', '9.0%']], widths=[140, 100, 100, 100], title='SAME COMPANY, TWO WACCS')",
+   "points": [
+    "Investors demand their return on what they could sell the stake for today.",
+    "Book equity £300m: 60/40 weights give 9.0% WACC, flattering value.",
+    "Book debt is usually an acceptable proxy unless rates moved or the borrower is distressed."
+   ]
+  },
+  {
+   "id": "ibdcf.11",
+   "q": "Why do you unlever and relever beta, and how does the calculation work?",
+   "takeaway": "Levered beta = unlevered beta × (1 + (1 − t) × D/E): strip each peer's debt out, then put the target's own debt back in.",
+   "a": "A share's observed beta, its levered beta, captures two risks: the business itself, and the extra swing that debt adds to shareholders' returns, because interest must be paid however trading goes. A private target has no share price, and even a listed one may have an unreliable beta, so you borrow betas from peers. Peers carry different amounts of debt, so you first strip the debt out. Take a peer with a beta of 1.15 and debt equal to 20% of its equity, at a 25% tax rate: unlevered beta = 1.15 ÷ (1 + 0.75 × 0.2) = 1.15 ÷ 1.15 = 1.00, the pure business risk. Do this for each peer and take the median, then relever at the target's own debt-to-equity ratio of 60%: 1.00 × (1 + 0.75 × 0.6) = 1.45. The (1 − t) term is there because the tax saving on interest softens part of debt's burden.",
+   "diagram": "flow(['Peer beta\\n1.15', 'Unlevered\\nbeta 1.00', 'Relever at\\nD/E 60%', 'Target beta\\n1.45'], title='BORROWING A BETA FROM PEERS')",
+   "points": [
+    "Levered beta includes business risk plus debt's extra swing; private targets have no beta.",
+    "Unlever peer: 1.15 ÷ (1 + 0.75 × 0.2) = 1.00; take the median.",
+    "Relever at target D/E of 60%: 1.00 × (1 + 0.75 × 0.6) = 1.45."
+   ]
+  },
+  {
+   "id": "ibdcf.12",
+   "q": "Final-year (year 3) free cash flow is £70m, WACC is 10% and long-run growth 2%. What is the perpetuity growth terminal value?",
+   "takeaway": "TV = FCF × (1 + g) ÷ (WACC − g) = 71.4 ÷ 0.08 = £892.5m, a value as at the end of year 3.",
+   "a": "The perpetuity growth, or Gordon growth, method assumes free cash flow grows at a steady rate g forever after the forecast. The value of that endless stream at the end of the forecast is next year's cash flow divided by the gap between the discount rate and growth. Next year's flow is £70m × 1.02 = £71.4m, and £71.4m ÷ (0.10 − 0.02) = £892.5m. Using £70m instead of the grown figure gives £875m, forgetting to subtract growth gives £714m, and adding growth to WACC instead gives £595m. The result is a value as at the end of year 3, so it still has to be discounted back three years like any other year-3 cash flow. Because the growth rate must hold forever, it should sit below the economy's long-run nominal growth, roughly real growth plus inflation; most models use 1.5% to 3%.",
+   "diagram": "formula([('Next-year FCF\\n£71.4m', 'blue'), '÷', ('WACC − g\\n8%', 'amber')], ('Terminal value\\n£892.5m', 'green'), title='PERPETUITY GROWTH TERMINAL VALUE')",
+   "choices": [
+    "£892.5m",
+    "£875.0m",
+    "£714.0m",
+    "£595.0m"
+   ],
+   "answer": 0,
+   "points": [
+    "£70m × 1.02 = £71.4m; £71.4m ÷ (10% - 2%) = £892.5m.",
+    "Traps: £875m skips growing the flow; £714m forgets to subtract g; £595m adds it.",
+    "Value is at end of year 3, so discount three years; g typically 1.5% to 3%."
+   ]
+  },
+  {
+   "id": "ibdcf.13",
+   "q": "How does the exit multiple method work, and how do you cross-check it against the perpetuity growth method?",
+   "takeaway": "Exit TV = final-year EBITDA × a peer multiple; cross-check by backing out the growth rate it implies, and the multiple the growth method implies.",
+   "a": "The exit multiple method values the business at the end of the forecast the way a buyer would, as a multiple of final-year EBITDA taken from today's trading comparables. With year-3 EBITDA of £120m and peers at 8x, terminal value is 8 × £120m = £960m. To cross-check, rearrange the growth formula to find the growth rate the multiple implies: g = (TV × WACC − FCF) ÷ (TV + FCF). With final-year free cash flow of £70m and WACC of 10%, that is (96 − 70) ÷ (960 + 70) = 26 ÷ 1,030 = 2.5%, close to a 2% assumption. Going the other way, the perpetuity value of £892.5m implies 892.5 ÷ 120 = 7.4x EBITDA. When the two methods sit this close you can defend either. If an 8x multiple implied 6% growth forever, the multiple would be the number to challenge.",
+   "diagram": "table(['Method', 'Terminal value', 'Implies'], [['Exit at 8x EBITDA', '£960.0m', '2.5% growth'], ['Growth at 2%', '£892.5m', '7.4x EBITDA']], widths=[160, 140, 140], title='TWO METHODS, ONE CROSS-CHECK')",
+   "points": [
+    "E.g. 8 × £120m year-3 EBITDA = £960m terminal value.",
+    "Implied g = (96 - 70) ÷ (960 + 70) = 2.5%; the £892.5m growth TV implies 7.4x.",
+    "If 8x implied 6% growth forever, challenge the multiple."
+   ]
+  },
+  {
+   "id": "ibdcf.14",
+   "q": "What are the strengths and weaknesses of the perpetuity growth and exit multiple methods?",
+   "takeaway": "Perpetuity growth is intrinsic but very sensitive to g; an exit multiple is market-anchored but imports today's market pricing into an intrinsic value.",
+   "a": "The perpetuity growth method stays true to the idea of a DCF, since value comes only from the company's own cash flows. Its weakness is sensitivity: the formula divides by WACC minus growth, and with a gap of only a few points a half-point change in growth moves the answer a lot. It also needs a final year that genuinely represents a steady state. The exit multiple method is simple, easy to explain to a client and anchored in what buyers really pay, which is why bankers often lead with it in practice. Its weakness is that it smuggles a relative valuation into an intrinsic one: if sector multiples are inflated today, the DCF inherits the inflation, and assuming today's multiple will still apply in five years is itself a forecast. The sensible approach is to run one as the main case and use the other as a sanity check.",
+   "diagram": "split('PERPETUITY GROWTH', ['Uses only own cash flows', 'Theoretically purest', 'Very sensitive to g', 'Needs a steady-state year'], 'EXIT MULTIPLE', ['Anchored to market prices', 'Easy to explain', 'Imports market mood', 'Assumes multiple persists'])",
+   "points": [
+    "Perpetuity growth: intrinsic, but small changes in g move value a lot; needs steady state.",
+    "Exit multiple: simple and market-anchored, so bankers often lead with it.",
+    "But it imports today's possibly inflated pricing; use one as the check on the other."
+   ]
+  },
+  {
+   "id": "ibdcf.15",
+   "q": "Terminal value makes up around 80% of enterprise value in a DCF. Is that a problem?",
+   "takeaway": "Terminal value at 60–80% of EV is normal; the danger is one assumption driving the answer, so test it hard.",
+   "a": "It is normal rather than a mistake. A company keeps generating cash long after the forecast ends, so most of its value lies beyond it, and a short forecast pushes the share higher still. In a three-year model with free cash flows of £60m, £65m and £70m at a 10% WACC, the forecast years are worth £160.9m and the discounted terminal value £670.5m, so the terminal value is 81% of an £831.4m enterprise value. A ten-year forecast of the same business would move more of the value into the explicit years. The real concern is concentration: a single growth rate or multiple is driving four-fifths of the answer. So you run the forecast to a steady state, cross-check the terminal value both ways and show a sensitivity table. Once the share climbs towards 90%, the forecast is doing almost no work and the valuation is essentially one assumption.",
+   "diagram": "waterfall(('PV of\\nforecast', 160.9), [('PV of terminal\\nvalue (81%)', 670.5, 'blue')], ('Enterprise\\nvalue', 831.4), title='WHERE THE DCF VALUE SITS, £M')",
+   "points": [
+    "Example: forecast years £160.9m, discounted TV £670.5m, so TV is 81% of £831.4m EV.",
+    "A longer forecast moves more value into explicit years.",
+    "Fix concentration: forecast to steady state, cross-check both ways, show sensitivities; worry near 90%."
+   ]
+  },
+  {
+   "id": "ibdcf.16",
+   "q": "What is the mid-year convention, and what does it do to the valuation?",
+   "takeaway": "Mid-year discounting assumes cash arrives evenly through each year, so each exponent drops by 0.5 and each factor rises by about 5% at a 10% WACC.",
+   "a": "Standard discounting treats each year's cash flow as arriving on the last day of the year, which is too harsh for a business collecting cash steadily all year. The mid-year convention assumes it arrives halfway through on average, so year 1 is discounted over 0.5 years, year 2 over 1.5 and so on. At 10% the year-1 factor rises from 0.909 to 0.953 and the year-3 factor from 0.751 to 0.788. Every factor rises by the same proportion, the square root of 1.10, about 4.9%, so forecast cash flows worth £160.9m end-year are worth £168.7m mid-year. The terminal value depends on its method. A perpetuity growth value, built from cash flows that also arrive through the year, is usually moved forward half a year as well, whereas an exit multiple value keeps the full year-end factor, because it represents a sale on a single date.",
+   "diagram": "table(['Year', 'End-year factor', 'Mid-year factor'], [['Year 1', '0.909', '0.953'], ['Year 2', '0.826', '0.867'], ['Year 3', '0.751', '0.788']], widths=[120, 160, 160], title='DISCOUNT FACTORS AT 10%')",
+   "points": [
+    "Year 1 discounted over 0.5 years, year 2 over 1.5: factor 0.909 becomes 0.953.",
+    "Every factor rises by √1.10, about 4.9%: £160.9m becomes £168.7m.",
+    "Perpetuity TV usually shifts half a year too; exit multiple TV keeps the year-end factor."
+   ]
+  },
+  {
+   "id": "ibdcf.17",
+   "q": "FCF is £60m, £65m and £70m, terminal value £892.5m at end of year 3, WACC 10%, debt £200m, cash £40m, 100m shares. Value per share?",
+   "takeaway": "PV of flows £160.9m + PV of terminal value £670.5m = EV £831.4m; less £160m of net debt = £671.4m, or £6.71 a share.",
+   "a": "Discount factors at 10% are 0.909, 0.826 and 0.751, so the three cash flows are worth £54.55m, £53.72m and £52.59m, or £160.9m together. The terminal value is a year-3 amount, so it takes the year-3 factor: £892.5m × 0.7513 = £670.5m. Enterprise value is £160.9m + £670.5m = £831.4m. Shareholders own what is left after lenders, so subtract net debt, the £200m of debt less the £40m of cash that could repay part of it: £831.4m − £160m = £671.4m of equity value. Over 100m shares that is £6.71 each. Forgetting the bridge gives £8.31, subtracting the debt without crediting the cash gives £6.31, and adding the terminal value undiscounted gives £8.93. A full model would also subtract other claims, such as minority interests, and divide by diluted shares.",
+   "diagram": "waterfall(('PV of FCF', 160.9), [('PV of TV', 670.5, 'blue'), ('Net debt', -160, 'amber')], ('Equity\\nvalue', 671.4), title='FROM CASH FLOWS TO EQUITY VALUE, £M')",
+   "choices": [
+    "£8.31",
+    "£6.31",
+    "£8.93",
+    "£6.71"
+   ],
+   "answer": 3,
+   "points": [
+    "PV of flows: £54.55m + £53.72m + £52.59m = £160.9m; TV £892.5m × 0.7513 = £670.5m.",
+    "EV £831.4m - (£200m - £40m) = £671.4m ÷ 100m = £6.71.",
+    "Traps: £8.31 skips the bridge; £6.31 ignores cash; £8.93 leaves TV undiscounted."
+   ]
+  },
+  {
+   "id": "ibdcf.18",
+   "q": "How do WACC and terminal growth move a DCF value, and why do bankers show a sensitivity table?",
+   "takeaway": "Value falls as WACC rises and rises with growth, non-linearly, so a WACC-by-growth grid shows a range rather than false precision.",
+   "a": "A higher WACC shrinks every discount factor and also widens the gap between WACC and growth in the terminal formula, so value falls on both fronts. Growth works only through the terminal value, but powerfully. In the three-year base case, enterprise value is £831.4m at a 10% WACC and 2% growth. At 11% it falls to £738.1m and at 9% it rises to £951.4m; at 3% growth it rises to £934.7m and at 1% it falls to £751.1m. The moves are lopsided, with a point off WACC adding more than a point on removes, because the terminal formula divides by WACC minus growth and value climbs steeply as that gap narrows. The corner of 9% and 3% gives £1,091.7m, nearly a third above the base. Because the answer is this sensitive to two hard-to-prove inputs, the client sees a grid and the valuation page shows a range.",
+   "diagram": "table(['WACC / growth', '1%', '2%', '3%'], [['9%', '846.2', '951.4', '1,091.7'], ['10%', '751.1', '831.4', '934.7'], ['11%', '674.9', '738.1', '817.0']], widths=[140, 100, 100, 100], title='ENTERPRISE VALUE, £M')",
+   "points": [
+    "Higher WACC cuts every factor and widens WACC minus g; growth works through TV only.",
+    "Base £831.4m: 11% WACC gives £738.1m, 9% gives £951.4m; 3% growth gives £934.7m.",
+    "Lopsided because value climbs steeply as the gap narrows; 9% and 3% gives £1,091.7m."
+   ]
+  },
+  {
+   "id": "ibdcf.19",
+   "q": "If a company replaces some of its equity with debt, what happens to its WACC and its DCF value?",
+   "takeaway": "Moderate extra debt usually lowers WACC through the tax shield, but beyond a point distress risk pushes both costs up, so WACC is U-shaped.",
+   "a": "Debt is cheaper than equity, because lenders rank first and interest is tax-deductible. Shifting the mix towards debt therefore puts more weight on the cheaper source and, at first, lowers WACC and raises DCF value. The swap is not free, though. More debt makes the remaining equity riskier, so the levered beta and the cost of equity rise, offsetting much of the gain; a classic result in corporate finance shows that without taxes the two effects cancel exactly, leaving value unchanged. What survives in the real world is the value of the interest tax shield. Push leverage further and lenders charge more for default risk, the costs of financial distress, such as lost customers and forced asset sales, become likely, and the shield is worth less if profits may not be there to shelter. Both costs climb and WACC turns back up, which is why companies target a sensible leverage range rather than maximising debt.",
+   "points": [
+    "Debt is cheaper: lenders rank first and interest is tax-deductible.",
+    "More debt raises equity beta; without taxes the effects cancel, so only the tax shield survives.",
+    "Further leverage raises default pricing and distress costs, so target a sensible range."
+   ]
+  },
+  {
+   "id": "ibdcf.20",
+   "q": "Cutting final-year capex by £10m adds over £100m to a DCF. Why so much, and why is it usually wrong?",
+   "takeaway": "The final year is capitalised forever, so £10m less capex adds about £103m, while still assuming 2% growth that the lower reinvestment may not fund.",
+   "a": "In the three-year base case, year-3 free cash flow rises from £70m to £80m. On its own that adds £10m × 0.7513 = £7.5m of present value. But the terminal value is built on the same year-3 cash flow, so it jumps from £892.5m to £80m × 1.02 ÷ 0.08 = £1,020m, an extra £127.5m at year 3, worth £95.8m today. The total gain is £103.3m, lifting enterprise value from £831.4m to £934.7m, because a one-year saving has been assumed to last forever. The model now claims the business grows 2% a year indefinitely while investing less. Growth has to be paid for: sustainable growth is roughly the share of profit reinvested times the return earned on that new capital, so cutting reinvestment without a higher return means less growth, not the same. For a capital-heavy business, capex below depreciation shrinks the asset base, so the final year should show capex at or a little above D&A. An asset-light business can grow with little capex, but then the reinvestment shows up elsewhere, such as working capital or development spending, and the model should say so.",
+   "diagram": "waterfall(('Base EV', 831.4), [('Year-3 FCF', 7.5, 'blue'), ('Terminal value', 95.8, 'blue')], ('New EV', 934.7), title='WHAT A £10M CAPEX CUT DOES, £M')",
+   "points": [
+    "Year 3 FCF +£10m: £7.5m directly, plus terminal value up £127.5m, worth £95.8m today: about £103m.",
+    "Growth needs reinvestment: reinvestment rate × return on new capital.",
+    "Capital-heavy firms need capex at or above D&A; asset-light ones reinvest elsewhere."
+   ]
+  },
+  {
+   "id": "ibdcf.21",
+   "q": "Your DCF comes out 40% above the trading comparables. What do you check, and in what order?",
+   "takeaway": "Start with the terminal value and what it implies, then the WACC inputs, then the forecast; only then question the comps.",
+   "a": "Go first to the terminal value, because that is where most of the value and most of the mistakes live. Back out its implied exit multiple and implied growth rate and set them against the peers: an implied 12x when the sector trades at 8x, or perpetual growth above the economy's nominal growth, usually explains the gap on its own. Next check the WACC inputs: a beta that is too low, a stale risk-free rate, book rather than market weights, or the company's actual tax bill used in the cash flows so that the interest tax shield is counted twice. Then read the forecast for heroics, such as margins expanding past every peer, revenue compounding faster than the market, or capex drifting below depreciation. Only after that do you question the comparables set itself, which might genuinely contain slower or riskier businesses. A 40% gap is rarely the market being wrong; it is usually one assumption doing too much work.",
+   "points": [
+    "Terminal value first: implied multiple (12x versus 8x peers) or growth above nominal GDP.",
+    "Then WACC: low beta, stale risk-free rate, book weights, double-counted tax shield.",
+    "Then forecast heroics like margins beyond peers; only then question the comps set."
+   ]
+  },
+  {
+   "id": "ibdcf.22",
+   "q": "When is an unlevered DCF the wrong tool, and what would you use instead?",
+   "takeaway": "Banks and insurers, early-stage loss-makers and deep cyclicals break the standard DCF; use equity-based models, scenarios or normalised figures.",
+   "a": "Three cases stand out. For banks and insurers, debt is raw material rather than financing: deposits are what a bank lends out, and interest is both its revenue and its main cost, so EBIT, unlevered free cash flow and WACC lose their meaning. You value the equity directly with a dividend discount model, forecasting the cash the bank can pay out after holding the capital regulators require, discounted at the cost of equity, and cross-check on price to book value. For early-stage companies burning cash, nearly all the value sits in a distant terminal value built on guesswork, so revenue multiples and probability-weighted scenarios are more honest. For highly cyclical businesses, such as miners, the answer depends on where in the cycle the forecast starts, so you normalise margins and commodity prices to mid-cycle levels. Where a fixed debt schedule is central, as after a buyout, a levered DCF at the cost of equity can be cleaner.",
+   "points": [
+    "Banks and insurers: debt is raw material; use a dividend discount model and price to book.",
+    "Early-stage cash burners: revenue multiples and probability-weighted scenarios.",
+    "Cyclicals like miners: normalise to mid-cycle; buyouts may suit a levered DCF at cost of equity."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "ibdcf.t1",
+   "q": "Explain each step from EBIT to unlevered free cash flow and why each adjustment is made.",
+   "a": "Start with EBIT, operating profit before interest and tax, and deduct tax at the normalised rate as if the company had no debt, because the interest tax shield is captured in WACC. Add back depreciation and amortisation, since they are non-cash charges that reduced EBIT without any money leaving the business. Subtract capex, the real cash spent on long-term assets. Finally subtract any increase in working capital, because growing stock and customer balances ties up cash, or add a decrease. The result is unlevered free cash flow, the cash available to all funders before any payment to lenders or shareholders.",
+   "key": [
+    "EBIT",
+    "non-cash",
+    "capex",
+    "working capital"
+   ],
+   "ideas": [
+    {
+     "idea": "Start with EBIT and tax it at a normalised rate as if the company had no debt.",
+     "match": [
+      [
+       "ebit"
+      ],
+      [
+       "operating profit"
+      ],
+      [
+       "nopat"
+      ],
+      [
+       "no debt"
+      ],
+      [
+       "unlevered",
+       "tax"
+      ],
+      [
+       "normalis",
+       "tax"
+      ],
+      [
+       "normaliz",
+       "tax"
+      ]
+     ]
+    },
+    {
+     "idea": "The interest tax shield is excluded because WACC already captures it.",
+     "match": [
+      [
+       "tax shield"
+      ],
+      [
+       "interest",
+       "wacc"
+      ],
+      [
+       "double count"
+      ],
+      [
+       "after tax cost of debt"
+      ],
+      [
+       "tax",
+       "wacc"
+      ]
+     ]
+    },
+    {
+     "idea": "Add back depreciation and amortisation because they are non-cash.",
+     "match": [
+      [
+       "non cash"
+      ],
+      [
+       "noncash"
+      ],
+      [
+       "add back"
+      ],
+      [
+       "depreciation"
+      ],
+      [
+       "d a"
+      ],
+      [
+       "amortis"
+      ],
+      [
+       "amortiz"
+      ]
+     ]
+    },
+    {
+     "idea": "Subtract capex and any increase in working capital, as both tie up real cash.",
+     "match": [
+      [
+       "capex"
+      ],
+      [
+       "capital expenditure"
+      ],
+      [
+       "working capital"
+      ],
+      [
+       "nwc"
+      ],
+      [
+       "inventor",
+       "receivable"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibdcf.t2",
+   "q": "How would you estimate the cost of equity for a private company that has no share price?",
+   "a": "Use CAPM: cost of equity equals the risk-free rate plus beta times the equity risk premium. The risk-free rate comes from a government bond in the same currency with a similar life, and the equity risk premium from long-run market data or a house figure. Because the company has no traded shares, take betas from listed peers, unlever each one to remove the effect of its own debt, and take the median unlevered beta as the business risk. Relever that at the target's own or intended debt-to-equity ratio using levered beta equals unlevered beta times one plus (1 − t) times D/E, and plug the result into CAPM.",
+   "key": [
+    "CAPM",
+    "peers",
+    "unlevered beta",
+    "risk-free rate"
+   ],
+   "ideas": [
+    {
+     "idea": "Use CAPM: risk-free rate plus beta times the equity risk premium.",
+     "match": [
+      [
+       "capm"
+      ],
+      [
+       "capital asset pricing"
+      ],
+      [
+       "beta",
+       "premium"
+      ],
+      [
+       "equity risk premium"
+      ],
+      [
+       "erp"
+      ]
+     ]
+    },
+    {
+     "idea": "Risk-free rate from a government bond in the same currency and similar life.",
+     "match": [
+      [
+       "risk free"
+      ],
+      [
+       "gilt"
+      ],
+      [
+       "government bond"
+      ],
+      [
+       "treasur"
+      ],
+      [
+       "sovereign"
+      ]
+     ]
+    },
+    {
+     "idea": "Borrow betas from listed peers and unlever each to remove its own debt.",
+     "match": [
+      [
+       "peer"
+      ],
+      [
+       "comparable"
+      ],
+      [
+       "unlever"
+      ],
+      [
+       "asset beta"
+      ],
+      [
+       "listed",
+       "beta"
+      ]
+     ]
+    },
+    {
+     "idea": "Take the median unlevered beta and relever at the target's own debt-to-equity ratio.",
+     "match": [
+      [
+       "relever"
+      ],
+      [
+       "re lever"
+      ],
+      [
+       "median"
+      ],
+      [
+       "target",
+       "d e"
+      ],
+      [
+       "own",
+       "debt to equity"
+      ],
+      [
+       "target",
+       "capital structure"
+      ],
+      [
+       "target",
+       "leverage"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibdcf.t3",
+   "q": "Compare the two ways of calculating terminal value and explain how each can be used to sanity-check the other.",
+   "a": "The perpetuity growth method takes next year's free cash flow and divides by WACC minus a long-run growth rate; it is intrinsic but very sensitive to the growth assumption, which should sit below nominal GDP growth. The exit multiple method applies a peer EV/EBITDA multiple to final-year EBITDA; it is market-anchored and easy to explain but imports current market pricing. To cross-check, back out the implied multiple from the growth method by dividing its terminal value by final-year EBITDA, and back out the implied growth rate from the exit method. If an exit multiple implies growth well above the economy, the multiple is too high.",
+   "key": [
+    "perpetuity growth",
+    "exit multiple",
+    "implied",
+    "nominal GDP"
+   ],
+   "ideas": [
+    {
+     "idea": "Perpetuity growth divides next year's cash flow by WACC minus long-run growth.",
+     "match": [
+      [
+       "perpetuity"
+      ],
+      [
+       "gordon"
+      ],
+      [
+       "wacc minus"
+      ],
+      [
+       "wacc g"
+      ],
+      [
+       "grow",
+       "forever"
+      ],
+      [
+       "constant growth"
+      ]
+     ]
+    },
+    {
+     "idea": "It is intrinsic but very sensitive to growth, which should stay below nominal GDP.",
+     "match": [
+      [
+       "sensitiv"
+      ],
+      [
+       "nominal gdp"
+      ],
+      [
+       "gdp"
+      ],
+      [
+       "below",
+       "econom"
+      ],
+      [
+       "inflation"
+      ],
+      [
+       "intrinsic"
+      ]
+     ]
+    },
+    {
+     "idea": "The exit multiple applies a peer EV/EBITDA multiple to final-year EBITDA; market-anchored but imports today's pricing.",
+     "match": [
+      [
+       "exit multiple"
+      ],
+      [
+       "ev ebitda"
+      ],
+      [
+       "multiple",
+       "ebitda"
+      ],
+      [
+       "market",
+       "anchor"
+      ],
+      [
+       "current",
+       "pricing"
+      ],
+      [
+       "peer",
+       "multiple"
+      ]
+     ]
+    },
+    {
+     "idea": "Cross-check by backing out each method's implied multiple or implied growth rate.",
+     "match": [
+      [
+       "implied"
+      ],
+      [
+       "implies"
+      ],
+      [
+       "back out"
+      ],
+      [
+       "backing out"
+      ],
+      [
+       "cross check"
+      ],
+      [
+       "reverse",
+       "engineer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibdcf.t4",
+   "q": "A colleague's DCF has terminal value at 90% of enterprise value and final-year capex below depreciation. What would you raise?",
+   "a": "A terminal value share of 90% means the forecast years are doing almost no work and the valuation rests on one assumption, so I would check that the forecast runs long enough to reach a steady state and back out the implied multiple and growth. Capex below depreciation in the final year is inconsistent with perpetual growth, because the asset base would shrink while the model assumes it keeps growing; since the terminal value capitalises that year forever, the error is magnified many times. I would set final-year capex at or slightly above depreciation and present a sensitivity table on WACC and growth so the range is visible.",
+   "key": [
+    "terminal value",
+    "steady state",
+    "depreciation",
+    "sensitivity"
+   ],
+   "ideas": [
+    {
+     "idea": "At 90% the forecast does almost no work and value rests on one assumption.",
+     "match": [
+      [
+       "one assumption"
+      ],
+      [
+       "single assumption"
+      ],
+      [
+       "no work"
+      ],
+      [
+       "concentrat"
+      ],
+      [
+       "too much",
+       "terminal"
+      ],
+      [
+       "most",
+       "value"
+      ],
+      [
+       "terminal value"
+      ]
+     ]
+    },
+    {
+     "idea": "Check the forecast runs to a steady state and back out implied multiple and growth.",
+     "match": [
+      [
+       "steady state"
+      ],
+      [
+       "longer forecast"
+      ],
+      [
+       "extend",
+       "forecast"
+      ],
+      [
+       "implied"
+      ],
+      [
+       "normalis"
+      ],
+      [
+       "normaliz"
+      ]
+     ]
+    },
+    {
+     "idea": "Capex below depreciation shrinks the asset base, inconsistent with perpetual growth, and the error is capitalised forever.",
+     "match": [
+      [
+       "shrink"
+      ],
+      [
+       "inconsistent"
+      ],
+      [
+       "capex",
+       "depreciation"
+      ],
+      [
+       "forever"
+      ],
+      [
+       "perpetu"
+      ],
+      [
+       "magnif"
+      ]
+     ]
+    },
+    {
+     "idea": "Set final-year capex at or above depreciation and show a WACC and growth sensitivity table.",
+     "match": [
+      [
+       "sensitiv"
+      ],
+      [
+       "at or above"
+      ],
+      [
+       "match",
+       "depreciation"
+      ],
+      [
+       "above depreciation"
+      ],
+      [
+       "equal",
+       "depreciation"
+      ],
+      [
+       "grid"
+      ],
+      [
+       "range"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibdcf.t5",
+   "q": "Why must unlevered free cash flow be discounted at WACC rather than the cost of equity, and what goes wrong if you mismatch them?",
+   "a": "Unlevered free cash flow is generated before any payment to lenders or shareholders, so it belongs to both, and the matching discount rate is WACC, the blended required return of both groups. The result is enterprise value, from which net debt is subtracted to reach equity value. Levered free cash flow, after interest and debt repayments, belongs only to shareholders and is discounted at the cost of equity, giving equity value directly. Discounting unlevered cash flow at the higher cost of equity understates value, while discounting levered cash flow at WACC counts the benefit of debt twice and overstates it.",
+   "key": [
+    "WACC",
+    "cost of equity",
+    "enterprise value",
+    "equity value"
+   ],
+   "ideas": [
+    {
+     "idea": "Unlevered free cash flow belongs to both lenders and shareholders, so it uses WACC.",
+     "match": [
+      [
+       "wacc"
+      ],
+      [
+       "weighted average"
+      ],
+      [
+       "all funders"
+      ],
+      [
+       "both",
+       "lenders"
+      ],
+      [
+       "debt and equity"
+      ],
+      [
+       "blended"
+      ]
+     ]
+    },
+    {
+     "idea": "Discounting at WACC gives enterprise value; subtract net debt for equity value.",
+     "match": [
+      [
+       "enterprise value"
+      ],
+      [
+       "subtract",
+       "net debt"
+      ],
+      [
+       "minus",
+       "net debt"
+      ],
+      [
+       "less net debt"
+      ],
+      [
+       "equity bridge"
+      ]
+     ]
+    },
+    {
+     "idea": "Levered free cash flow belongs to shareholders alone and is discounted at the cost of equity.",
+     "match": [
+      [
+       "levered free"
+      ],
+      [
+       "cost of equity"
+      ],
+      [
+       "after interest"
+      ],
+      [
+       "shareholders only"
+      ],
+      [
+       "equity value directly"
+      ]
+     ]
+    },
+    {
+     "idea": "Unlevered at cost of equity understates value; levered at WACC double counts debt's benefit and overstates it.",
+     "match": [
+      [
+       "understat"
+      ],
+      [
+       "overstat"
+      ],
+      [
+       "undervalu"
+      ],
+      [
+       "overvalu"
+      ],
+      [
+       "twice"
+      ],
+      [
+       "double count"
+      ],
+      [
+       "mismatch"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

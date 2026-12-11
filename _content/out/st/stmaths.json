@@ -1,0 +1,597 @@
+{
+ "id": "stmaths",
+ "tag": "Mental maths",
+ "name": "Mental maths and estimation",
+ "description": "Quick methods for percentages, basis points, compounding, probability, dice games, market making and estimates.",
+ "intro": "Trading interviews test arithmetic because traders price and sanity-check numbers in seconds, usually without a calculator. The tests are rarely hard mathematics; they reward fast, reliable methods and calm working under time pressure. This deck covers the quick arithmetic that comes up most: percentages and percentage points, recovering from losses, basis points into money, fractions as decimals, multiplication and division shortcuts, interest for part of a year, the rule of 72, compounding and scaling volatility. It then moves to probability and expected value with dice and coins, conditional probability, waiting times, market-making games and Fermi estimates. Each card gives a method you can reuse, not just an answer.",
+ "track": "st",
+ "level": "beginner",
+ "cards": [
+  {
+   "id": "stmaths.01",
+   "q": "Why do trading interviews test mental maths, and how should you approach the questions?",
+   "takeaway": "Traders price and risk-check numbers in seconds, so interviews test speed and accuracy; estimate first, compute in chunks, then check.",
+   "a": "On a trading desk, a client asks for a price and expects it within seconds, and a trader must judge instantly whether a number on the screen makes sense. Interviews therefore include timed arithmetic tests and quick-fire questions on percentages, fractions, probabilities and estimates, often with a calculator banned. The aim is not to find human calculators but people who are quick, accurate and sensible under pressure. A reliable method helps. First estimate the answer roughly, so you know its size: 19% of 412 is a bit under a fifth of 400, so about 80. Then compute in easy chunks: 20% of 412 is 82.4, minus 1% of 412, 4.12, gives 78.28. Finally check against the estimate. In a live interview, talk through the steps: a clear method with a slip is often marked better than a silent wrong answer, and talking lets the interviewer nudge you. Accuracy matters more than speed, because on a desk a fast wrong price loses money, so slow down if you need to.",
+   "points": [
+    "Estimate the size of the answer first, then compute in chunks.",
+    "19% of 412 = 82.4 − 4.12 = 78.28.",
+    "Talk through the method; accuracy beats speed."
+   ]
+  },
+  {
+   "id": "stmaths.02",
+   "q": "What is the difference between a percentage change and a percentage point change, and why do percentage moves not cancel out?",
+   "takeaway": "A rate rising from 4% to 5% is up 1 percentage point but 25%; and a 50% gain followed by a 50% loss leaves you down 25%, because each applies to a different base.",
+   "a": "A percentage point is the simple difference between two percentages; a percentage change is that difference relative to where you started. If a yield rises from 4% to 5%, it is up 1 percentage point, or 100 basis points, but up 25% in relative terms, because 1 is a quarter of 4. Mixing the two is a classic error in market commentary. The base also explains why gains and losses do not cancel. Start with £100. A 50% gain takes it to £150, and a 50% loss on £150 is £75, leaving £75: a 25% loss overall, because the loss applied to a bigger base. The order does not matter: falling 50% to £50 then rising 50% also gives £75. The shortcut for two successive moves is to multiply the growth factors, 1.5 times 0.5 is 0.75, rather than adding the percentages. This is why volatile investments lose ground over time even when their average monthly return looks fine, and why traders talk about compounding rather than summing returns.",
+   "points": [
+    "4% to 5% is up 1 percentage point, or 25%.",
+    "+50% then −50% gives 1.5 × 0.5 = 0.75: down 25%.",
+    "Multiply growth factors; never add successive percentages."
+   ]
+  },
+  {
+   "id": "stmaths.03",
+   "q": "A share falls 20%. What percentage rise does it need to get back to where it started?",
+   "takeaway": "To recover a fall, divide the fall by what is left: 20 ÷ 80 = 25%.",
+   "a": "It needs to rise 25%. Say the share starts at £100. A 20% fall takes it to £80. To return to £100 it must gain £20, and £20 is 25% of £80, the new, smaller base. The general rule is that the rise needed equals the fall divided by what remains: a 10% fall needs 10 divided by 90, about 11.1%; a 25% fall needs 25 divided by 75, a third; a 50% fall needs 100%. The common mistakes are answering 20%, assuming moves are symmetric; 16.7%, dividing by 120 instead of 80; or 40%, doubling the fall. This asymmetry is why risk managers care so much about drawdowns, the fall from a peak: the deeper the loss, the harder the recovery, and a fund that halves needs to double just to get back to where it started. It is also why traders cut losing positions early, since a small loss is cheap to make back and a large one is not.",
+   "diagram": "table(['Fall', 'Left', 'Rise needed'], [['10%', '90', '11.1%'], ['20%', '80', '25%'], ['25%', '75', '33.3%'], ['50%', '50', '100%']], widths=[140, 140, 160], title='RECOVERING FROM A FALL, STARTING AT 100')",
+   "choices": [
+    "20%",
+    "25%",
+    "16.7%",
+    "40%"
+   ],
+   "answer": 1,
+   "points": [
+    "£100 falls to £80; £20 is 25% of £80.",
+    "Rise needed = fall ÷ what remains: 50% down needs 100% up.",
+    "Deep drawdowns are hard to recover, so cut losses early."
+   ]
+  },
+  {
+   "id": "stmaths.04",
+   "q": "What is a basis point, and how do you turn basis points into money quickly?",
+   "takeaway": "A basis point is 0.01%; on £10m for a year, 1bp is £1,000, so scale from there.",
+   "a": "A basis point, or bp, is one hundredth of a percentage point: 0.01%, or 0.0001 as a decimal. A hundred basis points make 1%. Markets use basis points because many moves and costs are small: a bond yield rising from 4.50% to 4.65% is up 15bp, and a fund might charge 40bp, 0.4%, a year. To turn basis points into money, anchor on one easy fact: 1bp of £10m is £1,000 a year. From there, scale. A 25bp fee on £10m is £25,000. A 5bp spread on a £20m trade is £10,000, because it is twice the notional and five times the basis points of the anchor. A 0.5% fall on £8m is 50bp of £8m, or £40,000. For a part of a year, multiply by the fraction of the year: 1% on £10m for three months is a quarter of £100,000, which is £25,000. Being fluent with this matters because traders quote spreads, fees, yield moves and P&L in basis points all day.",
+   "diagram": "table(['Basis points', 'Percent', 'On £10m a year'], [['1bp', '0.01%', '£1,000'], ['5bp', '0.05%', '£5,000'], ['25bp', '0.25%', '£25,000'], ['100bp', '1%', '£100,000']], widths=[140, 140, 160], title='BASIS POINTS INTO MONEY')",
+   "points": [
+    "1bp = 0.01% = 0.0001; 100bp = 1%.",
+    "Anchor: 1bp of £10m is £1,000 a year.",
+    "5bp on £20m = £10,000; 1% on £10m for three months = £25,000."
+   ]
+  },
+  {
+   "id": "stmaths.05",
+   "q": "How do you work out an awkward percentage of a number in your head?",
+   "takeaway": "Build it from 10%, 5% and 1% blocks, or flip it: x% of y equals y% of x.",
+   "a": "Most percentages can be built from easy blocks. Ten per cent is a shift of the decimal point, 5% is half of that, 1% is another shift and 2.5% is a quarter of 10%. Say you need 17.5% of 360. Ten per cent is 36, 5% is 18 and 2.5% is 9, so 17.5% is 36 plus 18 plus 9, which is 63. For 19% of 412, take 20%, 82.4, and subtract 1%, 4.12, to get 78.28. A second trick is that x% of y equals y% of x, because both are x times y divided by 100. So 8% of 25 is the same as 25% of 8, which is 2, and 4% of 75 is 75% of 4, which is 3. Pick whichever version is easier. Reverse percentages need care: if a price including a 20% mark-up is £120, the original is £120 divided by 1.2, which is £100, not £120 minus 20%, £96. These tricks come up in arithmetic tests and in quick calculations of fees, commissions and P&L.",
+   "points": [
+    "17.5% of 360 = 36 + 18 + 9 = 63.",
+    "x% of y = y% of x: 8% of 25 = 25% of 8 = 2.",
+    "Reverse a 20% mark-up by dividing by 1.2, not subtracting 20%."
+   ]
+  },
+  {
+   "id": "stmaths.06",
+   "q": "Which fractions should you know as decimals, and why?",
+   "takeaway": "Know eighths, sixths, sevenths, ninths, elevenths, twelfths and sixteenths by heart; they turn up in odds, prices and quick division.",
+   "a": "Converting fractions to decimals quickly lets you compare odds, divide awkward numbers and read prices. The eighths are worth memorising: 1/8 is 0.125, 3/8 is 0.375, 5/8 is 0.625 and 7/8 is 0.875, because they are built from halves and quarters. Sixths and twelfths follow from thirds: 1/6 is about 0.167 and 1/12 about 0.083. Sevenths repeat the digits 142857: 1/7 is 0.142857, 2/7 is 0.285714 and 3/7 is 0.428571, the same cycle starting at different points. Ninths are a single repeating digit, so 4/9 is 0.444, and elevenths are multiples of 0.0909, so 3/11 is 0.2727. Sixteenths are half of eighths: 1/16 is 0.0625. Probability questions with dice and cards produce sixths, twelfths and thirty-sixths, and US government bond prices are quoted in thirty-seconds, so a price of 99 and 16/32 is 99.5. Dividing by a number is the same as multiplying by its reciprocal, so knowing that 1/8 is 0.125 also tells you that dividing by 8 is multiplying by 0.125.",
+   "diagram": "table(['Fraction', 'Decimal', 'Pattern'], [['1/8', '0.125', '3/8 = 0.375'], ['1/6', '0.1667', '5/6 = 0.8333'], ['1/7', '0.142857', '2/7 = 0.285714'], ['1/9', '0.1111', '4/9 = 0.4444'], ['1/11', '0.0909', '3/11 = 0.2727'], ['1/16', '0.0625', '3/16 = 0.1875']], widths=[110, 140, 190], title='FRACTIONS WORTH KNOWING')",
+   "points": [
+    "Eighths: 0.125, 0.375, 0.625, 0.875.",
+    "Sevenths cycle 142857; ninths repeat one digit; elevenths are multiples of 0.0909.",
+    "Dice give sixths and thirty-sixths; US bonds trade in thirty-seconds."
+   ]
+  },
+  {
+   "id": "stmaths.07",
+   "q": "What multiplication shortcuts are worth knowing for trading tests?",
+   "takeaway": "Use round numbers and adjust, difference of squares, the squares-ending-in-5 rule and turning ×25 into ×100 ÷ 4.",
+   "a": "Most quick multiplication rewrites the problem as one that is easy. Round and adjust: 49 times 7 is 50 times 7, 350, minus 7, which is 343. Difference of two squares: numbers either side of a round number multiply to its square minus the square of the gap, so 49 times 51 is 2,500 minus 1, which is 2,499, and 38 times 42 is 1,600 minus 4, which is 1,596. Squaring a number ending in 5: multiply the tens digit by one more than itself and append 25, so 65 squared is 6 times 7, 42, then 25, giving 4,225. Multiplying by 25 is multiplying by 100 and dividing by 4: 36 times 25 is 3,600 divided by 4, which is 900. Multiplying by 11: for a two-digit number, put the sum of the digits in the middle, so 43 times 11 is 473, carrying if the sum is ten or more, so 47 times 11 is 517. Split the multiplier: 23 times 14 is 23 times 10 plus 23 times 4, 230 plus 92, which is 322. Practise these until you use them without thinking.",
+   "diagram": "table(['Trick', 'Example', 'Answer'], [['Round and adjust', '49 × 7 = 350 − 7', '343'], ['Difference of squares', '49 × 51 = 2,500 − 1', '2,499'], ['Ends in 5, squared', '65²: 6 × 7, then 25', '4,225'], ['Times 25', '36 × 100 ÷ 4', '900'], ['Times 11', '47 × 11: 4, 11, 7', '517']], widths=[150, 180, 110], title='FIVE MULTIPLICATION SHORTCUTS')",
+   "points": [
+    "49 × 51 = 50² − 1 = 2,499; 65² = 6 × 7 then 25 = 4,225.",
+    "×25 is ×100 ÷ 4: 36 × 25 = 900.",
+    "×11: put the digit sum in the middle; 47 × 11 = 517."
+   ]
+  },
+  {
+   "id": "stmaths.08",
+   "q": "How do you divide quickly by awkward numbers such as 25, 125 or 16?",
+   "takeaway": "Turn division into multiplication: ÷25 is ×4 ÷ 100, ÷125 is ×8 ÷ 1,000, and ÷16 is halving four times.",
+   "a": "Division is easier when the divisor goes neatly into a power of ten. Dividing by 5 is multiplying by 2 and dividing by 10, so 340 divided by 5 is 68. Dividing by 25 is multiplying by 4 and dividing by 100, so 1,700 divided by 25 is 6,800 divided by 100, which is 68. Dividing by 125 is multiplying by 8 and dividing by 1,000, so 2,400 divided by 125 is 19,200 divided by 1,000, 19.2. Powers of two can be handled by repeated halving: 840 divided by 16 is 420, 210, 105, then 52.5. You can also simplify first by cancelling common factors: 630 divided by 45 is 126 divided by 9, dividing both by 5, which is 14. For a division that will not come out neatly, bracket it: 1,000 divided by 7 is between 140, since 7 times 140 is 980, and 143, since 7 times 143 is 1,001, so about 142.9. Knowing the reciprocals of small numbers, such as 1/7 being about 0.143, gives the same answer directly.",
+   "points": [
+    "÷25 = ×4 ÷ 100: 1,700 ÷ 25 = 68.",
+    "÷16 is four halvings: 840 → 420 → 210 → 105 → 52.5.",
+    "Cancel factors first, or bracket the answer between easy multiples."
+   ]
+  },
+  {
+   "id": "stmaths.09",
+   "q": "How much interest does £10m earn at 5% a year over 73 days?",
+   "takeaway": "Interest is principal × rate × days ÷ 365; 73 days is exactly a fifth of a year, so £500,000 ÷ 5 = £100,000.",
+   "a": "It earns £100,000. Simple interest for part of a year is the principal times the annual rate times the fraction of the year. A year's interest on £10m at 5% is £500,000. The fraction of the year is 73 divided by 365, and 73 times 5 is 365, so it is exactly a fifth. A fifth of £500,000 is £100,000. Spotting friendly fractions like this saves time: 91 days is very close to a quarter of a 365-day year, 182.5 days is a half, and 30 days is just under a twelfth. Sterling money markets usually count interest on actual days over 365, while many other currencies, such as the dollar and the euro, use actual days over 360, which gives slightly more interest for the same quoted rate: 73 days at 5% on £10m on a 360 basis would be about £101,389. The same pattern of rate times time is used for accrued interest on bonds and for the cost of financing a position, so it comes up constantly on a desk.",
+   "points": [
+    "£10m × 5% = £500,000 a year; 73 ÷ 365 = 0.2.",
+    "£500,000 × 0.2 = £100,000.",
+    "Sterling uses actual/365; dollars and euros usually actual/360."
+   ]
+  },
+  {
+   "id": "stmaths.10",
+   "q": "Using the rule of 72, roughly how long does £1,000 take to grow to £4,000 at 9% a year?",
+   "takeaway": "Doubling time is about 72 ÷ the rate in percent: 8 years at 9%, so quadrupling, two doublings, takes about 16 years.",
+   "a": "It takes about 16 years. The rule of 72 says money doubles in roughly 72 divided by the annual percentage return. At 9%, that is 72 divided by 9, which is 8 years. Growing from £1,000 to £4,000 is two doublings, £1,000 to £2,000 and then £2,000 to £4,000, so it takes about 16 years. Check: 1.09 to the power of 16 is about 3.97, so £1,000 grows to about £3,970, close to £4,000. The common mistakes are stopping at one doubling, 8 years; tripling the doubling time because the money grows by £3,000, 24 years; or using simple interest, £3,000 divided by £90 a year, about 33 years. The rule works because doubling takes about 69 divided by the rate in percent, and 72 is a close, convenient number with many factors. It is most accurate for rates between about 6% and 10%. The same rule works for inflation: at 3% a year, prices double in about 24 years.",
+   "diagram": "table(['Rate', 'Rule of 72', 'Exact doubling'], [['4%', '18 years', '17.7 years'], ['6%', '12 years', '11.9 years'], ['8%', '9 years', '9.0 years'], ['9%', '8 years', '8.0 years'], ['12%', '6 years', '6.1 years']], widths=[120, 160, 160], title='THE RULE OF 72 AGAINST THE EXACT ANSWER')",
+   "choices": [
+    "8 years",
+    "33 years",
+    "16 years",
+    "24 years"
+   ],
+   "answer": 2,
+   "points": [
+    "72 ÷ 9 = 8 years to double; two doublings = 16 years.",
+    "Check: 1.09¹⁶ ≈ 3.97.",
+    "Simple interest would wrongly give about 33 years."
+   ]
+  },
+  {
+   "id": "stmaths.11",
+   "q": "Why is 1% a month not the same as 12% a year, and how do you estimate compounding quickly?",
+   "takeaway": "Compounding adds interest on interest: 1% a month is about 12.68% a year. For small nr, use nr + [n(n−1)/2]·r², or the quicker nr + (nr)²/2.",
+   "a": "Compounding means each period's return is earned on the previous total, including earlier gains. At 1% a month, later months add 1% of a slightly larger amount, so over a year the growth factor is 1.01 to the power of 12, about 1.1268: an annual return of about 12.68%, not 12%. Two approximations help, both for small n times r. The second-order binomial form is (1 + r)ⁿ − 1 ≈ nr + [n(n−1)/2]·r²: here 12% + 66 × 0.01², or 12% + 0.66%, giving 12.66%. The quicker shortcut is nr + (nr)²/2: here 12% + 0.72%, giving 12.72%. They are not identical. The shortcut uses n² where the binomial form uses n(n−1), so it always comes out slightly higher, and here it overstates: 12.72% against 12.66%, with the exact answer 12.68%. Both drift as nr grows. Five per cent a year for ten years is not 50% but about 62.9%, since 1.05 to the power of 10 is 1.629; the binomial form gives 61.25% and the shortcut 62.5%. Compounding also explains why card or payday rates quoted monthly look much worse when converted to an annual rate.",
+   "points": [
+    "1.01¹² ≈ 1.1268, so 1% a month is about 12.68% a year.",
+    "Binomial nr + [n(n−1)/2]·r² gives 12.66%; shortcut nr + (nr)²/2 gives 12.72%.",
+    "The shortcut slightly overstates; both work only for small nr."
+   ],
+   "diagram": "table(['Method', 'Working', 'Result'], [['Exact', '1.01¹² − 1', '12.68%'], ['Binomial form', '12% + 66 × 0.01²', '12.66%'], ['Shortcut', '12% + (12%)² ÷ 2', '12.72%']], widths=[140, 180, 120], title='1% A MONTH FOR 12 MONTHS, THREE WAYS')"
+  },
+  {
+   "id": "stmaths.12",
+   "q": "A share has annual volatility of 24%. Roughly what is a one standard deviation daily move?",
+   "takeaway": "Scale volatility by the square root of time: there are about 256 trading days, √256 = 16, so 24% ÷ 16 = 1.5% a day.",
+   "a": "A typical daily move is about 1.5%. Volatility, the standard deviation of returns, grows with the square root of time rather than in proportion to it, because daily moves are partly random and partly cancel out. That scaling assumes volatility stays roughly stable and that each day's return is uncorrelated with the day before. There are about 252 trading days in a year, and traders round this to 256 because its square root is exactly 16. So annual volatility divided by 16 gives daily volatility: 24% divided by 16 is 1.5%; using 252 gives about 15.9, still about 1.5%. If returns are roughly normal, the share should move by less than 1.5% on about two days in three, and a 3% move, two standard deviations, should come about one day in 20. Real markets have fatter tails, so big moves happen more often than that. The common mistakes are dividing by 252 in proportion, giving about 0.1%; dividing by 12, which gives a monthly figure of 2%, not a daily one; and dividing by the square root of 52, which gives a weekly move of about 3.3%.",
+   "diagram": "formula([('Annual vol\\n24%', 'blue'), '÷', ('√256 days\\n= 16', 'amber')], ('Daily move\\nabout 1.5%', 'green'), title='FROM ANNUAL TO DAILY VOLATILITY')",
+   "choices": [
+    "0.1%",
+    "2.0%",
+    "3.3%",
+    "1.5%"
+   ],
+   "answer": 3,
+   "points": [
+    "Square-root scaling assumes stable volatility and uncorrelated daily returns.",
+    "√256 = 16, so 24% ÷ 16 = 1.5% a day; dividing by 252 or 12 is wrong.",
+    "'Two days in three' assumes normal returns; real tails are fatter."
+   ]
+  },
+  {
+   "id": "stmaths.13",
+   "q": "What is expected value, and how do you use it to price a simple game?",
+   "takeaway": "Expected value is the probability-weighted average outcome; a fair price for a game equals its expected value.",
+   "a": "Expected value, or EV, is what a bet pays on average if played many times: multiply each outcome by its probability and add the results. Say a game pays £1 for each spot on a fair die. Each face from 1 to 6 has a one-in-six chance, so the expected value is the sum of the faces, 21, divided by 6, which is £3.50. A fair price to play is £3.50: pay less and you profit on average, pay more and you lose. A market maker would quote around that, perhaps buying the game at £3.25 and selling at £3.75. For a game paying the square of the roll, the expected value is the sum of squares, 1 plus 4 plus 9 plus 16 plus 25 plus 36, which is 91, divided by 6, about £15.17. Notice that this is not 3.5 squared, 12.25: the average of a square is not the square of the average. Interviewers use dice, coins and cards because the probabilities are simple, so the test is whether you set the problem up correctly.",
+   "points": [
+    "EV = sum of outcome × probability; a die pays £3.50 on average.",
+    "A fair price equals EV; a market maker quotes either side of it.",
+    "Average of squares (£15.17) is not square of the average (12.25)."
+   ]
+  },
+  {
+   "id": "stmaths.14",
+   "q": "What is the probability of rolling at least one six in four rolls of a fair die?",
+   "takeaway": "For 'at least one', work out the chance of none and subtract from 1: 1 − (5/6)⁴ ≈ 51.8%.",
+   "a": "The probability is about 51.8%. Questions asking for 'at least one' are easiest through the complement, the chance that it never happens. On each roll the chance of not getting a six is 5/6, and the rolls are independent, so the chance of no six in four rolls is 5/6 multiplied by itself four times: 625 over 1,296, about 48.2%. The chance of at least one six is 1 minus that, about 51.8%. The tempting mistake is adding the probabilities, 1/6 four times, to get 2/3; that method breaks down quickly, since six rolls would give a certainty, which is clearly wrong. The underlying rules are that the chance of independent events all happening is found by multiplying, the chance of one or other of events that cannot both happen is found by adding, and the chance of something happening is 1 minus the chance of it not happening. Spotting which rule applies is most of the work in probability questions.",
+   "points": [
+    "No six in four rolls: (5/6)⁴ = 625/1,296 ≈ 48.2%.",
+    "At least one six: 1 − 48.2% ≈ 51.8%.",
+    "Multiply for 'and', add for exclusive 'or', use 1 − P(none) for 'at least one'."
+   ]
+  },
+  {
+   "id": "stmaths.15",
+   "q": "Two dice are rolled. What is the probability that they sum to 7, and why is 7 the most likely total?",
+   "takeaway": "There are 36 equally likely outcomes and six of them sum to 7, so the probability is 6/36, one in six; more combinations make 7 than any other total.",
+   "a": "The probability is one in six. Two dice give 6 times 6, 36 equally likely ordered outcomes, counting a 1 on the first die and 6 on the second as different from a 6 then a 1. A total of 7 can be made six ways: 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, and 6 and 1. So the probability is 6/36. Totals further from 7 have fewer combinations: 6 and 8 have five ways each, down to 2 and 12 with one way each, a probability of 1/36. This gives a triangle-shaped distribution with an expected value of 7. Questions build on this: the probability of a total of 10 or more is 3 plus 2 plus 1 ways, 6/36, one in six; the probability of a double is also 6/36. The common error is to count unordered pairs, treating 3 and 4 as the same as 4 and 3, which undercounts mixed totals. Writing out the six-by-six grid takes seconds and prevents mistakes.",
+   "diagram": "bars([('2', 1, 'faint'), ('3', 2, 'faint'), ('4', 3, 'faint'), ('5', 4, 'faint'), ('6', 5, 'blue'), ('7', 6, 'amber'), ('8', 5, 'blue'), ('9', 4, 'faint'), ('10', 3, 'faint'), ('11', 2, 'faint'), ('12', 1, 'faint')], title='WAYS TO MAKE EACH TOTAL WITH TWO DICE (OF 36)')",
+   "points": [
+    "36 ordered outcomes; six of them sum to 7.",
+    "Ways rise from 1 (total 2) to 6 (total 7), then fall to 1 (total 12).",
+    "Count ordered pairs: 3 then 4 differs from 4 then 3."
+   ]
+  },
+  {
+   "id": "stmaths.16",
+   "q": "You roll a die and win its face value in pounds, but may reroll once and keep the second roll. What is the game worth?",
+   "takeaway": "Reroll whenever the first roll is below the 3.5 average of a fresh roll: keep 4, 5 or 6, and the game is worth £4.25.",
+   "a": "The game is worth £4.25. Work backwards from the last decision. If you reroll, you must keep the second roll, which is worth £3.50 on average. So after the first roll, keep it if it beats £3.50, meaning a 4, 5 or 6, and reroll a 1, 2 or 3. Half the time you reroll and expect £3.50, contributing £1.75. The other half you keep 4, 5 or 6, each with a one-in-six chance, contributing 4 plus 5 plus 6, 15, divided by 6, which is £2.50. The total is £1.75 plus £2.50, £4.25. The common mistakes are ignoring the reroll and answering £3.50, rerolling only a 1, which gives about £3.92, or assuming every final result is 4 or above and answering £5.00. The method, comparing what you have with the expected value of continuing, is the core of many trading puzzles and of real option pricing, where the holder of an option decides whether exercising now beats waiting.",
+   "diagram": "table(['First roll', 'Decision', 'Contribution'], [['1, 2 or 3 (half)', 'Reroll: worth £3.50', '½ × 3.50 = £1.75'], ['4, 5 or 6', 'Keep', '15 ÷ 6 = £2.50'], ['Game value', '', '£4.25']], widths=[140, 160, 140], title='A DIE GAME WITH ONE REROLL')",
+   "choices": [
+    "£4.25",
+    "£3.50",
+    "£3.92",
+    "£5.00"
+   ],
+   "answer": 0,
+   "points": [
+    "Reroll is worth £3.50, so keep 4, 5 or 6.",
+    "½ × £3.50 + (4 + 5 + 6) ÷ 6 = £1.75 + £2.50 = £4.25.",
+    "Work backwards: compare what you hold with the value of continuing."
+   ]
+  },
+  {
+   "id": "stmaths.17",
+   "q": "1% of trades are fraudulent. A system flags 90% of fraudulent trades and 10% of genuine ones. If a trade is flagged, what is the chance it is fraudulent?",
+   "takeaway": "Count it out in 1,000 trades: 9 true flags against 99 false ones, so only 9 in 108, about 8.3%, of flagged trades are fraud.",
+   "a": "The chance is about 8.3%. This is a conditional probability question, usually solved by Bayes' rule, but counting a round number of cases is faster and safer. Take 1,000 trades. One per cent, 10 trades, are fraudulent, and the system flags 90% of them, so 9 true flags. The other 990 are genuine, and 10% of those, 99, are flagged by mistake. In total 108 trades are flagged, and only 9 are fraud: 9 divided by 108 is one in 12, about 8.3%. The common mistake is to answer 90%, confusing the chance a fraud is flagged with the chance a flag is a fraud. Another is 10%, the false alarm rate. The result surprises people because fraud is rare, so even a small false alarm rate on the huge number of genuine trades swamps the true cases. The base rate, how common something is before any evidence, matters enormously, which is why traders ask how often a signal has been right before acting on it.",
+   "diagram": "table(['Of 1,000 trades', 'Flagged', 'Not flagged'], [['Fraud: 10', '9', '1'], ['Genuine: 990', '99', '891'], ['Total', '108', '892']], widths=[160, 140, 140], title='COUNTING INSTEAD OF USING THE FORMULA')",
+   "choices": [
+    "90%",
+    "8.3%",
+    "10%",
+    "50%"
+   ],
+   "answer": 1,
+   "points": [
+    "Of 1,000: 10 fraud, 9 flagged; 990 genuine, 99 flagged.",
+    "9 ÷ 108 ≈ 8.3%.",
+    "Rare events plus false alarms: the base rate dominates."
+   ]
+  },
+  {
+   "id": "stmaths.18",
+   "q": "How many rolls of a die do you expect to need to get a six, and how many coin flips to get two heads in a row?",
+   "takeaway": "An event with probability p takes 1/p tries on average, so six rolls for a six; two heads in a row takes six flips on average.",
+   "a": "If each try succeeds with probability p, independently, the average number of tries until the first success is 1 divided by p. A six has probability one in six, so you expect to need six rolls; a head has probability a half, so two flips. Two heads in a row is harder, because a tail resets progress. Let E be the expected number of flips from the start. The first flip is a tail half the time, after which you start again: that path costs 1 plus E. Otherwise it is a head, and the next flip is either a head, finishing after 2 flips, or a tail, costing 2 plus E. So E equals a half of 1 plus E, plus a quarter of 2, plus a quarter of 2 plus E. Simplifying, E equals 1.5 plus three quarters of E, so a quarter of E is 1.5 and E is 6. Setting up an equation for the expected value from each position, then solving it, is a standard technique for interview puzzles about waiting times and runs.",
+   "points": [
+    "Average tries until success = 1 ÷ p: six rolls for a six.",
+    "Two heads in a row: E = ½(1 + E) + ¼(2) + ¼(2 + E), so E = 6.",
+    "Write an equation for the expected value from each state."
+   ]
+  },
+  {
+   "id": "stmaths.19",
+   "q": "Make me a market on the sum of two dice. How should your quote change if I tell you the first die shows a 5?",
+   "takeaway": "Quote around the expected value, with a width reflecting your uncertainty: 6.5 to 7.5 at first, then 8 to 9 once one die shows 5.",
+   "a": "A market is a bid, the price you will buy at, and an offer, the price you will sell at. Centre it on your estimate of fair value and set the width to reflect uncertainty and the risk that the other side knows more. The expected sum of two dice is 7, so a reasonable first quote is 6.5 bid, 7.5 offered: if you trade at either price often enough, you earn half a point on average per trade. Once you learn the first die is a 5, the expected total becomes 5 plus 3.5, which is 8.5, so you move the quote to about 8 bid, 9 offered. The range of outcomes has also narrowed from 2 to 12 down to 6 to 11, so you could tighten the spread. If the questioner then keeps buying from you, that is information too: they may know something, so raise your quote. Interviewers are testing whether you anchor on expected value, update quickly as information arrives and protect yourself against better-informed counterparties.",
+   "diagram": "table(['Information', 'Fair value', 'Quote'], [['Nothing known', '7', '6.5 – 7.5'], ['First die is 5', '8.5', '8 – 9'], ['Both dice known', 'Exact', 'No market needed']], widths=[160, 120, 160], title='MAKING A MARKET ON TWO DICE')",
+   "points": [
+    "Fair value 7, so quote 6.5–7.5.",
+    "One die shows 5: fair value 5 + 3.5 = 8.5, quote 8–9.",
+    "Tighten as uncertainty falls; move away from one-way flow."
+   ]
+  },
+  {
+   "id": "stmaths.20",
+   "q": "In a market-making game, how should you adjust your quotes after you are repeatedly bought from?",
+   "takeaway": "Repeated buying is information and adds to your short position, so move both bid and offer up and consider widening until the flow balances.",
+   "a": "When someone buys from you at your offer, you sell, so repeated buying leaves you short and exposed if the value turns out high. It is also a signal. In a game where the counterparty may have more information, or in a real market where informed clients trade ahead of news, one-way flow suggests your fair value is too low. The right response is to skew the quote: raise both the bid and the offer, so you are more likely to be sold to, which reduces your position, and less likely to be bought from again. If you were quoting 6.5 to 7.5 and get lifted three times, you might move to 7.5 to 8.5. If you are unsure whether the flow is informed, widening the spread also protects you. This risk is called adverse selection: the trades you get are disproportionately the ones that will lose you money. Interviewers want to see that you manage inventory, update on flow and do not stubbornly hold a price.",
+   "points": [
+    "Being bought from leaves you short; one-way flow is a signal.",
+    "Skew up: raise bid and offer, e.g. 6.5–7.5 to 7.5–8.5.",
+    "Widen if unsure; this guards against adverse selection."
+   ]
+  },
+  {
+   "id": "stmaths.21",
+   "q": "How do you answer a Fermi estimate, such as how many cups of coffee the UK drinks a day?",
+   "takeaway": "Break the problem into factors you can estimate, use round numbers, state assumptions aloud and sanity-check the answer another way.",
+   "a": "A Fermi estimate asks for a number nobody expects you to know, to test structured thinking. Break it into factors, estimate each with round numbers and say assumptions aloud. For coffee: call the UK population 70 million for easy maths. About 80% are adults, 56 million. Suppose two thirds of adults drink coffee, about 37 million. If coffee drinkers average two cups a day, that is roughly 75 million cups a day. Then sanity-check from another angle. If the UK has a few tens of thousands of coffee shops each selling a few hundred cups a day, that covers several million cups, which fits if most coffee is made at home or at work. The interviewer cares about the structure, sensible assumptions and getting the order of magnitude right, not the exact figure. Keep the arithmetic easy, track the zeros carefully, since mistakes of a factor of ten are the common failure, and say which assumption the answer is most sensitive to and how you would refine it.",
+   "diagram": "flow(['UK people\\n70m', '× 80% adults\\n= 56m', '× 2/3 drink\\n≈ 37m', '× 2 cups\\n≈ 75m a day'], title='A FERMI ESTIMATE: CUPS OF COFFEE A DAY')",
+   "points": [
+    "Population 70m × 80% adults × two thirds × 2 cups ≈ 75m.",
+    "Sanity-check from another angle, such as coffee shops.",
+    "Structure and order of magnitude matter, not the exact figure."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stmaths.t1",
+   "q": "Explain how you would quickly work out the expected value of a dice game where you can reroll once.",
+   "a": "Work backwards from the final decision. A reroll must be kept, so it is worth the expected value of one roll, £3.50. After the first roll, keep it only if it beats £3.50, so keep 4, 5 or 6 and reroll 1, 2 or 3. Half the time you reroll, contributing £1.75, and the kept rolls contribute 15 divided by 6, £2.50, so the game is worth £4.25, which is the fair price to pay.",
+   "key": [
+    "work backwards",
+    "expected value",
+    "£4.25",
+    "fair price"
+   ],
+   "ideas": [
+    {
+     "idea": "Work backwards from the final decision.",
+     "match": [
+      [
+       "work backwards"
+      ],
+      [
+       "backward"
+      ],
+      [
+       "last decision"
+      ],
+      [
+       "final decision"
+      ]
+     ]
+    },
+    {
+     "idea": "A reroll is worth the expected value of one roll, £3.50, so keep only rolls above it.",
+     "match": [
+      [
+       "3 50"
+      ],
+      [
+       "expected value"
+      ],
+      [
+       "keep 4"
+      ],
+      [
+       "beats"
+      ]
+     ]
+    },
+    {
+     "idea": "The game is worth £4.25, its fair price.",
+     "match": [
+      [
+       "4 25"
+      ],
+      [
+       "fair price"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t2",
+   "q": "Why do a 50% gain and a 50% loss not cancel out, and what rise is needed after a 20% fall?",
+   "a": "Each percentage applies to a different base. £100 up 50% is £150, and a 50% loss on £150 leaves £75, down 25% overall, so you multiply the growth factors, 1.5 times 0.5 is 0.75. After a 20% fall, £100 becomes £80, and recovering £20 is a 25% rise on the smaller base. The deeper the drawdown, the larger the rise needed, which is why traders cut losses early.",
+   "key": [
+    "different base",
+    "growth factors",
+    "25%",
+    "drawdown"
+   ],
+   "ideas": [
+    {
+     "idea": "Each percentage applies to a different base.",
+     "match": [
+      [
+       "different base"
+      ],
+      [
+       "base"
+      ]
+     ]
+    },
+    {
+     "idea": "Multiply growth factors: 1.5 × 0.5 = 0.75, a 25% loss.",
+     "match": [
+      [
+       "growth factor"
+      ],
+      [
+       "multiply"
+      ],
+      [
+       "0 75"
+      ]
+     ]
+    },
+    {
+     "idea": "After a 20% fall you need 25% to recover.",
+     "match": [
+      [
+       "25%"
+      ],
+      [
+       "smaller base"
+      ]
+     ]
+    },
+    {
+     "idea": "Deeper drawdowns need ever larger recoveries, so cut losses early.",
+     "match": [
+      [
+       "drawdown"
+      ],
+      [
+       "cut losses"
+      ],
+      [
+       "larger the rise"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t3",
+   "q": "How would you convert annual volatility into a typical daily move, and why does the method work?",
+   "a": "Volatility grows with the square root of time, because daily moves are partly random and partly cancel out, assuming volatility is roughly stable and daily returns are uncorrelated. There are about 252 trading days a year, rounded to 256, whose square root is 16. So divide annual volatility by 16: 24% a year is about 1.5% a day. Dividing by 252 in proportion gives an answer far too small.",
+   "key": [
+    "square root",
+    "256",
+    "16",
+    "trading days"
+   ],
+   "ideas": [
+    {
+     "idea": "Volatility scales with the square root of time.",
+     "match": [
+      [
+       "square root"
+      ],
+      [
+       "root of time"
+      ]
+     ]
+    },
+    {
+     "idea": "About 256 trading days a year, and √256 = 16.",
+     "match": [
+      [
+       "256"
+      ],
+      [
+       "trading days"
+      ],
+      [
+       "252"
+      ]
+     ]
+    },
+    {
+     "idea": "Divide annual volatility by 16: 24% becomes about 1.5% a day.",
+     "match": [
+      [
+       "divide",
+       "by 16"
+      ],
+      [
+       "1 5%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t4",
+   "q": "Make a market on the sum of two dice and explain how you would update it.",
+   "a": "The expected value of two dice is 7, so I would quote 6.5 bid and 7.5 offer, earning the spread on average. If I learn one die is a 5, fair value becomes 5 plus 3.5, 8.5, so I move to 8 bid, 9 offer, and can tighten because uncertainty has fallen. If someone keeps buying from me, I skew my quote upwards, since one-way flow may mean they know more, which is adverse selection.",
+   "key": [
+    "expected value",
+    "bid",
+    "skew",
+    "adverse selection"
+   ],
+   "ideas": [
+    {
+     "idea": "Centre the quote on the expected value of 7.",
+     "match": [
+      [
+       "expected value"
+      ],
+      [
+       "fair value"
+      ],
+      [
+       "centre"
+      ]
+     ]
+    },
+    {
+     "idea": "Quote a bid and offer either side, e.g. 6.5 to 7.5.",
+     "match": [
+      [
+       "bid"
+      ],
+      [
+       "offer"
+      ],
+      [
+       "6 5"
+      ]
+     ]
+    },
+    {
+     "idea": "Update as information arrives: one die is 5, so fair value 8.5.",
+     "match": [
+      [
+       "8 5"
+      ],
+      [
+       "update"
+      ],
+      [
+       "learn"
+      ]
+     ]
+    },
+    {
+     "idea": "Skew the quote against one-way flow to avoid adverse selection.",
+     "match": [
+      [
+       "skew"
+      ],
+      [
+       "adverse selection"
+      ],
+      [
+       "one way flow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t5",
+   "q": "Walk through how you would tackle a Fermi estimate in an interview.",
+   "a": "Break the unknown into factors I can estimate, such as population, the share of people who do something and how often. Use round numbers, for example a population of 70 million, and state each assumption aloud so the interviewer can follow. Multiply through carefully, tracking zeros. Then sanity-check the result from a second angle, and say which assumption matters most. The interviewer cares about structure and the order of magnitude, not the exact figure.",
+   "key": [
+    "factors",
+    "round numbers",
+    "sanity-check",
+    "order of magnitude"
+   ],
+   "ideas": [
+    {
+     "idea": "Break the problem into factors you can estimate.",
+     "match": [
+      [
+       "factor"
+      ],
+      [
+       "break"
+      ],
+      [
+       "break down"
+      ]
+     ]
+    },
+    {
+     "idea": "Use round numbers and state assumptions aloud.",
+     "match": [
+      [
+       "round numbers"
+      ],
+      [
+       "assumption"
+      ],
+      [
+       "aloud"
+      ]
+     ]
+    },
+    {
+     "idea": "Sanity-check from a second angle.",
+     "match": [
+      [
+       "sanity check"
+      ],
+      [
+       "second angle"
+      ],
+      [
+       "another angle"
+      ]
+     ]
+    },
+    {
+     "idea": "The order of magnitude matters more than precision.",
+     "match": [
+      [
+       "order of magnitude"
+      ],
+      [
+       "not the exact"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,754 @@
+{
+ "id": "pelbo",
+ "tag": "LBO modelling",
+ "name": "LBO modelling and paper LBOs",
+ "description": "How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.",
+ "intro": "The LBO model is the private equity firm’s core tool: it turns a purchase price, a financing structure and an operating plan into an equity return, and run backwards it tells the firm how much it can bid. Private equity interviews test it twice, once through questions on how the model is built and again through a paper LBO done by hand under time pressure. This deck covers the assumptions, sources and uses, the path from EBITDA to cash, debt schedules, cash sweeps, revolvers, PIK and circularity, then works through paper LBO arithmetic, leverage, sensitivities and the checks that tell you whether a deal really works.",
+ "track": "pe",
+ "level": "advanced",
+ "cards": [
+  {
+   "id": "pelbo.01",
+   "q": "What is an LBO model, and what question is a private equity firm using it to answer?",
+   "takeaway": "An LBO model turns a price, a financing structure and an operating plan into an equity return, and so tells the firm what it can afford to pay.",
+   "a": "A leveraged buyout, or LBO, is the purchase of a company funded largely with borrowed money, and the LBO model is the spreadsheet that tests whether the purchase works for the buyer’s equity. It runs in four blocks. The entry block sets the price and how it is funded. The operating block projects the company’s earnings and cash flow over a holding period, usually three to seven years. The debt schedule tracks how that cash pays interest and repays the borrowing. The exit block applies a sale multiple to the final year’s earnings and works out what the equity is then worth. The outputs are IRR, the annualised return, and MOIC, the multiple of the money invested. Run in reverse, the same model tells the firm the most it can bid while still hitting its target return, which is why it sits at the centre of every bid decision.",
+   "diagram": "flow(['Entry price\\n& funding', 'Operating\\nprojections', 'Debt\\nschedule', 'Exit value\\n& returns'], title='The four blocks of an LBO model')",
+   "points": [
+    "Four blocks: entry price and funding, operating projections, debt schedule, exit valuation.",
+    "Outputs are IRR, the annualised return, and MOIC, the multiple of money invested.",
+    "Run in reverse, it gives the maximum bid that still hits the target return."
+   ]
+  },
+  {
+   "id": "pelbo.02",
+   "q": "What assumptions do you need before you can build an LBO model?",
+   "takeaway": "Deal assumptions (price, debt, fees, hold period, exit) and operating assumptions (growth, margins, capex, working capital, tax) drive everything.",
+   "a": "They fall into two groups. Deal assumptions describe the transaction: the entry multiple, meaning the price as a multiple of EBITDA, earnings before interest, tax, depreciation and amortisation; how much debt lenders will provide, in which tranches and at what interest rates; the fees for advisers and lenders; the holding period; and the exit multiple. Operating assumptions describe the business: revenue growth, EBITDA margin, capital expenditure (spending on equipment and other long-lived assets), the change in working capital (cash tied up in stock and unpaid customer invoices, less what is owed to suppliers) and the tax rate. The operating case usually starts from the management plan, which the sponsor then trims into its own base case and a harsher downside case. The deal assumptions come from the sale process and from lenders’ term sheets. A good answer adds that the exit multiple is normally set at or below the entry multiple, because it is the assumption most easily abused.",
+   "points": [
+    "Deal: entry multiple, debt tranches and rates, fees, holding period, exit multiple.",
+    "Operating: revenue growth, EBITDA margin, capex, working capital change, tax rate.",
+    "Trim the management plan into base and downside cases; set exit multiple at or below entry."
+   ]
+  },
+  {
+   "id": "pelbo.03",
+   "q": "How do you build a sources and uses table for a buyout, and which line is the plug?",
+   "takeaway": "Uses add up the price, any debt refinanced and the fees; sources list the new debt, and sponsor equity fills whatever gap remains.",
+   "a": "Start with uses, everything the deal must pay for. Say the target has £50m of EBITDA and the agreed enterprise value, the value of the whole business before deducting debt, is 10.0x, or £500m. That splits into £400m paid to shareholders for their shares and £100m to repay the existing net debt, which new lenders will insist is cleared. Add £15m of advisory and financing fees and total uses are £515m. Now sources. Lenders will provide 5.0x EBITDA, a £250m term loan. The fund’s equity covers the rest: 515 − 250 = £265m, just over half the funding. Equity is always the plug because the price is set by the seller and the debt by lenders, so the sponsor’s cheque is whatever is still missing. Notice that the fees land on the equity: they create nothing, yet the fund must now earn its return on £265m rather than £250m.",
+   "diagram": "table(['Uses', '£m', 'Sources', '£m'], [['Purchase of shares', '400', 'Term loan (5.0x)', '250'], ['Refinance net debt', '100', 'Sponsor equity', '265'], ['Fees', '15', '', ''], ['Total uses', '515', 'Total sources', '515']], title='Sources and uses for a £500m buyout', widths=[150, 60, 170, 60])",
+   "points": [
+    "Uses: £400m for shares + £100m to repay net debt = £500m EV, plus £15m fees = £515m.",
+    "Sources: £250m term loan at 5.0x; equity 515 − 250 = £265m.",
+    "Equity plugs because the seller sets price and lenders set debt; fees land on equity."
+   ]
+  },
+  {
+   "id": "pelbo.04",
+   "q": "How are transaction and financing fees treated in an LBO model, and why do they matter to returns?",
+   "takeaway": "Fees are funded on day one, mostly by equity; financing fees are spread over the loan’s life, while advisory fees are expensed at completion.",
+   "a": "Both kinds of fee are a use of funds, so they enlarge the equity cheque at completion. They are then treated differently. Financing fees, paid to lenders for arranging the debt, are capitalised and amortised, meaning spread as a non-cash charge over the life of the loan: £6m of fees on a six-year loan is written off at £1m a year. That charge usually reduces taxable profit, and because no cash leaves it is added back in the cash flow, like depreciation. If the loan is repaid early, the unamortised balance is written off at once. Advisory fees for bankers, lawyers and accountants on the acquisition are expensed when the deal completes, so they reduce equity on day one. For returns, size matters more than treatment. Every pound of fees is a pound of equity that earns nothing, so £20m of fees on top of a £300m cheque needs about 7% more exit equity to deliver the same multiple.",
+   "points": [
+    "Both fees are uses that enlarge the equity cheque at completion.",
+    "Financing fees are amortised, e.g. £6m over six years is £1m a year; advisory fees are expensed.",
+    "£20m of fees on £300m needs about 7% more exit equity for the same multiple."
+   ]
+  },
+  {
+   "id": "pelbo.05",
+   "q": "EBITDA is £100m, depreciation £22m, interest £30m, tax 25%, capex £25m, and working capital rises £5m. How much cash is left to repay debt?",
+   "takeaway": "Take EBITDA, subtract interest, cash tax, capex and the increase in working capital: here £28m is left for the lenders.",
+   "a": "EBITDA is a profit figure, not cash, so strip out everything that consumes cash before lenders can be repaid. Interest costs £30m. Tax is charged on profit after depreciation and interest: 100 − 22 − 30 = £48m of taxable profit, so tax at 25% is £12m. Capex is £25m and growth ties up another £5m in working capital. That leaves 100 − 30 − 12 − 25 − 5 = £28m, the levered free cash flow available to repay debt. Depreciation itself is not subtracted, because no cash leaves the business, but it matters because it lowers the tax bill. The wrong answers come from real slips: taxing profit before depreciation gives £22.5m, subtracting depreciation as well as capex double counts the investment and gives £6m, and forgetting working capital gives £33m. Only 28% of the EBITDA survives, which is why sponsors care so much about capex and working capital, not just margin.",
+   "diagram": "waterfall(('EBITDA', 100), [('Interest', -30, 'amber'), ('Tax', -12, 'amber'), ('Capex', -25, 'amber'), ('Working\\ncapital', -5, 'amber')], ('Cash for\\ndebt', 28), title='From EBITDA to cash for debt repayment, £m')",
+   "choices": [
+    "£22.5m",
+    "£6m",
+    "£28m",
+    "£33m"
+   ],
+   "answer": 2,
+   "points": [
+    "Tax: (100 − 22 − 30) × 25% = £12m.",
+    "Cash: 100 − 30 − 12 − 25 − 5 = £28m of levered free cash flow.",
+    "Traps: taxing before depreciation gives £22.5m; deducting depreciation too gives £6m; no working capital gives £33m."
+   ]
+  },
+  {
+   "id": "pelbo.06",
+   "q": "How is the debt schedule laid out in an LBO model, and in what order is cash applied?",
+   "takeaway": "Each tranche rolls from opening to closing balance; cash goes to mandatory repayments first, then any drawn revolver, then a sweep of senior debt.",
+   "a": "The debt schedule gives every tranche its own block of rows: opening balance, mandatory repayment, prepayment from the cash sweep, any PIK interest added, and closing balance, which becomes next year’s opening balance. Interest is calculated tranche by tranche at each one’s own rate. Above the blocks sits a single line, the cash available for debt repayment: free cash flow after interest plus any cash held above the minimum balance. That cash is applied in a fixed order. Mandatory amortisation comes first, because it is contractual. Any drawn revolver is repaid next. Whatever remains sweeps the most senior prepayable debt. Say the company has a £300m term loan at 7% with 1% annual amortisation, a £200m bond at 8%, and £30m available. The loan takes £3m of scheduled repayment and £27m of sweep, closing at £270m, while the bond, which cannot be repaid early without a penalty, stays at £200m. Interest on the opening balances is £21m and £16m. Laid out like this, the schedule shows where every pound went and when each tranche will be repaid.",
+   "diagram": "table(['£m, year 1', 'Term loan', 'Bond'], [['Opening balance', '300', '200'], ['Mandatory repayment', '(3)', '0'], ['Cash sweep', '(27)', '0'], ['Closing balance', '270', '200'], ['Interest on opening', '21 (7%)', '16 (8%)']], title='Debt schedule, all spare cash swept', widths=[200, 120, 120])",
+   "points": [
+    "Each tranche: opening balance, mandatory repayment, sweep, PIK, closing balance; interest at its own rate.",
+    "Order: mandatory amortisation, then revolver, then sweep of senior prepayable debt.",
+    "£30m: loan takes £3m plus £27m, closing £270m; the bond stays at £200m."
+   ]
+  },
+  {
+   "id": "pelbo.07",
+   "q": "What is a cash sweep, and how does it work alongside mandatory debt repayments?",
+   "takeaway": "Scheduled amortisation is paid first; a set share of the cash left over then sweeps to prepay the most senior debt early.",
+   "a": "A loan agreement usually requires two kinds of repayment. Mandatory amortisation is the schedule fixed in advance, for example 1% of a term loan a year, or larger instalments on an amortising bank loan. A cash sweep then requires the borrower to use a percentage of its excess cash flow, the cash left after interest, tax, capex and mandatory repayments, to prepay debt early. A sweep of 50% is common, often stepping down as leverage falls. Say cash available is £40m and mandatory amortisation is £10m. That leaves £30m of excess cash, so a 50% sweep sends £15m to the lenders and the company keeps £15m, which can fund acquisitions or sit on the balance sheet. Sweep cash goes to the most senior prepayable debt first, because bonds and junior loans often cannot be repaid early without a penalty. Many sponsor models simply assume all spare cash repays debt, which is what makes debt fall faster when trading is strong.",
+   "diagram": "waterfall(('Cash\\navailable', 40), [('Mandatory\\nrepayment', -10, 'amber'), ('50% sweep', -15, 'blue')], ('Kept by\\ncompany', 15), title='Applying a 50% cash sweep, £m')",
+   "points": [
+    "Mandatory amortisation is fixed in advance; the sweep takes a share of excess cash flow.",
+    "£40m available − £10m mandatory = £30m excess; a 50% sweep sends £15m to lenders.",
+    "Sweeps go to senior prepayable debt; often step down as leverage falls."
+   ]
+  },
+  {
+   "id": "pelbo.08",
+   "q": "What role does the revolving credit facility play in an LBO model?",
+   "takeaway": "The revolver is the model’s safety valve: it is drawn when cash falls below the minimum and repaid first when cash comes back.",
+   "a": "A revolving credit facility, or revolver, works like a corporate overdraft with a fixed limit: the company can draw, repay and redraw it as needed. In the model it is usually undrawn at completion and kept for liquidity. Each period the model compares cash with a minimum balance the business needs to operate, say £10m. If a weak year leaves cash at £4m, the revolver draws £6m to restore the minimum. When cash flow recovers, the revolver is repaid before any term debt is swept, because repaying it gives up nothing: the line can simply be drawn again if cash runs short. Undrawn amounts carry a commitment fee, a small percentage paid for keeping the line open. The revolver is also a useful warning light. If a downside case needs to draw more than the facility’s limit, the company has run out of liquidity, and the structure needs fixing before anyone signs.",
+   "points": [
+    "A corporate overdraft with a limit, usually undrawn at completion, kept for liquidity.",
+    "Cash £4m against a £10m minimum draws £6m; repaid first when cash recovers.",
+    "Commitment fee on undrawn amounts; exceeding its limit in a downside means the structure needs fixing."
+   ]
+  },
+  {
+   "id": "pelbo.09",
+   "q": "Why does an LBO model often contain a circular reference, and how do you deal with it?",
+   "takeaway": "Interest depends on the debt balance, the balance depends on repayments, and repayments depend on cash after interest: a loop.",
+   "a": "If interest is charged on the average debt balance over the year, the model loops. Interest reduces net income and cash flow, cash flow sets how much debt is repaid, the repayment sets the closing balance, and the closing balance feeds back into the average that interest was charged on. Excel can solve this with iterative calculation, recomputing until the numbers settle, but circular models are fragile: one bad input can spread error values through every sheet. Modellers therefore add a circuit breaker, a switch that temporarily sets interest to zero or to the opening balance so the loop can be broken and rebuilt. The simpler alternative is to charge interest on the opening balance only, which removes the circularity at the cost of slightly overstating interest while debt is being repaid. In a paper LBO in an interview, always use opening balances and say so.",
+   "diagram": "flow(['Interest\\nexpense', 'Cash flow\\nafter interest', 'Debt\\nrepaid', 'Average debt\\nbalance'], title='The loop: average balance drives interest again')",
+   "points": [
+    "Interest on average debt depends on repayment, which depends on cash after interest: a loop.",
+    "Iterative calculation solves it but is fragile, so add a circuit breaker.",
+    "Simpler: charge interest on the opening balance, slightly overstating interest; always do so in paper LBOs."
+   ]
+  },
+  {
+   "id": "pelbo.10",
+   "q": "What is PIK interest, and how does it show up in an LBO model?",
+   "takeaway": "PIK interest is added to the loan instead of paid in cash, so it saves cash today but compounds the amount owed at exit.",
+   "a": "PIK stands for payment in kind: instead of paying interest in cash, the borrower adds it to the principal, so next year’s interest is charged on a larger balance. Take a £100m PIK note at 10%. After one year the company owes £110m, after two £121m and after three £133.1m, without paying a pound of cash. In the model, PIK interest appears in the income statement as an expense, is added back in the cash flow statement because no cash left, and is rolled into the closing debt balance. That makes PIK useful for businesses whose cash needs to go into growth, and for stretching leverage beyond what cash interest could support. The cost arrives at exit: the whole accreted balance must be repaid out of the sale proceeds before the equity gets anything, and PIK rates are higher than cash-pay rates because the lender waits longer and usually ranks lower.",
+   "diagram": "bars([('Start', 100, 'blue'), ('Year 1', 110, 'blue'), ('Year 2', 121, 'blue'), ('Year 3', 133.1, 'amber')], title='£100m PIK note at 10%: amount owed, £m')",
+   "points": [
+    "Interest is added to principal: £100m at 10% becomes £110m, £121m, then £133.1m.",
+    "Expensed in the income statement, added back in cash flow, rolled into closing debt.",
+    "Whole accreted balance is repaid at exit before equity; rates are higher than cash-pay."
+   ]
+  },
+  {
+   "id": "pelbo.11",
+   "q": "Walk me through the steps of a paper LBO.",
+   "takeaway": "Price and fund the deal, project EBITDA and cash, total the debt repaid, value the exit, then compare equity out with equity in.",
+   "a": "A paper LBO is a simplified buyout done by hand, usually in well under half an hour. Work in six steps and say each one aloud. First, entry: EBITDA times the entry multiple gives enterprise value, debt is given as a multiple of EBITDA, and equity is the difference plus any fees. Second, project EBITDA to the exit year using the growth rate. Third, estimate free cash flow each year: EBITDA less interest, tax, capex and working capital, with interest on the opening debt. Fourth, add up that cash and subtract it from the starting debt to get debt at exit. Fifth, exit: exit EBITDA times the exit multiple, less remaining debt, gives exit equity. Sixth, returns: exit equity over entry equity is MOIC, which you convert to IRR with anchors such as 2.0x over five years being about 15% and 3.0x about 25%. Keep a tidy grid on the page and sense-check the answer before announcing it.",
+   "points": [
+    "Entry: EBITDA × multiple gives EV; debt as a multiple; equity is the difference plus fees.",
+    "Project EBITDA, compute free cash flow on opening debt, subtract cumulative cash from debt.",
+    "Exit EBITDA × multiple less debt gives exit equity; MOIC to IRR via anchors."
+   ]
+  },
+  {
+   "id": "pelbo.12",
+   "q": "A sponsor buys £100m of EBITDA at 10.0x with 6.0x of debt. In year 5 EBITDA is £150m, £300m of debt has been repaid and it sells at 10.0x. What are MOIC and IRR?",
+   "takeaway": "Entry equity is £400m and exit equity £1,200m, so the deal returns 3.0x, roughly a 25% IRR over five years.",
+   "a": "Entry: 10.0 × £100m = £1,000m of enterprise value, funded with 6.0 × £100m = £600m of debt, so equity is £400m. Exit: 10.0 × £150m = £1,500m. Debt started at £600m and £300m has been repaid, leaving £300m, so exit equity is 1,500 − 300 = £1,200m. MOIC is 1,200 ÷ 400 = 3.0x, and over five years 3.0x is roughly a 25% IRR (24.6% precisely). The other options are the usual slips. Forgetting the debt paydown leaves £600m of debt and gives 900 ÷ 400 = 2.25x. Forgetting to deduct the remaining debt gives 1,500 ÷ 400 = 3.75x. Dividing exit enterprise value by entry enterprise value gives 1.5x, which is the return on the whole business, not on the sponsor’s equity. That gap, 1.5x for the business against 3.0x for the equity, is leverage doing its work.",
+   "diagram": "table(['', 'Entry', 'Exit'], [['EBITDA', '100', '150'], ['Multiple', '10.0x', '10.0x'], ['Enterprise value', '1,000', '1,500'], ['Debt', '600', '300'], ['Equity', '400', '1,200']], title='Paper LBO, £m', widths=[200, 120, 120])",
+   "choices": [
+    "2.25x, IRR about 18%",
+    "3.0x, IRR about 25%",
+    "3.75x, IRR about 30%",
+    "1.5x, IRR about 8%"
+   ],
+   "answer": 1,
+   "points": [
+    "Entry: £1,000m EV less £600m debt = £400m equity.",
+    "Exit: £1,500m less £300m remaining debt = £1,200m; 1,200 ÷ 400 = 3.0x, about 25%.",
+    "Business returns 1.5x against 3.0x for equity: that gap is leverage."
+   ]
+  },
+  {
+   "id": "pelbo.13",
+   "q": "Which simplifications are acceptable in a paper LBO, and which ones distort the answer?",
+   "takeaway": "Simplify interest, tax and timing freely; never drop fees, remaining debt or working capital if the question gives them.",
+   "a": "Acceptable shortcuts keep the arithmetic manageable without changing the story. Charging interest on the opening debt every year ignores the fall in interest as debt is repaid, which slightly understates cash and errs on the conservative side. Assuming depreciation equals capex lets you skip a line. Rounding tax, or calculating it on EBITDA less depreciation and interest in one step, is fine. Assuming all spare cash repays debt and that the exit happens at a year end is standard. What distorts the answer is dropping anything that moves equity directly. Forgetting fees understates the equity cheque. Forgetting to deduct remaining debt at exit inflates the proceeds. Ignoring working capital in a growing business overstates cash. Assuming an exit multiple above entry without saying so manufactures return. The rule is to state each simplification out loud, say which way it biases the answer, and lean conservative when in doubt.",
+   "points": [
+    "Acceptable: opening-balance interest, depreciation equal to capex, rounded tax, full cash sweep, year-end exit.",
+    "Distorting: forgetting fees, remaining debt at exit, growth working capital, or an unstated higher exit multiple.",
+    "State each simplification, its bias, and lean conservative."
+   ]
+  },
+  {
+   "id": "pelbo.14",
+   "q": "Why does more leverage raise the expected return of a buyout, and what limits how far you can push it?",
+   "takeaway": "Debt shrinks the equity cheque so the same gain sits on less money, but it also adds interest, risk and the chance of losing everything.",
+   "a": "Say a business is bought for £1,000m and sold for £1,500m, and ignore debt paydown to isolate the effect. With no debt, £1,000m of equity becomes £1,500m: 1.5x. With 50% debt, £500m of equity becomes 1,500 − 500 = £1,000m: 2.0x. With 70% debt, £300m becomes £800m: about 2.7x. The business made the same profit each time; the lenders’ fixed claim concentrated it on a smaller cheque. Three things stop you going further. Interest rises with the debt and eats the cash that was meant to repay it, so the real gain from extra leverage is smaller than this. Lenders cap leverage by multiples of EBITDA and by interest cover, and each extra layer of debt is more expensive. And the downside gets worse: if the business sells for £800m instead, the 70% structure returns £100m, a third of the equity, while the unlevered buyer keeps 80% of its money.",
+   "diagram": "bars([('No debt', 1.5, 'faint'), ('50% debt', 2.0, 'blue'), ('70% debt', 2.7, 'amber')], title='MOIC on the same £500m gain', unit='x')",
+   "points": [
+    "£1,000m bought, £1,500m sold: no debt 1.5x, 50% debt 2.0x, 70% debt about 2.7x.",
+    "Interest eats repayment cash; lenders cap multiples and interest cover; extra layers cost more.",
+    "Downside: a £800m sale leaves the 70% structure with £100m, a third of equity."
+   ]
+  },
+  {
+   "id": "pelbo.15",
+   "q": "How do you read an LBO sensitivity table of entry against exit multiple, and why does a turn at entry hurt more than a turn at exit?",
+   "takeaway": "The entry price sets the size of the equity cheque, so one extra turn paid at entry moves IRR more than one turn lost at exit.",
+   "a": "Take £100m of EBITDA growing to £150m over five years, with £600m of debt of which £300m is repaid, and the debt held at £600m whatever the price. The table shows IRR with entry multiples down the side and exit multiples across the top. At 10.0x in and out the IRR is 24.6%. Paying 11.0x instead lifts the equity cheque from £400m to £500m and cuts IRR to 19.1%, a fall of 5.5 points. Exiting at 9.0x instead cuts exit equity from £1,200m to £1,050m and IRR to 21.3%, a fall of 3.3 points. The entry turn hurts more because extra price is funded entirely with equity, so it enlarges the base the return is measured on today, whereas a lower exit only trims proceeds five years later. Read the diagonal where entry equals exit first, then see how fast returns fall towards the bottom left.",
+   "diagram": "table(['Entry vs exit', '9.0x exit', '10.0x exit', '11.0x exit'], [['9.0x entry', '28.5%', '32.0%', '35.1%'], ['10.0x entry', '21.3%', '24.6%', '27.5%'], ['11.0x entry', '16.0%', '19.1%', '22.0%']], title='Five-year IRR by entry and exit multiple', widths=[140, 100, 100, 100])",
+   "points": [
+    "10.0x in and out gives 24.6%; 11.0x entry cuts IRR to 19.1%, down 5.5 points.",
+    "9.0x exit cuts exit equity to £1,050m and IRR to 21.3%, down 3.3 points.",
+    "Extra entry price is all equity, enlarging today's base; read the diagonal first."
+   ]
+  },
+  {
+   "id": "pelbo.16",
+   "q": "How do you get from exit enterprise value to the equity a sponsor actually receives?",
+   "takeaway": "Subtract every claim that ranks ahead of the shareholders, including accrued PIK and exit costs, and add back any cash the business holds.",
+   "a": "Exit enterprise value is what the buyer pays for the whole business, and the shareholders get only what is left after every other claim. Say exit enterprise value is £1,500m. Senior debt still outstanding is £300m. A PIK note has grown with accrued interest to £133m and must be repaid in full. The company holds £20m of cash, which adds to what the shareholders receive. Exit costs, the advisory fees on the sale, are £15m. Equity proceeds are 1,500 − 300 − 133 + 20 − 15 = £1,072m. Then check who shares that figure: management usually holds a slice through an incentive plan, and co-investors take theirs pro rata, so the fund’s own proceeds are smaller still. The common error is to deduct only the senior debt and forget the PIK accretion, which here would overstate equity by £133m and the multiple with it.",
+   "diagram": "waterfall(('Exit EV', 1500), [('Senior\\ndebt', -300, 'amber'), ('PIK note', -133, 'amber'), ('Cash', 20, 'green'), ('Exit\\ncosts', -15, 'amber')], ('Equity', 1072), title='Exit bridge, £m')",
+   "points": [
+    "Deduct remaining debt, including accreted PIK, add cash, deduct exit costs.",
+    "1,500 − 300 − 133 + 20 − 15 = £1,072m.",
+    "Then share with management and co-investors; forgetting PIK overstates equity by £133m."
+   ]
+  },
+  {
+   "id": "pelbo.17",
+   "q": "Exit equity is £1,200m on £400m invested over five years, and management’s incentive plan takes 10% of exit equity. What MOIC and IRR does the sponsor get?",
+   "takeaway": "Management’s share comes off the top: the sponsor keeps £1,080m, or 2.7x, and its IRR falls from about 25% to about 22%.",
+   "a": "Sponsors give the management team a meaningful stake, often as sweet equity: ordinary shares bought cheaply, because most of the sponsor’s money goes into loan notes or preference shares that rank ahead and carry a fixed return. Management’s slice is small at entry but captures a large share of any upside. In the model it appears as dilution at exit. Here management takes 10% of £1,200m, or £120m, so the sponsor receives £1,080m on £400m: 2.7x, and an IRR of 22.0% against 24.6% before the plan. Taking 10% of the £800m gain instead of the whole equity gives 2.8x, and dividing the 170% gain by five years gives a simple, not compound, 34%. Some plans add ratchets that raise management’s share when returns pass a threshold, so dilution is largest in the best outcomes. Committees accept the cost because aligned management is one of the strongest drivers of the return itself.",
+   "diagram": "waterfall(('Exit\\nequity', 1200), [('Management\\n10%', -120, 'amber')], ('Sponsor\\n2.7x', 1080), title='SPONSOR SHARE OF EXIT EQUITY, £M')",
+   "choices": [
+    "3.0x, IRR about 25%",
+    "2.8x, IRR about 23%",
+    "2.7x, IRR about 34%",
+    "2.7x, IRR about 22%"
+   ],
+   "answer": 3,
+   "points": [
+    "Management takes 10% × £1,200m = £120m, leaving £1,080m.",
+    "1,080 ÷ 400 = 2.7x; IRR about 22.0% versus 24.6% before the plan.",
+    "Traps: 2.8x applies 10% to the gain only; 34% is simple interest."
+   ]
+  },
+  {
+   "id": "pelbo.18",
+   "q": "How do you build a downside case for an LBO, and what is it testing?",
+   "takeaway": "The downside case asks whether the company survives a bad but plausible stretch without breaching covenants or running out of cash.",
+   "a": "A downside case replaces the management plan with a credible bad scenario, often modelled on how the business traded through its last downturn. Say the base case grows EBITDA from £100m to about £134m over five years. A downside might have EBITDA fall to £85m in year two before recovering to £105m by year five, with weaker working capital as customers pay later. You then test three things. Liquidity: does cash stay above the minimum, and is the revolver large enough to cover the gap? Covenants: if the loan has a leverage test, does net debt divided by EBITDA stay inside the limit, and with how much room? Returns: does the sponsor at least get its money back? A deal can live with a low IRR in the downside, but not with a liquidity crisis, because that hands control to the lenders. It is the case lenders and investment committees read most closely.",
+   "diagram": "line([('Base case', [100, 106, 112, 119, 126, 134], 'blue'), ('Downside', [100, 92, 85, 92, 99, 105], 'amber')], ['Entry', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5'], title='EBITDA, base case vs downside, £m')",
+   "points": [
+    "Use a credible bad scenario, often the last downturn, e.g. EBITDA £100m to £85m then £105m.",
+    "Test liquidity and revolver size, covenant headroom, and whether the sponsor gets its money back.",
+    "Low IRR is tolerable; a liquidity crisis hands control to lenders."
+   ]
+  },
+  {
+   "id": "pelbo.19",
+   "q": "What checks would you run on an LBO model before trusting its output?",
+   "takeaway": "Check that it balances, that debt and cash behave sensibly, that the circularity is stable, and that returns reconcile to a simple attribution.",
+   "a": "Start with the mechanics. The balance sheet must balance in every year and sources must equal uses. Debt balances should never go negative, the sweep should never take cash below the minimum, and the revolver should never exceed its limit. Switch the circuit breaker off and on to confirm the circularity settles back to the same answer. Then check the economics. Free cash flow as a share of EBITDA should be plausible for the sector, and capex should not sit below depreciation for years without a reason, since that implies the asset base is shrinking. Tax should be paid when the business is profitable. The exit should deduct all debt, including accrued PIK and any revolver drawn. Finally, reconcile returns: the equity gain should equal the change in enterprise value plus the reduction in net debt, less fees. If a quick paper LBO on the same inputs gives a very different answer, assume the model is wrong until proved otherwise.",
+   "points": [
+    "Mechanics: balance sheet balances, sources equal uses, no negative debt, revolver within limit.",
+    "Economics: plausible cash conversion, capex not below depreciation for long, all debt deducted.",
+    "Reconcile equity gain to EV change plus debt reduction less fees; cross-check with a paper LBO."
+   ]
+  },
+  {
+   "id": "pelbo.20",
+   "q": "What makes an LBO work, and what would you check first on a deal that looks attractive?",
+   "takeaway": "A deal works if it clears the target return in the base case without multiple expansion and survives a realistic downside.",
+   "a": "A buyout works when four things line up. The price is sensible relative to the cash the business generates, so the equity cheque is not too large. The cash flows are steady enough to carry meaningful debt and pay it down. There is a credible plan to grow EBITDA through pricing, volume, margin or acquisitions. And there is a plausible buyer at exit. Funds commonly look for something like a 20% to 25% gross IRR and 2.5x to 3.0x MOIC in the base case, with gross meaning before the fund’s fees and carried interest. On a deal that looks attractive, check where the return comes from first. If it disappears when the exit multiple is set equal to entry, the deal is a bet on markets. Next, check the downside case for covenant breaches and liquidity. Then check that the EBITDA you are paying for is real, because diligence findings feed straight into every number in the model.",
+   "points": [
+    "Sensible price, steady cash flows, a credible EBITDA growth plan and a plausible exit buyer.",
+    "Targets: about 20% to 25% gross IRR and 2.5x to 3.0x MOIC.",
+    "Check returns with exit equal to entry, then downside covenants and liquidity, then real EBITDA."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "pelbo.t1",
+   "q": "Explain how a sources and uses table is put together for a leveraged buyout and why sponsor equity is called the plug.",
+   "a": "Uses list everything the deal must fund: the purchase of the target’s shares, the refinancing of existing net debt, which together make up the enterprise value, and the advisory and financing fees. Sources list where the money comes from: each tranche of new debt, sized by lenders as a multiple of EBITDA, and the sponsor’s equity. The two columns must be equal. Equity is the plug because the price is set in negotiation with the seller and the debt is set by lenders, so the equity cheque is simply whatever is still missing. Fees therefore increase the equity cheque without creating value, which lowers returns.",
+   "key": [
+    "enterprise value",
+    "fees",
+    "debt",
+    "plug"
+   ],
+   "ideas": [
+    {
+     "idea": "Uses are the share purchase plus refinancing net debt, which make up enterprise value, plus fees.",
+     "match": [
+      [
+       "uses"
+      ],
+      [
+       "enterprise value"
+      ],
+      [
+       "refinanc"
+      ],
+      [
+       "purchase price"
+      ],
+      [
+       "existing debt"
+      ]
+     ]
+    },
+    {
+     "idea": "Sources are the new debt tranches, sized by lenders as a multiple of EBITDA, plus sponsor equity.",
+     "match": [
+      [
+       "sources"
+      ],
+      [
+       "tranche"
+      ],
+      [
+       "multiple",
+       "ebitda"
+      ],
+      [
+       "new debt"
+      ],
+      [
+       "term loan"
+      ]
+     ]
+    },
+    {
+     "idea": "The two columns must be equal.",
+     "match": [
+      [
+       "equal"
+      ],
+      [
+       "balance"
+      ],
+      [
+       "match"
+      ],
+      [
+       "same total"
+      ]
+     ]
+    },
+    {
+     "idea": "Equity is the plug because the seller sets price and lenders set debt; fees enlarge it and cut returns.",
+     "match": [
+      [
+       "plug"
+      ],
+      [
+       "balancing"
+      ],
+      [
+       "whatever",
+       "missing"
+      ],
+      [
+       "residual"
+      ],
+      [
+       "fees"
+      ],
+      [
+       "remainder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelbo.t2",
+   "q": "A target has £100m of EBITDA. Talk through how that becomes cash that can repay acquisition debt, and which items people most often get wrong.",
+   "a": "EBITDA is a profit measure, so you subtract everything that uses cash before the lenders can be repaid. Deduct interest on the acquisition debt, then cash tax, which is calculated on profit after depreciation and interest, so depreciation lowers the tax bill even though it is not itself a cash cost. Then deduct capex, the spending on long-lived assets, and any increase in working capital, the cash tied up in stock and receivables as the business grows. What remains is levered free cash flow, available to repay debt. Common mistakes are taxing EBITDA directly, subtracting depreciation as well as capex, and forgetting working capital.",
+   "key": [
+    "interest",
+    "tax",
+    "capex",
+    "working capital"
+   ],
+   "ideas": [
+    {
+     "idea": "Deduct interest on the acquisition debt.",
+     "match": [
+      [
+       "interest"
+      ],
+      [
+       "debt service"
+      ],
+      [
+       "financing cost"
+      ],
+      [
+       "coupon"
+      ]
+     ]
+    },
+    {
+     "idea": "Deduct cash tax, calculated after depreciation and interest, so depreciation lowers tax.",
+     "match": [
+      [
+       "tax"
+      ],
+      [
+       "hmrc"
+      ],
+      [
+       "depreciation",
+       "shield"
+      ]
+     ]
+    },
+    {
+     "idea": "Deduct capex and any increase in working capital; the rest is levered free cash flow.",
+     "match": [
+      [
+       "capex"
+      ],
+      [
+       "capital expenditure"
+      ],
+      [
+       "working capital"
+      ],
+      [
+       "free cash flow"
+      ],
+      [
+       "fcf"
+      ],
+      [
+       "nwc"
+      ]
+     ]
+    },
+    {
+     "idea": "Common mistakes: taxing EBITDA directly, subtracting depreciation as well as capex, forgetting working capital.",
+     "match": [
+      [
+       "mistake"
+      ],
+      [
+       "double count"
+      ],
+      [
+       "wrong"
+      ],
+      [
+       "error"
+      ],
+      [
+       "forget"
+      ],
+      [
+       "taxing ebitda"
+      ],
+      [
+       "depreciation",
+       "capex"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelbo.t3",
+   "q": "What is a cash sweep, and why does it matter to the sponsor’s returns?",
+   "a": "A cash sweep is a loan term requiring the borrower to use a set share of its excess cash, the cash left after interest, tax, capex and mandatory repayments, to prepay debt early. It is applied after the mandatory scheduled amortisation and usually goes to the most senior prepayable tranche first. It matters to the sponsor because exit equity is enterprise value less net debt, so every pound of debt repaid becomes a pound of equity value at exit even if the business is worth no more. It also cuts future interest, which frees more cash for repayment, and it lowers leverage, which reduces risk.",
+   "key": [
+    "excess cash",
+    "mandatory",
+    "senior",
+    "equity value"
+   ],
+   "ideas": [
+    {
+     "idea": "A sweep forces a set share of excess cash, after interest, tax, capex and mandatory repayments, to prepay debt.",
+     "match": [
+      [
+       "excess cash"
+      ],
+      [
+       "spare cash"
+      ],
+      [
+       "surplus cash"
+      ],
+      [
+       "prepay"
+      ],
+      [
+       "sweep"
+      ],
+      [
+       "percentage",
+       "cash"
+      ]
+     ]
+    },
+    {
+     "idea": "It comes after mandatory amortisation and goes to the most senior prepayable tranche first.",
+     "match": [
+      [
+       "mandatory"
+      ],
+      [
+       "amortis"
+      ],
+      [
+       "senior"
+      ],
+      [
+       "scheduled"
+      ]
+     ]
+    },
+    {
+     "idea": "Exit equity is EV less net debt, so each pound repaid becomes a pound of equity value.",
+     "match": [
+      [
+       "equity value"
+      ],
+      [
+       "exit equity"
+      ],
+      [
+       "net debt"
+      ],
+      [
+       "pound for pound"
+      ],
+      [
+       "deleverag"
+      ]
+     ]
+    },
+    {
+     "idea": "It also cuts future interest and lowers leverage, reducing risk.",
+     "match": [
+      [
+       "interest"
+      ],
+      [
+       "leverage"
+      ],
+      [
+       "reduce",
+       "risk"
+      ],
+      [
+       "lower",
+       "risk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelbo.t4",
+   "q": "What is a downside case in an LBO model, and what must it show before a sponsor signs?",
+   "a": "A downside case replaces the management plan with a credible bad scenario, often based on how the business traded in its last downturn, such as EBITDA falling for two years while customers pay more slowly. It tests three things. Liquidity: whether cash stays above the minimum the business needs and the revolver is large enough to cover any gap. Covenants: whether leverage stays inside the lenders’ limits, and with how much headroom. Returns: whether the sponsor at least gets its money back. A low IRR in the downside is tolerable; running out of cash is not, because it hands control of the company to the lenders.",
+   "key": [
+    "liquidity",
+    "revolver",
+    "covenants",
+    "money back"
+   ],
+   "ideas": [
+    {
+     "idea": "A downside case is a credible bad scenario, often based on the last downturn.",
+     "match": [
+      [
+       "downturn"
+      ],
+      [
+       "recession"
+      ],
+      [
+       "bad scenario"
+      ],
+      [
+       "stress"
+      ],
+      [
+       "pessimis"
+      ],
+      [
+       "worse"
+      ],
+      [
+       "fall"
+      ]
+     ]
+    },
+    {
+     "idea": "Liquidity: cash stays above the minimum and the revolver covers any gap.",
+     "match": [
+      [
+       "liquidity"
+      ],
+      [
+       "revolv"
+      ],
+      [
+       "rcf"
+      ],
+      [
+       "run out"
+      ],
+      [
+       "minimum cash"
+      ],
+      [
+       "cash",
+       "minimum"
+      ]
+     ]
+    },
+    {
+     "idea": "Covenants: leverage stays inside lenders' limits with headroom.",
+     "match": [
+      [
+       "covenant"
+      ],
+      [
+       "headroom"
+      ],
+      [
+       "breach"
+      ]
+     ]
+    },
+    {
+     "idea": "Returns: the sponsor at least gets its money back; low IRR is tolerable, running out of cash is not.",
+     "match": [
+      [
+       "money back"
+      ],
+      [
+       "capital back"
+      ],
+      [
+       "1 0x"
+      ],
+      [
+       "lose",
+       "money"
+      ],
+      [
+       "return",
+       "capital"
+      ],
+      [
+       "low irr"
+      ],
+      [
+       "irr"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelbo.t5",
+   "q": "Why can PIK debt make a leveraged buyout look healthier in its early years than it really is?",
+   "a": "PIK means payment in kind: the interest is added to the principal rather than paid in cash. In the early years the company shows strong cash flow and comfortable liquidity, because no cash interest leaves the business. But the balance compounds, so a £100m note at 10% is £133.1m after three years and keeps growing, and the whole accreted amount must be repaid at exit before the equity receives anything. PIK lenders also charge a higher rate than cash-pay lenders because they wait longer and usually rank lower. The result is that cash metrics flatter the deal while exit equity is quietly eroded.",
+   "key": [
+    "payment in kind",
+    "compounds",
+    "exit",
+    "higher rate"
+   ],
+   "ideas": [
+    {
+     "idea": "PIK interest is added to the principal instead of paid in cash.",
+     "match": [
+      [
+       "payment in kind"
+      ],
+      [
+       "pik"
+      ],
+      [
+       "added",
+       "principal"
+      ],
+      [
+       "accru"
+      ],
+      [
+       "roll"
+      ]
+     ]
+    },
+    {
+     "idea": "Early cash flow and liquidity look strong because no cash interest is paid.",
+     "match": [
+      [
+       "cash flow"
+      ],
+      [
+       "liquidity"
+      ],
+      [
+       "no cash"
+      ],
+      [
+       "early"
+      ],
+      [
+       "non cash"
+      ]
+     ]
+    },
+    {
+     "idea": "The balance compounds, e.g. £100m at 10% becomes £133.1m in three years.",
+     "match": [
+      [
+       "compound"
+      ],
+      [
+       "grow"
+      ],
+      [
+       "133"
+      ],
+      [
+       "accret"
+      ],
+      [
+       "snowball"
+      ]
+     ]
+    },
+    {
+     "idea": "The accreted amount is repaid at exit before equity, and PIK rates are higher, eroding exit equity.",
+     "match": [
+      [
+       "exit"
+      ],
+      [
+       "higher rate"
+      ],
+      [
+       "more expensive"
+      ],
+      [
+       "erod"
+      ],
+      [
+       "repaid",
+       "before"
+      ],
+      [
+       "higher",
+       "interest"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,831 @@
+{
+ "id": "lbo",
+ "tag": "LBO",
+ "name": "LBO",
+ "description": "Why leveraged buyouts work, how they are financed, and the paper LBO maths behind sponsor returns.",
+ "intro": "A leveraged buyout is the purchase of a company funded largely with debt that the company itself repays, with a private equity sponsor providing the equity. Banks earn fees across the whole life of a buyout, from advising on the sale and arranging the debt to running the exit, so analysts are expected to understand the mechanics and do the maths quickly. This deck covers why leverage magnifies returns, how a buyout is structured, sources and uses, the layers of debt and how lenders size them, then works one paper LBO from entry to exit: cash sweep, MOIC and IRR, returns attribution, exit sensitivity, the maximum price a sponsor can pay and the effect of a dividend recap.",
+ "track": "ib",
+ "level": "advanced",
+ "cards": [
+  {
+   "id": "iblbo.01",
+   "q": "What is a leveraged buyout, and why does it matter to an investment banker?",
+   "takeaway": "An LBO is the purchase of a company funded mostly with debt that the company itself repays; banks advise on it, lend into it and sell it later.",
+   "a": "In a leveraged buyout a private equity firm, called the sponsor, buys a whole company using a modest cheque from its fund and a much larger amount of borrowed money. The debt sits on the acquired company and is repaid from that company's own cash flow over a holding period of roughly three to seven years, after which the sponsor sells. Because lenders' returns are capped at their interest, most of the gain in value lands on the sponsor's small equity slice. For a bank this is a large source of business. M&A teams advise sponsors buying and selling companies, leveraged finance teams arrange and underwrite the loans and bonds, and capital markets teams float portfolio companies on exit. Bankers also run LBO analysis on almost every sale to estimate what a financial buyer could afford to pay, which often sets a floor on the price.",
+   "points": [
+    "Sponsor buys with a modest fund cheque and much borrowed money, held three to seven years.",
+    "Lenders' returns are capped, so most value gain lands on the sponsor's equity.",
+    "Banks advise, underwrite debt and run exits; LBO analysis often sets a price floor."
+   ]
+  },
+  {
+   "id": "iblbo.02",
+   "q": "Why does debt magnify the equity return in a buyout, in both directions?",
+   "takeaway": "Lenders have a fixed claim, so every pound of change in the company's value lands on the thin slice of equity underneath them.",
+   "a": "Take a company bought for £1,000m with £700m of debt and £300m of equity. If it is later sold for £1,300m, the lenders are repaid their £700m and the equity receives £600m: a 30% rise in the business has doubled the sponsor's money. If it sells for only £700m, the lenders take everything and the equity is worth nothing, wiped out by a 30% fall. The same logic applies to a house bought with a mortgage, where a small deposit captures the whole change in the house price. The lenders' claim does not move with the business, so all the variation is absorbed by the equity, and the smaller the equity slice, the bigger the swing. That is why leverage is the engine of buyout returns and also its main risk: it turns a solid business into a fragile one if trading falls short.",
+   "diagram": "table(['Exit value', 'Change', 'Equity', 'Equity return'], [['£1,300m', '+30%', '£600m', '+100%'], ['£1,000m', '0%', '£300m', '0%'], ['£700m', '−30%', '£0m', '−100%']], widths=[110, 100, 110, 120], title='£700M OF DEBT, £300M OF EQUITY')",
+   "points": [
+    "£1,000m bought with £700m debt: sold at £1,300m, equity doubles from £300m to £600m.",
+    "Sold at £700m, lenders take everything and equity is wiped out.",
+    "The smaller the equity slice, the bigger the swing; leverage is engine and main risk."
+   ]
+  },
+  {
+   "id": "iblbo.03",
+   "q": "How is a leveraged buyout structured, and whose balance sheet carries the debt?",
+   "takeaway": "The sponsor sets up a new holding company that borrows and buys the target, so the debt is serviced by the target's own cash flow.",
+   "a": "The sponsor forms a new company, often called Bidco, whose only job is to buy the target. Bidco is funded with the sponsor's equity on top and loans and bonds underneath, and uses the combined money to buy the target's shares and repay its existing debt. After completion the target is a subsidiary of Bidco. Its cash flows, passed up as dividends or intercompany loans, pay the interest and repay the principal, and the target usually guarantees the debt and gives lenders security over its assets. The sponsor's fund does not normally guarantee anything. If the business fails, lenders can take the company but cannot pursue the fund for the shortfall, so the sponsor's maximum loss is its equity cheque. This structure is why lenders focus so hard on the target's cash flow and assets, and why the sponsor cares about the debt's terms as much as its price.",
+   "diagram": "flow(['Sponsor\\nforms Bidco', 'Bidco raises\\ndebt + equity', 'Bidco buys\\nthe target', 'Target cash\\nrepays debt', 'Sponsor\\nsells'], title='HOW A BUYOUT FITS TOGETHER')",
+   "points": [
+    "Bidco, funded by equity and debt, buys the shares and repays existing debt.",
+    "Target cash flows pay interest; target guarantees the debt and gives security over assets.",
+    "The fund guarantees nothing, so the sponsor's maximum loss is its equity cheque."
+   ]
+  },
+  {
+   "id": "iblbo.04",
+   "q": "What makes a company a good LBO candidate?",
+   "takeaway": "Predictable cash flow first, then low capex needs, a defensible market position, assets lenders can lend against and room to improve.",
+   "a": "Predictable cash flow comes first, because interest and repayments fall due whether trading is good or bad. Recurring revenue, long contracts and a spread of customers all help. Low capital expenditure matters next: a business that must keep reinvesting heavily just to stand still has less cash for its lenders. A defensible market position, through brand, scale or switching costs, protects margins over a five-year hold. Hard assets such as property or equipment give lenders security and support more borrowing, and little existing debt leaves room to add more. Finally, a sponsor wants something it can improve: costs to cut, a fragmented market to consolidate through bolt-on acquisitions, or a division neglected inside a larger group. Poor candidates are the mirror image: highly cyclical earnings, heavy capex, early-stage losses, or a business already priced for perfection with nothing left to fix.",
+   "points": [
+    "Recurring revenue, long contracts and spread customers make cash flow predictable.",
+    "Low capex, defensible position, hard assets for security, little existing debt.",
+    "Room to improve: cost cuts, bolt-ons in fragmented markets, neglected divisions."
+   ]
+  },
+  {
+   "id": "iblbo.05",
+   "q": "What is a sources and uses table, and what has to be true of it?",
+   "takeaway": "Uses are everything the deal pays for, sources are where the money comes from, the two must tie, and sponsor equity is the plug.",
+   "a": "Uses list every pound the transaction must fund: the price paid for the target's shares, the repayment of its existing debt, which new lenders almost always insist on, and fees for advisers and financing. Sources list where the money comes from: each tranche of new debt, the sponsor's equity, sometimes cash already on the target's balance sheet, and occasionally shares rolled over by management. Say the business is bought for £800m on a debt-free basis, made up of £650m for the shares and £150m to clear existing debt, plus £20m of fees, so uses total £820m. Lenders provide £400m of senior loans and £100m of high-yield bonds, and the sponsor's equity fills the gap: £820m − £500m = £320m. The columns must match exactly. In practice you fix the price and the debt the lenders will offer, and the equity is whatever remains.",
+   "diagram": "table(['Sources', '£m', 'Uses', '£m'], [['Senior loans', '400', 'Buy the shares', '650'], ['High-yield bonds', '100', 'Repay old debt', '150'], ['Sponsor equity', '320', 'Fees', '20'], ['Total', '820', 'Total', '820']], widths=[130, 80, 150, 80], title='SOURCES AND USES')",
+   "points": [
+    "Uses: shares £650m + existing debt £150m + fees £20m = £820m.",
+    "Sources: £400m senior loans + £100m bonds = £500m of debt.",
+    "Equity plug: £820m - £500m = £320m."
+   ]
+  },
+  {
+   "id": "iblbo.06",
+   "q": "What layers of debt sit in an LBO capital structure, and how do they differ?",
+   "takeaway": "Senior secured debt is paid first and costs least; each layer below takes more risk, charges more and is repaid later, with equity last.",
+   "a": "At the top are senior secured loans, backed by the company's assets and repaid first in an insolvency, so they carry the lowest interest rate. They usually include a revolving credit facility, an overdraft-like line for working capital, and term loans, some amortising each year and some repaid in one bullet at maturity. Below them may sit second-lien loans, secured on the same assets but ranking behind. High-yield bonds come next: often unsecured or junior, paying a fixed coupon, with fewer restrictions and a bullet repayment. Mezzanine debt is lower still and often pays PIK interest, payment in kind, where interest is added to the amount owed rather than paid in cash, sometimes with warrants attached. The sponsor's equity is at the bottom and receives only what is left. Layering lets the sponsor borrow more in total than any single lender would provide, because each layer is priced for its own risk.",
+   "diagram": "table(['Layer', 'Ranking', 'Cost', 'Repaid'], [['Senior loans', 'First', 'Lowest', 'Amortising/bullet'], ['Second lien', 'Second', 'Higher', 'Bullet'], ['High-yield bond', 'Junior', 'Higher still', 'Bullet'], ['Mezzanine / PIK', 'Subordinated', 'Highest debt', 'Bullet'], ['Sponsor equity', 'Last', 'Highest', 'Residual']], widths=[120, 100, 100, 120], title='THE LBO CAPITAL STRUCTURE')",
+   "points": [
+    "Senior secured: revolver and term loans, amortising or bullet, cheapest and repaid first.",
+    "Second lien, then high-yield bonds (fixed coupon, bullet), then mezzanine with PIK and warrants.",
+    "Layering lets a sponsor borrow more in total, each layer priced for its risk."
+   ]
+  },
+  {
+   "id": "iblbo.07",
+   "q": "How do lenders decide how much debt a buyout can carry?",
+   "takeaway": "Lenders size debt off cash flow, using leverage (debt ÷ EBITDA) and interest cover (EBITDA ÷ interest), not off the price paid.",
+   "a": "Lenders care whether the company can pay them back, not what the sponsor paid, so they size debt as a multiple of EBITDA, earnings before interest, tax, depreciation and amortisation, a rough proxy for operating cash flow. A company with £100m of EBITDA borrowing £500m is at 5.0x leverage. They then check interest cover: at 7% the £500m costs £35m a year, so EBITDA covers interest 100 ÷ 35 = 2.9 times. How far lenders will go depends on the business, with stable subscription revenue supporting more debt than a cyclical manufacturer, and on the credit market at the time, since appetite rises and falls with the economy. They also look at whether free cash flow can repay a meaningful share of the debt over the loan's life. A sponsor wants as much debt as is safe, because more debt means a smaller equity cheque and a higher return, but too much leaves no room for a bad year.",
+   "points": [
+    "£500m on £100m EBITDA is 5.0x leverage.",
+    "At 7%, interest is £35m: cover 100 ÷ 35 = 2.9 times.",
+    "Capacity depends on business stability and credit market appetite; too much leaves no room."
+   ]
+  },
+  {
+   "id": "iblbo.08",
+   "q": "What are covenants in buyout debt, and why do sponsors negotiate them as hard as the interest rate?",
+   "takeaway": "Covenants are the conditions attached to a loan; breaching one is a default that hands lenders control over the outcome.",
+   "a": "Covenants are promises written into the loan documents. Maintenance covenants require the borrower to pass a financial test every quarter, typically leverage below a set level, say 6.0x EBITDA, or interest cover above one. Incurrence covenants apply only when the company does something specific, such as raising more debt, paying a dividend or making an acquisition, and block it unless a test is met. Breaching a covenant is an event of default, which lets lenders demand repayment, reprice the loan or extract fees, and in serious cases push towards a restructuring in which they take control. That is why headroom, the gap between the forecast and the covenant level, matters as much as the coupon: a business at 5.0x leverage with a 6.0x test can absorb about a 17% fall in EBITDA before breaching. Loans with no maintenance tests are called covenant-lite, and how common they are varies with the credit cycle.",
+   "points": [
+    "Maintenance covenants test quarterly, e.g. leverage below 6.0x; incurrence covenants block specific actions.",
+    "Breach lets lenders demand repayment, reprice, extract fees or take control.",
+    "5.0x against a 6.0x test absorbs about a 17% EBITDA fall; covenant-lite has no maintenance tests."
+   ]
+  },
+  {
+   "id": "iblbo.09",
+   "q": "What roles does an investment bank play in a leveraged buyout?",
+   "takeaway": "Banks advise the seller and the sponsor, arrange and underwrite the debt, offer staple financing, and later handle the exit.",
+   "a": "On the sell side, an M&A team runs the sale process for the vendor, which may be a family, a corporate selling a division or another sponsor, and models what financial buyers can afford. On the buy side, a team advises the sponsor on valuation, structure and negotiation, often a coverage banker who knows that fund well. The leveraged finance team arranges the debt: it structures the tranches, commits to provide the money, which is called underwriting, and then sells most of it on to institutional lenders and bond investors, earning fees for doing so. A sell-side bank sometimes offers staple financing, a pre-agreed debt package available to any bidder, which speeds the auction and supports the price. Later the bank may refinance the debt, arrange a dividend recap, or run the exit through a sale or an IPO, an initial public offering of shares. One buyout can generate fees at several points over its life.",
+   "points": [
+    "M&A teams advise the vendor or the sponsor on valuation, structure and negotiation.",
+    "Leveraged finance structures, underwrites and syndicates the debt for fees; staple financing aids auctions.",
+    "Later: refinancing, dividend recaps, or the exit via sale or IPO."
+   ]
+  },
+  {
+   "id": "iblbo.10",
+   "q": "What are the main exit routes for a sponsor, and what drives the choice?",
+   "takeaway": "Sell to a trade buyer, sell to another sponsor or float the company; price, certainty, speed and market conditions decide.",
+   "a": "A trade sale, to an operating company in the same or a related industry, often achieves the highest price because the buyer can capture synergies, cost savings and extra revenue from combining the businesses, and it delivers clean cash in one go. A secondary buyout, a sale to another private equity firm, is quick and familiar to both sides but the price is capped by the new sponsor's own return target and the debt it can raise. An IPO lists the shares on a stock exchange; it can value a strong business well, but the sponsor usually sells only part of its stake at listing and the rest over later share sales, so proceeds depend on how the shares trade. Sponsors sometimes run a dual track, preparing an IPO and a sale at the same time and taking whichever offers more. A dividend recap returns cash without exiting at all. Size, sector appetite, equity markets and credit conditions drive the choice.",
+   "points": [
+    "Trade sale: often highest price thanks to synergies, with clean cash at once.",
+    "Secondary buyout: quick but capped by the new sponsor's return and debt capacity.",
+    "IPO: partial sale at listing, rest later; dual track keeps options open; recap returns cash without exit."
+   ]
+  },
+  {
+   "id": "iblbo.11",
+   "q": "What do MOIC and IRR each measure, and how do you estimate IRR from MOIC in your head?",
+   "takeaway": "MOIC is cash out over cash in; IRR is the annual rate that accounts for time. Over five years, 2x is about 15%, 2.5x about 20% and 3x about 25%.",
+   "a": "MOIC, the multiple of invested capital, is total cash returned divided by cash invested: put in £300m and take out £750m and the multiple is 2.5x. It says nothing about how long that took. IRR, the internal rate of return, is the compound annual rate that turns what went in into what came out, so it rewards speed. For a single investment and a single exit, IRR is the multiple raised to the power of one over the years, minus one: 2.5 to the power 0.2 is 1.201, so 20.1% a year. The five-year anchors worth memorising are 2.0x at about 15%, 2.5x at about 20% and 3.0x at about 25%. Time cuts both ways: the same 3.0x is 44% over three years but only 17% over seven. Sponsors quote both numbers, because a quick small win can show a spectacular IRR on very little profit, while a large multiple earned slowly may barely beat the hurdle.",
+   "diagram": "table(['MOIC', '3 years', '5 years', '7 years'], [['2.0x', '26.0%', '14.9%', '10.4%'], ['2.5x', '35.7%', '20.1%', '14.0%'], ['3.0x', '44.2%', '24.6%', '17.0%']], widths=[110, 110, 110, 110], title='IRR FOR A GIVEN MULTIPLE AND HOLD PERIOD')",
+   "points": [
+    "£300m in, £750m out = 2.5x; 2.5^0.2 = 1.201, so 20.1% IRR.",
+    "Five-year anchors: 2.0x ≈ 15%, 2.5x ≈ 20%, 3.0x ≈ 25%.",
+    "3.0x is 44% over three years but 17% over seven."
+   ]
+  },
+  {
+   "id": "iblbo.12",
+   "q": "A business with £100m of EBITDA is bought at 8.0x, and lenders will advance 5.0x EBITDA. How big is the sponsor's equity cheque, before fees?",
+   "takeaway": "Enterprise value is 8 × 100 = £800m, debt is 5 × 100 = £500m, so the sponsor's equity is the £300m plug.",
+   "a": "Buyouts are priced off EBITDA because it approximates the cash the business generates before any decision about how to fund it. Paying 8.0 times £100m makes the enterprise value £800m, the price of the whole business on a debt-free, cash-free basis. Lenders size their money off EBITDA too, so 5.0 times £100m gives £500m of debt, and the sponsor funds the rest: £800m − £500m = £300m, or 37.5% of the price. Quoting £500m confuses the debt with the equity, £800m is the whole price, and £1,300m wrongly adds the debt on top of a price that already includes it. In an LBO you never assume the equity; you solve for it once price and debt are fixed. A real model would add fees of perhaps £20m, which the equity also funds, taking the cheque to £320m.",
+   "diagram": "formula([('Debt at 5.0x\\n£500m', 'amber'), '+', ('Equity plug\\n£300m', 'blue')], ('Price at 8.0x\\n£800m', 'green'), title='FUNDING AN £800M BUYOUT')",
+   "choices": [
+    "£500m",
+    "£800m",
+    "£300m",
+    "£1,300m"
+   ],
+   "answer": 2,
+   "points": [
+    "EV = 8.0 × £100m = £800m; debt = 5.0 × £100m = £500m.",
+    "Equity = £800m - £500m = £300m, 37.5% of the price; £320m with £20m fees.",
+    "Traps: £500m is the debt, £800m the price, £1,300m double counts debt."
+   ]
+  },
+  {
+   "id": "iblbo.13",
+   "q": "Year-1 EBITDA is £106m; D&A and capex are £30m each, interest £35m, tax 25%, and working capital absorbs £5m. What cash can repay debt?",
+   "takeaway": "Net income of £30.75m, plus D&A, less capex and working capital, leaves £25.75m to repay debt.",
+   "a": "Start from EBITDA of £106m and take off £30m of depreciation and amortisation, D&A, to reach EBIT, operating profit, of £76m. Deduct £35m of interest for pre-tax profit of £41m, and tax at 25% is £10.25m, leaving net income of £30.75m. Add back the £30m of D&A, because no cash left the business, subtract £30m of capex, the cash spent on equipment, and subtract £5m for the rise in working capital. That leaves £25.75m to hand to the lenders. Because D&A and capex are equal here, the shortcut is EBITDA less interest, tax, capex and working capital. Forgetting working capital gives £30.75m, forgetting capex gives £55.75m, and taxing profit before deducting D&A, losing its tax shield, gives £18.25m. Interest must come before tax, because it is deductible and so reduces the tax bill.",
+   "diagram": "waterfall(('EBITDA', 106), [('Interest', -35, 'amber'), ('Tax', -10.25, 'amber'), ('Capex', -30, 'amber'), ('NWC', -5, 'amber')], ('Cash for\\ndebt', 25.75), title='YEAR-1 CASH AVAILABLE FOR DEBT, £M')",
+   "choices": [
+    "£30.75m",
+    "£25.75m",
+    "£18.25m",
+    "£55.75m"
+   ],
+   "answer": 1,
+   "points": [
+    "£106m - £30m D&A = £76m EBIT; - £35m interest = £41m; tax £10.25m; net income £30.75m.",
+    "+ £30m D&A - £30m capex - £5m working capital = £25.75m.",
+    "Traps: £30.75m skips working capital; £55.75m skips capex; £18.25m loses D&A tax shield."
+   ]
+  },
+  {
+   "id": "iblbo.14",
+   "q": "How does the cash sweep work in a paper LBO, and what is left of £500m of debt after five years?",
+   "takeaway": "Each year's spare cash repays debt; with EBITDA growing 6% a year, five years repay £179.4m and leave £320.6m outstanding.",
+   "a": "A cash sweep is a loan term requiring free cash flow left after interest, tax, capex and working capital to be used to repay debt, usually the senior loans first. Run the year-1 build each year with EBITDA growing 6%: £106m, £112.4m, £119.1m, £126.2m and £133.8m (£133.82m unrounded, the figure the next cards carry). Holding interest at £35m on the opening £500m, a simplification that slightly understates cash because interest would really fall as debt is repaid, the cash available is £25.8m, £30.5m, £35.6m, £40.9m and £46.6m, or £179.4m in total. Debt falls to £474.2m, £443.7m, £408.1m, £367.2m and finally £320.6m. Every pound repaid transfers a pound of enterprise value from lenders to the sponsor, even if the business is worth no more than on day one. That is why the debt schedule is the heart of an LBO model and why interviewers expect you to walk through it line by line.",
+   "diagram": "bars([('Entry', 500, 'ink'), ('Y1', 474.2, 'blue'), ('Y2', 443.7, 'blue'), ('Y3', 408.1, 'blue'), ('Y4', 367.2, 'blue'), ('Y5', 320.6, 'green')], title='DEBT OUTSTANDING, £M')",
+   "points": [
+    "Sweep: spare cash after interest, tax, capex and working capital repays senior debt first.",
+    "EBITDA £106m to £133.8m; cash £25.8m rising to £46.6m; fixed £35m interest slightly understates cash.",
+    "Each pound repaid shifts a pound of value from lenders to the sponsor."
+   ]
+  },
+  {
+   "id": "iblbo.15",
+   "q": "£300m of equity buys a business with £500m of debt. Five years on, EBITDA is £133.82m, exit is at 8.0x and £320.6m of debt remains. MOIC and IRR?",
+   "takeaway": "Exit EV £1,070.6m less £320.6m of debt is £750m of equity: 2.5x the £300m invested, about 20% a year.",
+   "a": "The exit mirrors the entry with the grown numbers. Year-5 EBITDA of £133.82m at 8.0 times gives an enterprise value of £1,070.6m, the price a new buyer pays for the whole business. Lenders are repaid first, and £320.6m is still owed, so the sponsor's equity is £1,070.6m − £320.6m = £750m. The multiple of invested capital is 750 ÷ 300 = 2.5x, and the IRR is 2.5 to the power of one fifth, minus one, which is 20.1%. Forgetting to repay the debt gives 3.6x, using the original £500m rather than the debt left gives 1.9x, and dividing the 150% gain by five years gives a simple 30%, which ignores compounding. Exiting at the entry multiple is a modelling choice rather than a fact, and a careful answer says so.",
+   "diagram": "waterfall(('Exit EV\\nat 8.0x', 1070.6), [('Debt\\nrepaid', -320.6, 'amber')], ('Equity\\n2.5x', 750), title='EXIT EQUITY, £M')",
+   "choices": [
+    "2.5x, about 20% IRR",
+    "3.6x, about 29% IRR",
+    "1.9x, about 14% IRR",
+    "2.5x, about 30% IRR"
+   ],
+   "answer": 0,
+   "points": [
+    "Exit EV: 8.0 × £133.82m = £1,070.6m; less £320.6m debt = £750m equity.",
+    "750 ÷ 300 = 2.5x; 2.5^(1/5) - 1 = 20.1%.",
+    "Traps: 3.6x ignores debt; 1.9x uses original £500m; 30% ignores compounding."
+   ]
+  },
+  {
+   "id": "iblbo.16",
+   "q": "Where does the £450m gain in that buyout come from, and which source of return should a sponsor rely on least?",
+   "takeaway": "EBITDA growth adds £270.6m and debt paydown £179.4m; with a flat exit multiple, multiple expansion adds nothing, and it is the lever to rely on least.",
+   "a": "Buyout returns come from three levers. EBITDA growth: earnings rose from £100m to £133.82m, and valuing that £33.82m increase at the 8.0x entry multiple gives £270.6m. Debt paydown: the £179.4m of cash swept against the loans converts lender value into equity value pound for pound. Multiple expansion: selling at a higher multiple than you paid. Here the exit multiple equals the entry multiple, so that lever contributes nothing, and the first two add to exactly £450m, the gap between £750m out and £300m in. Had the business sold at 9.0x, one extra turn on £133.8m would have added £133.8m more. The first two levers are operational and within the sponsor's influence; multiple expansion depends mostly on market conditions at exit. Investment committees therefore rarely approve a deal that needs it, and models usually assume an exit at or below the entry multiple.",
+   "diagram": "waterfall(('Equity in', 300), [('EBITDA\\ngrowth', 270.6, 'blue'), ('Debt\\npaydown', 179.4, 'blue')], ('Equity\\nout', 750), title='WHERE THE RETURN CAME FROM, £M')",
+   "points": [
+    "EBITDA growth: £33.82m × 8.0x = £270.6m.",
+    "Debt paydown: £179.4m; together exactly £450m with a flat multiple.",
+    "A 9.0x exit would add £133.8m more, but that depends on markets, so committees avoid relying on it."
+   ]
+  },
+  {
+   "id": "iblbo.17",
+   "q": "What happens to that buyout's returns if the exit multiple is 7.0x or 9.0x instead of 8.0x?",
+   "takeaway": "Exit debt is fixed, so each turn of multiple moves equity by £133.8m: IRR runs from 15.5% at 7.0x to 24.1% at 9.0x.",
+   "a": "The £320.6m of debt at exit is owed whatever the business sells for, so every turn of EBITDA multiple passes straight to the equity. At 7.0 times £133.82m, enterprise value is £936.8m and equity £616.2m, a 2.05x multiple and about 15.5% a year. At the 8.0x base it is £750m, 2.50x and 20.1%. At 9.0x enterprise value is £1,204.4m, equity £883.8m, 2.95x and 24.1%. One turn is worth £133.8m of equity, almost half the original £300m cheque, which shows why the exit multiple is the single most powerful assumption in the model. It is also why overpaying at entry is so hard to recover from: if the market will only pay the old multiple at exit, every extra turn paid on the way in comes out of the sponsor's return. LBO models therefore always carry a sensitivity table across entry and exit multiples.",
+   "diagram": "table(['Exit multiple', 'Exit EV', 'Equity', 'MOIC', 'IRR'], [['7.0x', '£936.8m', '£616.2m', '2.05x', '15.5%'], ['8.0x', '£1,070.6m', '£750.0m', '2.50x', '20.1%'], ['9.0x', '£1,204.4m', '£883.8m', '2.95x', '24.1%']], widths=[90, 95, 90, 80, 85], title='SENSITIVITY TO THE EXIT MULTIPLE')",
+   "points": [
+    "7.0x: EV £936.8m, equity £616.2m, 2.05x, about 15.5%.",
+    "9.0x: EV £1,204.4m, equity £883.8m, 2.95x, about 24.1%.",
+    "One turn ≈ half the original cheque, so overpaying at entry is hard to recover."
+   ]
+  },
+  {
+   "id": "iblbo.18",
+   "q": "Why do sell-side bankers run an LBO analysis, and what is the most a sponsor needing a 25% IRR could pay for that business?",
+   "takeaway": "An LBO analysis solves backwards from a target IRR to the maximum price a sponsor can pay; here 25% caps the price at about £746m, or 7.5x.",
+   "a": "When advising on a sale, bankers need to know what financial buyers can afford, because their bids often set a floor under the price. An LBO analysis works backwards: fix the sponsor's required return, the debt available and the exit, then solve for the entry price. A 25% IRR over five years requires 1.25 to the fifth power, or 3.05 times the money. If the equity is still worth £750m at exit, the most the sponsor can invest today is 750 ÷ 3.05 = £245.8m. Lenders size their £500m off EBITDA, not price, so the debt does not move, and the maximum enterprise value is £245.8m + £500m = £745.8m, or 7.46 times the £100m of EBITDA. At the asking 8.0x the return is 20.1%, so either the price drops by about half a turn or the plan must deliver more growth. A strategic buyer with synergies may be able to pay more.",
+   "diagram": "formula([('Max equity\\n£245.8m', 'blue'), '+', ('Debt\\n£500m', 'amber')], ('Max EV £745.8m\\n7.46x EBITDA', 'green'), title='WORKING BACK FROM A 25% IRR')",
+   "points": [
+    "1.25⁵ = 3.05x; £750m ÷ 3.05 = £245.8m maximum equity.",
+    "Debt fixed at £500m off EBITDA: max EV £745.8m, or 7.46x.",
+    "At 8.0x the IRR is 20.1%; strategic buyers with synergies may pay more."
+   ]
+  },
+  {
+   "id": "iblbo.19",
+   "q": "What does a dividend recap in year 3 do to a buyout's MOIC and IRR?",
+   "takeaway": "A recap pulls cash forward, so IRR rises from 20.1% to about 21.9% while MOIC slips from 2.50x to 2.45x.",
+   "a": "In a dividend recapitalisation the portfolio company borrows fresh debt and pays it straight to the sponsor as a dividend, returning cash without a sale. Take the buyout above three years in, owing £408.1m, and borrow £150m more at 7% for a year-3 dividend. The extra interest is £10.5m a year, or about £7.9m after 25% tax, so years 4 and 5 repay roughly £15.8m less debt and exit debt is about £486m instead of £320.6m. Exit equity falls to about £584m. Total cash back is £150m + £584m = £734m, a 2.45x multiple against 2.50x, because interest on the new debt is a real cost. Yet the IRR rises from 20.1% to about 21.9%, because £150m arrived two years early. The trade-off is a more indebted company, so lenders allow recaps only when cash flow comfortably covers the larger interest bill, and an over-aggressive recap can push a business into distress if trading later disappoints.",
+   "diagram": "table(['Outcome', 'No recap', 'With recap'], [['Year-3 dividend', '£0m', '£150m'], ['Exit debt', '£320.6m', '£486m'], ['Exit equity', '£750m', '£584m'], ['MOIC', '2.50x', '2.45x'], ['IRR', '20.1%', '21.9%']], widths=[160, 140, 140], title='THE EFFECT OF A £150M RECAP')",
+   "points": [
+    "£150m extra at 7%: £7.9m after-tax interest a year, exit debt about £486m.",
+    "Cash back £150m + £584m = £734m: 2.45x, but cash arrives two years early.",
+    "More indebted company: lenders allow it only with comfortable interest cover."
+   ]
+  },
+  {
+   "id": "iblbo.20",
+   "q": "A company's WACC is 10%, yet a sponsor demands 20% to 25% to buy it. Why is the hurdle so much higher, and how do the two connect?",
+   "takeaway": "WACC is the cost of all the capital; a sponsor's hurdle is the return on a thin, highly levered, illiquid equity slice.",
+   "a": "WACC, the weighted average cost of capital, blends what lenders and shareholders require across the company's existing, fairly modest debt. A sponsor would fund perhaps two-thirds of the price with debt, and its money is the equity at the bottom, which absorbs every swing in value. The cost of equity rises with leverage: take a listed company with a beta of 1.3 at a debt-to-equity ratio of 0.25 and a 25% tax rate, which unlevers to about 1.1; relevered at a buyout debt-to-equity ratio of 2.0 it becomes roughly 1.1 × (1 + 0.75 × 2.0) = 2.7. With a 4.5% risk-free rate and a 5% equity risk premium, the cost of equity is about 4.5% + 2.7 × 5% = 18% before allowing for the stake being illiquid for five years and for the fund's own fees. A 20% to 25% hurdle is therefore the same logic pushed to a highly levered extreme. In an LBO you do not discount at the hurdle; you fix the return and solve for the price.",
+   "points": [
+    "Sponsor funds about two-thirds with debt; its thin equity absorbs every swing.",
+    "Beta 1.3 unlevers to 1.1; relevered at D/E 2.0: 2.7; cost of equity ≈ 18%.",
+    "Add illiquidity and fund fees; in an LBO you fix the return and solve for price."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "iblbo.t1",
+   "q": "Why does a sponsor use so much debt in a buyout, and what stops it using even more?",
+   "a": "Debt has a fixed claim, so leverage shrinks the equity cheque and lets every pound of value growth land on a smaller base, raising the sponsor's return. Interest is also tax-deductible. What limits it is the lenders: they size debt as a multiple of EBITDA and test interest cover, so a business can only carry what its cash flow can service and repay. Covenants set tests the company must keep passing, and more debt reduces headroom for a bad year. Beyond a point, the cost of each extra layer and the risk of distress outweigh the gain in returns.",
+   "key": [
+    "leverage",
+    "fixed",
+    "interest cover",
+    "covenants"
+   ],
+   "ideas": [
+    {
+     "idea": "Debt has a fixed claim, so leverage shrinks the equity cheque and magnifies the return on it.",
+     "match": [
+      [
+       "fixed"
+      ],
+      [
+       "smaller",
+       "equity"
+      ],
+      [
+       "magnif"
+      ],
+      [
+       "amplif"
+      ],
+      [
+       "leverage"
+      ],
+      [
+       "higher return"
+      ],
+      [
+       "boost",
+       "irr"
+      ]
+     ]
+    },
+    {
+     "idea": "Interest is tax-deductible.",
+     "match": [
+      [
+       "tax deduct"
+      ],
+      [
+       "tax shield"
+      ],
+      [
+       "deductible"
+      ],
+      [
+       "interest",
+       "tax"
+      ]
+     ]
+    },
+    {
+     "idea": "Lenders cap it: debt is sized on EBITDA multiples and interest cover, so cash flow must service it.",
+     "match": [
+      [
+       "interest cover"
+      ],
+      [
+       "ebitda"
+      ],
+      [
+       "service"
+      ],
+      [
+       "cash flow"
+      ],
+      [
+       "lenders",
+       "size"
+      ],
+      [
+       "coverage"
+      ]
+     ]
+    },
+    {
+     "idea": "Covenants and distress risk: more debt cuts headroom, and extra layers cost more than they add.",
+     "match": [
+      [
+       "covenant"
+      ],
+      [
+       "headroom"
+      ],
+      [
+       "distress"
+      ],
+      [
+       "default"
+      ],
+      [
+       "bankrupt"
+      ],
+      [
+       "bad year"
+      ],
+      [
+       "more expensive"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iblbo.t2",
+   "q": "Talk through the sources and uses table for a buyout and explain how the sponsor's equity is determined.",
+   "a": "Uses are everything the deal must pay for: the purchase of the target's shares, the cost to refinance its existing debt, which new lenders require, and transaction and financing fees. Sources are where the money comes from: the senior loans, any bonds or mezzanine debt, cash on the target's balance sheet, any management rollover and the sponsor's equity. The two sides must total the same. The price is negotiated and the debt is set by what lenders will provide against EBITDA, so the sponsor's equity is the plug, the amount needed to make sources equal uses.",
+   "key": [
+    "sources",
+    "uses",
+    "refinance",
+    "plug"
+   ],
+   "ideas": [
+    {
+     "idea": "Uses: share purchase, refinancing existing debt, and transaction and financing fees.",
+     "match": [
+      [
+       "uses"
+      ],
+      [
+       "refinanc"
+      ],
+      [
+       "existing debt"
+      ],
+      [
+       "fees"
+      ],
+      [
+       "purchase price"
+      ],
+      [
+       "equity purchase"
+      ]
+     ]
+    },
+    {
+     "idea": "Sources: senior loans, bonds or mezzanine, target cash, management rollover and sponsor equity.",
+     "match": [
+      [
+       "sources"
+      ],
+      [
+       "senior"
+      ],
+      [
+       "bond"
+      ],
+      [
+       "mezz"
+      ],
+      [
+       "rollover"
+      ],
+      [
+       "roll over"
+      ],
+      [
+       "term loan"
+      ]
+     ]
+    },
+    {
+     "idea": "The two sides must total the same.",
+     "match": [
+      [
+       "equal"
+      ],
+      [
+       "same total"
+      ],
+      [
+       "must match"
+      ],
+      [
+       "balance"
+      ],
+      [
+       "tie"
+      ],
+      [
+       "total the same"
+      ]
+     ]
+    },
+    {
+     "idea": "Price is negotiated and debt set by lenders against EBITDA, so sponsor equity is the plug.",
+     "match": [
+      [
+       "plug"
+      ],
+      [
+       "balancing"
+      ],
+      [
+       "remainder"
+      ],
+      [
+       "residual"
+      ],
+      [
+       "whatever",
+       "left"
+      ],
+      [
+       "fill",
+       "gap"
+      ],
+      [
+       "make up",
+       "difference"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iblbo.t3",
+   "q": "Describe the three ways a buyout creates equity value and explain which one a sponsor should depend on least.",
+   "a": "First, EBITDA growth: higher revenue or margins raise the earnings that the exit multiple is applied to. Second, debt paydown: free cash flow repays the loans, and each pound of debt retired becomes a pound of equity value. Third, multiple expansion: selling at a higher exit multiple than the entry multiple. The first two are operational and largely within the sponsor's control, whereas multiple expansion depends mostly on market conditions at the time of sale. Prudent models assume the exit multiple equals or is below the entry multiple, so the deal works without it.",
+   "key": [
+    "EBITDA growth",
+    "debt paydown",
+    "multiple expansion",
+    "exit multiple"
+   ],
+   "ideas": [
+    {
+     "idea": "EBITDA growth from higher revenue or margins raises the earnings the exit multiple applies to.",
+     "match": [
+      [
+       "ebitda growth"
+      ],
+      [
+       "earnings growth"
+      ],
+      [
+       "grow",
+       "ebitda"
+      ],
+      [
+       "revenue"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "operational improve"
+      ]
+     ]
+    },
+    {
+     "idea": "Debt paydown: free cash flow repays loans, turning each pound repaid into equity value.",
+     "match": [
+      [
+       "paydown"
+      ],
+      [
+       "pay down"
+      ],
+      [
+       "repay"
+      ],
+      [
+       "deleverag"
+      ],
+      [
+       "paying off"
+      ],
+      [
+       "pay off"
+      ]
+     ]
+    },
+    {
+     "idea": "Multiple expansion: selling at a higher multiple than paid.",
+     "match": [
+      [
+       "multiple expansion"
+      ],
+      [
+       "higher multiple"
+      ],
+      [
+       "exit multiple"
+      ],
+      [
+       "multiple arbitrage"
+      ],
+      [
+       "re rating"
+      ],
+      [
+       "rerating"
+      ]
+     ]
+    },
+    {
+     "idea": "Rely least on multiple expansion, as it depends on markets; prudent models assume no expansion.",
+     "match": [
+      [
+       "market condition"
+      ],
+      [
+       "outside",
+       "control"
+      ],
+      [
+       "least"
+      ],
+      [
+       "equal",
+       "entry"
+      ],
+      [
+       "below",
+       "entry"
+      ],
+      [
+       "same multiple"
+      ],
+      [
+       "prudent"
+      ],
+      [
+       "conservative"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iblbo.t4",
+   "q": "Why can IRR and MOIC give different pictures of the same deal? Use a dividend recap as an example.",
+   "a": "MOIC measures how many times the money came back and ignores time, while IRR is an annual compound rate, so it rewards receiving cash sooner. In a dividend recap the company borrows to pay the sponsor a dividend partway through the hold. The extra interest reduces exit equity, so total cash returned and the MOIC fall slightly, but because part of the money arrives years earlier, the IRR rises. Timing works the other way too: holding a 3x investment for seven years rather than three cuts the IRR from about 44% to about 17%, so sponsors quote both.",
+   "key": [
+    "MOIC",
+    "IRR",
+    "timing",
+    "dividend recap"
+   ],
+   "ideas": [
+    {
+     "idea": "MOIC measures how many times the money came back and ignores time.",
+     "match": [
+      [
+       "moic"
+      ],
+      [
+       "multiple of",
+       "capital"
+      ],
+      [
+       "money multiple"
+      ],
+      [
+       "ignores time"
+      ],
+      [
+       "times",
+       "money"
+      ]
+     ]
+    },
+    {
+     "idea": "IRR is an annual compound rate, so it rewards getting cash sooner.",
+     "match": [
+      [
+       "irr"
+      ],
+      [
+       "internal rate"
+      ],
+      [
+       "annual"
+      ],
+      [
+       "compound"
+      ],
+      [
+       "sooner"
+      ],
+      [
+       "earlier"
+      ],
+      [
+       "timing"
+      ]
+     ]
+    },
+    {
+     "idea": "A dividend recap borrows to pay the sponsor early; extra interest cuts exit equity and MOIC.",
+     "match": [
+      [
+       "recap"
+      ],
+      [
+       "borrow",
+       "dividend"
+      ],
+      [
+       "extra interest"
+      ],
+      [
+       "moic",
+       "fall"
+      ],
+      [
+       "lower moic"
+      ],
+      [
+       "reduces",
+       "exit"
+      ]
+     ]
+    },
+    {
+     "idea": "Because cash arrives early, IRR rises; and a 3x over seven years gives far lower IRR than three.",
+     "match": [
+      [
+       "irr",
+       "rise"
+      ],
+      [
+       "higher irr"
+      ],
+      [
+       "irr",
+       "increase"
+      ],
+      [
+       "seven years"
+      ],
+      [
+       "7 years"
+      ],
+      [
+       "44%"
+      ],
+      [
+       "17%"
+      ],
+      [
+       "quote both"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iblbo.t5",
+   "q": "On a sell-side mandate, why would you build an LBO analysis, and how does it work?",
+   "a": "Financial buyers are often among the bidders, and what a sponsor can afford tends to act as a floor on the price, so the bank needs to estimate it. The analysis works backwards: assume the debt lenders will provide, a forecast, an exit multiple and a target IRR, typically 20% to 25%. From the exit equity value and the required multiple of money, solve for the most equity the sponsor can invest today, then add the debt to reach the maximum price. Comparing that with strategic buyers' likely valuations tells the seller who can pay most.",
+   "key": [
+    "sponsor",
+    "floor",
+    "target IRR",
+    "maximum price"
+   ],
+   "ideas": [
+    {
+     "idea": "Financial sponsors are often bidders, and what they can afford acts as a price floor.",
+     "match": [
+      [
+       "floor"
+      ],
+      [
+       "financial buyer"
+      ],
+      [
+       "sponsor"
+      ],
+      [
+       "private equity"
+      ],
+      [
+       "minimum"
+      ]
+     ]
+    },
+    {
+     "idea": "Assume available debt, a forecast, an exit multiple and a target IRR of 20% to 25%.",
+     "match": [
+      [
+       "target irr"
+      ],
+      [
+       "required return"
+      ],
+      [
+       "hurdle"
+      ],
+      [
+       "20%"
+      ],
+      [
+       "25%"
+      ],
+      [
+       "exit multiple"
+      ],
+      [
+       "assum",
+       "debt"
+      ]
+     ]
+    },
+    {
+     "idea": "Work backwards from exit equity to the most equity the sponsor can invest, then add debt.",
+     "match": [
+      [
+       "backward"
+      ],
+      [
+       "solve for"
+      ],
+      [
+       "back solve"
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "add",
+       "debt"
+      ],
+      [
+       "maximum",
+       "equity"
+      ]
+     ]
+    },
+    {
+     "idea": "Compare the maximum price with strategic buyers' valuations to see who can pay most.",
+     "match": [
+      [
+       "strategic"
+      ],
+      [
+       "trade buyer"
+      ],
+      [
+       "maximum price"
+      ],
+      [
+       "who can pay"
+      ],
+      [
+       "compar"
+      ],
+      [
+       "synerg"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,691 @@
+{
+ "id": "stfx",
+ "tag": "FX",
+ "name": "FX: spot, forwards and carry",
+ "description": "How currencies are quoted and priced, from spot and forward points to FX swaps, carry and hedging flows.",
+ "intro": "Foreign exchange is the largest market in the world and the one almost every client of a markets division touches. Interviews for FX desks test whether you can read a quote without getting the direction wrong, do pip and cross-rate arithmetic quickly, and explain why forwards differ from spot. This deck starts with quoting conventions, pips, bid/offer and spot settlement, then covers covered interest parity, outright forwards and FX swaps. It moves on to carry trades and why they crash, the forces that move currencies, how companies and investors hedge, the differences between G10 and emerging-market currencies, and how a desk manages large orders and benchmark fixes.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "stfx.01",
+   "q": "What is the foreign exchange market, and why is it central to a bank's markets division?",
+   "takeaway": "FX is the largest and most continuous market in the world; almost every cross-border payment, investment and hedge passes through it.",
+   "a": "The foreign exchange (FX) market is where one currency is swapped for another. It is the largest financial market, with trillions of dollars changing hands each day, and it trades around the clock from Monday morning in Asia to Friday evening in New York. Most trading is over the counter, meaning directly between banks and clients rather than on an exchange. For a bank's markets division, FX matters because almost every client touches it: a company paying a foreign supplier, a pension fund buying overseas shares, a hedge fund expressing a view on interest rates, a central bank managing its reserves. The desk earns money from the bid/offer spread, the gap between the prices at which it buys and sells, and from managing the risk it takes on. Products range from spot, an exchange of currencies almost immediately, through forwards and swaps for future dates, to options. London is the largest FX trading centre, which is one reason FX desks are a big graduate employer in the UK.",
+   "points": [
+    "Trades around the clock, mostly over the counter between banks and clients.",
+    "Clients: companies, pension funds, hedge funds, central banks.",
+    "Desks earn the bid/offer spread and from managing risk; products run from spot to options."
+   ]
+  },
+  {
+   "id": "stfx.02",
+   "q": "How is a currency pair quoted, and what does GBP/USD 1.2500 mean?",
+   "takeaway": "The first currency is the base and the second the quote: the price says how many units of the quote currency buy one unit of the base.",
+   "a": "Every FX price is the value of one currency in terms of another. In GBP/USD 1.2500, sterling (GBP) is the base currency and the US dollar (USD) is the quote currency, so one pound costs 1.25 dollars. If the rate rises to 1.2600, the base currency has strengthened: a pound now buys more dollars. Buying GBP/USD means buying pounds and selling dollars. Market convention fixes which currency comes first, roughly in the order EUR, GBP, AUD, NZD, USD, CAD, CHF, JPY, so traders say EUR/GBP rather than GBP/EUR and USD/JPY rather than JPY/USD. Most rates are quoted to four decimal places, but pairs involving the Japanese yen, where one unit is worth very little, are quoted to two, as in USD/JPY 150.00. Getting the direction wrong is the classic beginner's error: a rising USD/JPY means a stronger dollar and a weaker yen, not the reverse. Traders also use nicknames, such as cable for GBP/USD, after the transatlantic telegraph cable once used to send the rate.",
+   "diagram": "table(['Quote', 'Base', 'Quote ccy', 'Means'], [['GBP/USD 1.2500', 'GBP', 'USD', '£1 = $1.25'], ['EUR/GBP 0.8800', 'EUR', 'GBP', '€1 = £0.88'], ['USD/JPY 150.00', 'USD', 'JPY', '$1 = ¥150']], title='READING A QUOTE (ILLUSTRATIVE RATES)', widths=[140, 70, 90, 140])",
+   "points": [
+    "Rate rises: base currency strengthens. Buying GBP/USD means buying pounds, selling dollars.",
+    "Convention orders pairs: EUR, GBP, AUD, NZD, USD, CAD, CHF, JPY.",
+    "Most pairs quote to four decimals; yen pairs to two."
+   ]
+  },
+  {
+   "id": "stfx.03",
+   "q": "EUR/USD is 1.1000 and GBP/USD is 1.2500. What is EUR/GBP?",
+   "takeaway": "To cross two rates quoted against the same currency, divide so the common currency cancels: EUR/GBP = EUR/USD ÷ GBP/USD.",
+   "a": "EUR/GBP is 0.8800. A cross rate is an exchange rate between two currencies worked out through a third, usually the dollar, because most trading happens against the dollar. EUR/USD 1.1000 says €1 = $1.10, and GBP/USD 1.2500 says £1 = $1.25. To find how many pounds one euro buys, take the euro's dollar value and convert those dollars into pounds: $1.10 ÷ 1.25 = £0.88. Dividing works because the dollars cancel: dollars per euro divided by dollars per pound gives pounds per euro. Dividing the other way, 1.25 ÷ 1.10, gives 1.1364, which is GBP/EUR, the price of a pound in euros. Multiplying gives 1.3750, which means nothing, and 0.7273 is just the inverse of that product. When both pairs have the dollar on the same side you divide; when the dollar is the base in one and the quote in the other, as with EUR/USD and USD/JPY, you multiply: 1.10 × 150 = 165 yen per euro.",
+   "diagram": "formula([('EUR/USD\\n1.1000', 'blue'), '÷', ('GBP/USD\\n1.2500', 'amber')], ('EUR/GBP\\n0.8800', 'green'), title='CROSSING TWO DOLLAR RATES')",
+   "choices": [
+    "1.1364",
+    "1.3750",
+    "0.8800",
+    "0.7273"
+   ],
+   "answer": 2,
+   "points": [
+    "$1.10 ÷ 1.25 = £0.88 per euro; the dollars cancel.",
+    "Dollar on the same side in both pairs: divide. Opposite sides: multiply.",
+    "1.1364 is GBP/EUR, the inverse; multiplying gives 1.3750, which is meaningless."
+   ]
+  },
+  {
+   "id": "stfx.04",
+   "q": "You buy £10m of GBP/USD at 1.2700 and sell at 1.2735. What is your profit?",
+   "takeaway": "A pip is the fourth decimal place in most pairs; on £1m of GBP/USD one pip is worth $100, so P&L is pips × $100 per million.",
+   "a": "The profit is $35,000. A pip, short for percentage in point, is the smallest standard price step: 0.0001 in most pairs and 0.01 in yen pairs. The rate moved from 1.2700 to 1.2735, which is 35 pips. Profit and loss in FX arises in the quote currency, here dollars, because the price is measured in dollars per pound. Each pip on £1 is worth $0.0001, so on £10m it is worth $1,000, and 35 pips make $35,000. In full: £10m × (1.2735 − 1.2700) = £10m × 0.0035 = $35,000. Converted back at about 1.27 that is roughly £27,600, which is why answering £35,000 mixes up the currencies. $3,500 and $350,000 are decimal slips. Traders think in pip values all day: knowing that a pip on a standard £1m ticket of cable is worth $100 lets them size risk and judge a price move instantly.",
+   "choices": [
+    "$3,500",
+    "$35,000",
+    "£35,000",
+    "$350,000"
+   ],
+   "answer": 1,
+   "points": [
+    "35 pips × $1,000 per pip on £10m = $35,000.",
+    "P&L arises in the quote currency, here dollars, not pounds.",
+    "A pip is 0.0001 in most pairs and 0.01 in yen pairs."
+   ]
+  },
+  {
+   "id": "stfx.05",
+   "q": "A dealer quotes GBP/USD 1.2500/1.2502. At which price does a client buy pounds, and how does the dealer make money?",
+   "takeaway": "The client sells the base at the lower bid and buys it at the higher offer; the two-pip gap is the dealer's spread for providing liquidity.",
+   "a": "A two-way price shows the bid, the rate at which the dealer buys the base currency, then the offer, the rate at which the dealer sells it. A client who wants to buy pounds pays the offer, 1.2502; a client who wants to sell pounds receives the bid, 1.2500. The client always gets the less favourable side. The difference, 2 pips here, is the spread, and if the dealer could buy at the bid and sell at the offer straight away on £10m it would earn $2,000. In practice the dealer rarely matches clients perfectly, so the spread is payment for taking on risk until the position is offset. Spreads are tightest in the most traded pairs, during London and New York hours and in small sizes, and widen for less liquid currencies, large tickets, quiet periods such as late on Friday and around big data releases. Clients often ask for a price without saying whether they are buying or selling, so the dealer must show both sides.",
+   "points": [
+    "Client buys the base at the offer, 1.2502, and sells at the bid, 1.2500.",
+    "Two pips on £10m is $2,000 if both sides trade at once.",
+    "Spreads widen for illiquid pairs, large size, quiet hours and data releases."
+   ]
+  },
+  {
+   "id": "stfx.06",
+   "q": "What does spot mean in FX, and why does settlement take two days?",
+   "takeaway": "Spot trades settle two business days after the trade date (one for USD/CAD), allowing time to confirm and to move money across time zones.",
+   "a": "A spot trade is agreed today at today's rate, but the currencies are exchanged on the value date, which for most pairs is two business days later, known as T+2. The main exception is USD/CAD, which settles one day after the trade, T+1, because the two countries share nearly the same time zones. The lag exists because a trade agreed in London in the afternoon may involve paying yen in Tokyo, where the banking day is already over, and both sides need time to confirm the details and instruct payments. The value date must be a business day in both currencies' countries, so holidays push it back. The main danger in settlement is that one side pays its currency and the other fails to pay back, known as settlement risk. Most large FX trades now settle through a central system that pays both legs at the same moment, called payment versus payment, which removes it. Any trade for a date other than spot, whether tomorrow or in a year, is a forward, priced off spot plus forward points.",
+   "points": [
+    "Value date is two business days after trade for most pairs; USD/CAD is T+1.",
+    "Holidays in either country push the value date back.",
+    "Payment-versus-payment settlement removes the risk of paying without being paid."
+   ]
+  },
+  {
+   "id": "stfx.07",
+   "q": "Why is the forward exchange rate different from spot, and what are forward points?",
+   "takeaway": "Covered interest parity, the textbook no-arbitrage rule: the forward adjusts so borrowing one currency and depositing in another, FX-hedged, earns nothing extra.",
+   "a": "A forward fixes an exchange rate today for a date in the future. It is not a guess about where the currency will go; it comes from interest rates. Suppose sterling rates are higher than dollar rates. An investor could swap dollars into pounds at spot, earn the higher sterling rate and lock in the conversion back at the forward rate. If the forward equalled spot, that would be free money. So the forward settles where the extra interest is exactly cancelled: the higher-yielding currency trades at a forward discount, buying fewer units of the other currency forward than spot. This is covered interest parity, the textbook no-arbitrage relationship, assuming free borrowing and lending at the quoted rates: forward = spot × (1 + quote currency rate × t) ÷ (1 + base currency rate × t), where t is the time in years. Actual forwards can deviate from it because of funding differences, transaction costs and the cross-currency basis. Forward points are the forward minus spot, quoted in pips: if one-year GBP/USD is 119 pips below spot, the points are −119. Dealers quote points because they move with interest rates, while spot moves every second.",
+   "diagram": "formula([('Spot', 'blue'), '×', ('(1 + r quote t)\\n÷ (1 + r base t)', 'amber')], ('Outright\\nforward', 'green'), title='COVERED INTEREST PARITY (TEXTBOOK)')",
+   "points": [
+    "The higher-yielding currency trades at a forward discount.",
+    "Textbook: forward = spot × (1 + quote rate × t) ÷ (1 + base rate × t).",
+    "Real forwards can deviate: funding, transaction costs, cross-currency basis."
+   ]
+  },
+  {
+   "id": "stfx.08",
+   "q": "GBP/USD spot is 1.2500, one-year sterling rates are 5% and dollar rates 4%. What is the one-year forward rate?",
+   "takeaway": "The higher-yielding pound trades at a forward discount: 1.2500 × 1.04 ÷ 1.05 = 1.2381, or 119 points below spot.",
+   "a": "The forward is 1.2381. Apply covered interest parity with GBP as the base and USD as the quote currency: forward = 1.2500 × 1.04 ÷ 1.05 = 1.3000 ÷ 1.05 = 1.2381. Check it with the two routes an investor holding $1.25m could take for a year. Keeping dollars at 4% gives $1.30m. Converting to £1m at spot, earning 5% to reach £1.05m and selling those pounds forward at 1.2381 also gives $1.30m. Under these textbook assumptions, any other forward rate would let someone borrow in one currency, lend in the other and lock in a riskless profit. The pound buys fewer dollars forward because it earns more interest, so the forward points are −119. Putting the rates the wrong way round gives 1.2620, a premium instead of a discount. Answering 1.2500 assumes rates do not matter, and 1.2625 adds the 1% rate gap to spot instead of taking it off.",
+   "diagram": "split('Keep dollars', ['Start with $1.25m', 'Deposit at 4% for a year', 'End with $1.30m'], 'Go via pounds', ['Buy £1m at spot 1.2500', 'Deposit at 5%: £1.05m', 'Sell £ forward at 1.2381', 'End with $1.30m'])",
+   "choices": [
+    "1.2620",
+    "1.2500",
+    "1.2625",
+    "1.2381"
+   ],
+   "answer": 3,
+   "points": [
+    "1.2500 × 1.04 ÷ 1.05 = 1.2381: forward points of −119.",
+    "Both routes turn $1.25m into $1.30m after a year.",
+    "1.2620 swaps the rates; 1.2625 adds the rate gap instead of subtracting it."
+   ]
+  },
+  {
+   "id": "stfx.09",
+   "q": "How do you turn a spot quote and forward points into an outright forward price?",
+   "takeaway": "Points quoted high/low mean a forward discount, so subtract; low/high means a premium, so add. The outright spread is always wider than spot.",
+   "a": "Say GBP/USD spot is 1.2500/1.2502 and three-month points are quoted 30/28. Points are shown in pips without a sign, so you need a rule to know whether to add or subtract. When the bid points are larger than the offer points, as here, the base currency is at a forward discount and you subtract: the outright bid is 1.2500 − 0.0030 = 1.2470 and the outright offer is 1.2502 − 0.0028 = 1.2474. When the points read low/high, such as 28/30, the base is at a premium and you add. The check is that the outright spread must be wider than the spot spread, because a forward carries both spot risk and interest-rate risk: here it widens from 2 pips to 4. This matters because clients deal on outright prices, while the desk thinks in two parts: the spot trader manages the spot risk, and a forwards or swaps trader manages the points, which are really a position in interest-rate differentials.",
+   "diagram": "table(['', 'Bid', 'Offer', 'Spread'], [['Spot', '1.2500', '1.2502', '2 pips'], ['3-month points', '−30', '−28', ''], ['Outright 3-month', '1.2470', '1.2474', '4 pips']], title='SPOT PLUS POINTS GIVES THE OUTRIGHT', widths=[140, 100, 100, 100])",
+   "points": [
+    "Bid points above offer points: subtract. Below: add.",
+    "1.2500/1.2502 with points 30/28 gives 1.2470/1.2474.",
+    "Sanity check: the outright spread must be wider than spot."
+   ]
+  },
+  {
+   "id": "stfx.10",
+   "q": "Is the forward rate the market's forecast of the future spot rate?",
+   "takeaway": "No: the forward is set by interest rates through arbitrage. In fact high-yielding currencies have often not fallen as much as forwards imply.",
+   "a": "The forward is the price of locking in an exchange rate, fixed by the interest-rate gap, not by anyone's view. If sterling rates are 1% above dollar rates, the one-year forward will show the pound about 1% weaker whatever traders think about the economy. A textbook theory, uncovered interest parity, says the higher-yielding currency should actually depreciate by the interest gap, so investors earn the same either way. Over long periods the evidence has often pointed the other way: high-yielding currencies have frequently held their value or even risen, a pattern called the forward premium puzzle. The gap between what the forward implies and what tends to happen is exactly what carry traders try to earn. An interviewee who says the forward predicts spot will be corrected. The better answer is that the forward reflects the cost of holding each currency for the period, while the future spot rate will be whatever supply and demand make it on the day.",
+   "points": [
+    "A 1% rate gap puts the forward about 1% below spot, whatever anyone expects.",
+    "Uncovered interest parity often fails: the forward premium puzzle.",
+    "That failure is what carry traders aim to earn."
+   ]
+  },
+  {
+   "id": "stfx.11",
+   "q": "What is an FX swap, and why do companies and banks use so many of them?",
+   "takeaway": "An FX swap is a spot trade and an opposite forward trade done together: in effect a secured loan of one currency against another.",
+   "a": "An FX swap combines two trades in opposite directions: exchange currencies now, the near leg, and reverse the exchange on a later date, the far leg, at a rate fixed today. Suppose a UK company has surplus pounds but needs dollars for three months. With spot at 1.2500 it sells £10m for $12.5m. With three-month points of −31, it buys the £10m back at 1.2469, paying $12.469m. It gets its pounds back with no currency risk and has had the use of $12.5m for three months. Paying back about $31,000 less than it received reflects interest: it gave up pounds earning, say, 5% and used dollars costing 4%. So an FX swap is really borrowing one currency and lending another, with each acting as collateral for the other. FX swaps are the most traded FX instrument by volume. Banks use them to fund themselves in foreign currencies, investors use them to roll currency hedges forward, and central banks use them to supply dollars in a crisis.",
+   "diagram": "split('Near leg: today', ['Company sells £10m', 'Receives $12.5m', 'Rate 1.2500 (spot)'], 'Far leg: in 3 months', ['Company buys £10m back', 'Pays $12.469m', 'Rate 1.2469 (forward)'])",
+   "points": [
+    "Near leg at spot, far leg reversed at the forward rate.",
+    "Sell £10m for $12.5m now; buy it back for $12.469m in three months.",
+    "Uses: bank funding, rolling hedges, central bank dollar lending."
+   ]
+  },
+  {
+   "id": "stfx.12",
+   "q": "What is an FX carry trade, and how does it make money?",
+   "takeaway": "Borrow a low-yielding currency, hold a high-yielding one, and keep the interest gap as long as the high-yielder does not fall by more.",
+   "a": "A carry trade sells a currency with low interest rates, the funding currency, and buys one with high rates, the target. Say the funding currency yields 1% and the target 9%. An investor borrows in the funding currency, converts and deposits in the target, earning 9% while paying 1%, a carry of about 8% a year. In practice it is done with forwards: buying the high-yielder forward, at a discount to spot that reflects the same 8% gap, gives an equivalent position without any borrowing. The profit depends on the exchange rate. If the target currency is unchanged, the investor earns roughly 8%; if it falls 5%, the return is roughly 3%; if it falls more than 8%, the trade loses money. Carry works best when markets are calm and volatility is low, because the interest is collected steadily while the currency drifts. Investors compare carry with risk, using the carry-to-risk ratio, the interest gap divided by expected volatility, to choose which pairs to hold.",
+   "diagram": "waterfall(('Interest\\nearned', 9), [('Funding\\ncost', -1, 'amber'), ('Currency\\nfalls 5%', -5, 'amber')], ('Net\\nreturn', 3), title='ONE YEAR OF A CARRY TRADE, % (ROUGHLY)')",
+   "points": [
+    "Earn 9%, pay 1%: about 8% a year if the currency holds.",
+    "Equivalent to buying the high-yielder forward at a discount.",
+    "A 5% fall leaves roughly 3%; more than 8% and it loses."
+   ]
+  },
+  {
+   "id": "stfx.13",
+   "q": "Why do carry trades suffer sudden crashes?",
+   "takeaway": "Carry earns small, steady gains and gives them back in sharp falls when risk appetite collapses and crowded positions unwind together.",
+   "a": "Traders describe carry as going up by the stairs and down in the lift. The high-yielding currencies favoured by carry traders tend to belong to economies seen as riskier, often emerging markets or commodity exporters, while funding currencies, historically the Japanese yen and Swiss franc, are seen as safe havens. When something frightens markets, investors cut risk together: they sell the high-yielders and buy back the funding currencies to repay their borrowing. Because many funds hold the same trade, the selling feeds on itself as losses force further selling, and a year of interest can disappear in days. A surprise rate move can do the same: if the funding currency's central bank raises rates, the carry shrinks and the funding currency jumps. This pattern of frequent small gains and rare large losses is negative skew, the statistical term for returns with a long tail on the downside. Carry traders manage it by sizing positions on volatility, buying options as insurance and watching how crowded the trade has become.",
+   "diagram": "line([('Carry P&L', [0, 1.5, 3, 4.5, 6, 7.5, -1], 'blue')], ['0', '2', '4', '6', '8', '10', '12'], title='CUMULATIVE CARRY P&L BY MONTH, % (ILLUSTRATIVE)')",
+   "points": [
+    "High-yielders are risky; funding currencies such as the yen and Swiss franc are havens.",
+    "Crowded positions unwind together, so a year's carry can vanish in days.",
+    "Manage with volatility sizing, options and positioning data."
+   ]
+  },
+  {
+   "id": "stfx.14",
+   "q": "What moves exchange rates?",
+   "takeaway": "Interest rate expectations and risk appetite dominate in the short run; trade and capital flows, inflation and growth matter over longer horizons.",
+   "a": "The most powerful short-run driver is the expected path of interest rates. If markets start to expect a central bank to raise rates faster than its peers, deposits and bonds in that currency become more attractive and it strengthens, which is why currencies jump on surprising inflation data and central bank comments. Second is risk appetite: in a sell-off investors run to safe havens, typically the dollar, the yen and the Swiss franc, and dump currencies linked to growth and commodities. Third is the balance of payments, the record of a country's transactions with the rest of the world. A country with a current account deficit, spending more abroad than it earns, relies on steady capital inflows, so its currency is vulnerable if they dry up. Over longer horizons, relative inflation matters, since a country with persistently higher inflation tends to see its currency fall. So do growth, political risk and the terms of trade, export prices relative to import prices, which is why commodity exporters' currencies track the prices of what they sell.",
+   "diagram": "table(['Driver', 'Currency tends to', 'Because'], [['Rates priced higher', 'Strengthen', 'Better deposit returns'], ['Risk-off sell-off', 'Havens rise', 'Flight to safety'], ['Current a/c deficit', 'Weaken', 'Relies on inflows'], ['Higher inflation', 'Weaken over time', 'Buying power falls'], ['Export prices rise', 'Strengthen', 'Terms of trade']], title='WHAT MOVES A CURRENCY', widths=[140, 130, 170])",
+   "points": [
+    "Expected rate path first: surprises in data and central bank comments move currencies.",
+    "Risk-off favours the dollar, yen and Swiss franc.",
+    "Current account deficits need inflows; higher inflation weakens a currency over time."
+   ]
+  },
+  {
+   "id": "stfx.15",
+   "q": "How does a UK exporter that will receive dollars in six months hedge, and what does it give up?",
+   "takeaway": "It sells the dollars forward to lock in a sterling amount: certainty for budgeting, at the cost of any gain if the dollar strengthens.",
+   "a": "Suppose the exporter expects $10m in six months and the six-month GBP/USD forward is 1.2600. Its risk is that the pound strengthens, so each dollar buys fewer pounds. By selling $10m forward at 1.2600 it locks in $10m ÷ 1.26 = £7.94m whatever happens. If spot ends at 1.3500, the unhedged exporter would have received only £7.41m, so the hedge saved about £0.53m. If spot ends at 1.2000, unhedged would have given £8.33m, and the hedge cost it that £0.40m gain. Companies hedge because they are judged on stable earnings and margins, not on currency bets. Many hedge a rolling share of forecast flows, say 50-80% of the next year's, with forwards. Some use options, paying a premium to keep the upside, or zero-cost structures such as collars. For a bank's corporate sales desk these hedges are steady flow business, and because forward points embed the interest-rate differential, the hedge can be cheap or costly depending on rates.",
+   "diagram": "bars([('Hedged at\\n1.2600', 7.94, 'blue'), ('Unhedged,\\nspot 1.3500', 7.41, 'amber'), ('Unhedged,\\nspot 1.2000', 8.33, 'green')], title='STERLING RECEIVED FOR $10M, £M')",
+   "points": [
+    "$10m sold forward at 1.2600 locks in £7.94m.",
+    "At 1.3500 unhedged gives £7.41m; at 1.2000, £8.33m.",
+    "Options keep the upside for a premium; collars cost nothing up front."
+   ]
+  },
+  {
+   "id": "stfx.16",
+   "q": "Why and how do overseas investors such as pension funds hedge currency risk?",
+   "takeaway": "Investors hedge with rolling forwards or FX swaps so foreign assets do not carry currency swings; the cost or gain is roughly the rate differential.",
+   "a": "A UK pension fund that owns US shares has two risks: the shares and the dollar. If the dollar falls 10% against the pound, the sterling value of the holding falls 10% even if the shares are unchanged. Many funds therefore hedge most of their overseas bonds, where currency moves would swamp the return, and part of their equities. The usual tool is a rolling forward: sell dollars forward for one or three months, then roll the hedge at expiry with an FX swap that closes the old forward and opens a new one. The hedge has a cost or benefit roughly equal to the interest-rate gap. A sterling investor selling dollars forward earns about the difference if sterling rates are higher than dollar rates, and pays it if they are lower. Hedging also creates cash needs: if the dollar rises, the forwards lose money that must be paid at the roll even though the shares have gained. Month-end rolls and rebalancing by large investors create predictable FX flows that bank desks watch closely.",
+   "points": [
+    "A 10% dollar fall cuts the sterling value of US shares 10%.",
+    "Hedge with rolling forwards, renewed by FX swaps.",
+    "Hedging earns or pays the rate gap and needs cash when the hedge loses."
+   ]
+  },
+  {
+   "id": "stfx.17",
+   "q": "How does trading emerging-market currencies differ from trading G10 currencies?",
+   "takeaway": "EM currencies offer higher carry but come with wider spreads, thinner liquidity, capital controls, central bank intervention and sudden event risk.",
+   "a": "G10 currencies are the ten most traded developed-market currencies, among them the dollar, euro, yen, pound, Swiss franc and the Canadian and Australian dollars. They trade in huge size, with spreads of a pip or less in the main pairs. Emerging-market (EM) currencies, from countries such as Brazil, Turkey or South Africa, behave differently. Interest rates are usually higher, so they are popular carry targets, but liquidity is thinner, spreads wider and moves more abrupt. Many are managed: the central bank may intervene, buying or selling its currency to slow a move, or impose capital controls, rules limiting money flowing in or out. Some cannot be freely delivered offshore, so foreigners trade them through non-deliverable forwards, which settle only the gain or loss in dollars. Politics, elections and commodity prices matter more, and EM currencies tend to fall together in global sell-offs because foreign investors exit at once. An EM trader therefore watches local politics and policy as closely as interest rates, and runs smaller positions.",
+   "diagram": "table(['', 'G10', 'Emerging markets'], [['Spreads', 'Tight', 'Wider'], ['Interest rates', 'Lower', 'Usually higher'], ['Policy', 'Free-floating', 'Intervention, controls'], ['Delivery', 'Fully deliverable', 'Some via NDFs'], ['In a sell-off', 'Havens may rise', 'Tend to fall together']], title='G10 VERSUS EMERGING-MARKET FX', widths=[120, 140, 180])",
+   "points": [
+    "EM: higher rates and carry, thinner liquidity, wider spreads.",
+    "Intervention, capital controls and non-deliverable forwards are common.",
+    "EM currencies tend to fall together when foreign investors exit."
+   ]
+  },
+  {
+   "id": "stfx.18",
+   "q": "What is a non-deliverable forward, and why does it exist?",
+   "takeaway": "An NDF settles only the difference between the agreed rate and a fixing rate, in dollars, so investors can hedge currencies they cannot hold offshore.",
+   "a": "Some emerging-market currencies cannot be freely exchanged outside their home country because of capital controls. A non-deliverable forward (NDF) lets an offshore investor hedge or speculate without ever handling the currency. Two parties agree a forward rate and a notional amount; at maturity nothing is exchanged except a cash payment in dollars equal to the difference between the agreed rate and an official fixing rate published that day. Suppose an investor buys a local currency through an NDF on $10m at 5.00 units per dollar, and the fixing comes in at 4.80. The local currency has strengthened, so the investor gains: $10m × 5.00 = 50m units, which at the fixing are worth 50m ÷ 4.80 = $10.417m, a profit of about $417,000, paid in dollars. If the fixing is 5.20, the investor loses about $385,000. NDF prices are driven by offshore supply and demand as well as interest rates, so they can drift away from onshore forwards when capital controls bind.",
+   "points": [
+    "Only the difference against an official fixing is paid, in dollars.",
+    "50m units at a 4.80 fixing are worth $10.417m: a $417,000 gain.",
+    "Offshore demand can push NDFs away from onshore forwards."
+   ]
+  },
+  {
+   "id": "stfx.19",
+   "q": "How does a spot FX trader manage the risk after filling a large client order?",
+   "takeaway": "Internalise against other client flow where possible, skew prices to attract offsetting trades, and hedge the rest in the market without moving it.",
+   "a": "Say a client sells £200m of GBP/USD to the bank at a firm price. The bank is now long £200m and loses $20,000 for every pip the pound falls. The trader has three tools. First, internalisation: offsetting the risk against other clients' orders, such as an exporter buying pounds, which costs nothing and captures the spread. Second, skewing: moving the bank's quotes below the market so that clients are more inclined to buy pounds from it and less inclined to sell, easing the position down. Third, hedging in the interbank market or on electronic venues, in small clips spread over time so as not to push the price down, which would worsen the exit. The trader balances speed against impact: selling everything at once costs more in market impact, while holding too long risks an adverse move. The price quoted to the client in the first place reflects that expected cost of hedging, plus the risk of the market moving while the hedge is done.",
+   "points": [
+    "Long £200m means $20,000 lost per pip the pound falls.",
+    "Internalise, skew quotes, then hedge the rest in small clips.",
+    "The client's price builds in the expected hedging cost and risk."
+   ]
+  },
+  {
+   "id": "stfx.20",
+   "q": "What is a fixing order, and why do benchmark fixes create risk for an FX desk?",
+   "takeaway": "A fix order guarantees the client a benchmark rate set in a short window; the bank bears the risk of matching it, under strict conduct rules.",
+   "a": "Many investors, especially index-tracking funds and pension funds, want to trade at an official benchmark rather than at a dealer's price, because their portfolios are valued at it. The most important is the 4pm London fix, a rate for each pair calculated from trades during a short window around 4pm. A client places an order to buy, say, $500m against euros at the fix, and the bank promises to deal at whatever rate is published. To avoid risk, the bank must buy roughly the same amount during the window so that its average price matches the fix. Month ends are especially heavy, as investors rebalance currency hedges together. The danger lies in conduct. Information about client fix orders is confidential, and in the past traders at several banks shared it and traded ahead of clients, which led to large fines and much tighter rules. Today fix orders are usually executed by algorithms, and traders are trained never to disclose or trade on client order information.",
+   "points": [
+    "The bank deals at the published fix, so it must trade the same amount in the window.",
+    "Month ends bring heavy fix volumes from hedge rebalancing.",
+    "Sharing or trading on client fix orders led to fines and tighter rules."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stfx.t1",
+   "q": "Explain covered interest parity and what it implies for the forward rate of a higher-yielding currency.",
+   "a": "Covered interest parity is the no-arbitrage link between spot, forward and interest rates. An investor can earn the interest rate in one currency, or convert at spot, earn the other currency's rate and lock in the conversion back with a forward. Both routes must give the same result, otherwise traders could borrow in one currency and lend in the other risk-free. So the forward equals spot multiplied by one plus the quote currency's rate, divided by one plus the base currency's rate. A higher-yielding currency therefore trades at a forward discount, and the forward points reflect the interest-rate differential, not a forecast. That is the textbook relationship; actual forwards can deviate because of funding differences, transaction costs and the cross-currency basis.",
+   "key": [
+    "arbitrage",
+    "forward discount",
+    "interest-rate differential",
+    "spot"
+   ],
+   "ideas": [
+    {
+     "idea": "Both routes, staying in one currency or converting and hedging forward, must give the same result.",
+     "match": [
+      [
+       "same result"
+      ],
+      [
+       "two routes"
+      ],
+      [
+       "both routes"
+      ],
+      [
+       "indifferent"
+      ],
+      [
+       "equal return"
+      ]
+     ]
+    },
+    {
+     "idea": "Otherwise there would be a riskless arbitrage profit.",
+     "match": [
+      [
+       "arbitrage"
+      ],
+      [
+       "risk free"
+      ],
+      [
+       "riskless"
+      ],
+      [
+       "free money"
+      ]
+     ]
+    },
+    {
+     "idea": "The higher-yielding currency trades at a forward discount.",
+     "match": [
+      [
+       "forward discount"
+      ],
+      [
+       "discount"
+      ],
+      [
+       "weaker forward"
+      ],
+      [
+       "fewer units"
+      ]
+     ]
+    },
+    {
+     "idea": "Forward points reflect the interest-rate differential, not a forecast.",
+     "match": [
+      [
+       "differential"
+      ],
+      [
+       "interest rate gap"
+      ],
+      [
+       "not a forecast"
+      ],
+      [
+       "rate gap"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stfx.t2",
+   "q": "A UK importer must pay $5m in three months. What hedging choices would you offer, and what are the trade-offs?",
+   "a": "The importer's risk is a weaker pound, which makes the dollars cost more. The simplest hedge is to buy $5m forward for three months, which fixes the sterling cost; the price is spot adjusted by forward points, which reflect the interest-rate differential. The trade-off is that it gives up any benefit if the pound strengthens. Alternatively it could buy an option to buy dollars, paying a premium to fix a worst-case rate while keeping the upside, or use a collar, a zero-cost structure that caps both the worst and the best rates. Many companies hedge a proportion of forecast flows to balance certainty and flexibility.",
+   "key": [
+    "forward",
+    "premium",
+    "collar",
+    "upside"
+   ],
+   "ideas": [
+    {
+     "idea": "The risk is a weaker pound making the dollars more expensive.",
+     "match": [
+      [
+       "weaker pound"
+      ],
+      [
+       "pound weakens"
+      ],
+      [
+       "pound falls"
+      ],
+      [
+       "sterling falls"
+      ],
+      [
+       "dollar strengthens"
+      ],
+      [
+       "cost more"
+      ]
+     ]
+    },
+    {
+     "idea": "Buying dollars forward fixes the sterling cost.",
+     "match": [
+      [
+       "forward"
+      ],
+      [
+       "lock in"
+      ],
+      [
+       "fixes the sterling"
+      ],
+      [
+       "fix the rate"
+      ]
+     ]
+    },
+    {
+     "idea": "A forward gives up the benefit if the pound strengthens.",
+     "match": [
+      [
+       "upside"
+      ],
+      [
+       "gives up"
+      ],
+      [
+       "benefit if"
+      ],
+      [
+       "opportunity cost"
+      ]
+     ]
+    },
+    {
+     "idea": "Options keep the upside for a premium; a collar costs nothing up front but caps both sides.",
+     "match": [
+      [
+       "option"
+      ],
+      [
+       "collar"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "zero cost"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stfx.t3",
+   "q": "Why might a carry trade that has earned steady profits for a year lose most of them in a week?",
+   "a": "A carry trade borrows a low-yielding funding currency and holds a high-yielding one, earning the interest gap as long as the exchange rate holds. The high-yielders tend to be riskier currencies, while funding currencies such as the yen and Swiss franc are safe havens. In a risk-off episode investors sell the high-yielders and buy back the funding currencies at the same time. Because positions are crowded, losses force more selling and the move accelerates. The return pattern of small steady gains and rare large losses is called negative skew, and it is why carry traders size positions on volatility.",
+   "key": [
+    "funding currency",
+    "safe havens",
+    "crowded",
+    "negative skew"
+   ],
+   "ideas": [
+    {
+     "idea": "Carry earns the interest gap by borrowing a low-yielder and holding a high-yielder.",
+     "match": [
+      [
+       "interest gap"
+      ],
+      [
+       "borrow"
+      ],
+      [
+       "low yielding"
+      ],
+      [
+       "high yielding"
+      ],
+      [
+       "differential"
+      ]
+     ]
+    },
+    {
+     "idea": "In risk-off moves high-yielders are sold and safe-haven funding currencies bought.",
+     "match": [
+      [
+       "risk off"
+      ],
+      [
+       "safe haven"
+      ],
+      [
+       "sell off"
+      ],
+      [
+       "flight to"
+      ]
+     ]
+    },
+    {
+     "idea": "Crowded positions unwind together and losses force more selling.",
+     "match": [
+      [
+       "crowded"
+      ],
+      [
+       "forced selling"
+      ],
+      [
+       "unwind"
+      ],
+      [
+       "force more selling"
+      ],
+      [
+       "positioning"
+      ]
+     ]
+    },
+    {
+     "idea": "The pattern is negative skew: small steady gains, rare large losses.",
+     "match": [
+      [
+       "negative skew"
+      ],
+      [
+       "stairs"
+      ],
+      [
+       "small steady gains"
+      ],
+      [
+       "rare large losses"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stfx.t4",
+   "q": "How does an FX swap work, and what is it really equivalent to?",
+   "a": "An FX swap is two trades agreed together: a near leg that exchanges currencies, usually at spot, and a far leg that reverses the exchange on a later date at a forward rate fixed today. Because the amounts are swapped back, there is no lasting currency risk. Economically it is a collateralised loan: one party borrows one currency and lends the other for the period, and the forward points between the two legs pay for the interest-rate difference. Banks use FX swaps to fund themselves in foreign currencies, investors use them to roll hedges, and they are the most traded FX instrument.",
+   "key": [
+    "near leg",
+    "far leg",
+    "forward points",
+    "collateralised loan"
+   ],
+   "ideas": [
+    {
+     "idea": "Two opposite trades: a near leg now and a far leg that reverses it later.",
+     "match": [
+      [
+       "near leg"
+      ],
+      [
+       "far leg"
+      ],
+      [
+       "two trades"
+      ],
+      [
+       "reverse"
+      ],
+      [
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "idea": "The amounts are swapped back, so there is no lasting currency risk.",
+     "match": [
+      [
+       "no lasting"
+      ],
+      [
+       "no currency risk"
+      ],
+      [
+       "swapped back"
+      ],
+      [
+       "hedged"
+      ]
+     ]
+    },
+    {
+     "idea": "It is equivalent to borrowing one currency and lending another, secured on each other.",
+     "match": [
+      [
+       "collateral"
+      ],
+      [
+       "secured loan"
+      ],
+      [
+       "borrow"
+      ],
+      [
+       "lend"
+      ]
+     ]
+    },
+    {
+     "idea": "The forward points pay for the interest-rate difference.",
+     "match": [
+      [
+       "forward points"
+      ],
+      [
+       "interest rate difference"
+      ],
+      [
+       "differential"
+      ],
+      [
+       "rate gap"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stfx.t5",
+   "q": "What would you expect to happen to a currency if its central bank unexpectedly signals faster rate rises, and why might an emerging-market currency react differently in a global sell-off?",
+   "a": "A surprise signal of faster rate rises lifts the expected path of interest rates, so deposits and bonds in that currency become more attractive and it usually strengthens. The key is the surprise: what was already priced in should not move it. For an emerging-market currency during a global sell-off, risk appetite can dominate. Foreign investors may be leaving all emerging markets at once, so even higher rates may fail to stop the fall, and a central bank hiking in a panic can look like a sign of stress. Capital flows and the current account then matter more than the rate differential.",
+   "key": [
+    "priced in",
+    "strengthens",
+    "risk appetite",
+    "capital flows"
+   ],
+   "ideas": [
+    {
+     "idea": "Higher expected rates make the currency more attractive, so it strengthens.",
+     "match": [
+      [
+       "strengthen"
+      ],
+      [
+       "appreciat"
+      ],
+      [
+       "more attractive"
+      ],
+      [
+       "currency rises"
+      ]
+     ]
+    },
+    {
+     "idea": "Only the surprise relative to what was priced in moves it.",
+     "match": [
+      [
+       "surprise"
+      ],
+      [
+       "priced in"
+      ],
+      [
+       "unexpected"
+      ],
+      [
+       "expectation"
+      ]
+     ]
+    },
+    {
+     "idea": "In an emerging-market sell-off, risk appetite can overwhelm the rate effect.",
+     "match": [
+      [
+       "risk appetite"
+      ],
+      [
+       "risk off"
+      ],
+      [
+       "sell off"
+      ],
+      [
+       "leaving all"
+      ]
+     ]
+    },
+    {
+     "idea": "Capital flows and the current account matter more, and a panic hike can signal stress.",
+     "match": [
+      [
+       "capital flow"
+      ],
+      [
+       "current account"
+      ],
+      [
+       "outflow"
+      ],
+      [
+       "stress"
+      ],
+      [
+       "panic"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "id": "stequities",
+ "tag": "Equities",
+ "name": "Equities and equity derivatives",
+ "description": "Cash equities, block and program trades, index futures and fair value, delta one, ETFs and stock lending.",
+ "intro": "Equities desks are split between cash, which trades the shares themselves, and derivatives, of which delta one is the most closely linked to cash. Interviews test whether you understand how a desk executes and prices client orders, and whether you can do the carry arithmetic behind futures, swaps and ETFs. This deck covers agency and risk trades, electronic trading, block trades, index futures and their fair value, beta hedging, index arbitrage and the roll, total return swaps, ETF creation and redemption, program trading, stock lending, index events and other flows, best execution, and the dividend risk that delta one desks run.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "stequities.01",
+   "q": "What does a cash equities sales and trading desk do?",
+   "takeaway": "It helps institutional investors buy and sell shares at the best possible price, earning commissions and, when it commits capital, a fee for risk.",
+   "a": "Cash equities means trading the shares themselves, as opposed to derivatives on them. The clients are institutions: long-only fund managers, hedge funds, pension funds and insurers. Research salespeople pitch the bank's analysts' ideas to fund managers; sales-traders take the clients' orders and advise on how to execute them; traders execute, either working the order in the market or taking it onto the bank's own book. Most orders are worked through algorithms, computer programs that slice a large order into small pieces and send them to exchanges and other venues over the day. The desk earns a commission, a few basis points (hundredths of a percent) of the value traded, plus a spread when it commits its own capital. The value it adds is getting large orders done without moving the price: a fund selling five days' worth of a stock's normal volume needs judgement on timing, venues and whether to hand the risk to the bank. Clients rank brokers on execution quality, so performance is measured closely.",
+   "points": [
+    "Research sales pitch ideas; sales-traders advise on execution; traders execute.",
+    "Algorithms slice large orders across exchanges and other venues.",
+    "Revenue: commissions of a few basis points plus spread on capital committed."
+   ]
+  },
+  {
+   "id": "stequities.02",
+   "q": "What is the difference between an agency trade and a principal or risk trade?",
+   "takeaway": "In an agency trade the bank works the order for a commission and the client keeps the price risk; in a risk trade the bank guarantees a price and takes the risk.",
+   "a": "In an agency trade the bank acts as the client's agent: it buys or sells in the market on the client's behalf, charging a commission, and the client gets whatever average price the market gives. The bank has no market risk; its job is good execution, often judged against VWAP, the volume-weighted average price over the period. In a principal trade, also called a risk trade, the bank buys or sells directly with the client at an agreed price, taking the shares onto its own book. The client gets certainty and speed: the whole order done at one price now, with no risk of the market moving while it is worked. The bank then has to unwind the position and earns, or loses, the difference. It prices this by charging a discount or premium to the current price that reflects the size relative to normal volume, the stock's volatility and how much other investors might guess about the trade. Clients choose based on urgency, size and how well they think the market can absorb the order.",
+   "diagram": "split('Agency', ['Bank works order for client', 'Paid a commission', 'Client bears price risk', 'Judged against VWAP'], 'Principal (risk trade)', ['Bank buys or sells itself', 'Price agreed up front', 'Bank bears price risk', 'Earns or loses on unwind'])",
+   "points": [
+    "Agency: commission, no bank risk, judged against benchmarks such as VWAP.",
+    "Principal: one agreed price now; the bank unwinds and keeps the profit or loss.",
+    "Risk price reflects size against volume, volatility and information leakage."
+   ]
+  },
+  {
+   "id": "stequities.03",
+   "q": "How has electronic trading changed cash equities, and what is the difference between high-touch and low-touch?",
+   "takeaway": "Low-touch flow runs through algorithms with little human handling and tiny commissions; high-touch is for orders that need a sales-trader's judgement.",
+   "a": "Low-touch trading means clients send orders straight into the bank's algorithms, or directly to exchanges through the bank's systems, known as direct market access. Commissions are a fraction of a basis point to a few basis points, and the bank competes on the quality of its algorithms and the liquidity it can find. High-touch trading means a sales-trader handles the order: discussing timing with the client, finding the other side of a block, or arranging a risk price. It costs more and is used for large, difficult or sensitive orders. Electronic trading has squeezed commissions for years, and since rules in the UK and EU required fund managers to pay for research separately from execution, banks can no longer bundle the two. The result is fewer people on cash desks, more quantitative and technology roles, and a premium on staff who understand both markets and data. In interviews, showing you know that much of a modern cash desk is engineering is a good sign.",
+   "points": [
+    "Low-touch: algorithms and direct market access at very low commission.",
+    "High-touch: sales-traders handle large, difficult or sensitive orders.",
+    "Research is now paid for separately; desks need more technology skills."
+   ]
+  },
+  {
+   "id": "stequities.04",
+   "q": "A bank buys a 5 million share block at £9.70 and sells it over two days at an average of £9.82. What is its profit?",
+   "takeaway": "Risk-trade P&L is the unwind price minus the price paid, times the shares; the discount to the last price is compensation, not guaranteed profit.",
+   "a": "The profit is £600,000. A block trade is a trade far bigger than the market's normal size, agreed privately between the bank and the client. Suppose the stock last traded at £10.00 and a fund wants to sell 5 million shares, around three days of normal volume. The bank bids £9.70, a 3% discount, takes all the shares and owns a £48.5m position. It then sells them in the market over two days at an average of £9.82. P&L = (£9.82 − £9.70) × 5 million = £0.12 × 5 million = £600,000. Measuring from the £10.00 last price to £9.70 gives £1.5m, which assumes the stock would not have fallen; the price usually drops once a big seller is known to be around, which is why the discount exists. Measuring from £10.00 to the £9.82 sale price gives a £900,000 loss, ignoring that the bank bought cheaply. Banks often hedge part of the risk straight away, for example by selling index futures, so that a market-wide fall does not wipe out the margin.",
+   "diagram": "formula([('Sale £9.82\\n− cost £9.70', 'blue'), '×', ('5 million\\nshares', 'amber')], ('Profit\\n£600,000', 'green'), title='RISK TRADE P&L')",
+   "choices": [
+    "£1,500,000",
+    "−£900,000",
+    "£600,000",
+    "£60,000"
+   ],
+   "answer": 2,
+   "points": [
+    "(£9.82 − £9.70) × 5 million = £600,000.",
+    "£1.5m wrongly assumes the price would hold at £10.00.",
+    "Banks hedge market risk with index futures while selling the block."
+   ]
+  },
+  {
+   "id": "stequities.05",
+   "q": "What is an equity index future, and why do investors use them?",
+   "takeaway": "An index future is an exchange-traded contract on an index's level at expiry; it gives cheap, fast, leveraged exposure to the whole market.",
+   "a": "An index future is a contract to buy or sell a stock index at a set level on a future date, typically in March, June, September or December. It is cash-settled: no shares change hands, and at expiry the difference between the agreed level and the final index level is paid in cash. Each index point is worth a fixed amount, say £10 a point, so with the index at 8,000 one contract gives exposure to £80,000 of shares. Gains and losses are settled daily through margin, cash posted with the exchange's clearing house. Investors use futures because they are the quickest and cheapest way to change exposure to the whole market: a fund that receives £100m of new money can buy futures in seconds and then pick individual shares over the following weeks, a technique called equitisation. Hedge funds use them to hedge market risk, and banks use them to hedge block trades. Because only a small margin is needed, futures also offer leverage.",
+   "points": [
+    "Cash-settled; each point worth a fixed amount, so 8,000 × £10 = £80,000 a contract.",
+    "Daily margin through a clearing house.",
+    "Used for equitising cash, hedging market risk and leverage."
+   ]
+  },
+  {
+   "id": "stequities.06",
+   "q": "Why does an index future trade at a different level from the index, and what sets its fair value?",
+   "takeaway": "Fair value is the index plus the cost of financing the shares minus the dividends the future holder misses: the cost of carry.",
+   "a": "Two ways of owning the market until expiry must cost the same. One is to buy the shares now: you pay cash today, giving up interest on that money, but you receive the dividends. The other is to buy the future: you pay only margin up front, so you keep earning interest on your cash, but you receive no dividends. If the future were priced at the index level, it would be cheaper than buying the shares whenever interest exceeded dividends. So the future's fair value is the index plus the interest cost of holding the shares to expiry, minus the dividends paid in that time. This is the cost of carry: fair value = index × (1 + r × t) − dividends, where r is the interest rate and t the time in years. When rates are above the dividend yield, futures trade above the index; when dividends are higher, below it. The gap between future and index, called the basis, shrinks to zero at expiry, when the future settles on the index.",
+   "diagram": "split('Buy the shares', ['Pay cash now', 'Lose interest on that cash', 'Receive the dividends'], 'Buy the future', ['Pay only margin now', 'Keep earning interest', 'Receive no dividends'])",
+   "points": [
+    "Shares cost interest but pay dividends; the future is the reverse.",
+    "Fair value = index × (1 + r × t) − dividends.",
+    "The basis shrinks to zero at expiry."
+   ]
+  },
+  {
+   "id": "stequities.07",
+   "q": "An index is at 8,000, interest rates are 4% and dividends of 40 index points are due before expiry in three months. What is the future's fair value?",
+   "takeaway": "8,000 × (1 + 4% × 0.25) − 40 = 8,040: add three months' financing, subtract the dividends.",
+   "a": "Fair value is 8,040. Financing first: holding 8,000 points of shares for a quarter of a year at 4% costs 8,000 × 4% × 0.25 = 80 points. The dividends paid before expiry go to shareholders, not to holders of the future, so subtract them: 8,000 + 80 − 40 = 8,040. Forgetting the dividends gives 8,080. Using the full-year rate gives 8,000 × 1.04 − 40 = 8,280, the most common slip under time pressure. Subtracting the financing instead of adding it gives 7,880. If the future trades at 8,040 it is fair; above that it is rich, and below it cheap, relative to the index. In practice fair value is calculated with the exact days to expiry, the expected date and amount of each dividend and the desk's own financing rate, so different firms get slightly different answers, which is why traders think of a band around fair value rather than a single number.",
+   "diagram": "formula([('8,000 × (1 +\\n4% × 0.25)\\n= 8,080', 'blue'), '−', ('Dividends\\n40 points', 'amber')], ('Fair value\\n8,040', 'green'), title='INDEX FUTURE FAIR VALUE')",
+   "choices": [
+    "8,080",
+    "8,040",
+    "8,280",
+    "7,880"
+   ],
+   "answer": 1,
+   "points": [
+    "Financing: 8,000 × 4% × 0.25 = 80 points.",
+    "8,000 + 80 − 40 = 8,040.",
+    "8,280 forgets to scale the rate to three months; 8,080 forgets dividends."
+   ]
+  },
+  {
+   "id": "stequities.08",
+   "q": "How many index futures should you sell to hedge the market risk on £10m of a stock with a beta of 1.2, if the index is at 8,000 and futures are worth £10 a point?",
+   "takeaway": "Hedge the beta-adjusted exposure: £10m × 1.2 = £12m, divided by £80,000 per contract = 150 contracts.",
+   "a": "Sell 150 contracts. Beta measures how much a stock tends to move when the market moves: a beta of 1.2 means it has moved 1.2% on average for each 1% market move. To strip out the market risk from a £10m holding with beta 1.2, the bank sells index futures worth £10m × 1.2 = £12m. With the index at 8,000 and £10 a point, each contract represents £80,000 of exposure, so the bank sells £12m ÷ £80,000 = 150 contracts. Ignoring beta gives 125; forgetting the £10 multiplier gives 1,500; applying beta twice gives 180. What is left is the stock's specific risk, its moves relative to the market, which is the risk the holder actually wants, or needs to work off. The hedge is imperfect: beta is estimated from past data and changes over time, and on a stock-specific shock such as a profit warning the futures do nothing. Desks use this after a block trade to protect against a market-wide fall while they sell the shares.",
+   "diagram": "formula([('£10m × beta 1.2\\n= £12m', 'blue'), '÷', ('8,000 × £10\\n= £80,000', 'amber')], ('Sell 150\\ncontracts', 'green'), title='BETA HEDGE WITH INDEX FUTURES')",
+   "choices": [
+    "125 contracts",
+    "1,500 contracts",
+    "180 contracts",
+    "150 contracts"
+   ],
+   "answer": 3,
+   "points": [
+    "£10m × 1.2 = £12m; £12m ÷ £80,000 = 150 contracts.",
+    "125 ignores beta; 1,500 forgets the £10 multiplier.",
+    "Leaves only stock-specific risk; beta itself is an estimate."
+   ]
+  },
+  {
+   "id": "stequities.09",
+   "q": "What is index arbitrage, and why does it keep futures close to fair value?",
+   "takeaway": "When the future drifts from fair value, arbitrageurs sell the dear side and buy the cheap one, locking in the gap as the basis converges at expiry.",
+   "a": "Suppose fair value is 8,040 but the future trades at 8,060, 20 points rich. An arbitrageur sells the future and buys every share in the index in the right weights, financing the purchase at the assumed rate and collecting the dividends. At expiry the future settles on the index, so the position is unaffected by market moves and the 20 points are locked in, less trading costs. If the future trades cheap, they do the reverse: buy the future and sell the shares, which requires borrowing the shares in order to sell them. Because many desks run this trade, the future rarely strays outside a band around fair value set by transaction costs, financing and the cost of borrowing stock. The trade is also a source of large program trades, since a whole basket of shares is bought or sold at once. Profits are thin and come from scale and low costs; the main risks are dividends turning out lower than assumed and financing costs changing.",
+   "points": [
+    "Future rich: sell the future, buy the basket, hold to expiry.",
+    "Future cheap: buy the future, borrow and sell the shares.",
+    "Costs set a band around fair value; dividends and financing are the risks."
+   ]
+  },
+  {
+   "id": "stequities.10",
+   "q": "What is the futures roll, and why is it a busy time for delta one desks?",
+   "takeaway": "Investors holding expiring futures sell them and buy the next contract; the fair price of that switch is roughly three months of financing minus dividends.",
+   "a": "Index futures expire every quarter, so investors who want to keep their exposure must roll: sell the expiring contract and buy the next one. Most do this in the week or two before expiry, so huge volumes trade as calendar spreads, a single trade of one contract against the other. The fair roll price is the difference between the two contracts' fair values, which depends on three months of financing minus the dividends expected in that period. If the index is at 8,000 and rates are 4%, three months' financing is about 80 points; if dividends of 40 points fall in that quarter, the fair roll is about 40 points. When many investors need to roll in the same direction, the roll can trade rich or cheap to fair value, and that difference shows the cost of holding exposure through futures: an expensive roll means futures are a costly way to hold the market compared with swaps or the shares themselves. Delta one desks quote rolls, arbitrage them against swaps and read them as a gauge of demand for leverage.",
+   "points": [
+    "Roll: sell the expiring future, buy the next, as one calendar spread.",
+    "Fair roll ≈ 80 points of financing − 40 of dividends = 40 points.",
+    "A rich roll signals strong demand for leveraged long exposure."
+   ]
+  },
+  {
+   "id": "stequities.11",
+   "q": "What is a delta one desk, and how does it make money?",
+   "takeaway": "Delta one desks trade products that move one-for-one with the underlying, such as futures, swaps and ETFs, and earn mainly from financing, dividends and spreads.",
+   "a": "Delta measures how much a product's value moves when the underlying shares move; a delta of one means it moves one-for-one, with no option features. Delta one desks trade these linear products: index futures, equity swaps, exchange-traded funds and index arbitrage, and they often run stock lending too. Clients use them to gain or hedge exposure without buying every share. Since the desk hedges its market exposure, its profit comes from elsewhere: the spread it charges on swaps and futures rolls, the financing it earns by funding clients' positions, the dividend assumptions built into its prices and the fees from lending shares. A delta one trader therefore thinks less about whether the market will rise and more about the cost of carry: interest rates, dividends, borrowing costs and taxes. It is often described as a financing business. Losses tend to come from basis and operational risks, such as an expected dividend being cut, rather than from the direction of the market.",
+   "diagram": "table(['Product', 'Client gets', 'Desk earns'], [['Index future', 'Cheap market exposure', 'Roll spread, basis'], ['Total return swap', 'Synthetic exposure', 'Financing spread'], ['ETF', 'Basket in one trade', 'Creation spread'], ['Stock loan', 'Shares to sell short', 'Lending fee']], title='DELTA ONE PRODUCTS', widths=[120, 160, 160])",
+   "points": [
+    "Linear products: futures, swaps, ETFs, index arbitrage, stock lending.",
+    "Earns from spreads, financing, dividends and lending fees.",
+    "Risks are carry inputs such as dividends, not market direction."
+   ]
+  },
+  {
+   "id": "stequities.12",
+   "q": "How does an equity total return swap work, and why would a client use one instead of buying shares?",
+   "takeaway": "The client receives the share's total return and pays a floating financing rate: the exposure without owning, funding or settling the shares.",
+   "a": "In a total return swap, the bank pays the client the total return on a stock or basket, price change plus dividends, and the client pays the bank a floating rate, such as SONIA, the sterling overnight interest rate, plus a spread. If the shares fall, the client also pays the bank the loss. Say the notional is £10m for a year, the shares rise 6% and pay 2% in dividends, and financing is 4% plus 0.5%. The client receives £800,000 and pays £450,000, netting £350,000, the same as owning the shares with borrowed money. The bank hedges by buying the shares itself. Clients use swaps for leverage without a margin loan, to go short easily, to reach markets that are hard to access directly and sometimes to avoid stamp duty, the UK tax on share purchases. Because the bank owns the shares, the client does not get the votes. The bank earns the financing spread and must manage the risk that the client cannot pay its losses.",
+   "diagram": "split('Client receives', ['Price return 6%', 'Dividends 2%', 'Total £800,000 on £10m'], 'Client pays', ['SONIA 4% plus 0.5% spread', 'Total £450,000 on £10m', 'Net to client: £350,000'])",
+   "points": [
+    "Client receives 6% + 2% = £800,000 and pays 4.5% = £450,000: net £350,000.",
+    "The bank hedges by holding the shares.",
+    "Uses: leverage, easy shorting, market access, no stamp duty."
+   ]
+  },
+  {
+   "id": "stequities.13",
+   "q": "How does ETF creation and redemption keep an ETF's price close to the value of its holdings?",
+   "takeaway": "Authorised participants swap baskets of shares for new ETF units, or units for shares, whenever the price drifts from net asset value, removing the gap.",
+   "a": "An exchange-traded fund (ETF) is a fund whose units trade on an exchange like a share. Its net asset value (NAV) is the value of the shares it holds per unit. Two markets exist: investors trade ETF units with each other on the exchange, and a few large dealers, called authorised participants, deal directly with the fund in large blocks. If the ETF trades above NAV, an authorised participant buys the underlying shares, delivers them to the fund in exchange for newly created units and sells those units on the exchange at the higher price. The extra supply pushes the price back towards NAV. If the ETF trades below NAV, it does the reverse: buys units cheaply, hands them to the fund for redemption, receives the underlying shares and sells them. Bank delta one desks act as authorised participants and market makers. For ETFs holding assets that are hard to trade, such as corporate bonds, the gap can widen in a sell-off because the arbitrage becomes costly.",
+   "diagram": "flow(['ETF trades\\nabove NAV', 'Dealer buys\\nthe shares', 'Swaps them\\nfor new units', 'Sells units:\\nprice falls\\nto NAV'], title='CREATION ARBITRAGE')",
+   "points": [
+    "Above NAV: buy shares, create units, sell units.",
+    "Below NAV: buy units, redeem for shares, sell shares.",
+    "Illiquid underlying assets let the gap widen in sell-offs."
+   ]
+  },
+  {
+   "id": "stequities.14",
+   "q": "An ETF trades at £50.30, its NAV is £50.00 and creating units costs 0.2% of NAV. What does an authorised participant make per unit by creating?",
+   "takeaway": "Creation profit is ETF price minus NAV minus costs: £0.30 − £0.10 = £0.20 per unit, so the premium tends to be competed down towards the cost.",
+   "a": "The profit is £0.20 per unit. The authorised participant buys the underlying shares for £50.00 per unit, pays creation and trading costs of 0.2% × £50.00 = £0.10, receives new units from the fund and sells them on the exchange at £50.30. Profit = £50.30 − £50.00 − £0.10 = £0.20. On a creation unit, the block size the fund deals in, of say 100,000 units, that is £20,000. Ignoring costs gives £0.30; adding them instead of subtracting gives £0.40. Creating units while the price sits only £0.10 above NAV would make nothing, so the premium tends to stay inside a band set by these costs: ETFs on liquid large-company shares trade very close to NAV, while those on less liquid markets show wider premiums and discounts. If the ETF were at a discount, the same logic would run through redemption, and the profit would be NAV minus the ETF price minus costs.",
+   "choices": [
+    "£0.30",
+    "£0.10",
+    "£0.40",
+    "£0.20"
+   ],
+   "answer": 3,
+   "points": [
+    "£50.30 − £50.00 − £0.10 = £0.20 a unit; £20,000 on 100,000 units.",
+    "£0.30 ignores costs; £0.40 adds them.",
+    "Costs set the band within which premiums and discounts persist."
+   ]
+  },
+  {
+   "id": "stequities.15",
+   "q": "What is program or portfolio trading, and how does a bank price a risk bid on a basket?",
+   "takeaway": "A program trade executes a whole basket at once; for a risk bid the bank prices the basket's liquidity, volatility and hedgeability, often before seeing the names.",
+   "a": "Program trading means buying or selling a list of many stocks as one order, often hundreds of names. It is used when a fund changes manager, called a transition, when an investor rebalances, and for index arbitrage. Clients can ask for agency execution, where the bank works the list through algorithms, or a risk bid, where the bank quotes a single price for the whole basket, such as the closing price minus 0.30%, and takes the risk. To protect the client from information leaking, the bank often prices blind, from a summary of the basket's characteristics without seeing the names: its total value, how many days of average volume each line represents, its volatility, its beta (sensitivity to the market as a whole) and how concentrated it is by sector and country. A diversified, liquid basket that can largely be hedged with index futures earns a tight price; a concentrated basket of small, illiquid companies costs more. After winning, the bank hedges market risk with futures and unwinds the stocks over several days.",
+   "diagram": "table(['Basket feature', 'Tighter price', 'Wider price'], [['Size vs daily volume', 'Small', 'Large'], ['Volatility', 'Low', 'High'], ['Diversification', 'Broad', 'Concentrated'], ['Fit with futures', 'Close match', 'Poor match']], title='PRICING A BLIND RISK BID', widths=[160, 140, 140])",
+   "points": [
+    "Used for transitions, rebalances and index arbitrage.",
+    "Blind risk bids price summary statistics, not names.",
+    "Liquid, diversified, hedgeable baskets get tighter prices."
+   ]
+  },
+  {
+   "id": "stequities.16",
+   "q": "How does stock lending work, and why do long-term investors lend their shares?",
+   "takeaway": "Holders lend shares to short sellers for a fee, secured by collateral worth more than the shares; easy-to-borrow stocks are cheap, hard-to-borrow ones dear.",
+   "a": "To sell a share short, betting it will fall, an investor must first borrow it so that the sale can settle. The lenders are long-term holders such as pension funds, index funds and insurers, which earn a fee for lending shares they would hold anyway. Banks and prime brokers, which provide financing and services to hedge funds, sit in the middle. The borrower gives collateral, cash or bonds worth more than the shares, typically 102-105% of their value and topped up daily, so the lender is protected if the borrower fails. The lender can recall the shares at any time, for instance to vote, since voting rights pass with the loan. Most large stocks are general collateral, cheap to borrow at a fraction of a percent a year. Stocks in heavy demand to short, or with little supply, become specials or hard to borrow, with fees that can reach many percent a year. If lenders recall and short sellers must buy back at once, the price can spike: a short squeeze.",
+   "points": [
+    "Lenders earn a fee; collateral of 102-105% is topped up daily.",
+    "Votes pass with the loan, so lenders recall shares to vote.",
+    "General collateral is cheap; specials are dear and prone to squeezes."
+   ]
+  },
+  {
+   "id": "stequities.17",
+   "q": "Why do index additions and rebalances create big, predictable trading flows?",
+   "takeaway": "Passive funds must hold index members at index weights, so a change forces them to trade on a known date, usually in the closing auction.",
+   "a": "Passive funds, which track an index rather than picking stocks, must hold exactly what is in it. When a company is added to an index, every fund tracking it must buy the shares, usually at the closing price on the day the change takes effect, because that is the price the index uses. Say passive funds must buy 20 million shares of an added company that normally trades 4 million shares a day: that is five days of volume to be bought at one close. The change is announced in advance, so hedge funds often buy beforehand to sell to the passive funds at the close, and banks facilitate by offering risk prices. Deletions work in reverse. Regular rebalances, when index providers update weights, share counts or free float (the shares available to trade), cause similar flows across hundreds of stocks at once. A cash equities desk prepares for these days for weeks, estimating each fund's demand, and the closing auction can trade many times its normal size.",
+   "diagram": "formula([('Passive demand\\n20m shares', 'blue'), '÷', ('Daily volume\\n4m shares', 'amber')], ('5 days of\\nvolume', 'green'), title='INDEX ADDITION: DEMAND VERSUS LIQUIDITY')",
+   "points": [
+    "Trackers buy at the close on the effective date.",
+    "20m shares against 4m a day is five days' volume at one close.",
+    "Announced early, so hedge funds pre-position and banks offer risk prices."
+   ]
+  },
+  {
+   "id": "stequities.18",
+   "q": "Beyond company news, what flows move equity markets?",
+   "takeaway": "Rebalancing, buybacks, options hedging, systematic funds and fund flows all move prices for reasons unrelated to company fundamentals.",
+   "a": "Large investors trade for reasons that have little to do with any company's prospects, and markets desks watch these flows closely. Multi-asset funds and pension schemes rebalance to target weights. Say a £100bn fund holds 60% shares and 40% bonds, and shares rise 10%: it now has £66bn in shares out of £106bn, about 62%, so to get back to 60%, which is £63.6bn, it must sell £2.4bn of shares. Such selling tends to cluster around month and quarter ends. Other flows include company share buybacks, which pause in the blackout periods before results; options dealers' hedging, which can amplify or dampen moves depending on their positions; systematic funds that follow trends or target a constant level of volatility and so sell when markets become choppy; and money flowing into and out of ETFs and mutual funds. Explaining a market move in an interview by reference to flows, not just news, shows you think like a trader.",
+   "diagram": "bars([('Shares\\nnow', 66, 'blue'), ('Target\\n60%', 63.6, 'amber'), ('To sell', 2.4, 'green')], title='REBALANCING A £100BN 60/40 FUND, £BN')",
+   "points": [
+    "A 60/40 fund after a 10% equity rise must sell £2.4bn to rebalance.",
+    "Buybacks pause in blackout periods before results.",
+    "Dealer hedging and systematic funds can amplify moves."
+   ]
+  },
+  {
+   "id": "stequities.19",
+   "q": "What is best execution, and how do lit and dark venues fit into it?",
+   "takeaway": "Brokers must take all sufficient steps to get clients the best overall result, choosing between lit exchanges, dark pools and the bank's own liquidity.",
+   "a": "Best execution is a regulatory duty, set out in UK and EU rules, requiring brokers to take all sufficient steps to get the best possible result for clients, weighing price, costs, speed, likelihood of execution and size. Shares now trade on many venues. Lit venues, such as stock exchanges, display orders publicly before trading. Dark pools hide orders until they are executed, so a large buyer can find a seller without revealing its size and moving the price. Banks also match clients' orders internally, and closing auctions concentrate a large share of daily volume at a single price. Smart order routers, software that decides where to send each slice of an order, search across these venues. After the trade, transaction cost analysis compares the price achieved with benchmarks, such as the price when the order arrived, to show whether execution was good. For a cash equities desk, execution quality is much of what clients pay for and how they rank brokers.",
+   "points": [
+    "Best result weighs price, cost, speed, likelihood and size.",
+    "Lit venues show orders; dark pools hide them until execution.",
+    "Transaction cost analysis measures execution against benchmarks."
+   ]
+  },
+  {
+   "id": "stequities.20",
+   "q": "Why are delta one desks exposed to dividends, and how do they hedge that risk?",
+   "takeaway": "Futures and swaps embed expected dividends, so if companies pay less than assumed a desk long the shares loses; dividend futures hedge that exposure.",
+   "a": "A desk that owns shares and is short futures against them, for instance after an index arbitrage or after hedging total return swaps sold to clients, receives the dividends on its shares, but the futures price already assumed a certain amount. If the desk priced on the index paying 300 points of dividends this year and companies pay only 250, it receives 50 points less than it allowed for, a loss on every contract's worth of exposure. Across a big book small surprises add up, and in a crisis, when many companies cut dividends at once, losses can be large. Desks hedge with dividend futures, exchange-traded contracts that pay the actual dividends paid by an index's companies over a calendar year. Banks also tend to be naturally long dividends from hedging the structured products they sell to retail investors, so they sell dividend futures, and other investors buy them, often at a discount to expected payouts, which is why long-dated dividend futures can look cheap.",
+   "points": [
+    "Futures prices embed a dividend forecast; shortfalls hit a desk long the shares.",
+    "Expecting 300 points and receiving 250 loses 50 points.",
+    "Dividend futures pay actual index dividends and hedge the risk."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stequities.t1",
+   "q": "Explain how a bank decides between working a large client order as agency and offering a risk price.",
+   "a": "In an agency trade the bank works the order in the market, usually through algorithms, for a commission, and the client keeps the price risk. In a risk or principal trade the bank buys or sells the whole order at an agreed price, often a discount to the last price, and takes the position onto its book. The choice depends on the client's urgency and on the order's size relative to average daily volume, the stock's volatility and how easily the bank can hedge with index futures. The bank's discount must cover the expected market impact of unwinding the position plus a charge for the risk.",
+   "key": [
+    "commission",
+    "discount",
+    "average daily volume",
+    "market impact"
+   ],
+   "ideas": [
+    {
+     "idea": "Agency: the bank works the order for a commission and the client keeps the price risk.",
+     "match": [
+      [
+       "commission"
+      ],
+      [
+       "agency"
+      ],
+      [
+       "client keeps"
+      ],
+      [
+       "algorithm"
+      ]
+     ]
+    },
+    {
+     "idea": "Principal: the bank takes the whole order onto its book at an agreed price.",
+     "match": [
+      [
+       "principal"
+      ],
+      [
+       "risk price"
+      ],
+      [
+       "onto its book"
+      ],
+      [
+       "agreed price"
+      ],
+      [
+       "guarantee"
+      ]
+     ]
+    },
+    {
+     "idea": "The choice depends on urgency, size against volume, volatility and hedgeability.",
+     "match": [
+      [
+       "daily volume"
+      ],
+      [
+       "volatility"
+      ],
+      [
+       "urgency"
+      ],
+      [
+       "liquidity"
+      ],
+      [
+       "hedge"
+      ]
+     ]
+    },
+    {
+     "idea": "The discount must cover expected market impact on the unwind plus a risk charge.",
+     "match": [
+      [
+       "discount"
+      ],
+      [
+       "market impact"
+      ],
+      [
+       "unwind"
+      ],
+      [
+       "risk charge"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stequities.t2",
+   "q": "Derive the fair value of an index future and explain what happens if the future trades above it.",
+   "a": "Buying the shares costs cash now, so the holder loses interest but receives dividends; buying the future costs only margin, so the holder keeps the interest but gets no dividends. For the two routes to be equivalent, fair value equals the index times one plus the interest rate for the period, minus the dividends paid before expiry: the cost of carry. If the future trades above fair value, arbitrageurs sell the future and buy the basket of shares, locking in the difference because the basis converges to zero at expiry. This index arbitrage keeps futures within a band set by trading and financing costs.",
+   "key": [
+    "cost of carry",
+    "dividends",
+    "index arbitrage",
+    "converges"
+   ],
+   "ideas": [
+    {
+     "idea": "Holding shares costs interest but earns dividends; the future is the reverse.",
+     "match": [
+      [
+       "interest"
+      ],
+      [
+       "financing"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "dividend"
+      ]
+     ]
+    },
+    {
+     "idea": "Fair value is index times one plus the rate, minus dividends: the cost of carry.",
+     "match": [
+      [
+       "cost of carry"
+      ],
+      [
+       "fair value"
+      ],
+      [
+       "one plus"
+      ],
+      [
+       "minus the dividends"
+      ]
+     ]
+    },
+    {
+     "idea": "If the future is rich, sell it and buy the basket of shares.",
+     "match": [
+      [
+       "sell the future"
+      ],
+      [
+       "buy the basket"
+      ],
+      [
+       "buy the shares"
+      ],
+      [
+       "arbitrage"
+      ]
+     ]
+    },
+    {
+     "idea": "The basis converges to zero at expiry, locking in the gap.",
+     "match": [
+      [
+       "converge"
+      ],
+      [
+       "basis"
+      ],
+      [
+       "expiry"
+      ],
+      [
+       "settles"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stequities.t3",
+   "q": "Why do ETFs usually trade close to the value of their holdings, and when might they not?",
+   "a": "Authorised participants, large dealers that can deal directly with the fund, arbitrage any gap. If the ETF trades at a premium to net asset value, they buy the underlying shares, exchange them for newly created units and sell the units; if at a discount, they buy units and redeem them for the shares. Creation and redemption costs set a band within which the price can drift. The gap widens when the underlying assets are illiquid or their market is closed, as with corporate bond ETFs in a sell-off or overseas shares when their home exchange is shut, because the arbitrage becomes costly or impossible.",
+   "key": [
+    "authorised participants",
+    "net asset value",
+    "creation",
+    "redeem"
+   ],
+   "ideas": [
+    {
+     "idea": "Authorised participants arbitrage gaps between price and holdings.",
+     "match": [
+      [
+       "authorised participant"
+      ],
+      [
+       "dealer"
+      ],
+      [
+       "arbitrage"
+      ],
+      [
+       "market maker"
+      ]
+     ]
+    },
+    {
+     "idea": "At a premium they create new units from the shares and sell them.",
+     "match": [
+      [
+       "premium"
+      ],
+      [
+       "creat"
+      ],
+      [
+       "new units"
+      ]
+     ]
+    },
+    {
+     "idea": "At a discount they buy units and redeem them for the shares.",
+     "match": [
+      [
+       "discount"
+      ],
+      [
+       "redeem"
+      ],
+      [
+       "redemption"
+      ]
+     ]
+    },
+    {
+     "idea": "Gaps widen when the underlying is illiquid or its market is closed.",
+     "match": [
+      [
+       "illiquid"
+      ],
+      [
+       "closed"
+      ],
+      [
+       "sell off"
+      ],
+      [
+       "corporate bond"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stequities.t4",
+   "q": "How does stock lending support short selling, and what makes a stock expensive to borrow?",
+   "a": "A short seller must borrow shares to deliver when it sells. Long-term holders such as pension and index funds lend them through banks and prime brokers for a fee, and take collateral worth more than the shares, around 102-105%, topped up daily. The lender keeps the economic exposure, receiving payments in place of dividends, but gives up votes until it recalls the shares. Most large stocks are general collateral and cheap to borrow. A stock becomes hard to borrow, or special, when demand to short it is high relative to the shares available to lend; fees then rise sharply, and recalls can trigger a short squeeze.",
+   "key": [
+    "collateral",
+    "recall",
+    "general collateral",
+    "short squeeze"
+   ],
+   "ideas": [
+    {
+     "idea": "Short sellers must borrow shares to deliver on their sale.",
+     "match": [
+      [
+       "borrow"
+      ],
+      [
+       "deliver"
+      ],
+      [
+       "settle"
+      ]
+     ]
+    },
+    {
+     "idea": "Long-term holders lend for a fee against collateral worth more than the shares.",
+     "match": [
+      [
+       "collateral"
+      ],
+      [
+       "fee"
+      ],
+      [
+       "pension"
+      ],
+      [
+       "index fund"
+      ]
+     ]
+    },
+    {
+     "idea": "Most large stocks are cheap general collateral; scarce ones become specials.",
+     "match": [
+      [
+       "general collateral"
+      ],
+      [
+       "hard to borrow"
+      ],
+      [
+       "special"
+      ],
+      [
+       "high demand"
+      ],
+      [
+       "demand to short"
+      ]
+     ]
+    },
+    {
+     "idea": "Recalls in a hard-to-borrow stock can cause a short squeeze.",
+     "match": [
+      [
+       "short squeeze"
+      ],
+      [
+       "squeeze"
+      ],
+      [
+       "recall"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stequities.t5",
+   "q": "A stock is being added to a major index. Describe the flows and how a cash equities desk prepares.",
+   "a": "Passive funds tracking the index must buy the stock at the closing price on the effective date, because that is the price the index uses. Their demand can be several days of normal trading volume, so it is concentrated in the closing auction. The change is announced in advance, so event-driven hedge funds often buy early, planning to sell to the passive funds at the close. The desk estimates passive demand, compares it with available liquidity, talks to clients on both sides and may offer risk prices. Deletions work in reverse, and regular rebalances create similar flows across many stocks.",
+   "key": [
+    "passive funds",
+    "closing auction",
+    "in advance",
+    "liquidity"
+   ],
+   "ideas": [
+    {
+     "idea": "Passive trackers must buy at the close on the effective date.",
+     "match": [
+      [
+       "passive"
+      ],
+      [
+       "tracker"
+      ],
+      [
+       "index fund"
+      ],
+      [
+       "must buy"
+      ]
+     ]
+    },
+    {
+     "idea": "Demand is concentrated in the closing auction, often several days of volume.",
+     "match": [
+      [
+       "closing auction"
+      ],
+      [
+       "at the close"
+      ],
+      [
+       "closing price"
+      ],
+      [
+       "days of"
+      ]
+     ]
+    },
+    {
+     "idea": "The change is announced in advance, so hedge funds buy early to sell at the close.",
+     "match": [
+      [
+       "in advance"
+      ],
+      [
+       "announced"
+      ],
+      [
+       "hedge fund"
+      ],
+      [
+       "buy early"
+      ]
+     ]
+    },
+    {
+     "idea": "The desk estimates demand against liquidity and may offer risk prices.",
+     "match": [
+      [
+       "liquidity"
+      ],
+      [
+       "estimate"
+      ],
+      [
+       "risk price"
+      ],
+      [
+       "both sides"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

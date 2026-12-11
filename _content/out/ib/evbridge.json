@@ -1,0 +1,774 @@
+{
+ "id": "evbridge",
+ "tag": "EV bridge",
+ "name": "Enterprise and equity value",
+ "description": "Enterprise value versus equity value, the full bridge, diluted shares and which multiples pair with which.",
+ "intro": "Every valuation a banker runs ends with the same step: turning a value for the whole business into a value per share, or the reverse. That step is the bridge between enterprise value and equity value, and interviewers probe it hard because small slips, such as adding cash instead of subtracting it or ignoring options, produce large errors. This deck explains what each value measures and why cash is subtracted, then works through every item in the bridge: debt, preference shares, non-controlling interests, associates, leases, pensions and cash-like assets. It covers diluted shares, the treasury stock method and convertibles, which multiples pair with which value, and how share issues, dividends, acquisitions and buybacks move each number.",
+ "track": "ib",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "ibevbridge.01",
+   "q": "What is the difference between enterprise value and equity value?",
+   "takeaway": "Enterprise value is the worth of the whole operating business; equity value is the part of it that belongs to shareholders.",
+   "a": "Think of a house worth £400,000 with a £300,000 mortgage. The house price is the enterprise value: what the whole asset is worth, however it was financed. Your £100,000 stake after repaying the bank is the equity value. For a company, enterprise value (EV) is the value of the operating business to all the people who fund it, lenders and shareholders together, while equity value is what is left for shareholders once the other claims are deducted. If the house rises 10% to £440,000, your equity jumps 40% to £140,000, because the mortgage does not change. That is why equity is the riskier slice. Bankers need both: EV says what the business is worth and is used to compare companies with different amounts of debt, while equity value says what the shares are worth and what a buyer actually pays the shareholders.",
+   "diagram": "formula([('Equity\\n£100k', 'blue'), '+', ('Mortgage\\n£300k', 'amber')], ('House (EV)\\n£400k', 'green'), title='The house analogy')",
+   "points": [
+    "House worth £400,000 with £300,000 mortgage: EV £400,000, equity £100,000.",
+    "A 10% rise in the house lifts equity 40%, so equity is the riskier slice.",
+    "EV compares businesses with different debt; equity value is what shareholders are paid."
+   ]
+  },
+  {
+   "id": "ibevbridge.02",
+   "q": "A company's shares are worth £500m in total, it has £200m of debt and £100m of cash. What is its enterprise value?",
+   "takeaway": "EV = equity value plus debt minus cash, because a buyer takes on the debt but gets the cash.",
+   "a": "Enterprise value is 500 plus 200 minus 100, or £600m. Think about what a buyer really commits. Buying every share costs £500m, but the company owes lenders £200m, which the new owner must repay or keep servicing, so the commitment is £700m. The buyer also gets the £100m in the bank, which it could use on day one to repay part of the debt or pay itself a dividend, so the net cost of the operating business, the factories, contracts and staff that earn the profit, is £600m. Cash is subtracted because it is not part of the operations; it is stored value that comes with the keys. Adding the cash, to get £800m, is the most common slip in interviews, and subtracting net debt instead of adding it gives £400m. Net debt, debt minus cash, is £100m here, so EV is also equity value plus net debt.",
+   "diagram": "waterfall(('Equity value', 500), [('Debt', 200, 'amber'), ('Cash', -100, 'blue')], ('Enterprise\\nvalue', 600), title='Equity value to EV, £m')",
+   "choices": [
+    "£800m",
+    "£600m",
+    "£700m",
+    "£400m"
+   ],
+   "answer": 1,
+   "points": [
+    "£500m + £200m - £100m = £600m.",
+    "Buyer pays £500m for shares, takes on £200m of debt, but gets £100m of cash.",
+    "Traps: adding cash gives £800m; subtracting net debt gives £400m."
+   ]
+  },
+  {
+   "id": "ibevbridge.03",
+   "q": "Is market capitalisation the same as equity value?",
+   "takeaway": "Market cap uses basic shares; the equity value bankers use also counts the shares that options and convertibles could create.",
+   "a": "Not quite. Market capitalisation is the share price times basic shares outstanding, the shares actually in issue today. Equity value, in the sense bankers use in a valuation, multiplies the share price by diluted shares: basic shares plus the extra shares that would appear if in-the-money options, share awards and convertible bonds turned into shares. A software company at £10 with 100m basic shares has a market cap of £1,000m; if its options would add 6m net new shares, its diluted equity value is £1,060m. A buyer of the whole company has to pay for those future shares too, because option holders will exercise and take their share of the proceeds. Using market cap therefore understates equity value and EV, and makes the company look cheaper than it is on every multiple.",
+   "points": [
+    "Market cap: share price × basic shares in issue today.",
+    "Equity value: price × diluted shares, including in-the-money options, awards and convertibles.",
+    "E.g. £10 × 106m = £1,060m versus £1,000m; market cap makes multiples look cheap."
+   ]
+  },
+  {
+   "id": "ibevbridge.04",
+   "q": "What items sit between equity value and enterprise value, and what is the rule for adding or subtracting each?",
+   "takeaway": "Add every non-equity claim on the operating business; subtract every asset that is not part of it.",
+   "a": "Start from diluted equity value. Add the claims of other capital providers whose returns come from the same operating cash flows: debt, preference shares, non-controlling interests, and debt-like items such as lease liabilities and pension deficits. Subtract assets that sit outside the operations and do not generate the EBITDA you are valuing: cash and cash-like investments, and stakes in associates and joint ventures. The rule is consistency with the profit measure. EV is meant to be the value of the business that produces the EBITDA, so every claim on that business belongs in it, and anything the company owns that does not produce that EBITDA comes out. Banks differ on grey items such as leases, pensions and provisions, so state your convention and apply it the same way to every company you compare.",
+   "diagram": "split('Add: other claims', ['Debt', 'Preference shares', 'Non-controlling interests', 'Leases, pension deficits'], 'Subtract: non-operating', ['Cash', 'Short-term investments', 'Associates and JVs', 'Other non-core assets'])",
+   "points": [
+    "Add debt, preference shares, non-controlling interests, leases and pension deficits.",
+    "Subtract cash, cash-like investments, and stakes in associates and joint ventures.",
+    "Grey items like leases and pensions: state a convention and apply it to every peer."
+   ]
+  },
+  {
+   "id": "ibevbridge.05",
+   "q": "What are preference shares, and why are they added to equity value in the bridge?",
+   "takeaway": "Preference shares rank ahead of ordinary shareholders, so they are a separate claim on the business that EV must include.",
+   "a": "Preference shares, called preferred stock in the US, are a class of share that usually pays a fixed dividend and is repaid before ordinary shareholders if the company is wound up, typically at a set liquidation amount. They sit between debt and ordinary equity: the holders are not lenders, but their claim ranks ahead of the ordinary shareholders whose value you are trying to find. Because equity value in the bridge means ordinary equity only, preference shares are a separate slice of the capital funding the business, and EV must include them, just like debt. They are normally added at their liquidation or redemption value, or at market value if they trade. If they can convert into ordinary shares and converting would be worthwhile, count them as extra shares instead, but never as both.",
+   "points": [
+    "Usually a fixed dividend, repaid before ordinary shareholders at a set liquidation amount.",
+    "Bridge equity means ordinary equity, so preference shares are a separate claim, like debt.",
+    "Add at liquidation, redemption or market value; if worth converting, count as shares, never both."
+   ]
+  },
+  {
+   "id": "ibevbridge.06",
+   "q": "A company owns 80% of a subsidiary. Why is the non-controlling interest added in the bridge?",
+   "takeaway": "The parent consolidates 100% of the subsidiary's EBITDA, so EV must include the 20% that outsiders own.",
+   "a": "When a company controls a subsidiary, normally by owning more than half, it consolidates it: 100% of the subsidiary's revenue, EBITDA and debt appear in the group accounts, even though outsiders own 20%. That outside stake is shown in equity as the non-controlling interest, or minority interest. Suppose the subsidiary earns £50m of EBITDA. All £50m is in the group EBITDA you divide EV by, but the parent's shareholders own only £40m worth of it, and the share price reflects only their 80%. So equity value is missing the outsiders' slice, and adding the non-controlling interest puts it back, making the numerator and denominator cover the same business. It is usually added at book value from the balance sheet, though market value is better if the subsidiary is listed or the book figure is badly out of date.",
+   "points": [
+    "Control (over half) means 100% of revenue, EBITDA and debt are consolidated.",
+    "E.g. £50m subsidiary EBITDA in group figures, but parent's shareholders own only £40m worth.",
+    "Usually added at book value; market value is better if listed or book is stale."
+   ]
+  },
+  {
+   "id": "ibevbridge.07",
+   "q": "A company owns 30% of an associate. Why is that stake subtracted in the bridge?",
+   "takeaway": "An associate's EBITDA is not in the group's EBITDA, but its value is in the share price, so it comes out of EV.",
+   "a": "An associate is a company in which the group has significant influence but not control, typically a 20% to 50% stake. It is not consolidated. Instead the group carries the stake as a single investment on the balance sheet and records its share of the associate's profit in one line, usually below operating profit, under the equity method. So none of the associate's revenue or EBITDA appears in group EBITDA. But the value of the stake belongs to the group's shareholders, so it is built into the share price and equity value. Left in, EV would include value whose earnings are missing from EBITDA, and the EV/EBITDA multiple would be overstated. Subtracting the stake, ideally at market value, makes EV and EBITDA cover the same business. Joint ventures accounted for the same way get the same treatment. Non-controlling interests and associates are mirror images.",
+   "diagram": "split('Non-controlling interest', ['Subsidiary over 50% owned', '100% of EBITDA consolidated', 'Outsiders own part of it', 'Add it to reach EV'], 'Associate', ['Stake of 20% to 50%', 'None of its EBITDA included', 'Value sits in the share price', 'Subtract it to reach EV'])",
+   "points": [
+    "Associate: 20% to 50% stake, significant influence, equity method, profit in one line.",
+    "None of its EBITDA is in group EBITDA, but its value is in the share price.",
+    "Leaving it in overstates EV/EBITDA; subtract, ideally at market value; same for joint ventures."
+   ]
+  },
+  {
+   "id": "ibevbridge.08",
+   "q": "Shares trade at £10. There are 100m basic shares and 10m options with a £4 strike. What is the diluted share count under the treasury stock method?",
+   "takeaway": "Assume in-the-money options are exercised and the cash buys back shares at market; only the net new shares count.",
+   "a": "An option is the right to buy a share at a fixed strike price, and it is only worth exercising if the strike is below the share price, as £4 is against £10. The treasury stock method assumes all 10m options are exercised, so 10m new shares are issued and the company receives 10m times £4, or £40m. It then assumes that cash buys back shares at the £10 market price, retiring 4m. Net new shares are 10m less 4m, or 6m, so the diluted count is 106m and diluted equity value is £1,060m. 100m ignores the options altogether; 110m ignores the cash the company receives; 104m confuses the shares bought back with the shares added. The answer also makes intuitive sense: each option is worth £6 of intrinsic value, so 10m of them are worth £60m, which is 6m shares at £10.",
+   "diagram": "waterfall(('Basic shares', 100), [('Options\\nexercised', 10, 'amber'), ('Bought\\nback', -4, 'blue')], ('Diluted\\nshares', 106), title='Treasury stock method, millions of shares')",
+   "choices": [
+    "110m",
+    "100m",
+    "106m",
+    "104m"
+   ],
+   "answer": 2,
+   "points": [
+    "10m options × £4 = £40m; buys back £40m ÷ £10 = 4m shares.",
+    "Net new shares 6m; diluted count 106m.",
+    "Traps: 110m ignores proceeds; 100m ignores options; 104m confuses buyback with issue."
+   ]
+  },
+  {
+   "id": "ibevbridge.09",
+   "q": "How do you handle several option tranches with different strikes, plus restricted share units, in the diluted share count?",
+   "takeaway": "Test each tranche separately, ignore those out of the money, and count restricted share units in full because their strike is zero.",
+   "a": "Companies disclose options in tranches, each with its own strike price, so run the treasury stock method tranche by tranche. Say the share price is £10. A tranche of 4m options at £5 is in the money: exercise brings in £20m, which buys back 2m shares, so it adds 2m net. A tranche of 3m at £12 is out of the money, since no rational holder pays £12 for a £10 share, so it adds nothing. Restricted share units, awards that turn into shares with nothing to pay, have a strike of zero, so 1m units add the full 1m. Total dilution is 3m shares. Using a single weighted average strike across all tranches is a tempting shortcut and a mistake, because it can count out-of-the-money options or miss in-the-money ones. In a takeover, run the calculation at the offer price, since that is what option holders will receive.",
+   "diagram": "table(['Tranche', 'Strike', 'In the money?', 'Net new shares'], [['4m options', '£5', 'Yes', '2m'], ['3m options', '£12', 'No', '0'], ['1m RSUs', '£0', 'Yes', '1m'], ['Total', '', '', '3m']], title='TRANCHE BY TRANCHE AT A £10 SHARE PRICE', widths=[110, 90, 120, 120])",
+   "points": [
+    "£5 tranche of 4m: £20m buys back 2m, adds 2m net.",
+    "£12 tranche is out of the money: adds nothing; 1m RSUs add 1m; total 3m.",
+    "A single weighted average strike can misclassify tranches; in takeovers use the offer price."
+   ]
+  },
+  {
+   "id": "ibevbridge.10",
+   "q": "A company has a £100m convertible bond that converts into shares at £20 each. How do you treat it if the share price is £25, and if it is £15?",
+   "takeaway": "If converting is worthwhile, count the shares and drop the debt; if not, keep it as debt. Never count both.",
+   "a": "A convertible bond is debt the holder can swap for a fixed number of shares, here £100m divided by £20, or 5m shares. Compare the conversion price with the share price. At £25 the bond is in the money: converting gives shares worth £125m in exchange for a bond with £100m of face value, so assume conversion. Add 5m shares to the diluted count and leave the £100m out of debt, otherwise the same claim is counted twice. At £15 nobody would convert, since the shares would be worth only £75m, so the £100m stays in debt and no shares are added. There is no buyback step, unlike with options, because conversion brings in no new cash; the bond is simply cancelled in exchange for shares. This is called the if-converted method.",
+   "diagram": "table(['Share price', 'Treat as', 'Shares added', 'Debt in bridge'], [['£25', 'Shares', '5m', '£0'], ['£15', 'Debt', '0', '£100m']], widths=[110, 110, 110, 110])",
+   "points": [
+    "£100m ÷ £20 = 5m shares on conversion.",
+    "At £25, shares worth £125m: add 5m shares, remove £100m from debt.",
+    "At £15, shares worth only £75m: keep as debt; no buyback step, as no cash comes in."
+   ]
+  },
+  {
+   "id": "ibevbridge.11",
+   "q": "Under IFRS 16, should lease liabilities be included in enterprise value?",
+   "takeaway": "Include lease liabilities in EV only when the EBITDA you pair it with is stated before rent; the two must match.",
+   "a": "Since 2019, IFRS 16 has put almost all leases on the balance sheet as a lease liability, the present value of future lease payments, with a matching right-of-use asset. Rent disappears from operating costs and is replaced by depreciation and interest, so reported EBITDA rises. Economically the lease is financing: a landlord has funded the shops the way a bank might. So if you use post-IFRS 16 EBITDA, which is before rent, include the lease liability in EV. If you deduct rent to get pre-IFRS 16 EBITDA, leave leases out of EV. Either is defensible; mixing them is not. Say a retailer has £100m of EBITDA after £40m of rent: putting £140m of EBITDA under an EV without leases inflates the denominator and makes it look cheap. US GAAP also puts operating leases on the balance sheet but keeps rent in operating costs, so US peers usually need the pre-IFRS 16 basis.",
+   "points": [
+    "IFRS 16 replaces rent with depreciation and interest, so reported EBITDA rises.",
+    "Post-IFRS 16 EBITDA (before rent): include lease liability; pre-IFRS 16: leave it out.",
+    "Mismatch: £140m EBITDA over EV without leases looks cheap; US GAAP peers keep rent in costs."
+   ]
+  },
+  {
+   "id": "ibevbridge.12",
+   "q": "A company has £500m of defined benefit pension obligations and £380m of scheme assets. What goes into the bridge?",
+   "takeaway": "A pension deficit is a debt-like promise to staff and former staff, usually added to EV net of tax.",
+   "a": "A defined benefit scheme promises employees a set pension, often linked to salary, and the company must make up any shortfall between what it has promised and what the fund holds. Here the deficit is £500m less £380m, or £120m, and it appears on the balance sheet as a liability. It will be paid from the same operating cash flows that service the debt, so it is a debt-like claim and is added to equity value on the way to EV. Because deficit contributions are tax-deductible, many banks add it after tax: at an illustrative 25% rate, £120m becomes £90m. Never add the gross £500m, since the £380m of assets already covers most of it. A surplus is trickier, because the company may not be able to get the money back, so it is often ignored. Conventions vary, so apply one consistently across peers.",
+   "diagram": "waterfall(('Obligations', 500), [('Scheme\\nassets', -380, 'blue'), ('Tax at 25%', -30, 'amber')], ('Added\\nto EV', 90), title='Pension deficit in the bridge, £m')",
+   "points": [
+    "Deficit: £500m - £380m = £120m, a debt-like claim on operating cash flows.",
+    "Contributions are tax-deductible: at 25%, add £90m after tax.",
+    "Never add the gross £500m; surpluses are often ignored as they may not be recoverable."
+   ]
+  },
+  {
+   "id": "ibevbridge.13",
+   "q": "Which items count as cash in the bridge, and which apparently cash-like items should you leave in?",
+   "takeaway": "Subtract what a buyer could take out on day one without harming the business; restricted or trapped cash stays in.",
+   "a": "The test is whether the item sits outside the operations and could be handed to the owners without damaging the business. Bank balances and short-term deposits pass, and so do money market funds and government bills, which can be sold within days; they are subtracted. Restricted cash, such as money held in escrow or pledged as collateral, cannot be paid out, so it is not subtracted. Arguably neither is the minimum cash a business needs to operate, such as the float in a retailer's tills, though many banks subtract all cash for simplicity. Cash trapped in a country with capital controls, or that would face a large tax charge to bring home, may deserve a discount. Long-term financial investments, such as a small stake in another listed company, are non-operating and are usually subtracted at market value. Read the cash note rather than taking the headline figure.",
+   "points": [
+    "Subtract bank balances, deposits, money market funds, government bills and long-term financial stakes.",
+    "Leave in restricted cash (escrow, collateral) and arguably operating minimum cash.",
+    "Discount trapped cash facing capital controls or tax on repatriation; read the cash note."
+   ]
+  },
+  {
+   "id": "ibevbridge.14",
+   "q": "Share price £8, 150m diluted shares, £500m debt, £50m preference shares, £30m NCI, £120m leases, £200m cash. What is EV?",
+   "takeaway": "Add every non-equity claim, subtract the cash, and be able to run the bridge backwards to a share price.",
+   "a": "Equity value is 150m shares times £8, or £1,200m. Add the claims that sit alongside or ahead of ordinary shareholders: £500m of debt, £50m of preference shares, £30m of non-controlling interest and £120m of lease liabilities, £700m in total, reaching £1,900m. Subtract the £200m of cash to reach an EV of £1,700m. A DCF or comps valuation runs the bridge in reverse: start from an EV of £1,700m, subtract the £700m of claims, add back £200m of cash to get £1,200m of equity value, and divide by 150m diluted shares to get £8. If the reverse trip does not return the starting price, an item has been dropped. Including leases assumes the EBITDA you pair with EV is post-IFRS 16; without them EV would be £1,580m. Adding cash instead gives £2,100m; ignoring it, £1,900m.",
+   "diagram": "waterfall(('Equity\\nvalue', 1200), [('Debt', 500, 'amber'), ('Pref', 50, 'amber'), ('NCI', 30, 'amber'), ('Leases', 120, 'amber'), ('Cash', -200, 'blue')], ('EV', 1700), title='Equity value to EV, £m')",
+   "choices": [
+    "£2,100m",
+    "£1,900m",
+    "£1,580m",
+    "£1,700m"
+   ],
+   "answer": 3,
+   "points": [
+    "Equity £8 × 150m = £1,200m; claims £500m + £50m + £30m + £120m = £700m.",
+    "£1,200m + £700m - £200m cash = £1,700m.",
+    "Traps: excluding leases £1,580m; adding cash £2,100m; ignoring cash £1,900m."
+   ]
+  },
+  {
+   "id": "ibevbridge.15",
+   "q": "Can enterprise value be negative, and what would it mean?",
+   "takeaway": "EV is negative when cash exceeds equity value plus debt: the market is valuing the operations below zero.",
+   "a": "Yes. A company with an equity value of £300m, no debt and £350m of cash has an EV of minus £50m. Taken literally, the market is saying the operating business is worth less than nothing: you could buy every share, keep the cash, and effectively be paid £50m to take the business. It usually signals one of three things. The company is burning cash, and investors expect much of the pile to be lost before it reaches them. Or the cash is not really available, because it is trapped overseas, ring-fenced by a regulator or owed to customers. Or the shares are mispriced, which is what a value investor would argue. Whatever the cause, EV/EBITDA becomes meaningless, so a company with negative EV is normally dropped from a comps set and valued in some other way.",
+   "points": [
+    "E.g. £300m equity, no debt, £350m cash: EV of minus £50m.",
+    "Signals cash burn, cash not really available, or mispricing.",
+    "EV/EBITDA becomes meaningless, so drop it from comps."
+   ]
+  },
+  {
+   "id": "ibevbridge.16",
+   "q": "Which metrics pair with enterprise value and which with equity value?",
+   "takeaway": "Pair EV with figures before interest, which all capital providers share; pair equity value with figures after interest.",
+   "a": "Match the numerator to whoever has a claim on the denominator. Revenue, EBITDA, EBIT and unlevered free cash flow are all measured before interest, so lenders and shareholders both still have a claim on them, and they pair with EV. Net income, earnings per share, levered free cash flow (after interest and debt repayments) and book value of equity belong to shareholders alone, so they pair with equity value or the share price. Mixing them breaks the logic. EV over net income is distorted by leverage: if a company replaces equity with debt, EV is unchanged but net income falls because of the new interest, so the multiple rises though nothing in the business has changed. Equity value over EBITDA has the opposite problem, making heavily indebted companies look cheap because their debt is left out of the numerator.",
+   "diagram": "table(['Pairs with EV', 'Pairs with equity value'], [['Revenue', 'Net income (P/E)'], ['EBITDA', 'Levered free cash flow'], ['EBIT', 'Book value of equity'], ['Unlevered free cash flow', 'Dividends']], widths=[220, 220])",
+   "points": [
+    "EV pairs with revenue, EBITDA, EBIT and unlevered free cash flow.",
+    "Equity value pairs with net income, EPS, levered free cash flow and book equity.",
+    "EV/net income rises with leverage; equity value/EBITDA flatters indebted companies."
+   ]
+  },
+  {
+   "id": "ibevbridge.17",
+   "q": "A company issues £100m of new shares, pays a £50m dividend and buys a rival for £300m in cash. What happens to equity value and EV in each case?",
+   "takeaway": "Cash moving between a company and its owners changes equity value but not EV; buying a business adds to EV.",
+   "a": "The share issue brings in £100m of cash and creates £100m of new equity value. EV is equity value plus net debt, and net debt falls by £100m because cash is up, so EV is unchanged: the operating business has not moved. The dividend is the mirror image: cash down £50m, equity value down £50m, net debt up £50m, EV unchanged. The acquisition is different. The company swaps £300m of cash for a business worth £300m, so equity value holds, assuming a fair price, but net debt rises by £300m and EV rises by £300m, because the company now owns more operations. Pay in new shares instead and equity value and EV both rise by £300m while net debt is unchanged. In practice the share price may react to whether the market likes the deal, but the mechanical answer is what is being tested.",
+   "diagram": "table(['Event', 'Equity value', 'EV'], [['Issue £100m of shares', '+100', '0'], ['Pay £50m dividend', '−50', '0'], ['Buy rival for £300m cash', '0', '+300'], ['Buy rival for £300m shares', '+300', '+300']], title='Effect, £m', widths=[220, 110, 110])",
+   "points": [
+    "Share issue: equity +£100m, net debt -£100m, EV unchanged; dividend mirrors it.",
+    "Cash acquisition: equity holds, net debt and EV rise £300m.",
+    "Paying in shares: equity value and EV both rise £300m, net debt unchanged."
+   ]
+  },
+  {
+   "id": "ibevbridge.18",
+   "q": "A company with EV of £900m and net debt of £100m borrows £200m to buy back shares. What happens to EV and equity value?",
+   "takeaway": "Changing who funds the business moves equity value, not EV; only news about the operations moves EV.",
+   "a": "Net debt rises to £300m and equity value falls from £800m to £600m, but EV stays at £900m, because the factories, customers and cash flows are exactly as they were. Fewer shares are in issue, so the share price itself need not change. Equity value is a residual, EV minus the claims ahead of shareholders, so anything that shifts value between claimants, borrowing to buy back shares, paying a dividend or issuing shares, moves equity value without changing the size of the business. Only news about the operations, a lost contract or a successful product, changes EV. The textbook answer ignores second-order effects: interest on the new debt is tax-deductible, which adds a little value, while higher leverage raises the risk of financial distress, which takes some away. Raising the debt and simply holding it as cash would leave both EV and equity value unchanged.",
+   "diagram": "table(['£m', 'Before', 'After buyback'], [['Enterprise value', '900', '900'], ['Net debt', '100', '300'], ['Equity value', '800', '600']], title='BORROWING £200M TO BUY BACK SHARES', widths=[180, 130, 130])",
+   "points": [
+    "Net debt rises to £300m, equity value falls from £800m to £600m, EV stays £900m.",
+    "Fewer shares, so the share price need not change.",
+    "Second-order: interest tax shield adds a little; distress risk takes some away."
+   ]
+  },
+  {
+   "id": "ibevbridge.19",
+   "q": "In the bridge, do you use book values or market values for each item?",
+   "takeaway": "Equity is always at market value; debt is usually at book value unless it trades far from face value; use the best estimate of each claim today.",
+   "a": "Equity value always uses the current share price, because the point is to capture what investors pay today. Debt is usually taken at book value, the amount owed as shown in the accounts, partly because market prices for bank loans are often unavailable and partly because a healthy company will repay at face value. The exception is when bonds trade well below face value, as they do when a company is in distress: a buyer could acquire them cheaply, so market value better reflects the claim. Non-controlling interests are normally taken at book value, which can badly understate a valuable subsidiary, so use market value if the subsidiary is listed or a multiple of its earnings if not. Stakes in associates follow the same logic. The principle throughout is to use the best estimate of what each claim is worth today, not what it cost.",
+   "points": [
+    "Equity always at the current share price.",
+    "Debt at book, unless bonds trade well below face value in distress.",
+    "NCI at book may understate a valuable subsidiary; use market value or an earnings multiple."
+   ]
+  },
+  {
+   "id": "ibevbridge.20",
+   "q": "A comps sheet uses 200m basic shares at £12, ignoring 20m options struck at £6. Net debt is £400m and EBITDA £280m. What is the corrected EV/EBITDA?",
+   "takeaway": "Ignoring dilution understates equity value and EV, so the peer's multiple, and any valuation built on it, comes out too low.",
+   "a": "The sheet used market cap rather than diluted equity value. Run the treasury stock method: 20m options at £6 bring in £120m, which buys back 10m shares at £12, so net dilution is 10m and diluted shares are 210m. Equity value rises from £2,400m to £2,520m, and with £400m of net debt EV rises from £2,800m to £2,920m. Over £280m of EBITDA the multiple moves from 10.0x to 10.4x. Skipping the buyback gives 220m shares and 10.9x; dividing diluted equity value alone by EBITDA gives 9.0x. It matters beyond one cell. If this peer feeds the median multiple used to value a client, an understated multiple produces an understated valuation, and that could shape a board's view of an offer. Every company in a comps set should be on a diluted basis, with share prices taken on the same date.",
+   "diagram": "table(['£m', 'Basic', 'Diluted'], [['Shares (m)', '200', '210'], ['Equity value', '2,400', '2,520'], ['EV', '2,800', '2,920'], ['EV/EBITDA', '10.0x', '10.4x']], widths=[200, 120, 120])",
+   "choices": [
+    "10.4x",
+    "10.0x",
+    "10.9x",
+    "9.0x"
+   ],
+   "answer": 0,
+   "points": [
+    "£120m from options buys back 10m shares at £12: 210m diluted shares.",
+    "Equity £2,520m + £400m = EV £2,920m; ÷ £280m = 10.4x versus 10.0x.",
+    "Traps: no buyback gives 10.9x; equity value alone gives 9.0x."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "ibevbridge.t1",
+   "q": "Why is cash subtracted when moving from equity value to enterprise value?",
+   "a": "Enterprise value measures the operating business. A buyer of all the shares also takes over the company's cash, which it could use straight away to repay debt or pay itself a dividend, so the cash reduces the net cost of the operations. Cash is not part of the operating business that produces EBITDA. That is why the bridge uses net debt, debt minus cash: EV equals equity value plus net debt.",
+   "key": [
+    "cash",
+    "operating",
+    "buyer",
+    "net debt"
+   ],
+   "ideas": [
+    {
+     "idea": "Enterprise value measures the operating business only.",
+     "match": [
+      [
+       "operating"
+      ],
+      [
+       "operations"
+      ],
+      [
+       "core business"
+      ],
+      [
+       "whole business"
+      ],
+      [
+       "not part"
+      ]
+     ]
+    },
+    {
+     "idea": "A buyer of the shares also gets the cash, which could repay debt or fund a dividend.",
+     "match": [
+      [
+       "buyer"
+      ],
+      [
+       "acquir"
+      ],
+      [
+       "repay"
+      ],
+      [
+       "dividend"
+      ],
+      [
+       "gets the cash"
+      ],
+      [
+       "take",
+       "cash"
+      ]
+     ]
+    },
+    {
+     "idea": "So cash reduces the net cost of buying the operations.",
+     "match": [
+      [
+       "net cost"
+      ],
+      [
+       "reduc"
+      ],
+      [
+       "offset"
+      ],
+      [
+       "cheaper"
+      ],
+      [
+       "lower",
+       "cost"
+      ]
+     ]
+    },
+    {
+     "idea": "The bridge uses net debt, debt minus cash: EV equals equity value plus net debt.",
+     "match": [
+      [
+       "net debt"
+      ],
+      [
+       "debt minus cash"
+      ],
+      [
+       "debt less cash"
+      ],
+      [
+       "plus debt"
+      ],
+      [
+       "equity value plus"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibevbridge.t2",
+   "q": "Explain how the treasury stock method works.",
+   "a": "The treasury stock method calculates the net new shares from options. Only options that are in the money, with a strike price below the share price, are counted. It assumes they are all exercised, so new shares are issued and the company receives the strike price for each. It then assumes the company uses that cash to buy back shares at the market price. The diluted share count is basic shares plus the new shares less the shares bought back.",
+   "key": [
+    "in the money",
+    "strike price",
+    "buy back",
+    "diluted"
+   ],
+   "ideas": [
+    {
+     "idea": "Only in-the-money options, with a strike below the share price, are counted.",
+     "match": [
+      [
+       "in the money"
+      ],
+      [
+       "itm"
+      ],
+      [
+       "strike",
+       "below"
+      ],
+      [
+       "out of the money"
+      ],
+      [
+       "exercis",
+       "worth"
+      ]
+     ]
+    },
+    {
+     "idea": "Assume they are exercised, so new shares are issued and the company receives the strike price.",
+     "match": [
+      [
+       "exercis"
+      ],
+      [
+       "new shares"
+      ],
+      [
+       "issued"
+      ],
+      [
+       "strike price"
+      ],
+      [
+       "proceeds"
+      ],
+      [
+       "receiv"
+      ]
+     ]
+    },
+    {
+     "idea": "The company uses the exercise cash to buy back shares at the market price.",
+     "match": [
+      [
+       "buy back"
+      ],
+      [
+       "buyback"
+      ],
+      [
+       "repurchas"
+      ],
+      [
+       "bought back"
+      ],
+      [
+       "buys back"
+      ]
+     ]
+    },
+    {
+     "idea": "Diluted shares equal basic shares plus new shares less shares bought back.",
+     "match": [
+      [
+       "diluted"
+      ],
+      [
+       "net new"
+      ],
+      [
+       "basic",
+       "plus"
+      ],
+      [
+       "net",
+       "shares"
+      ],
+      [
+       "dilution"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibevbridge.t3",
+   "q": "Why is a non-controlling interest added in the bridge while a stake in an associate is subtracted?",
+   "a": "A subsidiary the company controls is consolidated, so all of its EBITDA is in group EBITDA, but outsiders own part of it and that part is missing from the share price. Adding the non-controlling interest makes EV cover the whole of that EBITDA. An associate is the opposite: it is not consolidated, so none of its EBITDA is in group EBITDA, but its value is in the share price. Subtracting it keeps EV and EBITDA consistent.",
+   "key": [
+    "consolidated",
+    "EBITDA",
+    "non-controlling interest",
+    "associate"
+   ],
+   "ideas": [
+    {
+     "idea": "A controlled subsidiary is consolidated, so all its EBITDA is in group EBITDA.",
+     "match": [
+      [
+       "consolidat"
+      ],
+      [
+       "100%"
+      ],
+      [
+       "all",
+       "ebitda"
+      ],
+      [
+       "subsidiar"
+      ],
+      [
+       "control"
+      ]
+     ]
+    },
+    {
+     "idea": "Outsiders own part of it, missing from the share price, so the non-controlling interest is added.",
+     "match": [
+      [
+       "non controlling"
+      ],
+      [
+       "minority"
+      ],
+      [
+       "nci"
+      ],
+      [
+       "outsider"
+      ],
+      [
+       "outside",
+       "own"
+      ]
+     ]
+    },
+    {
+     "idea": "An associate is not consolidated, so its EBITDA is excluded, but its value is in the share price.",
+     "match": [
+      [
+       "associate"
+      ],
+      [
+       "not consolidat"
+      ],
+      [
+       "equity method"
+      ],
+      [
+       "joint venture"
+      ],
+      [
+       "not",
+       "ebitda"
+      ]
+     ]
+    },
+    {
+     "idea": "These adjustments keep EV and EBITDA consistent, covering the same business.",
+     "match": [
+      [
+       "consisten"
+      ],
+      [
+       "same business"
+      ],
+      [
+       "match"
+      ],
+      [
+       "like for like"
+      ],
+      [
+       "numerator",
+       "denominator"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibevbridge.t4",
+   "q": "If a company borrows money and uses it all to buy back shares, does its enterprise value change?",
+   "a": "No. Net debt rises by the amount borrowed and equity value falls by the same amount, so enterprise value is unchanged. The operations, which are what EV measures, are exactly the same; only the split of value between lenders and shareholders has moved. Fewer shares are left, so the price per share need not fall. In practice tax savings on interest and higher distress risk can have small effects.",
+   "key": [
+    "net debt",
+    "equity value",
+    "unchanged",
+    "operations"
+   ],
+   "ideas": [
+    {
+     "idea": "Net debt rises by the amount borrowed.",
+     "match": [
+      [
+       "net debt"
+      ],
+      [
+       "debt",
+       "rise"
+      ],
+      [
+       "debt",
+       "increase"
+      ],
+      [
+       "more debt"
+      ],
+      [
+       "borrow"
+      ]
+     ]
+    },
+    {
+     "idea": "Equity value falls by the same amount, so enterprise value is unchanged.",
+     "match": [
+      [
+       "unchanged"
+      ],
+      [
+       "no change"
+      ],
+      [
+       "doesnt change"
+      ],
+      [
+       "does not change"
+      ],
+      [
+       "stays the same"
+      ],
+      [
+       "enterprise value",
+       "same"
+      ],
+      [
+       "equity value",
+       "fall"
+      ]
+     ]
+    },
+    {
+     "idea": "The operations are the same; only the split between lenders and shareholders moves.",
+     "match": [
+      [
+       "operation"
+      ],
+      [
+       "split"
+      ],
+      [
+       "capital structure"
+      ],
+      [
+       "financing"
+      ],
+      [
+       "between",
+       "lenders"
+      ]
+     ]
+    },
+    {
+     "idea": "Small effects: interest tax savings add value, distress risk takes some away.",
+     "match": [
+      [
+       "tax"
+      ],
+      [
+       "distress"
+      ],
+      [
+       "bankrupt"
+      ],
+      [
+       "second order"
+      ],
+      [
+       "shield"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibevbridge.t5",
+   "q": "Why is EV divided by net income an inconsistent multiple?",
+   "a": "Enterprise value belongs to both lenders and shareholders, but net income is what is left for shareholders after interest has been paid to lenders. The two cover different groups. As a result the multiple changes with leverage: if a company replaces equity with debt, EV stays the same but net income falls because of the extra interest, so the multiple rises even though the business is unchanged. EV should be paired with a pre-interest measure such as EBITDA.",
+   "key": [
+    "lenders",
+    "shareholders",
+    "interest",
+    "leverage"
+   ],
+   "ideas": [
+    {
+     "idea": "EV belongs to both lenders and shareholders.",
+     "match": [
+      [
+       "lenders",
+       "shareholders"
+      ],
+      [
+       "debt",
+       "equity"
+      ],
+      [
+       "all",
+       "capital"
+      ],
+      [
+       "both",
+       "debt"
+      ],
+      [
+       "all",
+       "funders"
+      ]
+     ]
+    },
+    {
+     "idea": "Net income is what remains for shareholders after interest is paid.",
+     "match": [
+      [
+       "after interest"
+      ],
+      [
+       "net income",
+       "shareholders"
+      ],
+      [
+       "interest",
+       "paid"
+      ],
+      [
+       "post interest"
+      ],
+      [
+       "equity holders"
+      ]
+     ]
+    },
+    {
+     "idea": "The multiple changes with leverage even though the business is unchanged.",
+     "match": [
+      [
+       "leverage"
+      ],
+      [
+       "capital structure"
+      ],
+      [
+       "more debt"
+      ],
+      [
+       "replac",
+       "equity"
+      ],
+      [
+       "gearing"
+      ]
+     ]
+    },
+    {
+     "idea": "EV should be paired with a pre-interest measure such as EBITDA.",
+     "match": [
+      [
+       "ebitda"
+      ],
+      [
+       "ebit"
+      ],
+      [
+       "pre interest"
+      ],
+      [
+       "before interest"
+      ],
+      [
+       "unlevered"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,801 @@
+{
+ "id": "pedebt",
+ "tag": "Debt financing",
+ "name": "Debt financing",
+ "description": "The debt that funds a buyout: each layer’s role and cost, how much lenders allow, and covenants.",
+ "intro": "Debt is what puts the leverage in a leveraged buyout, and private equity interviewers expect you to know the financing market as well as the maths. This deck covers the main instruments, from senior term loans and revolvers to unitranche, second lien, mezzanine and high yield bonds, and where each ranks and roughly what it costs. It then turns to how lenders decide how much to lend, how to calculate leverage and interest cover, what cov-lite means, how an equity cure fixes a breach, why recoveries follow ranking, and the practical issues sponsors manage after closing: hedging floating rates, call protection, UK interest deductibility and refinancing.",
+ "track": "pe",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "pedebt.01",
+   "q": "What kinds of debt fund a leveraged buyout, and how do they rank?",
+   "takeaway": "Senior secured loans are repaid first and cost least; second lien, mezzanine and other junior debt rank lower and cost more; equity takes what is left.",
+   "a": "A buyout is funded with a stack of claims ranked by who is repaid first if the company fails. At the top sits senior secured debt, loans backed by a charge over the company’s assets, including the revolving credit facility used for day-to-day liquidity. Next can come second lien loans, secured on the same assets but paid only after the senior lenders. Below them sit junior layers such as unsecured high yield bonds and mezzanine, subordinated loans that often pay part of their interest by adding it to the debt and may carry rights to buy equity. At the bottom is the sponsor’s equity. In an illustrative buyout at 10.0x EBITDA, earnings before interest, tax, depreciation and amortisation, senior loans might fund 4.0x, second lien 1.0x, mezzanine 0.5x and equity the other 4.5x. Each step down carries more risk and demands a higher return, and layering lets the sponsor borrow more in total than any single lender would provide.",
+   "diagram": "hbars([('Senior secured', 4.0, 'blue', 'repaid first'), ('Second lien', 1.0, 'blue', 'repaid second'), ('Mezzanine', 0.5, 'amber', 'repaid third'), ('Sponsor equity', 4.5, 'ink', 'repaid last')], title='Illustrative 10.0x buyout, turns of EBITDA', unit='x')",
+   "points": [
+    "Senior secured debt, including the revolver, ranks first with a charge over assets.",
+    "Then second lien, then junior layers such as high yield bonds and mezzanine, then equity.",
+    "Illustrative 10.0x deal: senior 4.0x, second lien 1.0x, mezzanine 0.5x, equity 4.5x."
+   ]
+  },
+  {
+   "id": "pedebt.02",
+   "q": "What is the difference between a term loan A, a term loan B and a revolving credit facility?",
+   "takeaway": "A TLA amortises and is held by banks; a TLB is mostly repaid at maturity and held by institutions; the revolver is a flexible facility for liquidity.",
+   "a": "All three are usually senior secured and pay a floating base rate plus a margin. A term loan A is provided by banks and amortises, meaning it is repaid in instalments over its life, often five to six years, so it needs strong cash flow from day one. A term loan B is sold to institutional investors such as loan funds and CLOs, collateralised loan obligations, which pool loans into rated securities. It has little or no amortisation (1% a year is typical in the US), with the balance repaid at maturity, often about seven years away, and pays a higher margin for that patience. A revolving credit facility, or revolver, is a committed line the company can draw, repay and redraw, used for working capital swings and emergencies rather than to fund the purchase; it pays a margin when drawn and a commitment fee when not. Sponsors favour TLBs because little cash is diverted to scheduled repayment.",
+   "diagram": "table(['', 'Term loan A', 'Term loan B', 'Revolver'], [['Lenders', 'Banks', 'Institutions', 'Banks'], ['Repayment', 'Amortising', 'Mostly bullet', 'Draw and repay'], ['Typical tenor', '5-6 years', 'About 7 years', '5-6 years'], ['Used for', 'Purchase', 'Purchase', 'Liquidity']], title='Senior facilities compared', widths=[110, 110, 110, 110])",
+   "points": [
+    "TLA: bank-held, amortises over five to six years, so needs cash flow from day one.",
+    "TLB: sold to institutions such as CLOs, about 1% amortisation, bullet at around seven years, higher margin.",
+    "Revolver: draw, repay and redraw for working capital; commitment fee when undrawn."
+   ]
+  },
+  {
+   "id": "pedebt.03",
+   "q": "What is a unitranche loan, and why has it become so common in mid-market buyouts?",
+   "takeaway": "A unitranche is one loan from a direct lender that replaces senior and junior layers with a single blended price and one set of documents.",
+   "a": "A unitranche combines what would have been senior and junior debt into one facility, usually provided by a direct lender, a private credit fund lending its investors’ money rather than a bank arranging the loan and selling it on. The borrower pays one blended margin that sits between what senior and junior lenders would charge separately, and there is usually little or no amortisation. For a sponsor the attractions are speed, certainty and simplicity: one counterparty, one set of documents, no need to sell the loan into a market that might move against it, and negotiations that stay confidential. Leverage can also be higher than a bank would offer for a business of that size. Behind the scenes, lenders sometimes split the loan in an agreement among lenders into first-out and last-out pieces with different risk and pricing, which the borrower does not see. The trade-off is a higher cost than pure senior debt.",
+   "points": [
+    "One facility from a direct lender replacing senior and junior debt, with one blended margin.",
+    "Attractions: speed, certainty, one counterparty, confidentiality and often higher leverage.",
+    "Lenders may split it into first-out and last-out pieces; cost is above pure senior."
+   ]
+  },
+  {
+   "id": "pedebt.04",
+   "q": "What is second lien debt, and why would a sponsor use it?",
+   "takeaway": "Second lien shares the senior lenders’ security but is repaid only after them, so it costs more and stretches leverage beyond senior limits.",
+   "a": "Second lien loans are secured on the same assets as the senior debt, but an intercreditor agreement, the contract between the lender groups, puts them behind the senior lenders: if the business is sold in distress, senior lenders are repaid first from the collateral, and second lien lenders take what remains. Because they rank lower, they charge a higher margin, often several percentage points above senior, and usually come with call protection, premiums payable if the loan is repaid early. A sponsor uses second lien to borrow beyond what senior lenders will provide, say taking total debt from 4.5x to 5.5x EBITDA, at a cost still far below the equity’s target return. Being secured, it is normally cheaper than mezzanine. The risk for second lien lenders is that in a downturn the value of the business may barely cover the senior debt, so their security can turn out to be worth very little.",
+   "points": [
+    "Same security as senior, but the intercreditor agreement puts it behind senior lenders.",
+    "Lets a sponsor borrow beyond senior appetite, e.g. 4.5x to 5.5x, far cheaper than equity.",
+    "Higher margin plus call protection; cheaper than mezzanine because it is secured."
+   ]
+  },
+  {
+   "id": "pedebt.05",
+   "q": "What is mezzanine debt, and how does a mezzanine lender earn its return?",
+   "takeaway": "Mezzanine is subordinated debt between senior loans and equity, earning a mix of cash interest, PIK interest and sometimes equity warrants.",
+   "a": "Mezzanine sits below the senior and second lien debt, usually unsecured or with only junior security, and often lent to a holding company above the operating business. Because its risk is close to equity’s, mezzanine lenders target returns in the low to mid teens, built from three pieces. Cash interest is paid each period, say 6%. PIK interest, payment in kind, is added to the principal instead of paid, say another 6%, which protects the company’s cash flow. And there may be warrants, rights to buy a small slice of the equity cheaply, which could add two or three points of return if the deal goes well, taking the total to around 14%. That is cheaper than equity but much dearer than senior debt. Mezzanine was a mainstay of mid-market buyouts and is less common now, because unitranche loans often provide similar leverage more simply, but it remains useful where senior lenders’ appetite is limited.",
+   "diagram": "formula([('Cash interest\\n6%', 'blue'), '+', ('PIK interest\\n6%', 'amber')], ('12% plus\\nwarrants', 'green'), title='Illustrative mezzanine return')",
+   "points": [
+    "Unsecured or junior security, often lent to a holding company; targets low to mid teens.",
+    "Return: cash interest, say 6%, plus PIK interest, say 6%, plus warrants, totalling around 14%.",
+    "Less common now because unitranche gives similar leverage more simply."
+   ]
+  },
+  {
+   "id": "pedebt.06",
+   "q": "What are high yield bonds, and when does a buyout use them instead of loans?",
+   "takeaway": "High yield bonds are fixed-rate, long-dated, bullet debt sold to bond investors, used in large buyouts for flexible terms and long maturities.",
+   "a": "High yield bonds are bonds rated below investment grade. In a buyout they are typically fixed-rate, run for around seven to eight years, are repaid in one go at maturity, and are sold to a wide base of bond investors. Their appeal is flexibility. Their covenants are incurrence-based, tested only when the company takes an action such as raising more debt or paying a dividend, rather than every quarter, and there is no amortisation. The drawbacks are call protection, a non-call period of often two to three years followed by premiums for early repayment, which makes bonds costly to refinance or repay early; public disclosure requirements; and the need for a credit rating and a deal large enough to justify the fixed costs. Loans, by contrast, are floating-rate and can usually be repaid at little or no cost. Sponsors therefore use bonds for large deals, often alongside a term loan B, and loans or private credit for smaller ones.",
+   "points": [
+    "Fixed-rate, below investment grade, seven to eight years, bullet repayment, broad investor base.",
+    "Pros: incurrence covenants only and no amortisation.",
+    "Cons: non-call period and premiums, public disclosure, rating needed; suits large deals, often beside a TLB."
+   ]
+  },
+  {
+   "id": "pedebt.07",
+   "q": "How much debt will lenders let a buyout carry?",
+   "takeaway": "Lenders size debt on multiples of EBITDA, interest cover and cash flow, and the answer moves with the business’s stability and the credit cycle.",
+   "a": "There is no fixed answer, but lenders apply three tests. Leverage is total debt divided by EBITDA. Stable, cash-generative businesses might support somewhere around 4x to 6x in normal markets, cyclical or capital-hungry ones less, and the highest-quality software businesses sometimes more. Interest cover is EBITDA divided by interest, which lenders usually want comfortably above 2x, so higher rates directly reduce how much they will lend. Cash flow is whether free cash flow can repay a meaningful share of the debt over the loan’s life. Say a company has £50m of EBITDA and lenders accept 5.0x, £250m. If the all-in rate is 9%, interest is £22.5m and cover is only 2.2x, so the cover test, not the leverage test, is the one that binds. Company size, the sponsor’s track record and competition among lenders matter too, which is why the ceiling rises in buoyant credit markets and falls sharply in nervous ones.",
+   "points": [
+    "Leverage: debt ÷ EBITDA, roughly 4x to 6x for stable businesses.",
+    "Interest cover: EBITDA ÷ interest, comfortably above 2x; plus ability to repay from free cash flow.",
+    "£50m × 5.0x = £250m; at 9%, interest £22.5m gives 2.2x cover, so cover binds."
+   ]
+  },
+  {
+   "id": "pedebt.08",
+   "q": "Roughly what does each layer of buyout financing cost?",
+   "takeaway": "Cost rises down the stack: senior debt is cheapest, then unitranche and second lien, then mezzanine, with equity demanding the most.",
+   "a": "Floating-rate loans are priced as a base rate, such as SONIA in sterling, an average of the overnight rates banks pay to borrow, plus a margin. With an illustrative base rate of 4%, senior secured term loans might cost around 8% all-in, a unitranche around 10%, second lien around 11.5% and mezzanine around 14%, counting cash interest, PIK interest and warrants. The sponsor’s equity is the most expensive capital of all, since it targets 20% or more. The ranking makes sense: each layer is repaid later and recovers less in a default, so it demands more. The figures move with markets, but the shape does not. Two further points matter. Interest is usually tax-deductible, so the after-tax cost of debt is lower again. And lenders also charge fees, often by lending at a discount to face value, which raise the real cost. The cheapest structure is not automatically the best, since cheap senior debt can bring tighter covenants and scheduled repayments.",
+   "diagram": "hbars([('Senior secured', 8, 'blue', ''), ('Unitranche', 10, 'blue', ''), ('Second lien', 11.5, 'amber', ''), ('Mezzanine', 14, 'amber', 'cash, PIK, warrants'), ('Sponsor equity', 20, 'ink', 'target return')], title='Illustrative all-in cost, base rate 4%', unit='%')",
+   "points": [
+    "Illustrative all-in with a 4% base: senior 8%, unitranche 10%, second lien 11.5%, mezzanine 14%.",
+    "Equity is dearest, targeting 20% or more; each lower layer is repaid later and recovers less.",
+    "Tax deductibility lowers the cost; OID and fees raise it."
+   ]
+  },
+  {
+   "id": "pedebt.09",
+   "q": "EBITDA is £80m. The company has £300m of senior debt at 8% and £100m of mezzanine at 12% cash interest. What are leverage and interest cover?",
+   "takeaway": "Total debt of £400m is 5.0x EBITDA, and £36m of interest gives cover of 80 ÷ 36, about 2.2x.",
+   "a": "Leverage is total debt divided by EBITDA: (300 + 100) ÷ 80 = 5.0x. Interest is 8% of £300m, £24m, plus 12% of £100m, £12m, so £36m in total, and interest cover, EBITDA divided by interest, is 80 ÷ 36, about 2.2x. The wrong answers come from real slips. Ignoring the junior layer gives 3.75x and 3.3x, senior-only figures that lenders do track but that understate the risk. Including the mezzanine in leverage but forgetting its interest gives 3.3x cover. Applying an average rate of 10% to all the debt gives £40m of interest and 2.0x cover, but the blended rate here is 9%, because more of the debt is cheap senior. Both ratios matter. Leverage measures how much debt the business carries relative to its earnings, while cover measures whether it can afford the interest each year, which is why rising rates can make a deal fragile without leverage changing at all.",
+   "diagram": "table(['Tranche', 'Debt, £m', 'Rate', 'Interest, £m'], [['Senior', '300', '8%', '24'], ['Mezzanine', '100', '12%', '12'], ['Total', '400', '9% blended', '36'], ['Vs £80m EBITDA', '5.0x', '', '2.2x cover']], title='Leverage and cover', widths=[130, 100, 100, 110])",
+   "choices": [
+    "3.75x and 3.3x",
+    "5.0x and 3.3x",
+    "5.0x and 2.0x",
+    "5.0x and 2.2x"
+   ],
+   "answer": 3,
+   "points": [
+    "Leverage: (300 + 100) ÷ 80 = 5.0x.",
+    "Interest: £24m senior plus £12m mezzanine = £36m; 80 ÷ 36 = about 2.2x.",
+    "Trap: a simple 10% average gives 2.0x; the blended rate is 9%."
+   ]
+  },
+  {
+   "id": "pedebt.10",
+   "q": "What is the difference between maintenance and incurrence covenants, and what does cov-lite mean?",
+   "takeaway": "Maintenance covenants are tested regularly whatever happens; incurrence covenants bite only when the borrower acts. Cov-lite loans drop maintenance tests.",
+   "a": "A covenant is a promise in the loan agreement. A maintenance covenant must be met at every test date, usually quarterly, whether or not the company does anything: for example, net debt must stay below 5.5x EBITDA. If trading falls, the company can breach it without taking any action, which brings lenders to the table early. An incurrence covenant is tested only when the company wants to do something, such as raise more debt, pay a dividend or make an acquisition, and blocks that action if a ratio would be exceeded; otherwise it sleeps. Covenant-lite, or cov-lite, loans have only incurrence covenants, like bonds, and are standard in the large syndicated loan market. Often the only maintenance test left is a springing covenant on the revolver, which applies only when the revolver is drawn above a set level, say 40%. Cov-lite gives sponsors time to fix problems, but lenders discover trouble later and tend to recover less.",
+   "diagram": "split('Maintenance', ['Tested every quarter', 'Breach possible with no action', 'Early warning for lenders', 'Common in private credit'], 'Incurrence', ['Tested only when the firm acts', 'Blocks new debt or dividends', 'Problems surface later', 'Standard in cov-lite and bonds'])",
+   "points": [
+    "Maintenance: tested every quarter regardless of action, so falling trading alone can breach it.",
+    "Incurrence: tested only when raising debt, paying a dividend or acquiring.",
+    "Cov-lite keeps a springing revolver test at most; sponsors gain time, lenders recover less."
+   ]
+  },
+  {
+   "id": "pedebt.11",
+   "q": "Net debt is £480m, EBITDA £75m and the leverage covenant 6.0x. How much equity cures the breach if counted as EBITDA, and if used to repay debt?",
+   "takeaway": "Counted as EBITDA, £5m lifts it to £80m; used to repay debt, £30m cuts net debt to £450m. EBITDA cures are cheaper, so lenders restrict them.",
+   "a": "Leverage is 480 ÷ 75 = 6.4x, above the 6.0x limit, so the covenant is breached. An equity cure lets the sponsor inject new money to fix the test, and the loan agreement says how that money counts. If it is treated as extra EBITDA, the company needs EBITDA of 480 ÷ 6.0 = £80m, so £5m of equity cures it. If it must reduce net debt, the company needs net debt of 6.0 × 75 = £450m, so £30m is required. The EBITDA route is six times cheaper, because each pound added to EBITDA supports six pounds of debt, which is why many lenders allow only debt-reducing cures or cap the EBITDA kind. Cures are also limited in number, often to four or five over the loan’s life and not in consecutive quarters. The wrong options mix the two routes up: £30m either way, £5m either way, or the figures swapped. After a cure the sponsor still checks headroom, the cushion before the next breach, because covenants often step down over time and a cure that only just passes may be needed again.",
+   "diagram": "table(['Cure route', 'Test to pass', 'Equity needed'], [['Counted as EBITDA', 'EBITDA of £80m', '£5m'], ['Repays debt', 'Net debt of £450m', '£30m']], title='Curing a 6.4x breach of a 6.0x covenant', widths=[160, 170, 110])",
+   "choices": [
+    "£30m either way",
+    "£5m either way",
+    "£5m via EBITDA, £30m via debt",
+    "£30m via EBITDA, £5m via debt"
+   ],
+   "answer": 2,
+   "points": [
+    "Leverage is 480 ÷ 75 = 6.4x, a breach of the 6.0x covenant.",
+    "Via EBITDA: 480 ÷ 6.0 = £80m, so £5m. Via debt: 6.0 × 75 = £450m, so £30m.",
+    "Each £1 of EBITDA supports £6 of debt, so lenders often cap EBITDA cures."
+   ]
+  },
+  {
+   "id": "pedebt.12",
+   "q": "Why do senior lenders recover far more than junior lenders when a buyout fails?",
+   "takeaway": "In a default, the remaining value is paid out in order of ranking, so senior secured debt is often repaid almost in full while junior debt and equity are wiped out.",
+   "a": "When a leveraged company fails, two things decide who gets what: the value of the business at that point, often far below the price paid, and the order in which claims rank. Say a company bought for £800m is now worth £330m. It owes £50m under a super senior revolver, which ranks first, £300m of senior term loan, £100m of second lien and £80m of holding company PIK notes. The revolver is repaid in full. The term loan gets the remaining £280m, a recovery of about 93%. The second lien, the PIK notes and the sponsor’s equity receive nothing. This is why each step down the stack charges more: much of the price of junior debt is payment for being first in line to lose. In practice restructurings are negotiated rather than run strictly by the rules, and junior creditors sometimes receive a small payment or a sliver of the new equity in return for their agreement, but outcomes usually follow the ranking closely.",
+   "diagram": "hbars([('Super senior RCF', 100, 'blue', '£50m of £50m'), ('Senior term loan', 93, 'blue', '£280m of £300m'), ('Second lien', 0, 'amber', 'nothing'), ('Holdco PIK notes', 0, 'amber', 'nothing')], title='Recovery from £330m of value, %', unit='%')",
+   "points": [
+    "Value at failure is often far below the price paid; claims are paid strictly in rank order.",
+    "£330m value: £50m revolver paid in full, term loan gets £280m (about 93%), juniors get nothing.",
+    "Restructurings are negotiated, but outcomes usually follow the ranking closely."
+   ]
+  },
+  {
+   "id": "pedebt.13",
+   "q": "Why does the definition of EBITDA in a loan agreement matter so much?",
+   "takeaway": "Covenants and debt capacity are measured on the agreement’s own EBITDA, so generous add-backs inflate it and quietly loosen every test.",
+   "a": "Leverage covenants and the limits on extra borrowing are calculated on a contractual EBITDA defined in the loan agreement, not the figure in the accounts. Sponsors negotiate hard for generous add-backs: restructuring costs, one-off items and, most valuable of all, the expected benefit of cost savings and synergies not yet delivered, sometimes capped at a share of EBITDA and sometimes not. Say reported EBITDA is £80m and the agreement allows £20m of expected savings to be added. Covenant EBITDA becomes £100m, so £450m of net debt shows as 4.5x rather than 5.6x, and the company can raise more debt before hitting an incurrence test. For the sponsor that is flexibility. For lenders it means a business may be far more levered in reality than the covenant suggests, which is why lenders and rating agencies also track leverage on reported EBITDA, and why the definition is among the most fought-over clauses in the documents.",
+   "diagram": "table(['', 'Reported', 'Covenant'], [['EBITDA', '£80m', '£100m'], ['Of which expected savings', '—', '£20m'], ['Net debt', '£450m', '£450m'], ['Leverage', '5.6x', '4.5x']], title='SAME DEBT, TWO EBITDA FIGURES', widths=[180, 130, 130])",
+   "points": [
+    "Covenants and debt limits use contractual EBITDA, boosted by add-backs such as unrealised synergies.",
+    "£80m plus £20m of savings gives £100m, so £450m of debt shows 4.5x not 5.6x.",
+    "Lenders and rating agencies therefore also track leverage on reported EBITDA."
+   ]
+  },
+  {
+   "id": "pedebt.14",
+   "q": "Why do sponsors hedge floating-rate debt, and how is it usually done?",
+   "takeaway": "Most buyout loans float with the base rate, so sponsors swap or cap the rate on a large share of the debt to protect cash flow and interest cover.",
+   "a": "Leveraged loans charge a base rate plus a fixed margin, so if the base rate rises, so does the interest bill. Say a company has £400m of floating debt with a 4% margin. At a 2% base rate interest is £24m a year; at 5% it is £36m, half as much again, with no change in the business. That squeezes cash and interest cover and can push the company towards its covenants. Lenders therefore often require, and sponsors usually choose, to hedge a large share of the debt, commonly half or more, for the first few years. An interest rate swap converts floating payments into fixed ones, locking in the cost but giving up the benefit if rates fall. An interest rate cap, which is an option, sets a maximum rate in exchange for an upfront premium while keeping the benefit of falling rates. Caps are most expensive when rates are expected to rise and are volatile, which is exactly when hedging feels most urgent.",
+   "diagram": "bars([('Base rate 2%', 24, 'blue'), ('Base rate 5%', 36, 'amber')], title='Annual interest on £400m at a 4% margin, £m')",
+   "points": [
+    "£400m with 4% margin: 2% base costs £24m, 5% base costs £36m, squeezing cover.",
+    "Lenders often require half or more hedged for the first few years.",
+    "Swaps fix the rate, losing the benefit if rates fall; caps cost a premium but keep it."
+   ]
+  },
+  {
+   "id": "pedebt.15",
+   "q": "What are OID, upfront fees and call protection, and how do they affect the real cost of debt?",
+   "takeaway": "Lenders earn fees as well as interest: an issue discount raises their yield, and call protection makes early repayment expensive.",
+   "a": "OID, original issue discount, means the lender pays less than face value for the loan: issued at 98, the lender advances £98 for every £100 the company owes. The 2 points are effectively an upfront fee, and spread over an expected life of around four years they add roughly half a percentage point a year to the lender’s yield. Arrangement and underwriting fees paid to banks work in a similar way. Call protection limits early repayment. Loans often carry soft call protection, typically a 1% premium if the loan is repriced or refinanced within the first six or twelve months. Bonds have hard call protection: a non-call period during which they can only be repaid at a punitive make-whole price, followed by a declining schedule of premiums. For a sponsor these terms matter because a quick refinancing, dividend recap or early exit can trigger them, so the lowest headline margin is not always the cheapest debt.",
+   "points": [
+    "OID at 98: 2 points over about four years add roughly 0.5% a year.",
+    "Soft call on loans: about 1% premium on repricing in the first six to twelve months.",
+    "Bonds: hard non-call period with make-whole, then declining premiums; can hit early refinancing or exits."
+   ]
+  },
+  {
+   "id": "pedebt.16",
+   "q": "How does a sponsor choose between private credit and a syndicated loan?",
+   "takeaway": "Private credit offers certainty, speed and confidentiality at a higher price; syndicated loans are cheaper but depend on investors’ appetite at launch.",
+   "a": "In a syndicated loan, banks arrange the financing, often underwriting it so the sponsor is guaranteed the money, and then sell it on to institutional investors. It is usually cheaper and suits larger deals, but the banks normally insist on flex, the right to raise the margin or change terms if investors will not buy at the original price, so the final cost depends on the market at the moment of sale. Private credit, direct lending by funds, keeps the loan rather than selling it. Terms are agreed with one lender or a small club, the price is known at signing, talks stay confidential, and the lender can often be more flexible on structure or leverage. The costs are a higher margin and, usually, at least one maintenance covenant. In a competitive auction, certainty and speed often justify private credit, while for a large, stable business the broad syndicated market’s lower cost tends to win.",
+   "diagram": "split('Syndicated loan', ['Banks arrange and sell on', 'Lower margin, suits big deals', 'Flex if investors balk', 'Often cov-lite', 'Many lenders to manage'], 'Private credit', ['One lender or a small club', 'Higher margin', 'Price fixed at signing', 'Usually a maintenance test', 'Faster and confidential'])",
+   "points": [
+    "Syndicated: banks underwrite then sell on; cheaper and suits larger deals, but flex leaves final price uncertain.",
+    "Private credit: price known at signing, confidential, flexible on structure and leverage.",
+    "Costs a higher margin and usually a maintenance covenant; wins in competitive auctions."
+   ]
+  },
+  {
+   "id": "pedebt.17",
+   "q": "What is structural subordination, and why does it matter for holding company debt?",
+   "takeaway": "Debt raised at a holding company is repaid only from what is left after the operating company’s creditors, whatever its documents say.",
+   "a": "A buyout group is a chain of companies: the fund owns a holding company, which owns the operating company that holds the assets and earns the cash. Debt can be raised at either level. Lenders to the operating company have a direct claim on its assets and cash. Lenders to the holding company only have a claim on the holding company, whose main asset is its shares in the operating company. If the business fails, the operating company’s creditors, including its suppliers and staff, are paid first, and holding company lenders receive only the equity value left over. That is structural subordination: it follows from where the debt sits, not from any ranking clause. Holding company PIK notes are the classic example, used to add leverage without cash interest, and they are priced well above the operating company’s debt to reflect it. Guarantees from the operating companies are the usual way lenders try to escape it.",
+   "diagram": "flow(['Fund', 'Holding\\ncompany', 'Operating\\ncompany', 'Assets and\\ncash flow'], title='Holdco debt sits further from the assets')",
+   "points": [
+    "Holding company lenders only claim the shares in the operating company, not its assets.",
+    "Operating company creditors, including suppliers and staff, are paid first; holdco gets leftover equity value.",
+    "Holdco PIK notes price well above opco debt; operating company guarantees mitigate it."
+   ]
+  },
+  {
+   "id": "pedebt.18",
+   "q": "Is interest on buyout debt always tax-deductible in the UK?",
+   "takeaway": "No: the UK corporate interest restriction broadly caps net interest deductions at 30% of tax-EBITDA, so heavy leverage can lose part of its tax shield.",
+   "a": "Interest is generally deductible against UK corporation tax, which is part of why debt is cheaper than equity: at the 25% main rate that applies at the time of writing, £40m of interest saves up to £10m of tax. Since 2017, however, the corporate interest restriction has limited this. At the time of writing, under its main fixed ratio rule a group’s net interest deductions are broadly capped at 30% of its tax-EBITDA, a tax-adjusted measure of earnings, with the first £2m a year always allowed. Disallowed interest can be carried forward and used in later years when there is spare capacity. Say tax-EBITDA is £100m and net interest is £40m: only £30m is deductible this year, so £10m gets no immediate relief. Highly leveraged buyouts, especially when rates are high, can therefore lose part of the tax shield the model assumed. Transfer pricing and anti-hybrid rules can also limit deductions on shareholder loans, so tax advisers model the structure carefully.",
+   "diagram": "waterfall(('Net\\ninterest', 40), [('Above the\\n30% cap', -10, 'amber')], ('Deductible\\nthis year', 30), title='INTEREST CAP ON £100M OF TAX-EBITDA, £M')",
+   "points": [
+    "Corporate interest restriction since 2017: net interest broadly capped at 30% of tax-EBITDA, first £2m allowed.",
+    "Tax-EBITDA £100m, interest £40m: £30m deductible, £10m carried forward.",
+    "Transfer pricing and anti-hybrid rules can limit shareholder loan deductions."
+   ]
+  },
+  {
+   "id": "pedebt.19",
+   "q": "When and why does a sponsor refinance or reprice buyout debt?",
+   "takeaway": "Sponsors refinance to cut cost, extend maturities, loosen terms or fund a dividend, usually after the business has de-levered or markets have improved.",
+   "a": "A refinancing replaces existing debt with new debt; a repricing keeps the loan but lowers its margin by agreement with the lenders. Sponsors pursue them for four reasons. Cost: if debt has been paid down and EBITDA has grown, or credit markets have rallied, the company may borrow more cheaply, and cutting 1 percentage point off £500m saves £5m a year. Maturity: buyout debt typically matures in five to eight years, and sponsors usually deal with it a year or two early, because lenders grow wary as the date nears and a cluster of maturities across the market, the maturity wall, can be hard to refinance. Terms: moving to cov-lite, or from private credit to the cheaper syndicated market as the business grows. And recapitalisation: raising extra debt to pay a dividend. The constraints are call protection, fees and the risk that markets shut just when money is needed, which is why amend-and-extend deals, where lenders agree to push maturities out, are common in tougher markets.",
+   "points": [
+    "Cost: cutting 1 point off £500m saves £5m a year after deleveraging or a market rally.",
+    "Maturity: address one to two years early to avoid the maturity wall; terms: cov-lite or syndicated.",
+    "Recap to pay a dividend; constraints are call protection, fees and market access."
+   ]
+  },
+  {
+   "id": "pedebt.20",
+   "q": "How would you structure the debt for a stable, recurring-revenue business compared with a cyclical one?",
+   "takeaway": "Size and shape the debt for the worst plausible year: stable cash flows can carry more, looser debt; cyclical ones need less leverage and more liquidity.",
+   "a": "Start from the cash flows. A stable business with contracted, recurring revenue, such as a software company, can carry more debt with little amortisation and loose or cov-lite terms, because lenders trust the earnings. A sponsor might use around 6.0x of term loan B or unitranche, hedge most of the rate exposure and keep a modest revolver. A cyclical business, say a building materials maker whose EBITDA can fall by a third in a downturn, needs a more cautious structure. Leverage might be nearer 3.5x, set on the earnings of a typical year rather than a peak one. Maturities should be long, so nothing falls due in a trough. The revolver should be large enough to fund losses and working capital swings, covenants should have generous headroom or none at all, and hard assets such as property can give lenders security. The principle is that the debt must be serviced in the bad years too, because running out of cash hands the company to its lenders.",
+   "points": [
+    "Stable recurring revenue: around 6.0x TLB or unitranche, little amortisation, cov-lite, mostly hedged.",
+    "Cyclical: nearer 3.5x on typical-year EBITDA, long maturities, large revolver, generous headroom.",
+    "Debt must be serviced in bad years too; hard assets can give lenders security."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "pedebt.t1",
+   "q": "Describe the layers of a typical buyout capital structure and explain why each costs what it does.",
+   "a": "At the top is senior secured debt, such as term loans and the revolver, which has first claim on the company’s assets and is the cheapest layer. Second lien shares that security but is repaid only after the senior lenders, so it charges a higher margin. Mezzanine and other junior debt, such as unsecured high yield bonds, rank lower still, often take part of their return as PIK interest or warrants, and cost more again. Sponsor equity sits at the bottom, is paid only after every lender, and targets the highest return. Each layer’s cost reflects how late it is repaid and how little it would recover in a default.",
+   "key": [
+    "senior secured",
+    "second lien",
+    "mezzanine",
+    "equity"
+   ],
+   "ideas": [
+    {
+     "idea": "Senior secured debt, such as term loans and the revolver, has first claim on assets and is cheapest.",
+     "match": [
+      [
+       "senior"
+      ],
+      [
+       "first lien"
+      ],
+      [
+       "term loan"
+      ],
+      [
+       "revolv"
+      ],
+      [
+       "secured",
+       "first"
+      ]
+     ]
+    },
+    {
+     "idea": "Second lien shares the same security but is repaid after senior, so charges a higher margin.",
+     "match": [
+      [
+       "second lien"
+      ],
+      [
+       "2nd lien"
+      ],
+      [
+       "second",
+       "lien"
+      ]
+     ]
+    },
+    {
+     "idea": "Mezzanine and junior debt like high yield bonds rank lower, often use PIK or warrants, and cost more.",
+     "match": [
+      [
+       "mezz"
+      ],
+      [
+       "high yield"
+      ],
+      [
+       "junior"
+      ],
+      [
+       "subordinat"
+      ],
+      [
+       "pik"
+      ],
+      [
+       "warrant"
+      ],
+      [
+       "unsecured"
+      ]
+     ]
+    },
+    {
+     "idea": "Equity is paid last and costs most; each layer's cost reflects how late it is repaid and recovers in default.",
+     "match": [
+      [
+       "equity",
+       "last"
+      ],
+      [
+       "equity",
+       "bottom"
+      ],
+      [
+       "equity",
+       "highest"
+      ],
+      [
+       "sponsor",
+       "equity"
+      ],
+      [
+       "recover"
+      ],
+      [
+       "default"
+      ],
+      [
+       "repaid",
+       "later"
+      ],
+      [
+       "insolven"
+      ],
+      [
+       "bankrupt"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedebt.t2",
+   "q": "How do maintenance and incurrence covenants differ, and what does cov-lite mean for a sponsor?",
+   "a": "A maintenance covenant must be met at every test date, usually quarterly, so a fall in earnings can cause a breach without the company doing anything. An incurrence covenant is tested only when the company takes an action, such as raising debt or paying a dividend. Cov-lite loans have only incurrence tests, sometimes with a springing covenant on the revolver. For a sponsor, cov-lite means more time and freedom to fix a struggling business without lenders taking control early. For lenders, it means problems are spotted later and recoveries tend to be lower.",
+   "key": [
+    "maintenance",
+    "incurrence",
+    "cov-lite",
+    "lenders"
+   ],
+   "ideas": [
+    {
+     "idea": "Maintenance covenants are tested regularly, usually quarterly, so falling earnings alone can breach them.",
+     "match": [
+      [
+       "maintenance"
+      ],
+      [
+       "quarter"
+      ],
+      [
+       "every test"
+      ],
+      [
+       "regular",
+       "test"
+      ],
+      [
+       "periodic"
+      ]
+     ]
+    },
+    {
+     "idea": "Incurrence covenants are tested only when the company takes an action, such as new debt or dividends.",
+     "match": [
+      [
+       "incurrence"
+      ],
+      [
+       "incur"
+      ],
+      [
+       "take",
+       "action"
+      ],
+      [
+       "only when"
+      ],
+      [
+       "dividend"
+      ]
+     ]
+    },
+    {
+     "idea": "Cov-lite loans have only incurrence tests, sometimes with a springing revolver covenant.",
+     "match": [
+      [
+       "cov lite"
+      ],
+      [
+       "covenant lite"
+      ],
+      [
+       "springing"
+      ],
+      [
+       "only incurrence"
+      ],
+      [
+       "no maintenance"
+      ]
+     ]
+    },
+    {
+     "idea": "Sponsors get more time to fix problems; lenders spot trouble later and recover less.",
+     "match": [
+      [
+       "more time"
+      ],
+      [
+       "time",
+       "fix"
+      ],
+      [
+       "later"
+      ],
+      [
+       "recover"
+      ],
+      [
+       "control"
+      ],
+      [
+       "flexib"
+      ],
+      [
+       "freedom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedebt.t3",
+   "q": "What is a unitranche facility, and why might a sponsor choose one over a syndicated loan?",
+   "a": "A unitranche is a single loan, usually from a direct lender such as a private credit fund, that replaces separate senior and junior tranches with one blended margin and one set of documents. Because the lender holds the loan rather than selling it, the price and terms are fixed at signing, which gives the sponsor certainty and speed in a competitive auction, along with confidentiality and sometimes higher leverage. A syndicated loan is usually cheaper but is sold to investors after signing, so banks keep flex rights to change the price if demand is weak. The trade-off for unitranche is a higher cost and usually a maintenance covenant.",
+   "key": [
+    "direct lender",
+    "blended",
+    "certainty",
+    "syndicated"
+   ],
+   "ideas": [
+    {
+     "idea": "A unitranche is one loan from a direct lender replacing senior and junior tranches, with a blended margin.",
+     "match": [
+      [
+       "direct lend"
+      ],
+      [
+       "private credit"
+      ],
+      [
+       "blend"
+      ],
+      [
+       "single",
+       "loan"
+      ],
+      [
+       "one loan"
+      ],
+      [
+       "one facility"
+      ],
+      [
+       "single facility"
+      ],
+      [
+       "senior",
+       "junior"
+      ]
+     ]
+    },
+    {
+     "idea": "The lender holds the loan, so price and terms are fixed at signing, giving certainty and speed.",
+     "match": [
+      [
+       "certain"
+      ],
+      [
+       "speed"
+      ],
+      [
+       "quick"
+      ],
+      [
+       "fast"
+      ],
+      [
+       "fixed",
+       "signing"
+      ],
+      [
+       "hold",
+       "loan"
+      ],
+      [
+       "confidential"
+      ]
+     ]
+    },
+    {
+     "idea": "A syndicated loan is cheaper but sold on after signing, so banks keep flex rights.",
+     "match": [
+      [
+       "flex"
+      ],
+      [
+       "syndicat"
+      ],
+      [
+       "sold",
+       "investor"
+      ],
+      [
+       "sell",
+       "investor"
+      ]
+     ]
+    },
+    {
+     "idea": "Unitranche costs more and usually carries a maintenance covenant.",
+     "match": [
+      [
+       "higher cost"
+      ],
+      [
+       "more expensive"
+      ],
+      [
+       "higher margin"
+      ],
+      [
+       "higher price"
+      ],
+      [
+       "maintenance"
+      ],
+      [
+       "costlier"
+      ],
+      [
+       "dearer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedebt.t4",
+   "q": "What determines how much a lender is prepared to lend to fund a buyout?",
+   "a": "Lenders look first at leverage, total debt as a multiple of EBITDA, with more stable and predictable businesses supporting higher multiples. They test interest cover, EBITDA divided by interest, so higher rates reduce how much can be lent. They check whether free cash flow can repay a meaningful share of the debt over the loan’s life. They also weigh the quality of the business, its size, the collateral available, the sponsor’s track record and the state of the credit markets, since competition among lenders pushes limits up in good times and caution pulls them down in bad times.",
+   "key": [
+    "leverage",
+    "interest cover",
+    "free cash flow",
+    "credit"
+   ],
+   "ideas": [
+    {
+     "idea": "Leverage: total debt as a multiple of EBITDA, higher for stable, predictable businesses.",
+     "match": [
+      [
+       "leverage"
+      ],
+      [
+       "debt",
+       "ebitda"
+      ],
+      [
+       "multiple",
+       "ebitda"
+      ],
+      [
+       "stable"
+      ],
+      [
+       "predictab"
+      ]
+     ]
+    },
+    {
+     "idea": "Interest cover, EBITDA divided by interest, so higher rates cut how much can be lent.",
+     "match": [
+      [
+       "interest cover"
+      ],
+      [
+       "interest coverage"
+      ],
+      [
+       "icr"
+      ],
+      [
+       "afford",
+       "interest"
+      ],
+      [
+       "ebitda",
+       "interest"
+      ]
+     ]
+    },
+    {
+     "idea": "Whether free cash flow can repay a meaningful share of the debt over the loan's life.",
+     "match": [
+      [
+       "free cash"
+      ],
+      [
+       "fcf"
+      ],
+      [
+       "cash flow"
+      ],
+      [
+       "repay"
+      ],
+      [
+       "amortis"
+      ],
+      [
+       "deleverag"
+      ]
+     ]
+    },
+    {
+     "idea": "Business quality, size, collateral, sponsor track record and credit market conditions also matter.",
+     "match": [
+      [
+       "track record"
+      ],
+      [
+       "collateral"
+      ],
+      [
+       "credit market"
+      ],
+      [
+       "competition"
+      ],
+      [
+       "size"
+      ],
+      [
+       "security",
+       "asset"
+      ],
+      [
+       "market condition"
+      ],
+      [
+       "sponsor",
+       "reputation"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pedebt.t5",
+   "q": "What is covenant headroom, and why does a sponsor keep watching it after completion?",
+   "a": "Covenant headroom is how far earnings can fall, or debt can rise, before a financial covenant is breached. With net debt of £450m and a 6.0x leverage covenant, a breach occurs below £75m of EBITDA, so a company earning £100m has 25% headroom. Sponsors negotiate headroom at signing, but covenants often step down over time on the assumption that debt will be repaid, so a business that grows more slowly than planned can lose its cushion even if trading is flat. A breach hands lenders control of the negotiation, and may require an equity cure, a waiver fee or a reset.",
+   "key": [
+    "headroom",
+    "breach",
+    "equity cure",
+    "step down"
+   ],
+   "ideas": [
+    {
+     "idea": "Headroom is how far earnings can fall, or debt rise, before a covenant is breached.",
+     "match": [
+      [
+       "headroom"
+      ],
+      [
+       "cushion"
+      ],
+      [
+       "buffer"
+      ],
+      [
+       "fall",
+       "breach"
+      ],
+      [
+       "before",
+       "breach"
+      ]
+     ]
+    },
+    {
+     "idea": "Worked example: £450m net debt at 6.0x breaches below £75m EBITDA, so £100m gives 25% headroom.",
+     "match": [
+      [
+       "25%"
+      ],
+      [
+       "75m"
+      ],
+      [
+       "450"
+      ],
+      [
+       "example"
+      ]
+     ]
+    },
+    {
+     "idea": "Covenants often step down over time, so slower growth than planned can erode the cushion.",
+     "match": [
+      [
+       "step down"
+      ],
+      [
+       "steps down"
+      ],
+      [
+       "tighten"
+      ],
+      [
+       "ratchet"
+      ],
+      [
+       "over time"
+      ],
+      [
+       "slower"
+      ]
+     ]
+    },
+    {
+     "idea": "A breach hands lenders control and may need an equity cure, waiver fee or reset.",
+     "match": [
+      [
+       "equity cure"
+      ],
+      [
+       "cure"
+      ],
+      [
+       "waiver"
+      ],
+      [
+       "reset"
+      ],
+      [
+       "lender",
+       "control"
+      ],
+      [
+       "breach"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

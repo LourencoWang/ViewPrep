@@ -1,0 +1,782 @@
+{
+ "id": "peirr",
+ "tag": "IRR and MOIC",
+ "name": "IRR and MOIC",
+ "description": "How private equity measures returns, why time and multiple pull apart, and what fees do to the result.",
+ "intro": "Every private equity deal and every fund is judged on two numbers: MOIC, how many times the money came back, and IRR, how fast it did so. Interviews test whether you can convert one into the other in your head, explain why they disagree, and see how timing, dividend recaps and credit lines move them. They also test the fund economics behind the headline figures: management fees, carried interest and the distribution waterfall, the gap between gross and net returns, and the J-curve. This deck builds from the definitions and rules of thumb to the judgement calls interviewers like, such as when holding a winner longer is worth a lower IRR.",
+ "track": "pe",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "peirr.01",
+   "q": "What are MOIC and IRR, and why does a private equity firm track both?",
+   "takeaway": "MOIC says how many times the money came back; IRR says how fast. Each can flatter a deal on its own, so investors want both.",
+   "a": "MOIC, the multiple on invested capital, is total cash returned divided by cash invested: put in £100m, get back £250m, and the MOIC is 2.5x. It is blind to time. IRR, the internal rate of return, is the annual compound rate the cash flows represent, so it rewards getting money back quickly. The same 2.5x is about a 36% IRR over three years but only 14% over seven. A private equity firm tracks both because its investors, the limited partners or LPs, care about both. A high IRR on a quick sale can involve very little profit in pounds, while a large multiple earned over ten years may have done no better than a cheap index fund. Fundraising documents therefore quote both, deal by deal and for the fund as a whole, and an interviewer expects you to reach for both whenever you describe a return.",
+   "diagram": "formula([('Cash\\nreturned', 'blue'), '÷', ('Cash\\ninvested', 'amber')], ('MOIC\\ne.g. 2.5x', 'green'), title='The multiple ignores time')",
+   "points": [
+    "MOIC: £250m back on £100m is 2.5x, blind to time.",
+    "IRR: annual compound rate; 2.5x is about 36% over three years but 14% over seven.",
+    "High IRR can mean little profit; a big multiple over ten years may lag an index fund."
+   ]
+  },
+  {
+   "id": "peirr.02",
+   "q": "What exactly is IRR, and how do you calculate it for a simple buy-and-sell investment?",
+   "takeaway": "IRR is the discount rate that makes the cash flows’ net present value zero; for one cash flow in and one out it is MOIC^(1/years) − 1.",
+   "a": "Formally, IRR is the discount rate at which the present value of the money coming back exactly equals the money going in, so the net present value, or NPV, is zero. With many cash flows you solve for it by trial and error, which is what the spreadsheet function does. For a deal with a single investment and a single exit, it simplifies to a compound growth rate: IRR = MOIC^(1/n) − 1, where n is the number of years. Invest £100m and receive £200m after five years: 2.0^(1/5) = 1.149, so the IRR is 14.9%. Check it by compounding: £100m growing at 14.9% a year for five years reaches roughly £200m. That compounding is the point. 2.0x over five years is not 20% a year, which would be the simple-interest answer of a 100% gain divided by five; IRR always compounds, so it comes out lower.",
+   "points": [
+    "Formally the discount rate that makes NPV zero, solved by trial and error.",
+    "Single in and out: IRR = MOIC^(1/n) − 1; 2.0^(1/5) = 1.149, so 14.9%.",
+    "Not 20%: dividing the 100% gain by five is simple interest."
+   ]
+  },
+  {
+   "id": "peirr.03",
+   "q": "What rules of thumb link MOIC, holding period and IRR?",
+   "takeaway": "Over five years, 2.0x is about 15%, 2.5x about 20% and 3.0x about 25%; over three years, 2.0x is about 26% and 3.0x about 44%.",
+   "a": "A small memorised grid rescues any returns question. For a five-year hold, the classic private equity horizon, 2.0x is about 15% a year, 2.5x about 20% and 3.0x about 25%. Shorten the hold to three years and the same multiples become about 26%, 36% and 44%. Stretch it to seven and they fall to about 10%, 14% and 17%. Two patterns are worth saying aloud. Over five years, each extra half-turn of multiple adds roughly five points of IRR, which makes interpolation easy: 2.25x is about 18%. And time is brutal: the same 2.0x loses more than half its IRR moving from three years to seven. Gross targets, meaning before the fund’s fees and profit share, are often quoted as roughly 20% to 25% IRR or 2.5x to 3.0x, which for a five-year hold are the same target stated two ways.",
+   "diagram": "table(['MOIC', '3 years', '5 years', '7 years'], [['1.5x', '14.5%', '8.4%', '6.0%'], ['2.0x', '26.0%', '14.9%', '10.4%'], ['2.5x', '35.7%', '20.1%', '14.0%'], ['3.0x', '44.2%', '24.6%', '17.0%']], title='IRR by multiple and holding period', widths=[110, 110, 110, 110])",
+   "points": [
+    "Five years: 2.0x about 15%, 2.5x about 20%, 3.0x about 25%.",
+    "Three years: 26%, 36%, 44%; seven years: 10%, 14%, 17%.",
+    "Over five years each half-turn adds about five points; 2.25x is about 18%."
+   ]
+  },
+  {
+   "id": "peirr.04",
+   "q": "Equity of £200m returns £600m after four years with nothing paid in between. Roughly what is the IRR?",
+   "takeaway": "3.0x over four years is about 32% a year: take the square root twice, since 1.73 squared is 3 and 1.32 squared is 1.73.",
+   "a": "The multiple is 600 ÷ 200 = 3.0x, and the IRR solves (1 + r)^4 = 3. A four-year hold has a neat trick: a fourth root is the square root of a square root. The square root of 3 is about 1.73, so the money grows 1.73x every two years, and the square root of 1.73 is about 1.32, so it grows 1.32x a year: an IRR of roughly 32% (31.6% precisely). If you prefer anchors, 3.0x is about 44% over three years and 25% over five, so four years must land in between, and nearer the five-year figure because the relationship is curved, not straight. The tempting wrong answer is 50%, which divides the 200% gain by four years and ignores compounding. Picking 25% or 44% means reaching for the five-year or three-year anchor without adjusting for the actual hold.",
+   "diagram": "flow(['3.0x over\\n4 years', '√3 = 1.73\\nevery 2 years', '√1.73 = 1.32\\nevery year', 'IRR about\\n32%'], title='A FOURTH ROOT IS TWO SQUARE ROOTS')",
+   "choices": [
+    "About 25%",
+    "About 44%",
+    "About 50%",
+    "About 32%"
+   ],
+   "answer": 3,
+   "points": [
+    "600 ÷ 200 = 3.0x; solve (1 + r)^4 = 3.",
+    "Square root of 3 is about 1.73; square root of 1.73 is about 1.32, so about 32%.",
+    "Trap: 50% divides the 200% gain by four, ignoring compounding."
+   ]
+  },
+  {
+   "id": "peirr.05",
+   "q": "Using the rule of 72, roughly what IRR turns £100m into £400m over eight years?",
+   "takeaway": "Years to double ≈ 72 ÷ rate. 4.0x is two doublings, one every four years, so the IRR is about 72 ÷ 4 = 18% (18.9% precisely).",
+   "a": "The rule of 72 says money growing at r% a year doubles in roughly 72 ÷ r years. Run backwards, the rate is about 72 divided by the years each doubling takes, which turns multiples into IRRs quickly whenever the multiple is a power of two. Here £100m becomes £400m, a 4.0x multiple, which is two doublings: 1x to 2x, then 2x to 4x. Two doublings in eight years means one every four years, so the IRR is about 72 ÷ 4 = 18%. The exact answer is 4.0^(1/8) − 1 = 18.9%: the rule is most accurate near 8% and slightly understates higher rates. The same shortcut puts 2.0x over five years at about 72 ÷ 5 = 14.4%, against 14.9% precisely. The wrong answers are real slips. 9% treats 4.0x as a single doubling over eight years, 36% divides 72 by the number of doublings instead of the years each takes, and 37.5% divides the 300% gain by eight years, which is simple interest rather than compound.",
+   "choices": [
+    "About 9%",
+    "About 18%",
+    "About 36%",
+    "About 37.5%"
+   ],
+   "answer": 1,
+   "points": [
+    "£100m to £400m is 4.0x, two doublings in eight years: one every four years.",
+    "72 ÷ 4 = 18%; exact answer is 18.9%.",
+    "Traps: 9% counts one doubling, 36% divides by doublings, 37.5% is simple interest."
+   ]
+  },
+  {
+   "id": "peirr.06",
+   "q": "Why does the holding period matter so much to IRR, and when does a sponsor care more about MOIC?",
+   "takeaway": "IRR falls steeply as the hold lengthens, so quick exits flatter it; MOIC matters more when the goal is profit in pounds.",
+   "a": "Hold a 2.0x return constant and stretch the timing. Over two years it is a 41% IRR, over three 26%, four 19%, five 15% and six 12%. Same profit, very different headline. This cuts both ways for a sponsor. Selling early can lock in a high IRR, which helps the next fundraise because funds are often ranked on IRR. But a quick 1.5x exit in two years, about a 22.5% IRR, produces only half the profit of holding for 2.0x, and investors cannot spend a percentage. MOIC matters more when capital is hard to redeploy, since money returned early may sit idle, and when the sponsor’s carried interest, its share of the profits, depends on pounds of gain rather than rates. That is why a firm will sometimes hold a winner longer, accepting a lower IRR in exchange for a larger multiple.",
+   "diagram": "bars([('2 years', 41, 'amber'), ('3 years', 26, 'blue'), ('4 years', 19, 'blue'), ('5 years', 15, 'blue'), ('6 years', 12, 'faint')], title='IRR of a 2.0x return by holding period', unit='%')",
+   "points": [
+    "2.0x: 41% over two years, 26% over three, 15% over five, 12% over six.",
+    "A quick 1.5x in two years is about 22.5% IRR but half the profit of 2.0x.",
+    "MOIC matters more when capital is hard to redeploy or carry depends on pounds."
+   ]
+  },
+  {
+   "id": "peirr.07",
+   "q": "Would you rather have 3.0x in six years or 2.0x in three years?",
+   "takeaway": "2.0x in three years has the higher IRR, 26% against 20%, but 3.0x in six makes more profit; the answer depends on what the money can do next.",
+   "a": "Start with the numbers. 2.0x in three years is a 26% IRR; 3.0x in six years is 20%. On IRR the shorter deal wins. But a fair comparison runs both over the same six years. If the proceeds of the short deal could be reinvested at the same 26% for another three years, they would reach 4.0x, beating 3.0x. If they could only earn 10% a year, each £2 grows to about £2.66, which loses to 3.0x. So the honest answer is a question back: what is the reinvestment opportunity? A fund late in its life cannot easily redeploy capital, which favours the bigger multiple, and so does a firm whose carried interest depends on profit in pounds. An investor with plenty of good alternatives prefers the quick return. Saying this, rather than simply picking the higher IRR, is what the interviewer wants to hear.",
+   "diagram": "split('2.0x in 3 years', ['IRR about 26%', 'Profit of £1 per £1 invested', 'Cash back early to redeploy', 'Reinvested at 26%: 4.0x by year 6'], '3.0x in 6 years', ['IRR about 20%', 'Profit of £2 per £1 invested', 'Capital tied up for longer', 'Beats reinvesting at 10% (2.66x)'])",
+   "points": [
+    "2.0x in three years is 26% IRR; 3.0x in six years is 20%.",
+    "Reinvested at 26% for three more years, 2.0x reaches 4.0x; at 10%, only about 2.66x.",
+    "So the answer depends on the reinvestment opportunity and fund life."
+   ]
+  },
+  {
+   "id": "peirr.08",
+   "q": "A deal is worth 2.0x after three years. What multiple must it reach by year five to keep the same IRR?",
+   "takeaway": "The extra two years must also compound at the 26% earned so far: 2.0 × 1.26² ≈ 3.2x. Anything less drags the deal’s IRR down.",
+   "a": "2.0x over three years is a 26% IRR, since 1.26 cubed is about 2.0. To keep that IRR to year five, the value must go on compounding at 26% for two more years: 2.0 × 1.26 × 1.26 ≈ 3.2x (3.17x precisely). That is a demanding bar, since the multiple must grow by more than half again in only two years. Suppose the plan instead reaches 2.6x. The extra two years then turn 2.0 into 2.6, a 1.3x gain, which is only about 14% a year, so the whole deal’s IRR falls to 2.6^(1/5) − 1, about 21%. Whether to hold is a judgement: 14% a year may still beat what the fund could earn elsewhere, and it adds £0.60 of profit per £1 invested. The wrong options are real slips. 2.5x compounds for only one more year, 2.7x extends the first three years’ profit in a straight line, ignoring compounding, and 4.0x assumes the money doubles again in two years rather than three.",
+   "diagram": "table(['Path to year 5', 'Years 4-5', 'Year-5 MOIC', 'Deal IRR'], [['Keep compounding', '26% a year', 'about 3.2x', '26%'], ['Plan reaches 2.6x', 'about 14% a year', '2.6x', 'about 21%']], title='2.0X AFTER THREE YEARS: TWO MORE YEARS', widths=[130, 120, 95, 95])",
+   "choices": [
+    "About 2.5x",
+    "About 2.7x",
+    "About 3.2x",
+    "About 4.0x"
+   ],
+   "answer": 2,
+   "points": [
+    "2.0x over three years is 26% IRR; keep compounding: 2.0 × 1.26 × 1.26 ≈ 3.2x.",
+    "Reaching only 2.6x means about 14% a year extra, cutting deal IRR to about 21%.",
+    "Traps: 2.5x adds one year only; 2.7x is linear; 4.0x doubles in two years."
+   ]
+  },
+  {
+   "id": "peirr.09",
+   "q": "How do interim cash flows such as dividends change IRR and MOIC?",
+   "takeaway": "Money returned early raises IRR even if the total multiple is unchanged, because IRR rewards cash received sooner.",
+   "a": "IRR weights each cash flow by when it arrives, while MOIC simply adds them up. Compare two deals that both invest £100m and return £200m in total, 2.0x. Deal A pays everything at exit in year five: an IRR of 14.9%. Deal B pays a £50m dividend in year two and £150m at exit in year five, and its IRR rises to about 18.4%, because a quarter of the money came back three years earlier. The multiple is identical. This is why sponsors like returning cash during the hold, through dividends, partial sales or refinancing, and why investors look at both measures. It also means that once capital has started coming back, IRR describes the shape of the cash flows as much as the value created. Two deals with the same MOIC can rank very differently on IRR purely because of timing.",
+   "diagram": "table(['', 'Deal A', 'Deal B'], [['Invested, year 0', '100', '100'], ['Dividend, year 2', '0', '50'], ['Exit, year 5', '200', '150'], ['MOIC', '2.0x', '2.0x'], ['IRR', '14.9%', '18.4%']], title='Same multiple, different timing, £m', widths=[200, 120, 120])",
+   "points": [
+    "IRR weights each cash flow by timing; MOIC just adds them up.",
+    "£200m at year five gives 14.9%; £50m in year two plus £150m later gives 18.4%.",
+    "Same 2.0x, so timing alone can reorder deals on IRR."
+   ]
+  },
+  {
+   "id": "peirr.10",
+   "q": "What does a dividend recapitalisation do to a deal’s IRR and MOIC?",
+   "takeaway": "A recap pulls cash forward with new debt: IRR usually rises, but MOIC can fall because the extra interest comes out of exit equity.",
+   "a": "In a dividend recapitalisation the portfolio company borrows more and pays the proceeds to its owners as a dividend. Say a fund invested £300m and expects £750m at exit in year five: 2.5x and about 20%. In year two the company raises £150m of new debt and pays it out. At exit that debt must be repaid, and the interest on it has reduced the cash available to repay other debt, say by £30m after tax, so exit equity falls to 750 − 150 − 30 = £570m. Total proceeds are 150 + 570 = £720m, a MOIC of 2.4x, lower than before. But the IRR rises to about 23%, because half the original cheque came back in year two. A recap also banks some return in case the exit disappoints, which is why sponsors use them when lenders are keen. The price is more leverage and more risk in the company for the rest of the hold.",
+   "diagram": "table(['', 'No recap', 'With recap'], [['Invested, year 0', '300', '300'], ['Dividend, year 2', '0', '150'], ['Exit equity, year 5', '750', '570'], ['MOIC', '2.5x', '2.4x'], ['IRR', '20.1%', '23.2%']], title='Effect of a £150m dividend recap, £m', widths=[200, 120, 120])",
+   "points": [
+    "£300m invested, £750m expected at year five: 2.5x, about 20%.",
+    "£150m recap in year two; exit equity 750 − 150 − 30 = £570m, total £720m, 2.4x.",
+    "IRR rises to about 23% because half the cheque returned early; leverage and risk rise."
+   ]
+  },
+  {
+   "id": "peirr.11",
+   "q": "What are the main ways IRR can mislead?",
+   "takeaway": "IRR rewards speed over size, assumes reinvestment at the same rate, cannot be averaged across deals, and can be engineered by timing.",
+   "a": "First, it ignores scale: a 60% IRR on £10m of profit made in six months is worth less to investors than a 20% IRR on £500m. Second, it implicitly assumes cash returned early can be reinvested at the same rate, which is rarely true when the IRR is very high. Third, IRRs cannot be averaged. A fund’s IRR comes from pooling all its cash flows, so large deals dominate, and a simple average of deal IRRs overstates performance when the small deals did best. Fourth, it can be managed: delaying when investors are asked for money, returning cash early through recaps, or selling winners quickly all lift IRR without creating more profit. Finally, with unusual cash flows, where money goes out, comes back and goes out again, more than one rate can solve the equation. MOIC, profit in pounds and comparisons with public markets fill these gaps.",
+   "points": [
+    "Ignores scale, and assumes early cash is reinvested at the same rate.",
+    "Cannot be averaged; can be managed via late capital calls, recaps or quick sales.",
+    "Unusual cash flows can give multiple IRRs; use MOIC, pounds of profit and public market comparisons."
+   ]
+  },
+  {
+   "id": "peirr.12",
+   "q": "How do management fees work in a private equity fund?",
+   "takeaway": "Fees are commonly around 2% a year on committed capital during the investment period, then lower, and are paid whatever the returns.",
+   "a": "The manager, the general partner or GP, charges the fund an annual fee to cover salaries, offices and the cost of finding deals. A common structure is around 1.5% to 2% a year on committed capital during the investment period, the first five years or so when new deals are made, then a lower rate, or the same rate on capital still invested, for the rest of the fund’s life. On a £1,000m fund at 2%, that is £20m a year from the start, before any deal has made money. Two refinements matter. Fee offsets: when the GP charges portfolio companies transaction or monitoring fees, an agreed share, increasingly all of it, is credited against the management fee so investors are not charged twice. And scale: on very large funds the fee becomes a profit stream in its own right, which is why investors negotiate lower rates for large commitments and why fees, unlike carried interest, are earned whatever happens to returns.",
+   "points": [
+    "Around 1.5% to 2% on commitments in the investment period, then lower or on invested capital.",
+    "£1,000m fund at 2% charges £20m a year from day one.",
+    "Fee offsets credit portfolio company fees against it; large funds negotiate lower rates."
+   ]
+  },
+  {
+   "id": "peirr.13",
+   "q": "What is the J-curve, and why do private equity funds show negative returns in their early years?",
+   "takeaway": "Fees and costs are paid from day one while gains take years to appear, so a fund’s net returns dip below zero before climbing.",
+   "a": "Plot an investor’s cumulative net cash flow, or the fund’s net IRR, against time and the line traces a J. In the first years, investors pay in capital for deals and for management fees, and new investments are usually held near cost, so fees and deal expenses push the fund’s value below what has been contributed. Early problems also show up quickly, while successes take years to appear in valuations. Returns turn as companies improve and are revalued, and cumulative cash only climbs once exits begin, often from around years four to six. In the illustration, cumulative cash bottoms at −60% of commitments in year four, breaks even in year seven and ends at +70%, a net multiple of about 1.7x if the whole commitment was drawn. The J-curve is why early fund IRRs mean little, and why investors commit to funds across several vintages, or start years, to smooth it.",
+   "diagram": "line([('Investor net cash', [0, -15, -35, -50, -60, -50, -25, 0, 30, 55, 70], 'blue')], ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], title='Cumulative net cash flow, % of commitment')",
+   "points": [
+    "Early years: capital calls, fees and deals held near cost push value below contributions.",
+    "Problems show quickly, successes take years; cash climbs once exits start around years four to six.",
+    "Illustration: −60% low in year four, breakeven year seven, +70% end; investors diversify by vintage."
+   ]
+  },
+  {
+   "id": "peirr.14",
+   "q": "What is the difference between gross and net returns, and how big can the gap be?",
+   "takeaway": "Gross returns measure the deals; net returns are what investors receive after management fees, expenses and carried interest.",
+   "a": "Gross returns measure the investments themselves, before the fund’s costs. Net returns measure what the limited partners actually receive. Take a fund with £1,000m of commitments. Over its life, management fees total roughly £200m, so only about £800m is invested. If the deals return 2.5x gross, they produce £2,000m. Investors paid in £1,000m in total, so the profit is £1,000m, and with a full catch-up, which gives the manager 20% of all profit once the hurdle is cleared, carried interest takes £200m of it. Investors receive £1,800m on £1,000m: 1.8x net against 2.5x gross. In IRR terms the gap is commonly several percentage points, and wider for small or slow funds where fees weigh more heavily. Interviewers check that you would never compare one fund’s gross figures with another’s net figures, and that you know fees are charged on capital, not just on profits.",
+   "diagram": "table(['Fund over its life', '£m'], [['Commitments paid in', '1,000'], ['Management fees', '200'], ['Invested in deals', '800'], ['Deal proceeds at 2.5x gross', '2,000'], ['Carried interest, 20% of profit', '200'], ['Paid to investors: 1.8x net', '1,800']], title='From 2.5x gross to 1.8x net', widths=[300, 140])",
+   "points": [
+    "£1,000m committed, about £200m of fees, so about £800m invested.",
+    "2.5x gross gives £2,000m; profit £1,000m; carry takes £200m; LPs get £1,800m, 1.8x net.",
+    "Never compare one fund's gross with another's net; fees fall on capital, not just profits."
+   ]
+  },
+  {
+   "id": "peirr.15",
+   "q": "How does a distribution waterfall with a hurdle and catch-up decide what the GP earns?",
+   "takeaway": "LPs get their capital back, then an 8% preferred return; the GP then catches up until it has 20% of the profit, and the rest splits 80/20.",
+   "a": "Picture the proceeds flowing through four tiers. First, LPs receive all their contributed capital back. Second, they receive a preferred return, or hurdle, typically 8% a year compounded. Third, the catch-up: the GP takes all or most of the next proceeds until it has 20% of the total profit so far. Fourth, everything after that splits 80% to LPs and 20% to the GP as carried interest. Take £100m contributed that returns £200m after five years. The first £100m goes back to LPs. The hurdle is 100 × 1.08^5 − 100 = £46.9m, also to LPs. With a full catch-up the GP then takes £11.7m, since 11.7 is 20% of 46.9 + 11.7. The remaining £41.4m splits 80/20, giving the GP £8.3m more. The GP ends with £20.0m, exactly 20% of the £100m profit. Because the deal cleared the hurdle comfortably, the hurdle changed who was paid first, not the final split.",
+   "diagram": "flow(['Return of\\ncapital', '8% preferred\\nreturn', 'GP\\ncatch-up', '80/20\\nsplit'], title='Distribution waterfall, in order of payment')",
+   "points": [
+    "Tiers: return of capital, 8% compounded hurdle, GP catch-up, then 80/20 split.",
+    "£100m returns £200m: hurdle £46.9m, catch-up £11.7m, then £41.4m split gives GP £8.3m.",
+    "GP gets £20.0m, exactly 20% of profit; the hurdle changed order, not split."
+   ]
+  },
+  {
+   "id": "peirr.16",
+   "q": "What is the difference between a European and an American waterfall, and why does clawback exist?",
+   "takeaway": "A European waterfall pays carry only after LPs recover the whole fund’s capital and hurdle; an American one pays deal by deal, so clawback protects LPs.",
+   "a": "In a European, or whole-of-fund, waterfall the GP receives no carried interest until LPs have got back all the capital they contributed across the fund, plus the preferred return. It favours investors because a few early winners cannot generate carry while later deals lose money. In an American, or deal-by-deal, waterfall the GP earns carry on each investment as it is sold, usually after that deal’s own capital and hurdle, and sometimes after making good losses realised so far. The GP is paid sooner, but may be overpaid. Say the first two exits generate £20m of carry and the last three deals are written off, so that on a whole-fund basis the GP should have earned only £8m. A clawback clause requires the GP to repay the £12m excess at the end of the fund, often net of tax already paid on it, and it is frequently backed by guarantees or by holding back part of the carry in escrow.",
+   "points": [
+    "European: no carry until LPs recover all fund capital plus hurdle; favours investors.",
+    "American: carry deal by deal as exits happen; GP paid sooner but may be overpaid.",
+    "Clawback: £20m received versus £8m due means repaying £12m, often net of tax, backed by escrow."
+   ]
+  },
+  {
+   "id": "peirr.17",
+   "q": "A fund buys a company for £100m and sells it for £200m five years later. If a credit line costing £6m delays the capital call by a year, what IRR do LPs earn?",
+   "takeaway": "LPs put in £106m for four years instead of £100m for five: about 1.89x and 17%, so IRR rises while the multiple falls.",
+   "a": "A subscription line, or capital call facility, is a loan to the fund secured on investors’ undrawn commitments. The fund uses it to pay for a deal and only calls money from investors later. Without it, LPs pay £100m and receive £200m five years later: 2.0x and 14.9%. With it, the fund borrows for the first year, pays £6m of interest, then calls £106m from LPs. Their money is in for four years, so the return is 200 ÷ 106 = 1.89x over four years, an IRR of about 17.2%. The IRR rose by over two points while the multiple fell, because the interest is a real cost. Ignoring the facility gives 15%; using 2.0x over four years forgets the interest and gives 19%; using 1.89x over five years forgets the shorter period and gives 13.5%. These lines help administration, but heavy use flatters IRR, so LPs ask for returns with and without them.",
+   "diagram": "table(['', 'No credit line', 'With credit line'], [['LPs pay in', '£100m', '£106m'], ['Years invested', '5', '4'], ['LPs receive', '£200m', '£200m'], ['MOIC', '2.0x', '1.89x'], ['IRR', '14.9%', 'about 17.2%']], title='A SUBSCRIPTION LINE: IRR UP, MOIC DOWN', widths=[160, 140, 140])",
+   "choices": [
+    "About 17%",
+    "About 15%",
+    "About 19%",
+    "About 13.5%"
+   ],
+   "answer": 0,
+   "points": [
+    "Without a line: £100m to £200m over five years, 2.0x, 14.9%.",
+    "With it: LPs pay £106m one year later; 200 ÷ 106 = 1.89x over four years, about 17.2%.",
+    "Traps: 19% forgets the interest; 13.5% keeps five years."
+   ]
+  },
+  {
+   "id": "peirr.18",
+   "q": "How do co-investments change an LP’s overall return?",
+   "takeaway": "Co-investment alongside the fund usually carries little or no fee or carry, so it pulls an LP’s blended net return closer to gross.",
+   "a": "A co-investment is a direct stake in a single deal, offered by the GP to selected LPs alongside the main fund, usually when the deal is too large for the fund alone. Co-investments typically carry reduced or no management fee and carried interest. Say an LP has £100m in the fund, where deals return 2.5x gross but fees and carry cut that to 1.8x net, and it puts another £50m directly into a deal that returns 2.5x with no fees. The fund commitment comes back as £180m and the co-investment as £125m, so £305m on £150m is a blended 2.03x, comfortably above 1.8x. The catches are speed and concentration: LPs must decide quickly, often with less time for their own diligence, and they take single-company risk. There is also adverse selection, the risk of being offered the deals the GP is least keen to keep entirely for its own fund.",
+   "diagram": "table(['£m', 'Invested', 'Returned', 'Multiple'], [['Fund, net', '100', '180', '1.8x'], ['Co-investment', '50', '125', '2.5x'], ['Blended', '150', '305', '2.03x']], title='CO-INVESTMENT LIFTS THE BLENDED RETURN', widths=[140, 100, 100, 100])",
+   "points": [
+    "Co-investments are direct deal stakes, often with reduced or no fees and carry.",
+    "£100m fund at 1.8x net returns £180m; £50m co-invest at 2.5x returns £125m: £305m ÷ £150m ≈ 2.03x.",
+    "Catches: speed, less diligence time, concentration and adverse selection."
+   ]
+  },
+  {
+   "id": "peirr.19",
+   "q": "How do LPs judge whether a private equity fund’s returns were actually good?",
+   "takeaway": "Compare net returns with funds of the same vintage year, and with what the same cash flows would have earned in public markets.",
+   "a": "A raw IRR means little alone, because returns depend heavily on when a fund invested. So LPs compare a fund with others of the same vintage, the year it began investing, and rank it by quartile: a top-quartile fund beat three quarters of its peers on net IRR, TVPI or DPI. The second test is a public market equivalent, or PME, which asks what would have happened if every capital call had instead bought a stock market index and every distribution had sold the index. A PME above 1.0 means the fund beat the index with the same timing of cash. LPs also look at DPI, because unrealised marks are estimates; at the loss ratio, the share of capital in deals that lost money; and at whether returns came from a single lucky outlier or across the portfolio. Persistence matters too: a manager that has been top quartile repeatedly is easier to back again.",
+   "points": [
+    "Compare with same-vintage peers by quartile on net IRR, TVPI or DPI.",
+    "PME mimics cash flows into an index; above 1.0 beats the market.",
+    "Also check DPI, loss ratio, outlier dependence and persistence of top-quartile performance."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "peirr.t1",
+   "q": "Why is it misleading to describe a private equity return using only MOIC or only IRR?",
+   "a": "MOIC is the multiple of the money invested, cash returned divided by cash invested, and it ignores time completely: 2.0x over two years and over ten years look the same. IRR is the compound annual rate implied by the cash flows, so it captures time, but it ignores size: a very high IRR on a quick sale may produce little profit in pounds. IRR can also be flattered by returning cash early or delaying capital calls. Quoting both shows how much was made and how fast, which is what investors need to compare a deal with their alternatives.",
+   "key": [
+    "multiple",
+    "time",
+    "compound",
+    "profit"
+   ],
+   "ideas": [
+    {
+     "idea": "MOIC is cash returned divided by cash invested and ignores how long it took.",
+     "match": [
+      [
+       "moic"
+      ],
+      [
+       "multiple"
+      ],
+      [
+       "ignore",
+       "time"
+      ],
+      [
+       "times",
+       "money"
+      ],
+      [
+       "cash returned"
+      ]
+     ]
+    },
+    {
+     "idea": "IRR is the compound annual rate, so it captures time.",
+     "match": [
+      [
+       "irr"
+      ],
+      [
+       "internal rate"
+      ],
+      [
+       "compound"
+      ],
+      [
+       "annual"
+      ],
+      [
+       "per year"
+      ],
+      [
+       "a year"
+      ]
+     ]
+    },
+    {
+     "idea": "IRR ignores size: a high IRR on a quick sale may make little profit in pounds.",
+     "match": [
+      [
+       "size"
+      ],
+      [
+       "scale"
+      ],
+      [
+       "little profit"
+      ],
+      [
+       "absolute"
+      ],
+      [
+       "quick sale"
+      ],
+      [
+       "small",
+       "profit"
+      ],
+      [
+       "pounds"
+      ]
+     ]
+    },
+    {
+     "idea": "IRR can be flattered by returning cash early or delaying capital calls, so quote both.",
+     "match": [
+      [
+       "flatter"
+      ],
+      [
+       "manipulat"
+      ],
+      [
+       "early"
+      ],
+      [
+       "delay"
+      ],
+      [
+       "capital call"
+      ],
+      [
+       "both"
+      ],
+      [
+       "subscription line"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peirr.t2",
+   "q": "Explain how a dividend recapitalisation can raise a deal’s IRR while lowering its MOIC.",
+   "a": "In a dividend recap the portfolio company raises new debt and pays it to the owners as a dividend part way through the hold. Because IRR rewards cash received earlier, returning part of the original investment early lifts the IRR. But the new debt must be repaid at exit, and the interest on it reduces the cash available to repay other debt, so exit equity falls by more than the dividend. Total proceeds can therefore be lower, which reduces MOIC. Sponsors accept this because it banks some return and protects against a weaker exit, at the cost of extra leverage.",
+   "key": [
+    "new debt",
+    "dividend",
+    "interest",
+    "earlier"
+   ],
+   "ideas": [
+    {
+     "idea": "The company raises new debt and pays it to owners as a dividend mid-hold.",
+     "match": [
+      [
+       "new debt"
+      ],
+      [
+       "dividend"
+      ],
+      [
+       "borrow"
+      ],
+      [
+       "recap"
+      ],
+      [
+       "raise",
+       "debt"
+      ]
+     ]
+    },
+    {
+     "idea": "IRR rises because part of the investment comes back earlier.",
+     "match": [
+      [
+       "earlier"
+      ],
+      [
+       "early"
+      ],
+      [
+       "sooner"
+      ],
+      [
+       "time value"
+      ],
+      [
+       "irr",
+       "rise"
+      ],
+      [
+       "irr",
+       "higher"
+      ],
+      [
+       "irr",
+       "increase"
+      ]
+     ]
+    },
+    {
+     "idea": "The new debt is repaid at exit and its interest cuts cash, so exit equity falls further.",
+     "match": [
+      [
+       "interest"
+      ],
+      [
+       "repaid",
+       "exit"
+      ],
+      [
+       "repay",
+       "exit"
+      ],
+      [
+       "exit equity"
+      ],
+      [
+       "more than",
+       "dividend"
+      ],
+      [
+       "lower",
+       "exit"
+      ]
+     ]
+    },
+    {
+     "idea": "Total proceeds fall, lowering MOIC, but the sponsor banks return at the cost of extra leverage.",
+     "match": [
+      [
+       "moic"
+      ],
+      [
+       "multiple"
+      ],
+      [
+       "total proceeds"
+      ],
+      [
+       "bank",
+       "return"
+      ],
+      [
+       "lock in"
+      ],
+      [
+       "leverage"
+      ],
+      [
+       "protect"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peirr.t3",
+   "q": "Walk through the tiers of a typical private equity distribution waterfall.",
+   "a": "First, limited partners receive back all the capital they contributed. Second, they receive a preferred return, a hurdle often set at 8% a year compounded. Third comes the GP catch-up, where the general partner receives all or most of the next proceeds until it holds 20% of the total profit so far. Finally, remaining proceeds are split 80/20 between LPs and the GP, the GP’s share being its carried interest. With a full catch-up, a fund that comfortably clears the hurdle ends with the GP holding 20% of all profit; the hurdle mainly protects LPs when returns are modest.",
+   "key": [
+    "preferred return",
+    "catch-up",
+    "carried interest",
+    "80/20"
+   ],
+   "ideas": [
+    {
+     "idea": "First, LPs get back all contributed capital.",
+     "match": [
+      [
+       "return of capital"
+      ],
+      [
+       "capital back"
+      ],
+      [
+       "contributed capital"
+      ],
+      [
+       "return",
+       "capital"
+      ],
+      [
+       "first",
+       "capital"
+      ]
+     ]
+    },
+    {
+     "idea": "Second, LPs receive a preferred return or hurdle, often 8% a year.",
+     "match": [
+      [
+       "preferred return"
+      ],
+      [
+       "hurdle"
+      ],
+      [
+       "pref"
+      ],
+      [
+       "8% a year"
+      ],
+      [
+       "minimum return"
+      ]
+     ]
+    },
+    {
+     "idea": "Third, the GP catch-up gives the GP most of the next proceeds until it has 20% of profit.",
+     "match": [
+      [
+       "catch up"
+      ],
+      [
+       "catchup"
+      ],
+      [
+       "catch"
+      ]
+     ]
+    },
+    {
+     "idea": "Finally, proceeds split 80/20 between LPs and the GP as carried interest.",
+     "match": [
+      [
+       "80 20"
+      ],
+      [
+       "carried interest"
+      ],
+      [
+       "carry"
+      ],
+      [
+       "20%"
+      ],
+      [
+       "80%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peirr.t4",
+   "q": "Why do investors insist on distinguishing gross from net returns?",
+   "a": "Gross returns measure how the fund’s investments performed before costs. Net returns measure what the limited partners actually receive after management fees, fund expenses and the manager’s carried interest. Because management fees are charged on committed or invested capital every year and carry takes around 20% of profits, the gap can be large: a fund returning 2.5x gross might deliver nearer 1.8x net. Comparing one manager’s gross figures with another’s net figures is therefore meaningless, and the net number is what matters for an investor deciding whether private equity beat simpler alternatives.",
+   "key": [
+    "management fees",
+    "carried interest",
+    "limited partners",
+    "gross"
+   ],
+   "ideas": [
+    {
+     "idea": "Gross returns measure the investments before costs; net is what LPs actually receive.",
+     "match": [
+      [
+       "gross"
+      ],
+      [
+       "before",
+       "fee"
+      ],
+      [
+       "actually receive"
+      ],
+      [
+       "net",
+       "receive"
+      ],
+      [
+       "after",
+       "fee"
+      ]
+     ]
+    },
+    {
+     "idea": "Management fees are charged on committed or invested capital every year.",
+     "match": [
+      [
+       "management fee"
+      ],
+      [
+       "fees"
+      ],
+      [
+       "committed capital"
+      ],
+      [
+       "annual fee"
+      ],
+      [
+       "expense"
+      ]
+     ]
+    },
+    {
+     "idea": "Carried interest takes around 20% of profits.",
+     "match": [
+      [
+       "carr"
+      ],
+      [
+       "20%"
+      ],
+      [
+       "profit share"
+      ],
+      [
+       "performance fee"
+      ]
+     ]
+    },
+    {
+     "idea": "The gap can be large, e.g. 2.5x gross to 1.8x net, so never mix gross and net comparisons.",
+     "match": [
+      [
+       "1 8x"
+      ],
+      [
+       "compar"
+      ],
+      [
+       "meaningless"
+      ],
+      [
+       "like for like"
+      ],
+      [
+       "apples"
+      ],
+      [
+       "gap"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peirr.t5",
+   "q": "What causes the J-curve in private equity, and how do investors deal with it?",
+   "a": "In a fund’s early years investors pay in capital and management fees while new investments are still held near cost, so fees and deal costs push net returns below zero, and problems in weak companies tend to show up before successes. Returns turn as companies improve and valuations rise, and cumulative cash only becomes positive once exits start, typically several years in. The curve means early IRRs say little about final performance. Investors manage it by committing to funds across several vintages so that mature funds distribute cash while new ones are drawing it, and some use secondaries or co-investments to shorten it.",
+   "key": [
+    "fees",
+    "valuations",
+    "exits",
+    "vintages"
+   ],
+   "ideas": [
+    {
+     "idea": "Early on, investors pay capital and fees while deals are held near cost, so returns go negative.",
+     "match": [
+      [
+       "fee"
+      ],
+      [
+       "near cost"
+      ],
+      [
+       "at cost"
+      ],
+      [
+       "negative"
+      ],
+      [
+       "capital call"
+      ],
+      [
+       "drawdown"
+      ]
+     ]
+    },
+    {
+     "idea": "Problems surface before successes, which take years to show.",
+     "match": [
+      [
+       "problem"
+      ],
+      [
+       "writedown"
+      ],
+      [
+       "write down"
+      ],
+      [
+       "success",
+       "later"
+      ],
+      [
+       "lemons"
+      ],
+      [
+       "bad news"
+      ]
+     ]
+    },
+    {
+     "idea": "Returns turn as valuations rise and cash turns positive once exits begin, several years in.",
+     "match": [
+      [
+       "valuation"
+      ],
+      [
+       "exit"
+      ],
+      [
+       "revalu"
+      ],
+      [
+       "distribution"
+      ],
+      [
+       "mark up"
+      ]
+     ]
+    },
+    {
+     "idea": "Investors commit across vintages, and may use secondaries or co-investments, to smooth it.",
+     "match": [
+      [
+       "vintage"
+      ],
+      [
+       "diversif"
+      ],
+      [
+       "secondar"
+      ],
+      [
+       "co invest"
+      ],
+      [
+       "coinvest"
+      ],
+      [
+       "several funds"
+      ],
+      [
+       "across years"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,784 @@
+{
+ "id": "pcterms",
+ "tag": "Loan terms",
+ "name": "Loan terms and documentation",
+ "description": "How private credit loans are priced and documented: margins, floors, fees, call protection and key clauses.",
+ "intro": "A private credit loan is only as good as its terms. The same company can be a safe or a dangerous credit depending on how the loan is priced, how early the borrower can repay, what security backs it and what the documents let the borrower do with its cash. Interviewers test terms because juniors spend much of their time reading term sheets and checking that the documents match what was agreed. This deck works through floating-rate pricing, floors, OID and fees, yield, margin ratchets, cash sweeps and mandatory prepayments, call protection, the security package, representations and other core clauses in plain English, baskets, portability, incremental debt and MFN, PIK, voting rights and certain funds.",
+ "track": "pc",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "pcterms.01",
+   "q": "What is a term sheet in a private credit deal, and why does it matter so much?",
+   "takeaway": "The term sheet fixes the economics and the balance of power; the full documents then turn it into enforceable contract.",
+   "a": "A term sheet is a short summary, often five to fifteen pages, of the commercial terms of a loan: who borrows, how much, in which facilities, at what price, for how long, with what repayment, security and covenants, and with what limits on the borrower's freedom to borrow more, pay dividends or sell assets. A simple example: a £200m unitranche, a single loan replacing senior and junior debt, at SONIA plus 6%, issued at 98, six-year maturity, 1% annual amortisation and one leverage covenant. The term sheet is usually not a binding promise to lend, but almost every later negotiation is anchored to it, so reopening a point once it is agreed with a private equity buyer costs goodwill and sometimes the deal. Lawyers then expand it into a facility agreement of a few hundred pages. Interviewers test it because reading a term sheet is the daily work of a junior in private credit.",
+   "points": [
+    "Covers borrower, amount, facilities, price, tenor, repayment, security, covenants and limits on debt, dividends, disposals.",
+    "E.g. £200m unitranche at SONIA + 6%, issued at 98, six years, 1% amortisation.",
+    "Usually not binding, but anchors every later negotiation."
+   ]
+  },
+  {
+   "id": "pcterms.02",
+   "q": "How is a floating-rate private credit loan priced, and what do 'base rate' and 'margin' mean?",
+   "takeaway": "Coupon equals a floating base rate plus a fixed margin; the margin is the lender's real price for the credit risk.",
+   "a": "Most private credit loans pay a floating rate made of two parts. The base rate is a market benchmark that moves with central bank rates and is set for each interest period, usually three months: for sterling loans normally SONIA, the Sterling Overnight Index Average, compounded over the period, with SOFR for dollars and EURIBOR for euros. The margin, or spread, is a fixed add-on agreed in the documents, quoted in basis points, where 100 basis points equal 1%. Say SONIA is 4% and the margin is 6%: the borrower pays 10%, or £10m a year on £100m. The split matters because the margin is what the lender actually charges for taking this borrower's credit risk, while the base rate simply passes through the general level of interest rates. That is why lenders compare deals on margin, and why floating-rate loans protect lenders, but not borrowers, when rates rise. Some loans add a margin ratchet, stepping the margin down as leverage falls.",
+   "diagram": "formula([('Base rate\\nSONIA 4%', 'blue'), '+', ('Margin\\n6%', 'amber')], ('Coupon\\n10%', 'green'), title='FLOATING-RATE PRICING, ILLUSTRATIVE')",
+   "points": [
+    "Base rate: benchmark reset each period, e.g. compounded SONIA; margin: fixed add-on in basis points.",
+    "SONIA 4% + 6% margin = 10%, £10m a year on £100m.",
+    "Margin is the price of credit risk, so lenders compare deals on margin."
+   ]
+  },
+  {
+   "id": "pcterms.03",
+   "q": "Which documents make up a private credit financing, and what does each one do?",
+   "takeaway": "Commitment letter, fee letter, facility agreement, security documents and intercreditor: each does a distinct legal job.",
+   "a": "The commitment letter is the lender's binding promise to provide the money, subject to listed conditions; it lets a private equity buyer sign an acquisition knowing the debt is there. A separate fee letter records the fees, kept private because the facility agreement is shared more widely. The facility agreement is the loan contract itself: amounts, interest, repayment, representations, undertakings, covenants and events of default. In the UK and Europe it is usually based on standard templates from the Loan Market Association, an industry body, and governed by English law. The security documents grant the lender its claims over assets and shares, and guarantees bring in other group companies. Where there is more than one class of lender, such as a revolver and a term loan, an intercreditor agreement sets who ranks first and who controls enforcement. Finally, the conditions precedent checklist lists everything that must be delivered, such as signed documents and legal opinions, before money is released.",
+   "diagram": "flow(['Term sheet', 'Commitment &\\nfee letters', 'Facility\\nagreement', 'Security &\\nintercreditor'], title='FROM TERM SHEET TO SIGNED DOCUMENTS')",
+   "points": [
+    "Commitment letter: binding promise to lend; fee letter kept private.",
+    "Facility agreement: the loan contract, usually LMA-based and English law.",
+    "Security documents and guarantees; intercreditor agreement for multiple classes; conditions precedent checklist."
+   ]
+  },
+  {
+   "id": "pcterms.04",
+   "q": "A loan pays SONIA plus 6% with a 1% floor. If SONIA is 0.25%, what coupon does the borrower pay?",
+   "takeaway": "A floor sets a minimum base rate, so it only bites when the benchmark falls below it; it never adds on top.",
+   "a": "A floor sets the lowest value the base rate can take when calculating interest. With SONIA at 0.25% and a 1% floor, the loan uses 1% instead, so the coupon is 1% plus the 6% margin, or 7%, rather than the 6.25% the formula would otherwise give. The common mistake is to add the floor to SONIA, giving 7.25%; the floor replaces the base rate, it does not stack. If SONIA were 4%, the floor would be irrelevant and the coupon would be 10%. Lenders ask for floors because their investors expect a minimum return, and a floor protects that when rates are close to zero, as they were for much of the 2010s. In effect the borrower has sold the lender an option on low rates, which is why floors are negotiated alongside the margin, and why they matter far more when rates are low than when they are high.",
+   "diagram": "bars([('SONIA 0.25%\\nno floor', 6.25, 'faint'), ('SONIA 0.25%\\n1% floor', 7.0, 'blue'), ('SONIA 4%\\n1% floor', 10.0, 'amber')], title='COUPON WITH A 6% MARGIN', unit='%')",
+   "choices": [
+    "7.25%",
+    "6.25%",
+    "7.00%",
+    "6.00%"
+   ],
+   "answer": 2,
+   "points": [
+    "The floor replaces SONIA: 1% + 6% = 7%.",
+    "Trap: adding floor to SONIA gives 7.25%; the formula without the floor gives 6.25%.",
+    "At 4% SONIA the floor is irrelevant; it matters most when rates are low."
+   ]
+  },
+  {
+   "id": "pcterms.05",
+   "q": "What is original issue discount (OID), and why do lenders take it rather than just charging a higher margin?",
+   "takeaway": "OID means lending less cash than the face value owed; it pays the lender upfront and lifts its yield.",
+   "a": "Original issue discount means the lender advances less cash than the borrower must repay. A £100m loan issued at 98, quoted as 98 per 100 of face value, puts £98m in the borrower's hands, but the borrower owes and pays interest on the full £100m. The 2 points, or £2m, are the lender's upfront compensation. Economically it works much like an arrangement fee paid at closing, and in direct lending the two are often used interchangeably. Lenders like it for three reasons. It is earned immediately, which protects them if the loan is repaid early. It lets pricing be adjusted without changing the headline margin, which matters when deals are compared on margin. And it compensates them for the work of origination, the sourcing and analysis that produced the deal. For the borrower the cost is real: the £2m usually has to be funded, so the private equity buyer puts in slightly more equity or borrows slightly more.",
+   "diagram": "formula([('Face value\\n£100m', 'blue'), '−', ('OID 2 points\\n£2m', 'amber')], ('Cash received\\n£98m', 'green'), title='A £100M LOAN ISSUED AT 98')",
+   "points": [
+    "£100m at 98: borrower receives £98m but owes and pays interest on £100m.",
+    "Works like an upfront arrangement fee.",
+    "Earned immediately (protects against early repayment), keeps headline margin, pays for origination."
+   ]
+  },
+  {
+   "id": "pcterms.06",
+   "q": "A £30m revolver is £10m drawn. The margin is 5% and the commitment fee is 1% on undrawn amounts. What does it cost a year, before base rate?",
+   "takeaway": "Margin is paid on what is drawn, commitment fees on what is not; together they price the lender's promise to lend.",
+   "a": "Interest is charged only on the drawn amount: 5% on £10m is £0.5m a year, plus the base rate on that £10m. The commitment fee is charged on the undrawn £20m, because the lender must hold capital ready to lend it at any moment: 1% on £20m is £0.2m. Total cost before base rate is £0.7m. Charging the fee on the full £30m, or the margin on the full £30m, are the usual slips. Commitment fees are often set as a fraction of the margin, such as 35% of it, rather than a flat rate. Other fees you will meet are a ticking fee on a delayed draw term loan, which compensates the lender for reserving money for future acquisitions, an annual agency fee paid to the agent that administers the loan, and amendment or waiver fees charged when the borrower asks to change the terms.",
+   "diagram": "hbars([('Margin on drawn £10m', 0.5, 'blue', '5% x £10m'), ('Fee on undrawn £20m', 0.2, 'amber', '1% x £20m'), ('Total', 0.7, 'green', '')], title='ANNUAL COST BEFORE BASE RATE, £M')",
+   "choices": [
+    "£0.7m",
+    "£0.5m",
+    "£0.8m",
+    "£1.5m"
+   ],
+   "answer": 0,
+   "points": [
+    "Margin on drawn: 5% × £10m = £0.5m.",
+    "Commitment fee on undrawn: 1% × £20m = £0.2m; total £0.7m.",
+    "Trap: charging either on the full £30m."
+   ]
+  },
+  {
+   "id": "pcterms.07",
+   "q": "A loan pays SONIA (4%) plus 6% and is issued at 98. If it is repaid after three years, roughly what yield does the lender earn?",
+   "takeaway": "Spread the OID over the expected life, not the legal maturity: 10% coupon plus 2 points over three years is about 10.7%.",
+   "a": "The coupon is 4% plus 6%, or 10% a year. The 2 points of discount are earned once, so the standard shortcut spreads them over the expected life of the loan: 2 divided by 3 is about 0.67% a year, giving roughly 10.7%. Market convention often assumes a three or four-year life even for a six-year loan, because sponsor-backed borrowers usually refinance or sell the business well before maturity. Spreading the OID over six years would give about 10.3%, which flatters the borrower; adding the full 2 points to one year's coupon gives 12%, which overstates it. A precise internal rate of return, solving for the rate at which £98m invested returns £10m a year plus £100m at the end, comes out nearer 10.8%, because the lender also earns its coupon on money it never fully advanced. The shortcut is what interviewers expect; knowing why it is approximate is the bonus.",
+   "diagram": "formula([('Coupon\\n10%', 'blue'), '+', ('OID 2 points\\n÷ 3 years', 'amber')], ('Yield to 3 yrs\\n≈10.7%', 'green'))",
+   "choices": [
+    "About 12.0%",
+    "About 10.0%",
+    "About 10.7%",
+    "About 10.3%"
+   ],
+   "answer": 2,
+   "points": [
+    "Coupon 4% + 6% = 10%; OID 2 ÷ 3 years ≈ 0.67%: about 10.7%.",
+    "Use expected life, as sponsor loans refinance early.",
+    "Traps: over six years gives 10.3%; all in year one gives 12%; true IRR nearer 10.8%."
+   ]
+  },
+  {
+   "id": "pcterms.08",
+   "q": "What is a margin ratchet, and what does a step-down from 6.00% to 5.50% save a borrower on a £200m loan?",
+   "takeaway": "A ratchet links the margin to leverage, rewarding deleveraging with a lower price; the lender gives up yield as risk falls.",
+   "a": "A margin ratchet sets the margin by reference to a ratio, usually total net leverage, tested each quarter from the compliance certificate the borrower delivers with its accounts. A typical grid might charge 6.00% above 5.0x, 5.75% above 4.5x up to 5.0x, and 5.50% at or below 4.5x. If a £200m loan moves from the top step to the bottom one, the margin falls by 0.50%, saving the borrower £1m a year: annual margin falls from £12.0m to £11.0m. The logic is that as leverage falls the loan is less risky, so the lender accepts less. Lenders protect themselves in several ways: no step-down for the first year or so, so the borrower must prove its performance; step-downs reversed automatically if leverage rises again; and no step-down while a default is continuing. The weakness is that leverage is calculated with the borrower's adjusted EBITDA, operating profit before depreciation and amortisation plus agreed add-backs, so generous add-backs can earn a lower margin without any real improvement, which is why lenders read the EBITDA definition alongside the grid. Some loans also add small ESG-linked adjustments tied to sustainability targets.",
+   "diagram": "table(['Net leverage', 'Margin', 'Margin on £200m'], [['Above 5.0x', '6.00%', '£12.0m a year'], ['Over 4.5x to 5.0x', '5.75%', '£11.5m a year'], ['4.5x or below', '5.50%', '£11.0m a year']], title='AN ILLUSTRATIVE MARGIN RATCHET', widths=[150, 110, 180])",
+   "points": [
+    "Margin set by leverage grid, tested quarterly from compliance certificate.",
+    "0.50% on £200m saves £1m: £12.0m falls to £11.0m.",
+    "Protections: no early step-down, automatic reversal, none during default; adjusted EBITDA can game it."
+   ]
+  },
+  {
+   "id": "pcterms.09",
+   "q": "What is call protection, and why do private credit lenders insist on it?",
+   "takeaway": "Call protection makes early repayment cost the borrower a premium, so the lender keeps the return it priced for.",
+   "a": "Call protection limits the borrower's right to repay early, or makes it pay for doing so. A typical schedule might be a premium of 2% in year one and 1% in year two, written as 102 and 101, then repayment at par, meaning face value, from year three. Repaying £100m in year one would cost £102m. Some deals begin with a non-call period, when repayment is not allowed at all, or a make-whole, where the borrower pays roughly the present value of the interest the lender would have earned until the protection expires. Lenders insist on it because of an uncomfortable asymmetry. Borrowers that do well refinance quickly at cheaper rates, while borrowers that struggle stay put. Without protection the lender loses its best loans early and keeps its worst ones, and the time and cost of originating each deal is never recovered.",
+   "diagram": "table(['Repaid in', 'Price', 'Cost on £100m'], [['Year 1', '102', '£2m'], ['Year 2', '101', '£1m'], ['Year 3 onwards', '100 (par)', '£0']], title='A TYPICAL CALL PROTECTION SCHEDULE', widths=[180, 120, 140])",
+   "points": [
+    "E.g. 102 in year one, 101 in year two, then par; or non-call or make-whole.",
+    "Repaying £100m in year one costs £102m.",
+    "Strong borrowers refinance cheaply while weak ones stay, so lenders lose their best loans."
+   ]
+  },
+  {
+   "id": "pcterms.10",
+   "q": "What is an excess cash flow sweep, and how is the amount the borrower must prepay worked out?",
+   "takeaway": "A sweep sends a set share of each year's spare cash to repay the loan, with the share falling as leverage falls.",
+   "a": "An excess cash flow sweep is a mandatory prepayment that takes part of the cash a business generates each year, beyond what it needs to run, and uses it to repay the loan. Excess cash flow is defined in the facility agreement, broadly as EBITDA, operating profit before depreciation and amortisation, less cash interest, scheduled repayments, tax, capital spending and any increase in working capital. The share swept usually steps down with leverage. A typical grid sweeps 50% above 4.0x, 25% above 3.5x up to 4.0x and nothing at or below 3.5x. Say a borrower at 4.2x generates £20m of excess cash flow: it must prepay £10m and may keep the other £10m. At 3.8x it would prepay only £5m. Documents usually let the borrower deduct voluntary prepayments already made and ignore amounts below a small threshold. Lenders like sweeps because they turn good years into lower risk without relying on the borrower's goodwill. Sponsors push for low percentages and early step-downs, because cash swept to lenders cannot fund acquisitions or dividends.",
+   "diagram": "table(['Net leverage', 'Share swept', 'On £20m'], [['Above 4.0x', '50%', '£10m'], ['Over 3.5x to 4.0x', '25%', '£5m'], ['3.5x or below', '0%', '£0']], title='AN ILLUSTRATIVE CASH SWEEP GRID', widths=[170, 120, 150])",
+   "points": [
+    "Excess cash flow ≈ EBITDA less cash interest, scheduled repayments, tax, capex, working capital increase.",
+    "Grid: 50% above 4.0x, 25% to 3.5x; at 4.2x, £20m means £10m prepaid.",
+    "Sponsors want low percentages to fund acquisitions and dividends."
+   ]
+  },
+  {
+   "id": "pcterms.11",
+   "q": "Besides an excess cash flow sweep, what triggers a mandatory prepayment, and why do sponsors fight for reinvestment rights?",
+   "takeaway": "Asset sale, new debt and insurance proceeds must usually repay the loan unless reinvested in time, keeping value inside the lenders' security.",
+   "a": "Mandatory prepayments force the borrower to repay part of the loan when particular cash arrives. Beyond the annual excess cash flow sweep, the main triggers are the net proceeds of selling assets, the proceeds of any debt the documents do not permit, insurance payouts for destroyed assets and, often, a change of control. The asset sale clause is the most negotiated. Say the borrower sells a division for £30m, with £5m of costs and tax. The £25m of net proceeds must repay the loan unless reinvested in the business within an agreed period, often twelve months, extendable if the money has been committed. If £10m is reinvested in a new site, £15m goes to lenders. Sponsors want long reinvestment periods, broad definitions of what counts as reinvestment and high thresholds below which disposals are ignored, because they want to redeploy cash freely. Lenders want the opposite, because a business that sells assets and keeps the cash has shrunk the value supporting their loan, and that cash can easily leak out to shareholders.",
+   "diagram": "waterfall(('Sale\\nproceeds', 30), [('Costs\\nand tax', -5, 'faint'), ('Reinvested\\nin 12 months', -10, 'blue')], ('Prepaid to\\nlenders', 15), title='£30M DIVISION SALE, £M')",
+   "points": [
+    "Triggers: asset sale proceeds, unpermitted debt, insurance payouts, often change of control.",
+    "£30m sale − £5m costs = £25m; reinvest £10m, so £15m repays lenders.",
+    "Sponsors want long reinvestment periods and high thresholds; lenders fear value leakage."
+   ]
+  },
+  {
+   "id": "pcterms.12",
+   "q": "What is a security package, and what does one typically contain for a UK borrower?",
+   "takeaway": "Security gives lenders a claim on specific assets and shares, which decides who controls the business if things go wrong.",
+   "a": "The security package is the set of claims over assets that the lender takes to secure the loan. For a UK group it usually includes a debenture, a single document granting fixed charges over identifiable assets such as property, intellectual property and shares in subsidiaries, and a floating charge over assets that change daily, such as stock and receivables, which the company can deal with freely until the charge is enforced. Alongside sit guarantees from the main subsidiaries and a share pledge, a charge over the shares of the borrower itself, which lets lenders take control of the whole group by enforcing over one entity rather than seizing assets one by one. Fixed charges rank better than floating charges in a UK insolvency: certain taxes owed to HMRC and a ring-fenced slice set aside for unsecured creditors come out of floating charge recoveries first. At the time of writing, each charge must also be registered at Companies House within 21 days of its creation, or it is void against a liquidator, an administrator and other creditors.",
+   "diagram": "table(['Component', 'What it covers'], [['Fixed charges', 'Property, IP, subsidiary shares'], ['Floating charge', 'Stock, receivables, the rest'], ['Share pledge', 'Control of the whole group'], ['Guarantees', 'Claims on key subsidiaries']], title='A TYPICAL UK SECURITY PACKAGE', widths=[160, 280])",
+   "points": [
+    "Debenture: fixed charges on property, IP, subsidiary shares; floating charge over stock and receivables.",
+    "Subsidiary guarantees plus a share pledge allow control of the whole group via one entity.",
+    "Floating recoveries pay some HMRC taxes and prescribed part first; register within 21 days."
+   ]
+  },
+  {
+   "id": "pcterms.13",
+   "q": "What are representations in a facility agreement, and how do they differ from undertakings?",
+   "takeaway": "Representations are facts the borrower vouches for, often repeated through the loan's life; undertakings are promises about future conduct.",
+   "a": "Representations, or reps, are statements of fact the borrower makes so that lenders can rely on them when they lend: its accounts are accurate, it has the power to borrow, it is not insolvent, it faces no litigation that could seriously hurt it, it owns its key assets and the information it gave lenders was true. Some are made only at signing. Others, the repeating representations, are deemed to be made again each time the borrower draws money and at the start of each interest period, so they keep speaking throughout the loan. If a rep proves untrue in a material respect, that is an event of default, and lenders can also refuse new drawings. Sponsors negotiate qualifiers, such as 'so far as it is aware' or 'in all material respects', and carve out known problems, often by reference to the diligence reports, so the borrower is not in breach on day one. Undertakings are different: they are promises about future conduct, positive ones to do things, such as delivering accounts, and negative ones not to, such as granting security to anyone else. Reps describe how things are; undertakings govern what the borrower does next.",
+   "diagram": "table(['Clause', 'In plain English'], [['Representation', 'This is true today'], ['Positive undertaking', 'We will do this'], ['Negative undertaking', 'We will not do this'], ['Financial covenant', 'This ratio will hold'], ['Event of default', 'If this happens, you can act']], title='THE CORE CLAUSES', widths=[170, 270])",
+   "points": [
+    "Reps: statements of fact such as accurate accounts, power to borrow, solvency, no serious litigation.",
+    "Repeating reps recur at each drawing; a materially untrue rep is a default.",
+    "Undertakings are promises about future conduct, positive or negative."
+   ]
+  },
+  {
+   "id": "pcterms.14",
+   "q": "What is an event of default, and why does a cross-default clause matter?",
+   "takeaway": "Events of default are the triggers that let lenders demand repayment; cross-default links this loan to trouble elsewhere.",
+   "a": "An event of default is a listed trigger that gives lenders the right to accelerate, meaning declare the whole loan immediately due, and then enforce their security. The usual list is non-payment, often with a grace period of a few business days for administrative slips; breach of a financial covenant or other undertaking, sometimes with time to remedy; a representation proving untrue; insolvency or insolvency proceedings; an audit qualification; and cross-default. Cross-default says that a default on other debt above a threshold, say £5m, is also a default on this loan. It matters because without it another creditor could accelerate and grab assets while this lender sits waiting for its own trigger. In practice lenders rarely accelerate. An event of default is mainly leverage: it brings the borrower and its private equity owner to the table, and the usual outcome is a waiver or amendment in exchange for fees, higher margin or fresh equity.",
+   "points": [
+    "Triggers: non-payment, covenant breach, untrue rep, insolvency, audit qualification, cross-default.",
+    "Cross-default above a threshold, e.g. £5m, stops other creditors grabbing assets first.",
+    "Rarely used to accelerate; mainly leverage for waivers, fees, margin or equity."
+   ]
+  },
+  {
+   "id": "pcterms.15",
+   "q": "What is a 'grower' basket, such as permitted debt of the greater of £10m and 25% of EBITDA, and why do lenders watch them closely?",
+   "takeaway": "Baskets are carve-outs from the restrictions; grower baskets expand with EBITDA, so they loosen as reported earnings rise.",
+   "a": "Negative undertakings ban extra borrowing, dividends or investments, then allow exceptions called baskets. A fixed basket is a set amount, say £10m of extra debt. A grower basket is the greater of a fixed amount and a percentage of EBITDA, so it expands as the business grows. With 'the greater of £10m and 25% of EBITDA', a borrower earning £40m can incur £10m, since 25% of £40m is exactly £10m; at £60m of EBITDA the basket becomes £15m. Sponsors like grower baskets because a larger business can sensibly carry more. Lenders watch them because EBITDA here usually means the borrower's adjusted figure, with add-backs for cost savings and one-off costs, so the basket can grow faster than real cash flow. Several generous baskets taken together can let debt that ranks alongside or ahead of the lender, or cash that leaves the group, add up to far more than any single clause suggests.",
+   "points": [
+    "Fixed basket: set amount; grower basket: greater of fixed amount and EBITDA share.",
+    "At £40m EBITDA, 25% = £10m; at £60m, £15m.",
+    "Adjusted EBITDA lets baskets outgrow real cash; several baskets add up."
+   ]
+  },
+  {
+   "id": "pcterms.16",
+   "q": "What does a change of control clause do, and why do private equity owners ask for portability?",
+   "takeaway": "Change of control lets lenders exit if the owner changes; portability lets the loan stay in place through a sale.",
+   "a": "A change of control clause gives lenders the right to be repaid, usually as a mandatory prepayment, if the borrower's owner changes, typically when the private equity sponsor loses control or sells the business. Lenders want it because they underwrote this owner as well as the company: its track record, its plans and its willingness to inject equity if things go wrong. A new owner might load more debt on or run the business differently. Portability removes that right in defined circumstances, so a buyer can take on the existing loan without refinancing. Sponsors value it because it makes the business easier to sell, saves new fees and avoids refinancing in a bad market. Lenders accept it only with conditions, such as leverage below a set level, a buyer of a minimum size and track record, a time window, and use only once. The lender gains a longer-lived asset but loses the chance to reprice or step away.",
+   "points": [
+    "Change of control lets lenders be repaid because they underwrote the owner too.",
+    "Portability lets a buyer keep the loan: easier sale, fewer fees, no bad-market refinancing.",
+    "Conditions: leverage limit, buyer quality, time window, one use."
+   ]
+  },
+  {
+   "id": "pcterms.17",
+   "q": "What is a delayed draw term loan, and why is it common in buy-and-build deals?",
+   "takeaway": "A delayed draw term loan is committed now but drawn later, usually to fund acquisitions, with a ticking fee for the wait.",
+   "a": "A delayed draw term loan, or DDTL, is a committed facility that the borrower can draw during an availability period, often one to three years, rather than at closing. It is common in buy-and-build strategies, where a private equity owner plans to buy many small competitors, such as veterinary practices or accountancy firms, and wants financing ready before each target is found. The lender is paid a ticking fee on the undrawn amount, often a fraction of the margin, rising over time, to compensate for holding capital in reserve. Draws are normally conditional on no default and on a pro forma leverage test, meaning leverage recalculated as if the acquisition and its earnings were already included. The risk for the lender is that it commits today to lend into a business that will look different later, with acquired earnings it has not diligenced, often supported by aggressive estimates of the savings each deal will deliver.",
+   "points": [
+    "Committed facility drawn over one to three years, for planned bolt-on acquisitions.",
+    "Lender earns a ticking fee on undrawn amounts.",
+    "Draws need no default and a pro forma leverage test; risk is undiligenced earnings and aggressive savings."
+   ]
+  },
+  {
+   "id": "pcterms.18",
+   "q": "An existing loan pays a 6.00% margin with 50 basis points MFN protection. A new incremental tranche prices at 6.75%. What happens to the existing margin?",
+   "takeaway": "MFN keeps existing lenders within a set gap of any new, pricier debt, so their margin is lifted to close the difference.",
+   "a": "An incremental facility, or accordion, lets the borrower add new debt under the same documents and security without fresh lender consent, up to a fixed amount plus whatever keeps leverage below a set ratio. The risk for existing lenders is that new debt is priced higher, showing the market now sees more risk, while they are stuck on old terms. Most-favoured-nation protection, or MFN, says that if new debt of the same rank prices more than a set cushion above the existing loan, the existing margin rises to within that cushion. Here the new tranche is 75 basis points above, 25 more than the 50 allowed, so the existing margin rises from 6.00% to 6.25%. It does not jump to 6.75%: the 50 basis point gap is allowed. Leaving it at 6.00% ignores the MFN altogether, and 6.50% adds a further 50 basis points on top, when the existing margin only needs to come within 50 of the new one. Sponsors negotiate the cushion, a sunset after which MFN expires, and exclusions, so the protection is often weaker than it first appears.",
+   "choices": [
+    "Rises to 6.75%",
+    "Rises to 6.25%",
+    "Stays at 6.00%",
+    "Rises to 6.50%"
+   ],
+   "answer": 1,
+   "points": [
+    "New tranche is 75 bp above, 25 more than the 50 bp cushion.",
+    "Existing margin rises 6.00% + 0.25% = 6.25%.",
+    "Traps: 6.75% ignores the allowed gap; sunsets and exclusions weaken MFN."
+   ]
+  },
+  {
+   "id": "pcterms.19",
+   "q": "A £100m loan pays 10% interest entirely in kind for two years. What does the borrower owe at the end, and why would a lender agree to PIK?",
+   "takeaway": "PIK interest is added to the loan instead of paid in cash, and it compounds, so the debt grows while the lender receives nothing.",
+   "a": "Payment in kind, or PIK, means interest is added to the principal rather than paid in cash. After year one the balance is £100m plus 10%, or £110m. In year two interest is charged on £110m, adding £11m, so the borrower owes £121m. Treating it as simple interest gives £120m and misses the compounding. A lender might agree because it lets a borrower that is growing fast, or investing heavily, keep its cash for the business, and lenders charge for this, often a premium of 50 to 100 basis points over the cash margin. Many loans use a PIK toggle, letting the borrower choose cash or PIK each period, or split the margin into a cash part and a PIK part. The risks are clear: the lender is receiving no cash, its exposure grows every period, and leverage rises unless earnings grow faster, so a PIK election is often an early warning sign.",
+   "diagram": "bars([('Close', 100, 'blue'), ('Year 1', 110, 'amber'), ('Year 2', 121, 'amber')], title='BALANCE OWED, 10% PIK, £M')",
+   "choices": [
+    "£121m",
+    "£120m",
+    "£110m",
+    "£100m"
+   ],
+   "answer": 0,
+   "points": [
+    "£100m × 1.1 = £110m; £110m × 1.1 = £121m.",
+    "Trap: simple interest gives £120m.",
+    "Preserves cash for growth at a 50 to 100 bp premium, but exposure grows; often a warning sign."
+   ]
+  },
+  {
+   "id": "pcterms.20",
+   "q": "Which changes to a loan need every lender's consent, and which need only a majority?",
+   "takeaway": "Most changes need majority lenders, typically two-thirds; money terms and security releases need every affected lender.",
+   "a": "Facility agreements split decisions by voting threshold. Most waivers and amendments, including relaxing a financial covenant or waiving a default, need majority lenders, typically lenders holding 66⅔% of commitments under Loan Market Association templates. Certain sacred rights need the consent of every lender, or every lender affected: reducing the margin or principal, extending maturity or payment dates, changing the currency, changing the voting thresholds themselves and changing the pro rata sharing of payments. Releasing security or guarantees often needs all lenders or a super-majority, such as 90%. Thresholds matter because they decide who has power in trouble. In a club of four lenders with 25% each, any two together hold 50%, enough to block a majority lender vote, while one alone can be outvoted; a lender holding more than a third has a blocking stake on its own. One reason sponsors like direct lending is that one or two lenders can agree a change in days.",
+   "diagram": "table(['Change', 'Consent needed'], [['Covenant waiver', 'Majority (66⅔%)'], ['Waive a default', 'Majority (66⅔%)'], ['Cut margin or principal', 'All affected lenders'], ['Extend maturity', 'All affected lenders'], ['Release security', 'All or super-majority']], title='TYPICAL VOTING THRESHOLDS', widths=[220, 220])",
+   "points": [
+    "Majority lenders (66⅔%) for most waivers and amendments, including covenants.",
+    "Sacred rights: margin, principal, maturity, currency, voting thresholds, pro rata sharing; security release often 90%.",
+    "More than a third gives a blocking stake."
+   ]
+  },
+  {
+   "id": "pcterms.21",
+   "q": "What does 'certain funds' mean, and why does it matter when a private equity buyer bids for a UK listed company?",
+   "takeaway": "Certain funds means lenders can refuse to fund only for a narrow list of serious defaults, so the bidder's cash is near guaranteed.",
+   "a": "Under the UK Takeover Code a bidder offering cash for a listed company must have the money in place before announcing a firm offer, and its financial adviser must confirm that the cash is available. A private equity bidder relying on borrowed money therefore needs its lenders to commit on a certain funds basis. During the certain funds period, from signing until the deal completes or an agreed long-stop date, lenders can refuse to fund only for a short list of major problems, such as non-payment, insolvency, breach of the most important undertakings, or the borrower's own key representations proving false. General events of default and adverse changes in the target's business cannot be used to walk away. This matters for lenders because they take market and business risk for several months without their usual exits, and they price and structure for that. It is also why public-to-private deals need lenders that can commit large amounts firmly and early.",
+   "points": [
+    "Takeover Code: cash must be in place before a firm offer, confirmed by the adviser.",
+    "Lenders can refuse only for major issues: non-payment, insolvency, key undertakings or reps.",
+    "Lenders bear months of risk without usual exits, and price for it."
+   ]
+  },
+  {
+   "id": "pcterms.22",
+   "q": "What do transfer clauses control, and why do borrowers care who holds their debt?",
+   "takeaway": "Transfer clauses decide who can buy into a loan; sponsors use them to keep competitors and aggressive distressed funds out.",
+   "a": "Transfer and assignment clauses set the rules for a lender selling all or part of its loan. Borrowers, usually through their private equity owners, typically negotiate a consent right, often with consent deemed given if they do not reply within a few business days and falling away entirely once a serious default occurs. They also keep a list of disqualified lenders, such as competitors, who would see confidential information, and funds that buy debt cheaply in order to take ownership of struggling companies. Sometimes there is a white list of pre-approved transferees instead. The sponsor cares because in a downturn the identity of the lender decides the tone of negotiations: a relationship lender planning to hold to maturity behaves very differently from a fund that bought in at 60 pence in the pound. Lenders care because tight transfer limits make their position harder to sell, which is part of the illiquidity they are paid a premium to accept.",
+   "points": [
+    "Borrower consent, often deemed after a few days and falling away on serious default.",
+    "Disqualified lender lists exclude competitors and loan-to-own funds; or a white list.",
+    "Lender identity shapes downturn negotiations; limits add illiquidity."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "pcterms.t1",
+   "q": "Explain how the coupon on a floating-rate private credit loan is set, including the role of any floor.",
+   "a": "The coupon is a floating base rate plus a fixed margin. The base rate is a benchmark such as SONIA for sterling, reset each interest period, so the lender passes through changes in market rates. The margin is the fixed price for the borrower's credit risk, quoted in basis points, and is what lenders compare across deals. A floor sets a minimum value for the base rate: if SONIA falls below the floor, the floor is used instead. For example, with a 1% floor, a 6% margin and SONIA at 0.25%, the coupon is 7%, not 6.25%. The floor replaces the base rate rather than adding to it, and it matters most when rates are low.",
+   "key": [
+    "base rate",
+    "margin",
+    "SONIA",
+    "floor"
+   ],
+   "ideas": [
+    {
+     "idea": "The coupon is a floating base rate plus a fixed margin.",
+     "match": [
+      [
+       "base rate"
+      ],
+      [
+       "benchmark"
+      ],
+      [
+       "floating"
+      ],
+      [
+       "plus",
+       "margin"
+      ],
+      [
+       "reference rate"
+      ]
+     ]
+    },
+    {
+     "idea": "The base rate, such as SONIA, resets each period, passing through market rate changes.",
+     "match": [
+      [
+       "sonia"
+      ],
+      [
+       "sofr"
+      ],
+      [
+       "euribor"
+      ],
+      [
+       "reset"
+      ],
+      [
+       "each period"
+      ],
+      [
+       "libor"
+      ]
+     ]
+    },
+    {
+     "idea": "The margin is the fixed price for the borrower's credit risk, quoted in basis points.",
+     "match": [
+      [
+       "margin"
+      ],
+      [
+       "spread"
+      ],
+      [
+       "basis point"
+      ],
+      [
+       "credit risk"
+      ]
+     ]
+    },
+    {
+     "idea": "A floor sets a minimum base rate and replaces it, not adds to it: 1% floor plus 6% gives 7%.",
+     "match": [
+      [
+       "floor"
+      ],
+      [
+       "minimum",
+       "rate"
+      ],
+      [
+       "7 00%"
+      ],
+      [
+       "replace"
+      ],
+      [
+       "low rate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pcterms.t2",
+   "q": "How would you estimate a lender's yield on a loan issued at a discount, and why is the estimate approximate?",
+   "a": "Take the coupon, base rate plus margin, and add the original issue discount spread over the expected life of the loan rather than its legal maturity. A 10% coupon issued at 98 with a three-year expected life gives roughly 10% plus 2 divided by 3, or about 10.7%. Three or four years is a common convention because sponsor-backed loans are usually refinanced early. The shortcut is approximate because it ignores compounding and the fact that the lender only advanced 98, so a full internal rate of return comes out slightly higher. Any prepayment premium received on early repayment would add further yield.",
+   "key": [
+    "coupon",
+    "original issue discount",
+    "expected life",
+    "internal rate of return"
+   ],
+   "ideas": [
+    {
+     "idea": "Take the coupon, base rate plus margin.",
+     "match": [
+      [
+       "coupon"
+      ],
+      [
+       "base rate"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "interest rate"
+      ]
+     ]
+    },
+    {
+     "idea": "Add the original issue discount spread over the expected life, not legal maturity.",
+     "match": [
+      [
+       "original issue discount"
+      ],
+      [
+       "oid"
+      ],
+      [
+       "discount"
+      ],
+      [
+       "expected life"
+      ],
+      [
+       "spread over"
+      ],
+      [
+       "divided by"
+      ]
+     ]
+    },
+    {
+     "idea": "E.g. 10% coupon at 98 over three years is about 10.7%; three to four years since loans refinance early.",
+     "match": [
+      [
+       "10 7%"
+      ],
+      [
+       "three year"
+      ],
+      [
+       "3 year"
+      ],
+      [
+       "refinanc"
+      ],
+      [
+       "early"
+      ],
+      [
+       "four year"
+      ]
+     ]
+    },
+    {
+     "idea": "Approximate because it ignores compounding and the lender advancing only 98, so IRR is slightly higher.",
+     "match": [
+      [
+       "internal rate of return"
+      ],
+      [
+       "irr"
+      ],
+      [
+       "compound"
+      ],
+      [
+       "approximat"
+      ],
+      [
+       "only advanced"
+      ],
+      [
+       "premium"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pcterms.t3",
+   "q": "Why do private credit lenders want call protection, and what forms can it take?",
+   "a": "Call protection makes early repayment costly. It can be a non-call period, when repayment is not allowed, a make-whole, where the borrower pays roughly the present value of the interest the lender would have earned until protection ends, or a prepayment premium schedule such as 102 in year one and 101 in year two. Lenders want it because of adverse selection: strong borrowers refinance early at cheaper rates, leaving lenders with the weaker credits and no return on the cost of originating the deal. The premium compensates them for losing a loan they priced to hold.",
+   "key": [
+    "non-call",
+    "make-whole",
+    "prepayment premium",
+    "refinance"
+   ],
+   "ideas": [
+    {
+     "idea": "A non-call period bans repayment for a time.",
+     "match": [
+      [
+       "non call"
+      ],
+      [
+       "no call"
+      ],
+      [
+       "not allowed"
+      ],
+      [
+       "lock out"
+      ],
+      [
+       "lockout"
+      ]
+     ]
+    },
+    {
+     "idea": "A make-whole pays roughly the present value of lost interest until protection ends.",
+     "match": [
+      [
+       "make whole"
+      ],
+      [
+       "present value"
+      ],
+      [
+       "lost interest"
+      ],
+      [
+       "makewhole"
+      ]
+     ]
+    },
+    {
+     "idea": "A prepayment premium schedule, such as 102 then 101.",
+     "match": [
+      [
+       "prepayment premium"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "102"
+      ],
+      [
+       "101"
+      ],
+      [
+       "soft call"
+      ]
+     ]
+    },
+    {
+     "idea": "Adverse selection: strong borrowers refinance cheaply, leaving weak ones and unrecovered origination costs.",
+     "match": [
+      [
+       "refinanc"
+      ],
+      [
+       "adverse selection"
+      ],
+      [
+       "origination"
+      ],
+      [
+       "weaker"
+      ],
+      [
+       "best loans"
+      ],
+      [
+       "strong borrower"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pcterms.t4",
+   "q": "Describe the main components of a security package for a UK leveraged loan and why each matters.",
+   "a": "A UK package usually rests on a debenture granting fixed charges over specific assets such as property, intellectual property and subsidiary shares, and a floating charge over changing assets like stock and receivables. A share pledge over the borrower lets lenders take control of the whole group by enforcing over one entity. Upstream guarantees from subsidiaries, tested by a guarantor coverage requirement such as 80% of EBITDA, give lenders direct claims where the earnings sit. Fixed charges rank better than floating charges in insolvency, and, at the time of writing, charges must be registered at Companies House within 21 days or they are void against an administrator or liquidator.",
+   "key": [
+    "debenture",
+    "floating charge",
+    "share pledge",
+    "guarantor coverage"
+   ],
+   "ideas": [
+    {
+     "idea": "A debenture grants fixed charges over property, IP and subsidiary shares.",
+     "match": [
+      [
+       "debenture"
+      ],
+      [
+       "fixed charge"
+      ],
+      [
+       "intellectual property"
+      ],
+      [
+       "property"
+      ]
+     ]
+    },
+    {
+     "idea": "A floating charge covers changing assets like stock and receivables, and ranks worse in insolvency.",
+     "match": [
+      [
+       "floating charge"
+      ],
+      [
+       "floating"
+      ],
+      [
+       "stock"
+      ],
+      [
+       "receivable"
+      ],
+      [
+       "inventor"
+      ]
+     ]
+    },
+    {
+     "idea": "A share pledge over the borrower lets lenders take control of the whole group.",
+     "match": [
+      [
+       "share pledge"
+      ],
+      [
+       "pledge"
+      ],
+      [
+       "shares",
+       "borrower"
+      ],
+      [
+       "control",
+       "group"
+      ]
+     ]
+    },
+    {
+     "idea": "Upstream guarantees with a coverage test, and registration at Companies House within 21 days.",
+     "match": [
+      [
+       "guarantor coverage"
+      ],
+      [
+       "guarantee"
+      ],
+      [
+       "guarantor"
+      ],
+      [
+       "companies house"
+      ],
+      [
+       "21 days"
+      ],
+      [
+       "register"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pcterms.t5",
+   "q": "How can the exceptions in a loan's undertakings weaken lender protection even when the headline terms look tight?",
+   "a": "Negative undertakings restrict extra debt, dividends, investments and asset sales, but each comes with baskets that permit exceptions. Grower baskets expand with EBITDA, often the borrower's adjusted figure including add-backs, so they can grow faster than real cash flow. Incremental facilities allow new debt under the same security, and if most-favoured-nation protection is weak, sunsets quickly or has wide exclusions, new lenders can be paid more without existing lenders being repriced. Taken together, generous baskets can allow significant debt ranking alongside the lender or cash leaving the group, so lenders read the exceptions as carefully as the restrictions.",
+   "key": [
+    "baskets",
+    "grower",
+    "add-backs",
+    "incremental"
+   ],
+   "ideas": [
+    {
+     "idea": "Negative undertakings restrict debt, dividends, investments and sales, but baskets permit exceptions.",
+     "match": [
+      [
+       "basket"
+      ],
+      [
+       "exception"
+      ],
+      [
+       "carve out"
+      ],
+      [
+       "permitted"
+      ],
+      [
+       "carveout"
+      ]
+     ]
+    },
+    {
+     "idea": "Grower baskets expand with adjusted EBITDA including add-backs, outpacing real cash flow.",
+     "match": [
+      [
+       "grower"
+      ],
+      [
+       "add back"
+      ],
+      [
+       "addback"
+      ],
+      [
+       "adjusted ebitda"
+      ],
+      [
+       "grow",
+       "ebitda"
+      ]
+     ]
+    },
+    {
+     "idea": "Incremental facilities add debt under the same security; weak MFN lets new lenders be paid more.",
+     "match": [
+      [
+       "incremental"
+      ],
+      [
+       "accordion"
+      ],
+      [
+       "mfn"
+      ],
+      [
+       "most favoured"
+      ],
+      [
+       "sunset"
+      ]
+     ]
+    },
+    {
+     "idea": "Together they allow lots of debt alongside the lender or cash leaving the group.",
+     "match": [
+      [
+       "leav",
+       "group"
+      ],
+      [
+       "leakage"
+      ],
+      [
+       "alongside"
+      ],
+      [
+       "pari passu"
+      ],
+      [
+       "add up"
+      ],
+      [
+       "together"
+      ],
+      [
+       "cumulative"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

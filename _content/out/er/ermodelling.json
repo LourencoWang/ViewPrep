@@ -1,0 +1,767 @@
+{
+ "id": "ermodelling",
+ "tag": "Coverage models",
+ "name": "Financial modelling",
+ "description": "Building and maintaining a research coverage model: drivers, segments, updates and consistency.",
+ "intro": "Every number an equity research analyst publishes comes out of a coverage model, a spreadsheet kept up to date for each company for as long as the analyst covers it. Interviewers test modelling because a candidate who understands how forecasts are built can be trusted with them, and because many ER case studies involve updating or critiquing a model. This deck covers how a coverage model differs from a deal model, its layout, history and restatement, segment and driver-based forecasting, costs, working capital, capex and depreciation, the route from EBIT to EPS, the share count, net debt, updating after results, phasing by half-year, estimate changes, currency, sector consistency, sanity checks and how to model an acquisition.",
+ "track": "er",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "ermodelling.01",
+   "q": "What is a coverage model, and why does an equity research analyst keep one for every stock?",
+   "takeaway": "A live spreadsheet forecasting a company's results for several years; it turns the analyst's views into estimates, a valuation and a rating.",
+   "a": "A coverage model is the spreadsheet an analyst maintains for each company they cover. It holds the reported history, forecasts of the income statement, balance sheet and cash flow statement for usually two to five years, and the valuation that supports the price target. It exists because everything the analyst publishes depends on it: the earnings estimates sent to the databases that compile consensus, the numbers in every research note, the target price and therefore the rating. Unlike a banking model built for one transaction, a coverage model lives for years and is updated after every results announcement, trading update, acquisition or change in view. Fund managers often ask for the model itself and use it to test their own assumptions, so its quality is part of the analyst's reputation. A good one is driven by a few clearly labelled operating assumptions, so that when the outlook changes the analyst changes a driver and the whole forecast moves consistently.",
+   "points": [
+    "Holds history, two to five years of three-statement forecasts, and the valuation behind the target.",
+    "Feeds consensus estimates, notes, target price and rating; updated for years.",
+    "Fund managers use it, so quality builds reputation; drive it from few labelled assumptions."
+   ]
+  },
+  {
+   "id": "ermodelling.02",
+   "q": "How does an equity research model differ from an investment banking deal model?",
+   "takeaway": "A research model lives for years, is updated every reporting period and is judged on forecast accuracy; a deal model answers one transaction question.",
+   "a": "A banking model, such as a merger or buyout model, is built for a single transaction over a few weeks and focuses on the deal: purchase price, financing, and the effect on earnings or returns. An equity research model has a different life. It is maintained for as long as the analyst covers the stock, often many years, so it must absorb a steady flow of new information: quarterly or half-yearly results, guidance changes, acquisitions and accounting changes. Its emphasis is forecasting accuracy over the next two or three years, because the estimates are compared publicly with consensus and with actual results. It usually carries more operating detail, by segment, region and key performance indicator, and less financing complexity. And it must be consistent with the analyst's other models in the sector, using the same macro assumptions and definitions, because fund managers compare the companies side by side.",
+   "diagram": "split('Research model', ['Lives for years', 'Updated after every result', 'Detailed segments and KPIs', 'Judged on forecast accuracy'], 'Deal model', ['Built for one transaction', 'Weeks of intense use', 'Focus on price and financing', 'Judged on the deal answer'])",
+   "points": [
+    "Deal model: one transaction over weeks, focused on price, financing and deal returns.",
+    "Coverage model: maintained for years, absorbing results, guidance and accounting changes.",
+    "More segment and KPI detail, less financing complexity; consistent with sector models."
+   ]
+  },
+  {
+   "id": "ermodelling.03",
+   "q": "What are the main parts of a coverage model, and why does the order matter?",
+   "takeaway": "History and drivers feed segment forecasts, which build the statements, which feed the valuation and a summary page. Calculations should flow one way.",
+   "a": "A typical coverage model has a handful of sections. A history section holds reported figures. A driver or assumptions area holds the inputs the analyst changes: volume growth, prices, margins, tax rate, capital spending as a share of sales. A segment section forecasts each division's revenue and profit from those drivers. The income statement, balance sheet and cash flow statement are built from the segments, with the cash flow feeding net debt so the balance sheet balances. A valuation section applies multiples and a discounted cash flow, a valuation built from forecast cash flows brought back to today's money. Finally, a summary page shows key estimates, consensus, valuation metrics and changes since the last version; it is the page most readers look at. The order matters because calculations should flow in one direction, from drivers to outputs. When assumptions are scattered through the statements, a model becomes hard to update without breaking something, and an analyst updating fifteen models in one results season needs it to be quick and safe.",
+   "diagram": "flow(['History','Drivers','Segments','Statements','Valuation','Summary\\npage'], title='LAYOUT OF A TYPICAL COVERAGE MODEL')",
+   "points": [
+    "Sections: history, drivers, segments, three statements, valuation, summary page.",
+    "Cash flow feeds net debt so the balance sheet balances.",
+    "Calculations should flow one way, drivers to outputs, for quick, safe updates."
+   ]
+  },
+  {
+   "id": "ermodelling.04",
+   "q": "How much history should a coverage model hold, and why do analysts restate it?",
+   "takeaway": "Enough years to see a full cycle, restated onto today's definitions, so forecasts are compared with a consistent past.",
+   "a": "Most analysts keep at least five years of annual history plus the recent quarters or halves, and longer for cyclical companies, where you want to see margins through a downturn. History is the base for every forecast: growth rates, margin ranges, working capital days and capital spending ratios are all judged against it. But raw history is often not comparable. Companies reorganise their segments, sell divisions, change accounting standards or redefine adjusted profit. If a company moves a £100m business from one division to another, last year's segment figures must be restated on the new basis, or the growth rates you calculate are meaningless. Companies usually publish restated figures for the prior year; for older years the analyst sometimes has to rebuild them from disclosures. Keeping a clean, consistent history is unglamorous work, but a forecast anchored to inconsistent history is wrong before it starts, and errors here are hard to spot later.",
+   "points": [
+    "Keep at least five years plus recent periods; longer for cyclicals.",
+    "Restate for segment moves, disposals, accounting and adjusted profit changes.",
+    "Inconsistent history makes growth rates meaningless and forecasts wrong from the start."
+   ]
+  },
+  {
+   "id": "ermodelling.05",
+   "q": "Division A has £600m of revenue growing 2%; division B has £400m growing 10%. What is group revenue growth?",
+   "takeaway": "Group growth is the revenue-weighted average of divisional growth: (£12m + £40m) ÷ £1,000m = 5.2%, and it drifts up as the faster division grows.",
+   "a": "Division A adds £600m × 2% = £12m and division B adds £400m × 10% = £40m, so group revenue rises £52m from £1,000m to £1,052m, growth of 5.2%. A simple average of the two rates, 6.0%, ignores that the slower division is bigger; swapping the weights gives 6.8%. This is why analysts model by segment rather than putting one growth rate on group revenue. Divisions grow at different rates and earn different margins, so the mix shifts over time: next year B is a larger share of the group, and group growth drifts up even if each division's rate is unchanged. If B also earns a higher margin, group margin rises without any division improving, an effect called mix. A single group growth rate hides all of that and makes the forecast hard to defend when a fund manager asks which business is driving it.",
+   "diagram": "table(['Division','Revenue','Growth','Added'], [['A','£600m','2%','£12m'],['B','£400m','10%','£40m'],['Group','£1,000m','5.2%','£52m']], widths=[140,100,100,100])",
+   "choices": [
+    "12.0%",
+    "6.0%",
+    "6.8%",
+    "5.2%"
+   ],
+   "answer": 3,
+   "points": [
+    "A adds £600m × 2% = £12m; B adds £400m × 10% = £40m.",
+    "£52m ÷ £1,000m = 5.2%.",
+    "Traps: simple average 6.0%; swapped weights 6.8%. Model by segment to capture mix."
+   ]
+  },
+  {
+   "id": "ermodelling.06",
+   "q": "What does it mean to build a forecast from drivers rather than growth rates?",
+   "takeaway": "Forecast the operating quantities that cause revenue and cost, such as space, volume and price, so every number can be explained and challenged.",
+   "a": "A growth-rate model says revenue rises 5% next year. A driver-based model says why. For a retailer, revenue equals average selling space times sales per square foot, with space growing through new stores and sales density through like-for-like growth, the sales growth of existing stores. Say the retailer trades from 2.0m square feet at £400 a foot, which is £800m of sales. Adding 3% more space and 2% like-for-like growth gives 2.06m × £408 = about £840m, growth of 5.1%. The answer is similar, but the driver version is better in three ways. It ties to figures the company reports and guides on, so results can be compared line by line. It focuses debate with a fund manager on the right variable: the question becomes whether like-for-likes can hold at 2%, not whether 5% feels right. And it keeps costs consistent, since rent and staff can be linked to space while product costs link to sales.",
+   "diagram": "table(['Driver', 'This year', 'Next year', 'Growth'], [['Selling space', '2.0m sq ft', '2.06m sq ft', '+3%'], ['Sales per sq ft', '£400', '£408', '+2%'], ['Revenue', '£800m', 'about £840m', '+5.1%']], title='REVENUE BUILT FROM DRIVERS', widths=[130, 105, 115, 90])",
+   "points": [
+    "Retailer: revenue = space × sales density.",
+    "2.06m sq ft × £408 = about £840m, growth of 5.1%.",
+    "Ties to reported figures, focuses debate on the right variable, keeps costs consistent."
+   ]
+  },
+  {
+   "id": "ermodelling.07",
+   "q": "How do you decide which costs to forecast as a percentage of revenue and which to forecast on their own?",
+   "takeaway": "Tie each cost to what actually drives it: costs that scale with sales go as a percentage, the rest grow with inflation, headcount or capacity.",
+   "a": "Linking every cost to revenue is the easy shortcut, and it quietly assumes the business has no operating leverage, the tendency of profit to move faster than sales when some costs are fixed. That is rarely true. The better approach asks what drives each cost. Raw materials, packaging, freight and sales commissions move with volume or revenue, so a percentage of sales or a cost per unit works. Rent, head-office salaries, IT and insurance are largely fixed in the short term, so they should grow with inflation, pay settlements or planned headcount, regardless of sales. Depreciation follows the asset base, so it should come from capital spending, not revenue. Some costs are step costs, flat until capacity runs out and then jumping, such as a new warehouse. Getting the split right makes the model behave sensibly in scenarios: when revenue falls 10% in a bear case, a business with mostly fixed costs should show profit falling much faster, which is what happens in a real downturn.",
+   "points": [
+    "Everything as a percentage of sales removes operating leverage.",
+    "Variable: materials, freight, commissions. Fixed: rent, head office, IT, insurance, grown with inflation or headcount.",
+    "Depreciation follows capex; step costs jump at capacity."
+   ]
+  },
+  {
+   "id": "ermodelling.08",
+   "q": "How do you forecast working capital in a coverage model, and what can go wrong?",
+   "takeaway": "Forecast stock, receivables and payables in days of the relevant flow, anchored to history, then check that the implied cash flow makes sense.",
+   "a": "Working capital is the cash tied up in running the business: inventory plus receivables owed by customers, minus payables owed to suppliers. Analysts forecast each in days. Receivables are expressed in days of revenue, and inventory and payables in days of cost of sales, because stock and supplier bills are recorded at cost. If cost of sales is forecast at £730m and inventory days at 60, inventory is £730m ÷ 365 × 60 = £120m. Days are anchored to history and adjusted for known changes, such as an announced programme to cut stock. Two things commonly go wrong. Holding days constant while the business changes can mislead, for example when a retailer's online sales need different stock from its stores. And small changes in days have large cash effects: five extra inventory days here tie up £10m, which can turn a forecast of strong cash generation into a disappointing one. Always look at the implied cash flow from working capital, not only the balance sheet.",
+   "diagram": "formula([('£730m cost of\\nsales ÷ 365','blue'),'×',('60 inventory\\ndays','amber')], ('£120m\\ninventory','green'), title='INVENTORY FROM DAYS')",
+   "points": [
+    "Receivables in days of revenue; inventory and payables in days of cost of sales.",
+    "£730m ÷ 365 × 60 = £120m of inventory.",
+    "Five extra days ties up £10m; check the implied cash flow."
+   ]
+  },
+  {
+   "id": "ermodelling.09",
+   "q": "How should capital expenditure and depreciation be linked in a coverage model?",
+   "takeaway": "Capex builds the asset base and depreciation runs off it; if depreciation keeps exceeding capex, the model is quietly shrinking the business.",
+   "a": "Capital expenditure, or capex, is spending on long-term assets such as equipment and buildings. It is usually forecast from guidance or as a share of revenue, often split into maintenance capex, needed to keep existing assets working, and growth capex for new capacity. Depreciation, the annual charge spreading an asset's cost over its life, should then come from the asset base: opening net fixed assets plus capex, with depreciation based on asset lives or a percentage of the opening balance. Opening assets of £500m plus £80m of capex less £60m of depreciation gives £520m to carry forward. Linking it this way keeps the model honest. A common mistake is forecasting depreciation as a flat share of revenue while capex is cut to boost cash flow: for a few years the model shows rising cash and stable profit from an asset base that is shrinking. A quick check is capex divided by depreciation. Persistently below 1x suggests underinvestment; well above 1x suggests expansion, which should show up in revenue.",
+   "diagram": "waterfall(('Opening',500), [('Capex',80,'blue'),('Depreciation',-60,'amber')], ('Closing',520), title='NET FIXED ASSETS, £M')",
+   "points": [
+    "Capex from guidance or share of revenue, split into maintenance and growth.",
+    "Depreciation from the asset base: £500m + £80m − £60m = £520m.",
+    "Capex ÷ depreciation persistently below 1x suggests underinvestment."
+   ]
+  },
+  {
+   "id": "ermodelling.10",
+   "q": "EBIT is £200m, net interest £20m, tax 25%, profit due to minority shareholders £5m and diluted shares 500m. What is EPS?",
+   "takeaway": "EPS is profit belonging to the parent's shareholders over diluted shares: (£200m − £20m) × 75% − £5m = £130m, or 26p.",
+   "a": "Start with EBIT, earnings before interest and tax, of £200m. Deduct net interest of £20m to get profit before tax of £180m. Tax at 25% is £45m, leaving £135m of profit after tax. Part of that belongs to minority shareholders, outside investors who own part of a subsidiary the group controls and fully consolidates, so deduct their £5m to leave £130m attributable to the company's own shareholders. Divide by 500m diluted shares, which include the extra shares that options and convertible bonds would create, to get 26p. Forgetting the minorities gives 27p, forgetting interest gives 29p, and dividing pre-tax profit by the shares gives 36p. In a coverage model each line needs its own forecast: interest from net debt, the tax rate from guidance and history, minorities from the relevant subsidiaries' profits, and the share count from buybacks and issuance, because EPS is the figure most often compared with consensus.",
+   "diagram": "waterfall(('EBIT',200), [('Interest',-20,'amber'),('Tax',-45,'amber'),('Minorities',-5,'amber')], ('Earnings',130), title='EBIT TO EARNINGS, £M; ÷ 500M SHARES = 26P')",
+   "choices": [
+    "29p",
+    "27p",
+    "26p",
+    "36p"
+   ],
+   "answer": 2,
+   "points": [
+    "£200m − £20m = £180m; less 25% tax = £135m.",
+    "Less £5m minorities = £130m; ÷ 500m = 26p.",
+    "Traps: no minorities 27p; no interest 29p; pre-tax 36p."
+   ]
+  },
+  {
+   "id": "ermodelling.11",
+   "q": "Why does the share count deserve its own forecast, and what is the difference between basic and diluted shares?",
+   "takeaway": "Buybacks, share issues and dilution change EPS without any change in profit, so model weighted average diluted shares and link buybacks to cash.",
+   "a": "EPS divides profit by shares, so the share count matters as much as profit. Basic shares are those in issue. Diluted shares add the extra shares that would exist if options, share awards and convertible bonds worth exercising were turned into shares, and analysts forecast EPS on this basis because it reflects the full claim on profit. EPS also uses the weighted average number of shares for the period, not the year-end figure. A company that starts with 500m shares and buys back 20m evenly through the year has a weighted average of about 490m, even though it ends on 480m. Buybacks should be modelled from the cash flow, with the shares cancelled equal to the cash spent divided by an assumed share price, so the cash leaving the balance sheet and the shares disappearing stay consistent. A model that reduces the share count without deducting the cash, or the lost interest on it, overstates both EPS and the balance sheet.",
+   "diagram": "table(['Shares', 'Millions'], [['In issue at start of year', '500'], ['Bought back evenly in year', '20'], ['In issue at end of year', '480'], ['Weighted average, used for EPS', 'about 490']], title='WEIGHTED AVERAGE SHARE COUNT', widths=[290, 150])",
+   "points": [
+    "Diluted adds options, share awards and in-the-money convertibles.",
+    "Use the weighted average: 500m buying back 20m evenly gives about 490m.",
+    "Model buybacks from cash spent ÷ assumed price, deducting cash and lost interest."
+   ]
+  },
+  {
+   "id": "ermodelling.12",
+   "q": "What is the process for updating a coverage model after a company reports results?",
+   "takeaway": "Enter the actuals, compare them with your forecast line by line, decide which differences persist, update for the outlook, check, then publish the changes.",
+   "a": "First, input the reported numbers into the half-year or quarter columns, using the company's definitions so they reconcile to the release. Second, compare actuals with your forecast and with consensus line by line: segment revenue, margins, items below operating profit, cash flow and net debt. Third, and most important, decide which differences carry forward. A beat from higher volumes in a growing division probably lifts next year too; a beat from a one-off tax credit does not; a miss caused by cost timing may reverse. Fourth, update for anything new in the outlook: changed guidance, currency moves since your last update, commodity prices, a new buyback. Fifth, check the outputs: cash flow, net debt, margins against history, and where your new figures sit against consensus. Finally, publish the estimate changes with the reasons. Speed matters, since clients want your view soon after the results call, so a model that can be updated quickly is worth building carefully.",
+   "diagram": "flow(['Enter\\nactuals','Compare with\\nforecast','Decide what\\npersists','Update for\\noutlook','Check\\noutputs','Publish\\nchanges'], title='UPDATING A MODEL AFTER RESULTS')",
+   "points": [
+    "Enter actuals on company definitions; compare line by line with forecast and consensus.",
+    "Decide what carries forward: volumes yes, one-off tax no, timing reverses.",
+    "Update outlook inputs, check outputs, publish estimate changes with reasons."
+   ]
+  },
+  {
+   "id": "ermodelling.13",
+   "q": "Why do analysts model half-years or quarters as well as full years?",
+   "takeaway": "Results arrive by period, so phased forecasts let you judge each announcement and see what full-year guidance implies for the rest of the year.",
+   "a": "UK companies report every half-year and often publish trading updates in between, while US companies report quarterly. With only annual columns, an analyst cannot say whether a first half was good or bad against their own expectations, because many businesses are seasonal: a toy retailer may make most of its profit in the second half around Christmas, a garden products firm in the spring. Modelling by period also lets you test guidance. If a company guides to full-year operating profit of £300m and delivered £130m in the first half, the implied second half is £170m. Against last year's second half of £150m, that needs 13.3% growth, which is credible only if something specific improves, such as a price increase, a cost programme or an easy comparison with a weak period last year. Annual figures are then the sum of the periods, which keeps the half-yearly story and the annual estimates consistent.",
+   "diagram": "bars([('H1 actual',130,'blue'),('Implied H2',170,'green'),('Last year H2',150,'faint')], title='FULL-YEAR GUIDANCE OF £300M, £M')",
+   "points": [
+    "Seasonality makes annual-only comparisons uninformative.",
+    "Test guidance: £300m − £130m = £170m implied H2.",
+    "Against last year's £150m, that needs 13.3% growth; annuals sum the periods."
+   ]
+  },
+  {
+   "id": "ermodelling.14",
+   "q": "How should an analyst present estimate changes, and why do fund managers care so much about them?",
+   "takeaway": "Show old, new and percentage change for the key lines with the reasons; the direction of revisions is one of the strongest drivers of share prices.",
+   "a": "After any update, a research note usually includes a table of the key forecasts, revenue, operating profit and EPS for the next two or three years, showing the previous estimate, the new one and the percentage change, alongside consensus. Say revenue rises from £2,000m to £2,040m, up 2%, while operating profit falls from £300m to £294m, down 2%, and EPS from 40.0p to 39.0p, down 2.5%. The table tells the story at a glance: more sales but lower margins. Fund managers watch revisions closely because share prices tend to follow the direction of earnings forecasts, and because a revision is how an analyst signals a change of view without changing the rating. The note must explain each change: how much is currency, how much is a newly completed acquisition, and how much is a change in the underlying view. A change driven by the analyst's own judgement tells clients far more than one driven by mechanical updates.",
+   "diagram": "table(['£m','Old','New','Change'], [['Revenue','2,000','2,040','+2.0%'],['Operating profit','300','294','−2.0%'],['EPS, pence','40.0','39.0','−2.5%']], widths=[160,90,90,100])",
+   "points": [
+    "Table shows old, new and percentage change against consensus.",
+    "E.g. revenue +2%, operating profit −2%, EPS −2.5%: more sales, lower margins.",
+    "Share prices follow revisions; split changes into currency, acquisitions and genuine view."
+   ]
+  },
+  {
+   "id": "ermodelling.15",
+   "q": "Why must an analyst's models be consistent across the whole sector, and what needs to be aligned?",
+   "takeaway": "Fund managers compare stocks side by side, so macro assumptions, profit definitions and valuation inputs must match in every model.",
+   "a": "An analyst covering twelve chemicals companies is, in effect, offering a ranking of them, so the models must use the same assumptions wherever the companies face the same world. That means a common set of macro inputs: exchange rates, commodity prices, economic growth and interest rates, ideally held in one place and fed into every model. It means common definitions, so that adjusted EPS excludes the same kinds of items for every company and EBITDA, earnings before interest, tax, depreciation and amortisation, treats leases the same way. It means consistent valuation inputs: the same risk-free rate and equity risk premium in each discounted cash flow, with any difference in discount rate explained by a genuine difference in risk. Without this, one stock can look cheaper than another simply because its model assumed a weaker pound or a lower cost of capital. Consistency also protects credibility: if the analyst tells clients oil prices will fall, every model in the sector should reflect it.",
+   "points": [
+    "Common macro inputs: exchange rates, commodities, growth, rates, held in one place.",
+    "Common definitions of adjusted EPS and EBITDA, and consistent discount rate inputs.",
+    "Otherwise a stock looks cheap purely from assumptions."
+   ]
+  },
+  {
+   "id": "ermodelling.16",
+   "q": "A UK company earns $100m of profit in the US. The exchange rate moves from $1.25 to $1.30 per pound. What happens to its sterling profit?",
+   "takeaway": "A stronger pound shrinks the sterling value of overseas profit: $100m is £80.0m at $1.25 but £76.9m at $1.30, a fall of 3.8%.",
+   "a": "The rate is quoted as dollars per pound, so to convert dollars into pounds you divide. At $1.25, $100m is £80.0m; at $1.30 it is £76.9m. The pound has strengthened by 4%, but sterling profit falls by 1 − 1.25 ÷ 1.30 = 3.8%, not exactly 4%, because the effect works through division. Multiplying instead of dividing gives a rise, the most common slip. This is translation: the US business performed identically, but its reported contribution fell. Coverage models handle it by forecasting overseas segments in local currency and converting at an assumed rate, often the current spot or forward rate, applied consistently across the sector. That separates the analyst's view of the business from currency noise and makes it easy to show how much of an estimate change is purely currency. It also gives clients a quick sensitivity, since a group earning half its profit in dollars sees its sterling profit move by about half the percentage change in the exchange rate.",
+   "choices": [
+    "Falls 3.8% to £76.9m",
+    "Rises 4.0% to £83.2m",
+    "Falls 4.0% to £76.8m",
+    "No change in sterling"
+   ],
+   "answer": 0,
+   "points": [
+    "Divide to convert: $100m ÷ 1.25 = £80.0m; ÷ 1.30 = £76.9m.",
+    "Fall = 1 − 1.25 ÷ 1.30 = 3.8%, not 4%; multiplying wrongly shows a rise.",
+    "Forecast in local currency, converted at a consistent assumed rate."
+   ]
+  },
+  {
+   "id": "ermodelling.17",
+   "q": "How do you sanity-check a coverage model's forecasts before publishing them?",
+   "takeaway": "Compare implied margins, returns, cash conversion and growth with history, guidance and peers; a forecast outside every past range needs a stated reason.",
+   "a": "Mechanical checks, such as the balance sheet balancing and cash reconciling to net debt, catch formula errors. Sense checks catch errors of judgement. Look at the implied operating margin: if it reaches a level the company has never achieved, there should be a specific reason, not just several optimistic assumptions compounding. Look at cash conversion, free cash flow as a share of net profit, against its history; a sudden jump usually means a working capital or capex assumption has drifted. Look at return on capital, since rising returns while the company spends heavily should be questioned. Compare growth with the market and with guidance. Then put the outputs next to consensus: being different is fine and often the point, but you must know why you differ and be able to say it in one sentence. Finally, read the forecast as a story. If it says revenue grows 8% a year with flat capex and flat headcount, the numbers are describing something implausible.",
+   "points": [
+    "Mechanical: balance sheet balances, cash reconciles to net debt.",
+    "Sense: margins versus history, cash conversion, return on capital, growth versus market and guidance.",
+    "Know why you differ from consensus; read the forecast as a story."
+   ]
+  },
+  {
+   "id": "ermodelling.18",
+   "q": "How does net debt link the cash flow and the balance sheet in a coverage model?",
+   "takeaway": "Closing net debt is opening net debt minus free cash flow plus dividends, buybacks and acquisitions; it is the model's central reconciliation.",
+   "a": "Net debt is borrowings minus cash, and in most coverage models it is the hinge between the cash flow statement and the balance sheet. Free cash flow, the cash generated after operating costs, tax, interest and capital spending, reduces net debt; dividends, share buybacks and acquisitions increase it; share issues and disposals reduce it. Say opening net debt is £500m, free cash flow is £150m, dividends £60m and buybacks £40m. Closing net debt is £500m − £150m + £60m + £40m = £450m. Because interest depends on net debt and net debt depends on interest, many models calculate interest on the opening balance, or on the average with a switch to manage the circular reference. Net debt also feeds the valuation, since equity value is enterprise value minus net debt, and the leverage ratio, net debt divided by EBITDA, which shows whether the company can afford its dividend and buyback plans or will have to borrow more or cut them.",
+   "diagram": "waterfall(('Opening',500), [('Free cash flow',-150,'green'),('Dividends',60,'amber'),('Buybacks',40,'amber')], ('Closing',450), title='NET DEBT BRIDGE, £M')",
+   "points": [
+    "Free cash flow and disposals reduce net debt; dividends, buybacks, acquisitions increase it.",
+    "£500m − £150m + £60m + £40m = £450m.",
+    "Interest on opening balance avoids circularity; feeds equity value and leverage."
+   ]
+  },
+  {
+   "id": "ermodelling.19",
+   "q": "Why must your model's EPS be on the same basis as consensus, and what goes wrong if it is not?",
+   "takeaway": "Consensus can mix analysts' definitions; compare like with like, or a beat or miss may be nothing more than a different treatment of one item.",
+   "a": "Companies report statutory EPS under accounting rules, and most also publish an adjusted EPS that strips out items such as restructuring costs, amortisation of acquired intangibles and impairments. Analysts then choose their own basis, and not always the same one: one may exclude share-based pay, another include it. Consensus, the average of analysts' forecasts, can therefore blend definitions. Say the company's adjusted EPS on its own definition is expected at 50p, but three of ten analysts also exclude acquisition amortisation worth 5p, so their forecasts sit at 55p and consensus averages 51.5p. The company reports 51p, beating the 50p expected on its own basis, yet the screens show a miss. To avoid this, analysts set their headline EPS on the company's adjusted definition, keep a reconciliation to statutory EPS, and check the company-compiled consensus that many companies publish to see what basis others use. Definitional mismatches are one of the most common sources of false surprises.",
+   "points": [
+    "Analysts' adjusted EPS definitions differ, so consensus can blend bases.",
+    "E.g. company basis 50p, three analysts at 55p: consensus 51.5p; 51p looks a miss.",
+    "Use the company's adjusted definition and check company-compiled consensus."
+   ]
+  },
+  {
+   "id": "ermodelling.20",
+   "q": "A company you cover announces a debt-funded acquisition. How do you put it into your model?",
+   "takeaway": "Add the target's profit from completion, the financing cost, synergies and new debt, then show the EPS effect by year and the return on the price paid.",
+   "a": "Only profits earned after completion belong to the buyer, so model the deal from the expected completion date. Add the target's revenue and operating profit, the interest on the new debt, any synergies, the cost savings or extra revenue from combining, phased in realistically, and integration costs, which are usually excluded from adjusted profit. Add the price to net debt and adjust the share count for any shares issued. Say the target earns £50m of operating profit and costs £800m, all borrowed at 5%. Interest is £40m, so pre-tax profit rises £10m and, after 25% tax, earnings rise £7.5m a year. If the deal completes halfway through the year, only half of that falls in year one. The result is the accretion or dilution, the change in EPS, which you compare with management's claim. Then check the return: £50m of profit after 25% tax is £37.5m, a 4.7% return on £800m, which may sit below the cost of capital even though EPS rises.",
+   "diagram": "waterfall(('Target EBIT',50), [('Interest',-40,'amber'),('Tax',-2.5,'amber')], ('Earnings',7.5), title='ANNUAL EARNINGS ADDED, £M')",
+   "points": [
+    "Model from completion: target profit, new debt interest, phased synergies, integration costs.",
+    "£50m − £40m interest = £10m; after tax £7.5m; half in year one if mid-year.",
+    "Check return: £37.5m ÷ £800m = 4.7%, possibly below cost of capital."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "ermodelling.t1",
+   "q": "What makes a coverage model fit for purpose, and how does it differ from a deal model?",
+   "a": "A coverage model is maintained for years and updated after every result, trading update or change of view, whereas a deal model is built once for a transaction. It should be built from clearly labelled drivers, such as volumes, prices and margins, so the forecast can be explained and changed quickly. It needs detail by segments and key performance indicators because forecasts are judged against consensus and actual results. It must also use the same macro assumptions and definitions as the analyst's other models in the sector.",
+   "key": [
+    "updated",
+    "drivers",
+    "consensus",
+    "segments"
+   ],
+   "ideas": [
+    {
+     "idea": "A coverage model is maintained and updated for years, unlike a deal model built once for a transaction.",
+     "match": [
+      [
+       "updated"
+      ],
+      [
+       "maintain"
+      ],
+      [
+       "years"
+      ],
+      [
+       "ongoing"
+      ],
+      [
+       "deal model"
+      ],
+      [
+       "one off"
+      ],
+      [
+       "transaction"
+      ]
+     ]
+    },
+    {
+     "idea": "It is built from clearly labelled drivers, such as volumes, prices and margins.",
+     "match": [
+      [
+       "driver"
+      ],
+      [
+       "assumption"
+      ],
+      [
+       "volume"
+      ],
+      [
+       "input"
+      ]
+     ]
+    },
+    {
+     "idea": "It needs segment and KPI detail, because forecasts are judged against consensus and actual results.",
+     "match": [
+      [
+       "segment"
+      ],
+      [
+       "division"
+      ],
+      [
+       "kpi"
+      ],
+      [
+       "key performance"
+      ],
+      [
+       "consensus"
+      ],
+      [
+       "actual"
+      ]
+     ]
+    },
+    {
+     "idea": "It uses the same macro assumptions and definitions as the analyst's other sector models.",
+     "match": [
+      [
+       "consisten"
+      ],
+      [
+       "same",
+       "assumption"
+      ],
+      [
+       "macro"
+      ],
+      [
+       "sector"
+      ],
+      [
+       "definition"
+      ],
+      [
+       "peer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ermodelling.t2",
+   "q": "Describe how you would update a model when a company you cover reports.",
+   "a": "I would enter the actuals using the company's definitions and compare them line by line with my forecast and consensus. The key step is deciding which differences persist: volume or pricing gains usually carry forward, a one-off tax credit does not, and timing differences reverse. I would then update for anything new in the outlook, such as changed guidance, currency or commodity prices, check the outputs against history, and publish the estimate changes with an explanation of each.",
+   "key": [
+    "actuals",
+    "one-off",
+    "guidance",
+    "estimate changes"
+   ],
+   "ideas": [
+    {
+     "idea": "Enter the actuals on the company's definitions and compare line by line with forecast and consensus.",
+     "match": [
+      [
+       "actual"
+      ],
+      [
+       "reported"
+      ],
+      [
+       "line by line"
+      ],
+      [
+       "compar"
+      ],
+      [
+       "input",
+       "result"
+      ]
+     ]
+    },
+    {
+     "idea": "Decide which differences persist: volume or pricing gains carry forward, one-offs do not, timing reverses.",
+     "match": [
+      [
+       "one off"
+      ],
+      [
+       "one time"
+      ],
+      [
+       "persist"
+      ],
+      [
+       "carry forward"
+      ],
+      [
+       "recurring"
+      ],
+      [
+       "timing"
+      ],
+      [
+       "revers"
+      ]
+     ]
+    },
+    {
+     "idea": "Update for new outlook information such as guidance, currency or commodity prices.",
+     "match": [
+      [
+       "guidance"
+      ],
+      [
+       "outlook"
+      ],
+      [
+       "currency"
+      ],
+      [
+       "commodit"
+      ],
+      [
+       "exchange rate"
+      ]
+     ]
+    },
+    {
+     "idea": "Check outputs against history and publish the estimate changes with explanations.",
+     "match": [
+      [
+       "estimate change"
+      ],
+      [
+       "publish"
+      ],
+      [
+       "revision"
+      ],
+      [
+       "check"
+      ],
+      [
+       "explain"
+      ],
+      [
+       "sanity"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ermodelling.t3",
+   "q": "Why is it a mistake to forecast every cost as a percentage of revenue?",
+   "a": "Doing so assumes all costs are variable, which removes operating leverage from the model. In reality, materials and freight move with volume, but rent, head-office pay and IT are largely fixed in the short term and grow with inflation or headcount instead. Depreciation should come from the asset base and capital spending, not sales. Treating fixed costs as variable makes profit fall too little in a bear case and rise too little in a recovery.",
+   "key": [
+    "fixed",
+    "variable",
+    "operating leverage",
+    "depreciation"
+   ],
+   "ideas": [
+    {
+     "idea": "It assumes all costs are variable, removing operating leverage.",
+     "match": [
+      [
+       "variable"
+      ],
+      [
+       "operating leverage"
+      ],
+      [
+       "leverage"
+      ],
+      [
+       "move with",
+       "revenue"
+      ],
+      [
+       "proportion"
+      ]
+     ]
+    },
+    {
+     "idea": "Rent, head-office pay and IT are largely fixed and grow with inflation or headcount.",
+     "match": [
+      [
+       "fixed"
+      ],
+      [
+       "rent"
+      ],
+      [
+       "head office"
+      ],
+      [
+       "headcount"
+      ],
+      [
+       "inflation"
+      ],
+      [
+       "overhead"
+      ]
+     ]
+    },
+    {
+     "idea": "Depreciation should come from the asset base and capital spending, not sales.",
+     "match": [
+      [
+       "depreciat"
+      ],
+      [
+       "capex"
+      ],
+      [
+       "capital spend"
+      ],
+      [
+       "asset base"
+      ],
+      [
+       "capital expenditure"
+      ]
+     ]
+    },
+    {
+     "idea": "Profit then falls too little in a bear case and rises too little in a recovery.",
+     "match": [
+      [
+       "bear"
+      ],
+      [
+       "downturn"
+      ],
+      [
+       "recover"
+      ],
+      [
+       "scenario"
+      ],
+      [
+       "too little"
+      ],
+      [
+       "understat"
+      ],
+      [
+       "recession"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ermodelling.t4",
+   "q": "Explain how net debt ties the forecast cash flow to the forecast balance sheet.",
+   "a": "Closing net debt equals opening net debt minus free cash flow, plus dividends, buybacks and acquisitions, minus any share issues or disposals. This reconciliation links the cash flow statement to the balance sheet. Because interest depends on net debt, models often calculate interest on the opening balance to avoid a circular reference. Net debt then feeds the valuation, since equity value is enterprise value minus net debt, and the leverage ratio used to judge whether shareholder returns are affordable.",
+   "key": [
+    "free cash flow",
+    "dividends",
+    "interest",
+    "valuation"
+   ],
+   "ideas": [
+    {
+     "idea": "Closing net debt = opening net debt minus free cash flow, plus dividends, buybacks and acquisitions.",
+     "match": [
+      [
+       "free cash flow"
+      ],
+      [
+       "fcf"
+      ],
+      [
+       "dividend"
+      ],
+      [
+       "buyback"
+      ],
+      [
+       "acqui"
+      ],
+      [
+       "opening",
+       "closing"
+      ]
+     ]
+    },
+    {
+     "idea": "This reconciliation links the cash flow statement to the balance sheet.",
+     "match": [
+      [
+       "balance sheet"
+      ],
+      [
+       "reconcil"
+      ],
+      [
+       "link"
+      ],
+      [
+       "balanc"
+      ]
+     ]
+    },
+    {
+     "idea": "Interest depends on net debt, so models often use the opening balance to avoid circularity.",
+     "match": [
+      [
+       "interest"
+      ],
+      [
+       "circular"
+      ],
+      [
+       "opening balance"
+      ]
+     ]
+    },
+    {
+     "idea": "Net debt feeds valuation (equity value = EV minus net debt) and the leverage ratio.",
+     "match": [
+      [
+       "valuation"
+      ],
+      [
+       "enterprise value"
+      ],
+      [
+       "equity value"
+      ],
+      [
+       "leverage"
+      ],
+      [
+       "ebitda"
+      ],
+      [
+       "gearing"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ermodelling.t5",
+   "q": "What checks would you run on your forecasts before sending them to clients?",
+   "a": "Beyond mechanical checks such as the balance sheet balancing, I would compare implied margins with the company's history and peers, and look for a specific reason if they exceed anything achieved before. I would check cash conversion and return on capital for sudden jumps, compare growth with the market and guidance, and set the outputs against consensus so I can explain any difference in one sentence. Finally I would read the forecast as a story to make sure growth, investment and headcount are consistent.",
+   "key": [
+    "history",
+    "margin",
+    "cash conversion",
+    "consensus"
+   ],
+   "ideas": [
+    {
+     "idea": "Run mechanical checks, such as the balance sheet balancing.",
+     "match": [
+      [
+       "mechanical"
+      ],
+      [
+       "balance sheet",
+       "balanc"
+      ],
+      [
+       "balances"
+      ],
+      [
+       "formula"
+      ],
+      [
+       "error"
+      ]
+     ]
+    },
+    {
+     "idea": "Compare implied margins with history and peers; record levels need a specific reason.",
+     "match": [
+      [
+       "margin"
+      ],
+      [
+       "histor"
+      ],
+      [
+       "peer"
+      ],
+      [
+       "never achieved"
+      ],
+      [
+       "record"
+      ]
+     ]
+    },
+    {
+     "idea": "Check cash conversion and return on capital for sudden jumps, and growth against market and guidance.",
+     "match": [
+      [
+       "cash conversion"
+      ],
+      [
+       "return on capital"
+      ],
+      [
+       "roic"
+      ],
+      [
+       "cash flow"
+      ],
+      [
+       "guidance"
+      ],
+      [
+       "market growth"
+      ]
+     ]
+    },
+    {
+     "idea": "Set outputs against consensus and read the forecast as a coherent story.",
+     "match": [
+      [
+       "consensus"
+      ],
+      [
+       "story"
+      ],
+      [
+       "coheren"
+      ],
+      [
+       "consisten"
+      ],
+      [
+       "plausib"
+      ],
+      [
+       "headcount"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,834 @@
+{
+ "id": "awmfunds",
+ "tag": "Funds",
+ "name": "Funds and products",
+ "description": "Unit trusts, OEICs, investment trusts and ETFs: how they work, how they are priced and what they cost.",
+ "intro": "Most client money in UK wealth management is invested through funds rather than individual shares, so interviewers expect you to know how the main vehicles work and why the differences matter. This deck starts with what a fund is and how NAV sets the price, then compares open-ended unit trusts and OEICs with closed-ended investment trusts, including discounts, gearing and why structure matters for illiquid assets. It covers ETFs, their creation and redemption mechanism and replication methods, then fees: the full cost stack and how charges compound over a lifetime. It finishes with closet trackers, smart beta, how fund selectors choose active funds, discount control and the tax point on offshore funds.",
+ "track": "awm",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "awmfunds.01",
+   "q": "What is an investment fund, and why do most private investors hold funds rather than individual shares?",
+   "takeaway": "A fund pools many investors' money into one professionally run portfolio, giving diversification, management and scale that individuals struggle to get alone.",
+   "a": "A fund is a pot of money collected from many investors and invested as one portfolio by a professional manager. Each investor owns units or shares in the fund, so their slice rises and falls with everything the fund holds. Someone with £5,000 cannot sensibly buy 100 different shares and bonds: dealing costs on each small trade would eat into returns, and they would need the time and expertise to choose and monitor every holding. Put that £5,000 into a fund with £500m in it and they instantly own a sliver of a diversified portfolio, run by someone whose full-time job it is, with trading done at institutional scale. Administration is handled for them, and the assets are held by an independent trustee or depositary rather than by the manager, which protects investors if the manager fails. The price of all this is the fund's annual charge, which is why fees are one of the first things a wealth manager scrutinises when choosing funds for clients.",
+   "points": [
+    "£5,000 cannot buy 100 holdings sensibly; dealing costs and monitoring would overwhelm it.",
+    "In a £500m fund it owns a diversified slice, run full-time at institutional scale.",
+    "Assets sit with an independent trustee or depositary; the cost is the annual charge."
+   ]
+  },
+  {
+   "id": "awmfunds.02",
+   "q": "A fund holds investments worth £52m, owes £2m in fees and other liabilities, and has 25m units in issue. What is its net asset value per unit?",
+   "takeaway": "NAV per unit is assets minus liabilities, divided by the number of units in issue.",
+   "a": "The NAV per unit is £2.00. Net asset value, NAV, is what the fund's holdings are worth after deducting what it owes, so £52m less £2m gives £50m. Dividing by the 25m units in issue gives £2.00 per unit. Forgetting the liabilities gives £2.08, and adding them by mistake gives £2.16. For an open-ended fund, NAV is not just a measure but the dealing price itself: new investors buy units at NAV and leavers sell at NAV, usually calculated once a day at a fixed valuation point. That is why the price of a unit trust or OEIC tracks its underlying holdings so closely. For a listed investment trust the share price is set by trading on the stock exchange instead, so it can drift above or below NAV, a gap covered later in this deck.",
+   "diagram": "formula([('Assets £52m\\nless debts £2m', 'blue'), '÷', ('25m units', 'amber')], ('NAV per unit\\n£2.00', 'green'), title='NET ASSET VALUE PER UNIT')",
+   "choices": [
+    "£2.00",
+    "£2.08",
+    "£2.16",
+    "£0.50"
+   ],
+   "answer": 0,
+   "points": [
+    "£52m − £2m = £50m; £50m ÷ 25m units = £2.00.",
+    "Traps: ignoring liabilities gives £2.08; adding them gives £2.16.",
+    "For open-ended funds NAV is the daily dealing price."
+   ]
+  },
+  {
+   "id": "awmfunds.03",
+   "q": "What is the difference between an open-ended and a closed-ended fund?",
+   "takeaway": "Open-ended funds create and cancel units as money comes and goes; closed-ended funds have a fixed pool of shares that investors trade with each other.",
+   "a": "In an open-ended fund, such as a unit trust or OEIC, the fund itself is the counterparty. When you invest, new units are created and your cash goes into the portfolio; when you sell, units are cancelled and the manager pays you out, selling holdings if there is not enough cash. The fund grows and shrinks with investor flows, and the price is based on NAV. In a closed-ended fund, such as an investment trust, a fixed number of shares is issued at launch and the money raised stays invested. Investors who want out sell their shares on the stock exchange to another investor, so the manager never has to sell assets to meet redemptions. The price is set by supply and demand and can differ from NAV. That one structural difference drives most of the others: how the fund is priced, how liquid it is, whether it can borrow, and whether it can safely hold illiquid assets.",
+   "diagram": "split('Open-ended', ['Units created and cancelled', 'Size moves with flows', 'Priced at NAV', 'Manager sells to pay leavers'], 'Closed-ended', ['Fixed number of shares', 'Traded on an exchange', 'Price can differ from NAV', 'No forced selling'])",
+   "points": [
+    "Open-ended: units created and cancelled with flows, priced at NAV; manager may sell to pay leavers.",
+    "Closed-ended: fixed shares traded on the exchange, price set by supply and demand.",
+    "This drives pricing, liquidity, borrowing and suitability for illiquid assets."
+   ]
+  },
+  {
+   "id": "awmfunds.04",
+   "q": "What is the difference between a unit trust and an OEIC?",
+   "takeaway": "Both are UK open-ended funds; a unit trust is a trust with a trustee, an OEIC is a company with a depositary, and investors see little difference.",
+   "a": "Both are open-ended funds authorised by the FCA, the Financial Conduct Authority, and both are bought and sold at prices based on NAV. The difference is legal form. A unit trust is set up under a trust deed: investors are beneficiaries who own units, a manager runs the money, and an independent trustee, usually a large bank, holds the assets and checks the manager follows the rules. An OEIC, open-ended investment company, is a company whose shares are issued and cancelled as money flows in and out; an authorised corporate director, the ACD, runs it and a depositary holds the assets. Historically unit trusts were dual-priced, with a buying price above the selling price, while OEICs were single-priced, but many unit trusts are now single-priced too. An OEIC can also be an umbrella with several sub-funds under one company. For the end investor the economics are almost identical; the choice matters more to the provider.",
+   "diagram": "table(['', 'Unit trust', 'OEIC'], [['Legal form', 'Trust', 'Company'], ['Investors own', 'Units', 'Shares'], ['Run by', 'Manager', 'ACD'], ['Assets held by', 'Trustee', 'Depositary'], ['Dealing price', 'Based on NAV', 'Based on NAV']], title='TWO WRAPPERS, ONE IDEA', widths=[140, 150, 150])",
+   "points": [
+    "Unit trust: trust deed, investors are beneficiaries, a trustee holds assets.",
+    "OEIC: a company issuing and cancelling shares, run by an ACD, assets with a depositary.",
+    "Unit trusts historically dual-priced; OEICs single-priced and can be umbrellas."
+   ]
+  },
+  {
+   "id": "awmfunds.05",
+   "q": "Why don't you know the exact price when you buy or sell units in an open-ended fund?",
+   "takeaway": "Open-ended funds use forward pricing: you deal at the next valuation point, so nobody can trade on a price already known to be stale.",
+   "a": "Most UK open-ended funds value their holdings once a day at a fixed valuation point, often noon. Orders placed before that point are filled at that day's price; orders after it wait for the next one. This is forward pricing, and it exists for fairness. If funds dealt at the last calculated price, an investor who saw markets jump in the afternoon could buy at the morning's lower price and take a gain that came straight out of existing investors' pockets. A related problem is dilution. When money flows in or out, the fund pays spreads and commissions to buy or sell holdings, and without adjustment those costs fall on the investors who stayed put. Funds deal with this through swing pricing, moving the single price up on days of net inflows and down on days of net outflows so the dealing investors bear the cost, or through a dilution levy charged directly to large deals.",
+   "points": [
+    "Forward pricing: orders fill at the next valuation point, often noon.",
+    "Stops investors buying at a stale price after markets jump, at others' expense.",
+    "Dilution from dealing costs is handled by swing pricing or a dilution levy."
+   ]
+  },
+  {
+   "id": "awmfunds.06",
+   "q": "What is an investment trust, and how does it differ from an open-ended fund?",
+   "takeaway": "An investment trust is a listed company whose business is investing; you buy its shares on the stock market, and an independent board oversees it.",
+   "a": "Despite the name, an investment trust is not a trust in law but a public limited company listed on the stock exchange, whose business is holding a portfolio of investments. It raises money by issuing shares, and that capital stays invested; investors buy and sell the shares on the market like any other listed company, paying a dealing spread and, on purchases, stamp duty. Because it is a company, it has an independent board of directors who answer to shareholders, appoint and can replace the investment manager, and set policy on dividends and borrowing. Shareholders vote at general meetings. The trust can borrow to invest, known as gearing, and can hold back some income in reserve to smooth dividends in lean years. The other big difference is price: the share price is set by buyers and sellers, so it can sit above NAV, at a premium, or below it, at a discount.",
+   "points": [
+    "A listed plc, not a legal trust; shares trade with a spread and stamp duty on purchases.",
+    "An independent board appoints the manager and sets dividend and borrowing policy.",
+    "Can gear, smooth dividends from reserves, and trade at a premium or discount."
+   ]
+  },
+  {
+   "id": "awmfunds.07",
+   "q": "An investment trust has a NAV of 250p per share and its shares trade at 225p. What is the discount?",
+   "takeaway": "Discount is NAV minus share price, divided by NAV; buying at a discount means buying £1 of assets for less than £1, but the discount can widen.",
+   "a": "The discount is 10%. The gap between NAV and price is 250p minus 225p, which is 25p, expressed as a share of NAV: 25 divided by 250 gives 10%. Dividing by the share price instead gives 11.1%, the common slip. A buyer at 225p gets 250p of underlying assets per share, which looks like a bargain, but it only pays off if the discount narrows or holds. If it widens to 20% while NAV stays flat, the share price falls to 200p and the investor loses 11% even though the portfolio did nothing. Discounts and premiums therefore add a second source of return and risk on top of the portfolio itself. A trust in strong demand, often one paying steady income from scarce assets, can trade at a premium, above NAV, which a buyer pays away if it later disappears.",
+   "diagram": "bars([('NAV', 250, 'blue'), ('Share price', 225, 'amber')], title='NAV VS SHARE PRICE, PENCE', unit='p')",
+   "choices": [
+    "11.1%",
+    "10% premium",
+    "10%",
+    "90%"
+   ],
+   "answer": 2,
+   "points": [
+    "Gap 250p − 225p = 25p; 25 ÷ 250 = 10%.",
+    "Trap: dividing by price gives 11.1%.",
+    "If the discount widens to 20% with flat NAV, price falls to 200p, an 11% loss."
+   ]
+  },
+  {
+   "id": "awmfunds.08",
+   "q": "Why are investment trusts often preferred to open-ended funds for illiquid assets such as property or private companies?",
+   "takeaway": "A closed-ended fund never has to sell assets to repay leavers, so it can hold things that take months to sell without a liquidity mismatch.",
+   "a": "An open-ended fund promises daily dealing, but a commercial property can take months to sell and a stake in a private company may take years. That is a liquidity mismatch. If many investors want out at once, the manager must sell good assets quickly at poor prices, or hold so much cash that returns suffer, and if that is not enough the fund has to suspend dealing and trap everyone inside. Several UK open-ended property funds suspended dealing after the 2016 EU referendum and again in 2020. An investment trust avoids the problem because its capital is permanent. An investor who wants out sells shares to another investor on the exchange and the portfolio is untouched. The pressure shows up in the share price instead, through a wider discount, which is painful but does not force the manager into fire sales. That is why infrastructure, private equity and property are often held through closed-ended vehicles.",
+   "points": [
+    "Daily dealing against assets taking months or years to sell is a liquidity mismatch.",
+    "Open-ended property funds suspended after the 2016 referendum and in 2020.",
+    "Trusts have permanent capital: stress widens the discount, with no fire sales."
+   ]
+  },
+  {
+   "id": "awmfunds.09",
+   "q": "An investment trust has £100m of net assets, borrows £20m and invests £120m. If its portfolio rises 10%, how much does NAV rise, ignoring interest?",
+   "takeaway": "Gearing magnifies returns both ways: borrowing 20% of net assets turns a 10% portfolio move into a 12% move in NAV.",
+   "a": "NAV rises 12%. The £120m portfolio gains 10%, or £12m, to £132m. The debt is still £20m, so net assets rise from £100m to £112m, a 12% increase. Gearing, borrowing to invest, works because the gain on the borrowed £20m belongs to shareholders, while the lender only receives interest. It cuts the other way too: a 10% fall takes the portfolio to £108m and NAV to £88m, a 12% loss. Interest makes the arithmetic slightly worse in both cases, so gearing only adds value when the portfolio earns more than the cost of borrowing. UK retail open-ended funds are tightly restricted in how much they can borrow, so gearing is one of the defining features of investment trusts, with limits set by the board. Geared trusts also tend to see discounts widen in falling markets, which compounds the loss for shareholders.",
+   "diagram": "waterfall(('Net assets', 100), [('10% gain on £120m', 12, 'green')], ('New NAV', 112), title='GEARED NAV AFTER A 10% RISE, £M')",
+   "choices": [
+    "+10%",
+    "+12%",
+    "+20%",
+    "+8%"
+   ],
+   "answer": 1,
+   "points": [
+    "Portfolio £120m up 10% = £132m; minus £20m debt = £112m, so NAV +12%.",
+    "A 10% fall gives £88m, a 12% loss; interest worsens both.",
+    "Pays only if returns beat borrowing costs; open-ended funds are tightly restricted."
+   ]
+  },
+  {
+   "id": "awmfunds.10",
+   "q": "What is an ETF, and how does it differ from a traditional index fund?",
+   "takeaway": "An ETF is an open-ended fund whose shares trade on a stock exchange all day, while a traditional index fund deals once a day at NAV.",
+   "a": "An exchange-traded fund, ETF, is a fund, usually tracking an index, whose shares are listed and traded on a stock exchange throughout the day. A traditional index fund in OEIC form does the same job, holding the index to match its return, but you deal directly with the fund once a day at the forward price. With an ETF you buy from another investor or a market maker at the price on the screen, paying a bid-ask spread, the gap between the buying and selling price, and possibly a broker's commission, but you know your price instantly and can use limit orders. ETFs can be bought on almost any share-dealing platform and are widely used by institutions for quick, cheap exposure to a market. For a long-term saver making monthly contributions, the two are close substitutes, and the choice often comes down to total cost on their platform, since some platforms charge more to hold funds and others more to trade shares.",
+   "points": [
+    "Listed and traded all day at a screen price, with a bid-ask spread and possibly commission.",
+    "OEIC index funds deal once a day at the forward price.",
+    "For monthly savers, close substitutes: decide on total platform cost."
+   ]
+  },
+  {
+   "id": "awmfunds.11",
+   "q": "Why does an ETF's market price stay close to its NAV when an investment trust's often does not?",
+   "takeaway": "Authorised participants can create or redeem ETF shares in bulk, so any gap between price and NAV is arbitraged away.",
+   "a": "An ETF is open-ended, but new shares are not issued to ordinary investors. They are created and redeemed in large blocks by authorised participants, specialist trading firms with an agreement with the fund. If the ETF trades above NAV, an authorised participant buys the underlying shares, delivers them to the fund in exchange for new ETF shares and sells those on the exchange at the higher price, keeping the difference. That extra supply pushes the price back down. If the ETF trades below NAV, the authorised participant buys the cheap ETF shares, hands them back to the fund for the underlying basket and sells the basket. This arbitrage, profiting from a price gap between two equivalent things, keeps the price in a narrow band around NAV in normal markets. An investment trust has no such mechanism, because its share count is fixed, so its discount can persist for years. In stressed markets, or for ETFs holding hard-to-trade bonds, the band can widen.",
+   "diagram": "flow(['ETF price\\nabove NAV', 'AP buys the\\nunderlying', 'Swaps basket\\nfor new shares', 'Sells ETF,\\nprice falls'], title='CREATION WHEN AN ETF TRADES RICH')",
+   "points": [
+    "Authorised participants create or redeem ETF shares in large blocks.",
+    "Above NAV: deliver the basket, sell new ETF shares; below NAV: buy ETF shares, redeem.",
+    "Trusts' fixed share counts let discounts persist; ETF bands widen in stress or illiquid bonds."
+   ]
+  },
+  {
+   "id": "awmfunds.12",
+   "q": "What is the difference between physical and synthetic replication in an index fund?",
+   "takeaway": "Physical funds hold the index's securities; synthetic funds hold other assets and use a swap with a bank to receive the index return.",
+   "a": "A physically replicating fund owns the securities in the index. Full replication buys every constituent at its index weight, which works for an index of a hundred large, liquid companies. For an index of thousands of bonds or small companies, the fund uses sampling, holding a representative subset that matches the index's main characteristics, which is cheaper but tracks less precisely. A synthetic fund instead holds a basket of other securities and enters a total return swap, a contract in which a bank pays the fund the index's return in exchange for the return on that basket. Synthetic replication can track awkward markets cheaply and accurately, but it adds counterparty risk, the risk that the bank fails to pay, which regulation limits and collateral reduces. Physical funds have their own wrinkle: many lend their securities to short sellers for a fee, which offsets costs but adds a small risk if a borrower defaults.",
+   "diagram": "split('Physical', ['Holds the index securities', 'Full or sampled', 'May lend stock for a fee', 'Simple to understand'], 'Synthetic', ['Holds a collateral basket', 'Swap pays index return', 'Counterparty risk', 'Tracks hard markets cheaply'])",
+   "points": [
+    "Physical: full replication, or sampling for thousands of bonds or small companies.",
+    "Synthetic: total return swap with a bank, adding counterparty risk limited by collateral.",
+    "Physical funds may lend securities: fee income but small borrower default risk."
+   ]
+  },
+  {
+   "id": "awmfunds.13",
+   "q": "Two index funds track the same index. How do you choose between them?",
+   "takeaway": "Compare tracking difference, the gap between fund and index return, and total cost on the platform, not the headline charge alone.",
+   "a": "Start with tracking difference, the gap between the fund's return and its index's return over a period, because it captures everything that leaks: the fund's charges, trading costs, cash drag from money not yet invested, withholding tax on overseas dividends, and any securities lending income that offsets them. A fund charging 0.10% that lags its index by 0.25% a year is worse than one charging 0.15% that lags by 0.12%. Then check that the gap is consistent rather than a one-off, and work out the total cost of holding the fund on the client's platform, including dealing spreads if it is an ETF. Size matters too: a very small fund risks being closed or merged, and large ETFs usually trade on tighter spreads. Finally look at the replication method, the fund's domicile and tax treatment for a UK investor, and whether it pays out or reinvests income. Two funds on one index can differ by more than their headline fees suggest.",
+   "points": [
+    "Use tracking difference: fees, trading costs, cash drag, withholding tax, lending income.",
+    "0.10% fee lagging 0.25% is worse than 0.15% lagging 0.12%; check consistency.",
+    "Also platform cost, spreads, size, replication, domicile, tax and income treatment."
+   ]
+  },
+  {
+   "id": "awmfunds.14",
+   "q": "What costs does an investor actually pay to hold a fund through a wealth manager or platform?",
+   "takeaway": "Look at the whole stack: fund charges, transaction costs, platform fees and advice or management fees all come out of the same return.",
+   "a": "The fund's ongoing charges figure, OCF, covers the annual management charge plus running costs such as custody, audit and administration, and is deducted inside the fund, so the investor never sees an invoice. Transaction costs, the spreads and commissions the manager pays when trading, come on top and are disclosed separately. Some funds add a performance fee. Outside the fund, a platform or custodian charges for holding the investments, and an adviser or wealth manager charges for advice or for managing the portfolio. Say a client holds an active fund with a 0.75% OCF, pays a 0.25% platform fee and a 0.75% advice fee: before trading costs they pay 1.75% a year, and on a portfolio earning 6% a year that is nearly 30% of the return. Fund share classes sold through UK advisers and platforms are now mostly clean, with no commission to the adviser built in, so each layer of cost is visible and has to justify itself.",
+   "diagram": "waterfall(('Gross return', 6.0), [('Fund OCF', -0.75, 'amber'), ('Platform', -0.25, 'amber'), ('Advice', -0.75, 'amber')], ('Net return', 4.25), title='ANNUAL RETURN AFTER CHARGES, %')",
+   "points": [
+    "OCF covers management charge and running costs, deducted inside the fund; transaction costs extra.",
+    "Plus platform and advice fees: 0.75% + 0.25% + 0.75% = 1.75% a year.",
+    "Nearly 30% of a 6% return; clean share classes make each layer visible."
+   ]
+  },
+  {
+   "id": "awmfunds.15",
+   "q": "£100,000 is invested for 30 years at 6% a year before charges. Roughly how much less does the investor end with if charges are 1% a year?",
+   "takeaway": "Charges compound like returns: 1% a year off a 6% return costs about a quarter of the final pot over 30 years.",
+   "a": "About £142,000. At 6% a year the pot grows to £100,000 times 1.06 to the power of 30, about £574,000. With a 1% charge the net return is 5%, and 1.05 to the power of 30 gives about £432,000. The gap is roughly £142,000, a quarter of what the investor would otherwise have had. The intuitive answers are far too low. Charging 1% of the original £100,000 for 30 years is £30,000, but the charge is taken from a growing pot, and every pound paid away also loses all the growth it would have earned afterwards. Assuming the charge takes one sixth of the gain, about £79,000, ignores that compounding too. This is why small differences in charges matter so much over a saver's lifetime, and why cheap passive funds have grown so fast. It does not make the cheapest option always right: a higher charge is worth paying only if it reliably buys more than it costs, in return, risk control or advice.",
+   "diagram": "line([('6% before charges', [100, 179, 321, 574], 'blue'), ('5% after 1% charges', [100, 163, 265, 432], 'amber')], ['Year 0', 'Year 10', 'Year 20', 'Year 30'], title='GROWTH OF £100K, £000', ylab='£000')",
+   "choices": [
+    "About £30,000",
+    "About £79,000",
+    "About £5,700",
+    "About £142,000"
+   ],
+   "answer": 3,
+   "points": [
+    "£100,000 × 1.06^30 = about £574,000; at 5% net, 1.05^30 = about £432,000.",
+    "Gap about £142,000, a quarter of the pot.",
+    "Traps: 1% of £100,000 × 30 = £30,000, or one sixth of the gain, £79,000, ignore compounding."
+   ]
+  },
+  {
+   "id": "awmfunds.16",
+   "q": "What is the difference between accumulation and income units?",
+   "takeaway": "Income units pay dividends and interest out in cash; accumulation units reinvest them inside the fund, raising the unit price instead.",
+   "a": "Many funds offer the same portfolio in two share classes that differ only in what happens to income, the dividends and interest the holdings produce. Income units, often labelled inc, pay it out to the investor in cash, typically quarterly or half-yearly. Accumulation units, labelled acc, keep it in the fund and reinvest it, so the unit price rises by the income instead and the investor holds the same number of units. A retiree drawing on their portfolio might choose income units; a younger saver wanting compounding would usually pick accumulation, avoiding the cost and delay of reinvesting cash themselves. One trap for UK investors holding funds outside an ISA or pension: income reinvested inside an accumulation fund is still taxable in the year it arises, exactly as if it had been paid out. Those notional distributions are then added to the investor's base cost when working out capital gains, otherwise the same money would be taxed twice.",
+   "points": [
+    "Income units pay out cash; accumulation units reinvest, so the unit price rises instead.",
+    "Retirees often take income; younger savers accumulate for compounding.",
+    "Outside wrappers, reinvested income is still taxed yearly, then added to base cost."
+   ]
+  },
+  {
+   "id": "awmfunds.17",
+   "q": "What is a closet tracker, and why do regulators and fund selectors worry about them?",
+   "takeaway": "A closet tracker charges active fees but holds a portfolio so close to its index that it can barely beat it after costs.",
+   "a": "A closet tracker is a fund marketed and priced as actively managed whose holdings nonetheless sit very close to its benchmark index. Its returns before charges will be close to the index's, so after an active charge of, say, 0.9% against a tracker's 0.1%, it is almost certain to lag a tracker by roughly the fee difference, without the potential upside that justifies paying for active management. Fund selectors spot them using active share, the percentage of the portfolio that differs from the index, where a low figure means the fund is mostly the index, and tracking error, how widely its returns vary around the benchmark's. European and UK regulators have investigated closet tracking because investors are paying for something they are not getting. The wider point is that the product choice is not simply active or passive but how active: a genuinely active fund should look different from its index, which also means it will sometimes lag it badly.",
+   "diagram": "spectrum('Index tracker', 'High conviction', [('Tracker', 0.04, 'blue'), ('Closet tracker', 0.22, 'amber'), ('Smart beta', 0.45, 'blue'), ('Active', 0.7, 'green'), ('Concentrated', 0.95, 'green')], title='HOW FAR FROM THE INDEX?')",
+   "points": [
+    "Priced as active but holds close to the index: 0.9% versus 0.1% means near-certain lag.",
+    "Spotted with low active share and low tracking error.",
+    "Regulators investigated; the real question is how active, not active or passive."
+   ]
+  },
+  {
+   "id": "awmfunds.18",
+   "q": "What is a smart beta fund as a product, and what should a fund selector check before using one?",
+   "takeaway": "A smart beta fund tracks a rules-based index built to tilt towards a factor; judge the rules, the cost of following them and how much of the record is real.",
+   "a": "A smart beta fund tracks an index weighted not by company size but by a published rule designed to tilt towards a factor, a characteristic such as cheapness or low volatility that has been rewarded in the past. Because a rule replaces a manager's judgement, charges usually sit between a plain tracker and an active fund. Choosing one means checking what the label hides. First, the rules: two funds both called value can define cheapness differently and hold quite different shares. Second, the cost of following them: indices that rebalance often create high turnover, the buying and selling of holdings, and trading costs that the published index ignores. Third, the track record: many indices launch with years of back-tested history, a simulation of how the rule would have done, and rules chosen because they looked good in hindsight often disappoint once live. Fourth, unintended exposures, such as a low-volatility fund concentrated in a few defensive sectors. Finally, crowding: when money floods into one factor, its future edge may shrink. Smart beta remains an active bet against the market index and can lag it for years.",
+   "points": [
+    "Follows a published rule tilting to factors like cheapness or low volatility; mid-range charges.",
+    "Check rule definitions, turnover costs, back-tested records, sector concentrations, crowding.",
+    "Remains an active bet that can lag for years."
+   ]
+  },
+  {
+   "id": "awmfunds.19",
+   "q": "How does a wealth manager decide which active funds to put on its approved list?",
+   "takeaway": "Fund selectors judge the people, process, portfolio, performance and price, and the firm behind them, rather than past returns alone.",
+   "a": "Past performance on its own is a weak guide, because short records are dominated by luck and style: a growth manager looks brilliant whenever growth shares are in favour. Fund selectors instead build a case across several areas, often summarised as the Ps. People: who makes the decisions, how experienced they are, and whether they are incentivised to stay. Process: a clear, repeatable way of picking investments that the team actually follows. Portfolio: whether the holdings match the stated process, and how concentrated and liquid they are. Performance: return and risk against the benchmark and peers over full market cycles, and whether it is explained by the process or by a lucky tilt. Price: whether the charges leave enough of the expected excess return for the client. Selectors also assess the parent firm's stability and culture and its operational controls. Approval is followed by regular manager meetings and monitoring, with clear triggers for review, such as the lead manager leaving.",
+   "diagram": "flow(['People', 'Process', 'Portfolio', 'Performance', 'Price'], title='WHAT A FUND SELECTOR CHECKS')",
+   "points": [
+    "Short records are mostly luck and style, so past performance alone is weak.",
+    "The Ps: people, process, portfolio, performance over cycles, price.",
+    "Also parent stability and controls; then monitor with triggers like manager departure."
+   ]
+  },
+  {
+   "id": "awmfunds.20",
+   "q": "Why might an investment trust trade at a persistently wide discount, and what can its board do about it?",
+   "takeaway": "Discounts reflect weak demand, doubts about NAV or poor performance; boards respond with buybacks, tenders, fee cuts or a vote on the trust's future.",
+   "a": "Common causes are weak recent performance, a sector out of favour, high charges, a small trust that is costly to trade, heavy gearing in a falling market, and scepticism about the NAV itself, which matters for trusts holding private companies or property valued only periodically. The board, acting for shareholders, has several tools. It can buy back shares below NAV. Take a trust with 100m shares and NAV of 100p that buys back 10m shares at 85p: it spends £8.5m, leaving £91.5m of assets over 90m shares, so NAV per share rises to about 101.7p for everyone who remains, and the buying adds demand. It can run a tender offer letting shareholders exit near NAV, or adopt a formal discount control policy. It can cut fees, change manager or strategy, or put a continuation vote to shareholders, a resolution on whether the trust should carry on, which can lead to a merger or a wind-up returning cash at close to NAV.",
+   "diagram": "waterfall(('NAV before', 100), [('Cash paid out', -8.5, 'amber')], ('NAV after', 91.5), title='BUYBACK OF 10M SHARES AT 85P, £M')",
+   "points": [
+    "Causes: weak performance, unloved sector, high fees, small size, gearing, NAV scepticism.",
+    "Buyback 10m of 100m at 85p: £91.5m over 90m shares lifts NAV to about 101.7p.",
+    "Also tender offers, discount policy, fee cuts, manager change, continuation votes."
+   ]
+  },
+  {
+   "id": "awmfunds.21",
+   "q": "Why does a UK investor care whether an offshore fund has UK reporting fund status?",
+   "takeaway": "Gains on offshore funds without reporting status are taxed as income rather than as capital gains, which is usually far more expensive outside a wrapper.",
+   "a": "Many funds and most ETFs sold in the UK are domiciled abroad, commonly in Ireland or Luxembourg, under the European UCITS rules for retail funds. For a UK taxpayer holding one outside an ISA or pension, the tax treatment depends on whether the fund has reporting fund status with HMRC. A reporting fund reports its income each year, investors pay income tax on their share of that income whether or not it is paid out, and any gain when they sell is taxed as a capital gain, at capital gains tax rates and with the annual exempt amount available. If the fund lacks reporting status, the whole gain on sale is treated as an offshore income gain and taxed at the investor's income tax rate, which for a higher-rate taxpayer is considerably more. Inside an ISA or pension none of this matters, because income and gains are sheltered. That is why advisers check the status before recommending an offshore fund for a general investment account.",
+   "points": [
+    "Many UK-sold funds are domiciled in Ireland or Luxembourg under UCITS.",
+    "Reporting status: income taxed yearly, gains at CGT rates with annual exempt amount.",
+    "Without it, gains are offshore income gains taxed as income; ISAs and pensions shelter both."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "awmfunds.t1",
+   "q": "Explain why an investment trust's share price can move away from its NAV while an OEIC's price cannot.",
+   "a": "An OEIC is open-ended: it creates units when investors buy and cancels them when they sell, always at a price based on NAV, the value of its assets less liabilities, so the price cannot drift from the holdings. An investment trust is closed-ended, a listed company with a fixed number of shares. Investors trade those shares with each other on the exchange, so the price reflects supply and demand. Weak demand pushes it to a discount to NAV and strong demand to a premium, and that gap adds an extra source of return and risk.",
+   "key": [
+    "open-ended",
+    "closed-ended",
+    "NAV",
+    "discount"
+   ],
+   "ideas": [
+    {
+     "idea": "An OEIC is open-ended, creating and cancelling units as investors buy and sell.",
+     "match": [
+      [
+       "open ended"
+      ],
+      [
+       "creat",
+       "unit"
+      ],
+      [
+       "cancel"
+      ],
+      [
+       "issue",
+       "new"
+      ],
+      [
+       "units",
+       "created"
+      ]
+     ]
+    },
+    {
+     "idea": "OEIC dealing is always at a price based on NAV, so it cannot drift from the holdings.",
+     "match": [
+      [
+       "nav"
+      ],
+      [
+       "net asset"
+      ],
+      [
+       "value of",
+       "assets"
+      ],
+      [
+       "underlying"
+      ],
+      [
+       "holdings"
+      ]
+     ]
+    },
+    {
+     "idea": "An investment trust is closed-ended, a listed company with a fixed number of shares traded between investors.",
+     "match": [
+      [
+       "closed ended"
+      ],
+      [
+       "fixed number"
+      ],
+      [
+       "listed"
+      ],
+      [
+       "exchange"
+      ],
+      [
+       "each other"
+      ],
+      [
+       "another investor"
+      ],
+      [
+       "stock market"
+      ]
+     ]
+    },
+    {
+     "idea": "Its price follows supply and demand, giving discounts or premiums that add extra return and risk.",
+     "match": [
+      [
+       "discount"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "supply",
+       "demand"
+      ],
+      [
+       "demand"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfunds.t2",
+   "q": "How is an ETF's market price kept in line with the value of what it holds?",
+   "a": "ETF shares are created and cancelled in large blocks by authorised participants, specialist trading firms. If the ETF trades above its NAV, they buy the underlying securities, swap them with the fund for new ETF shares in a creation and sell those shares, adding supply that pushes the price down. If it trades below NAV, they buy ETF shares and hand them back in a redemption for the underlying basket, which they sell. This arbitrage keeps the price close to NAV in normal markets, though the gap can widen in stress.",
+   "key": [
+    "authorised participants",
+    "creation",
+    "redemption",
+    "arbitrage"
+   ],
+   "ideas": [
+    {
+     "idea": "Authorised participants, specialist trading firms, create and cancel ETF shares in large blocks.",
+     "match": [
+      [
+       "authori"
+      ],
+      [
+       "participant"
+      ],
+      [
+       "market maker"
+      ],
+      [
+       "large block"
+      ],
+      [
+       "specialist"
+      ]
+     ]
+    },
+    {
+     "idea": "If the ETF trades above NAV, they deliver the underlying securities for new shares and sell them.",
+     "match": [
+      [
+       "creation"
+      ],
+      [
+       "create"
+      ],
+      [
+       "above nav"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "new shares"
+      ],
+      [
+       "new etf"
+      ]
+     ]
+    },
+    {
+     "idea": "If it trades below NAV, they buy ETF shares and redeem them for the underlying basket.",
+     "match": [
+      [
+       "redemption"
+      ],
+      [
+       "redeem"
+      ],
+      [
+       "below nav"
+      ],
+      [
+       "discount"
+      ],
+      [
+       "hand",
+       "back"
+      ],
+      [
+       "basket"
+      ]
+     ]
+    },
+    {
+     "idea": "This arbitrage keeps the price close to NAV normally, though the gap can widen in stress.",
+     "match": [
+      [
+       "arbitrage"
+      ],
+      [
+       "profit",
+       "gap"
+      ],
+      [
+       "close to nav"
+      ],
+      [
+       "in line"
+      ],
+      [
+       "stress"
+      ],
+      [
+       "widen"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfunds.t3",
+   "q": "Why do seemingly small differences in fund charges matter so much to a long-term saver?",
+   "a": "Charges are taken every year from a growing pot, so they compound just as returns do, and each pound paid away also loses its future growth. Over 30 years, a 6% gross return becomes a 5% net return after 1% of charges, and the final pot is about a quarter smaller. The full cost includes the fund's OCF, transaction costs, the platform fee and any advice fee, so the investor should compare the net return after all of them, and pay higher charges only where they buy something worth more.",
+   "key": [
+    "compound",
+    "OCF",
+    "platform",
+    "net return"
+   ],
+   "ideas": [
+    {
+     "idea": "Charges compound like returns because they are taken every year from a growing pot.",
+     "match": [
+      [
+       "compound"
+      ],
+      [
+       "growing pot"
+      ],
+      [
+       "every year"
+      ],
+      [
+       "each year"
+      ],
+      [
+       "annual",
+       "charge"
+      ]
+     ]
+    },
+    {
+     "idea": "Each pound paid away also loses its future growth.",
+     "match": [
+      [
+       "future growth"
+      ],
+      [
+       "lost growth"
+      ],
+      [
+       "loses",
+       "growth"
+      ],
+      [
+       "never grow"
+      ],
+      [
+       "opportunity cost"
+      ]
+     ]
+    },
+    {
+     "idea": "Over 30 years, 1% charges cut a 6% return to 5% and leave a pot about a quarter smaller.",
+     "match": [
+      [
+       "quarter"
+      ],
+      [
+       "30 years"
+      ],
+      [
+       "thirty years"
+      ],
+      [
+       "smaller",
+       "pot"
+      ],
+      [
+       "much less"
+      ],
+      [
+       "142"
+      ]
+     ]
+    },
+    {
+     "idea": "Count the full cost (OCF, transaction, platform and advice fees) and compare net returns.",
+     "match": [
+      [
+       "ocf"
+      ],
+      [
+       "ongoing charge"
+      ],
+      [
+       "platform"
+      ],
+      [
+       "advice fee"
+      ],
+      [
+       "net return"
+      ],
+      [
+       "transaction cost"
+      ],
+      [
+       "after",
+       "charges"
+      ],
+      [
+       "all",
+       "costs"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfunds.t4",
+   "q": "What is a liquidity mismatch in a fund, and why does structure matter for property and private assets?",
+   "a": "A liquidity mismatch arises when a fund offers daily dealing but holds assets that take months to sell. If many investors redeem at once, an open-ended fund must sell assets quickly at poor prices or suspend dealing, trapping investors, as several UK property funds did in 2016 and 2020. A closed-ended investment trust avoids this because its capital is permanent: leavers sell shares to other investors and the portfolio is untouched, with stress showing up as a wider discount rather than forced sales.",
+   "key": [
+    "liquidity mismatch",
+    "daily dealing",
+    "suspend",
+    "closed-ended"
+   ],
+   "ideas": [
+    {
+     "idea": "A liquidity mismatch is offering daily dealing while holding assets that take months to sell.",
+     "match": [
+      [
+       "mismatch"
+      ],
+      [
+       "daily"
+      ],
+      [
+       "months"
+      ],
+      [
+       "illiquid"
+      ],
+      [
+       "slow",
+       "sell"
+      ],
+      [
+       "hard to sell"
+      ]
+     ]
+    },
+    {
+     "idea": "Mass redemptions force fire sales at poor prices or a suspension that traps investors.",
+     "match": [
+      [
+       "suspend"
+      ],
+      [
+       "fire sale"
+      ],
+      [
+       "poor price"
+      ],
+      [
+       "forced",
+       "sell"
+      ],
+      [
+       "trap"
+      ],
+      [
+       "gate"
+      ],
+      [
+       "redeem"
+      ],
+      [
+       "redemption"
+      ]
+     ]
+    },
+    {
+     "idea": "UK property funds suspended dealing in 2016 and 2020.",
+     "match": [
+      [
+       "2016"
+      ],
+      [
+       "2020"
+      ],
+      [
+       "property fund"
+      ],
+      [
+       "brexit"
+      ],
+      [
+       "referendum"
+      ],
+      [
+       "covid"
+      ],
+      [
+       "pandemic"
+      ]
+     ]
+    },
+    {
+     "idea": "A closed-ended investment trust has permanent capital, so stress shows as a wider discount, not forced sales.",
+     "match": [
+      [
+       "closed ended"
+      ],
+      [
+       "investment trust"
+      ],
+      [
+       "permanent"
+      ],
+      [
+       "discount"
+      ],
+      [
+       "other investors"
+      ],
+      [
+       "untouched"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfunds.t5",
+   "q": "How would you judge whether an active fund is worth its higher fee?",
+   "a": "First check it is genuinely active: a high active share, meaning the holdings differ substantially from the index, rules out a closet tracker charging active fees for index-like returns. Then assess the people and the process, whether the portfolio matches the stated approach, and whether long-run performance against the benchmark and peers comes from that process rather than a lucky style tilt. Finally weigh the expected excess return against the fees, since the fund must beat a cheap tracker after all costs to earn its place.",
+   "key": [
+    "active share",
+    "closet tracker",
+    "process",
+    "fees"
+   ],
+   "ideas": [
+    {
+     "idea": "Check it is genuinely active with a high active share, ruling out a closet tracker.",
+     "match": [
+      [
+       "active share"
+      ],
+      [
+       "closet"
+      ],
+      [
+       "differ",
+       "index"
+      ],
+      [
+       "different",
+       "index"
+      ],
+      [
+       "hug"
+      ],
+      [
+       "genuinely active"
+      ]
+     ]
+    },
+    {
+     "idea": "Assess the people and whether there is a clear, repeatable process the portfolio actually follows.",
+     "match": [
+      [
+       "people"
+      ],
+      [
+       "process"
+      ],
+      [
+       "team"
+      ],
+      [
+       "manager",
+       "experience"
+      ],
+      [
+       "philosophy"
+      ],
+      [
+       "approach"
+      ]
+     ]
+    },
+    {
+     "idea": "Check long-run performance against benchmark and peers comes from the process, not a lucky style tilt.",
+     "match": [
+      [
+       "luck"
+      ],
+      [
+       "style"
+      ],
+      [
+       "peer"
+      ],
+      [
+       "benchmark"
+      ],
+      [
+       "long term",
+       "perform"
+      ],
+      [
+       "track record"
+      ],
+      [
+       "full cycle"
+      ],
+      [
+       "market cycle"
+      ]
+     ]
+    },
+    {
+     "idea": "Weigh the expected excess return against fees: it must beat a cheap tracker after all costs.",
+     "match": [
+      [
+       "fee"
+      ],
+      [
+       "charge"
+      ],
+      [
+       "after",
+       "costs"
+      ],
+      [
+       "tracker"
+      ],
+      [
+       "passive"
+      ],
+      [
+       "net of"
+      ],
+      [
+       "excess return"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

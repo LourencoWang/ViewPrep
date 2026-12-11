@@ -1,0 +1,589 @@
+{
+ "id": "stbonds",
+ "tag": "Bond maths",
+ "name": "Bond maths",
+ "description": "Pricing bonds, yields, clean and dirty prices, duration, DV01 and convexity, with worked numbers.",
+ "intro": "Rates and credit interviews nearly always include some bond maths, and the questions are designed to be done with a pen or in your head. This deck builds the toolkit from first principles. It starts with pricing a bond as discounted cash flows and the inverse link between price and yield, then covers yield to maturity and its assumptions, premium and discount bonds, current yield, zero-coupon bonds, accrued interest, and compounding conventions. It then moves to the risk measures traders use every day: Macaulay and modified duration, DV01 and hedging with it, convexity and its sign, floating-rate notes, pricing off a spot curve and the limits of duration.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "stbonds.01",
+   "q": "What is a bond, and why is its price the present value of its cash flows?",
+   "takeaway": "A bond is a promise of fixed future payments; its fair price is what those payments are worth today, discounted at the return investors require.",
+   "a": "A bond is a loan sold as a security. The issuer, a government or company, borrows money and promises to pay a fixed coupon, the annual interest, and to repay the face value, also called nominal or par, usually £100 per bond, at maturity. A three-year bond with a 5% coupon pays £5 at the end of years one and two and £105 at the end of year three. Since money today can be invested to earn interest, a pound received in the future is worth less than a pound now. So the fair price of the bond is the sum of each payment divided by (1 + r) raised to the power of the number of years until it arrives, where r is the yield investors require for this risk and maturity. This is called discounting. If investors require exactly 5%, the bond is worth exactly £100. Every bond calculation on a trading desk, from price to duration to hedging, rests on this one idea.",
+   "diagram": "bars([('Year 1', 5, 'blue'), ('Year 2', 5, 'blue'), ('Year 3', 105, 'amber')], title='CASH FLOWS OF A 3-YEAR 5% BOND PER £100', unit='')",
+   "points": [
+    "Coupons plus face value at maturity are the bond's cash flows.",
+    "Each is divided by (1 + r) to the power of its year.",
+    "At a 5% required yield, a 5% coupon bond is worth exactly £100."
+   ]
+  },
+  {
+   "id": "stbonds.02",
+   "q": "What is the price of a three-year bond with a 6% annual coupon when its yield is 5%?",
+   "takeaway": "Discount each cash flow at 5%: 5.71 + 5.44 + 91.57 = 102.72. A coupon above the yield means a price above par.",
+   "a": "The price is about 102.72 per 100 of face value. The bond pays £6, £6 and £106. Discounting at 5%: 6 ÷ 1.05 = 5.71; 6 ÷ 1.05² = 6 ÷ 1.1025 = 5.44; 106 ÷ 1.05³ = 106 ÷ 1.157625 = 91.57. Adding them gives 102.72. The intuition: the bond pays 6% a year when the market only requires 5%, so investors will pay more than £100 for it. The extra £2.72 is roughly the present value of the extra 1% a year for three years, slightly less than 3 because those extra payments arrive in the future. Pricing it at 100 uses the coupon rate as the discount rate. Adding 3 points for the three extra coupons ignores discounting, giving 103.00, and 97.28 gets the direction wrong, treating a high coupon as making the bond cheaper. On a desk, bond prices are always quoted per 100 of face value, so a price of 102.72 on £10m nominal means paying £10.272m, before accrued interest.",
+   "diagram": "table(['Year', 'Cash flow', 'Discount factor', 'Present value'], [['1', '6', '1 ÷ 1.05', '5.71'], ['2', '6', '1 ÷ 1.05²', '5.44'], ['3', '106', '1 ÷ 1.05³', '91.57'], ['Total', '', '', '102.72']], widths=[80, 100, 140, 120], title='PRICING A 3-YEAR 6% BOND AT A 5% YIELD')",
+   "choices": [
+    "100.00",
+    "103.00",
+    "102.72",
+    "97.28"
+   ],
+   "answer": 2,
+   "points": [
+    "6/1.05 + 6/1.05² + 106/1.05³ = 5.71 + 5.44 + 91.57 = 102.72.",
+    "Coupon above yield means price above par.",
+    "Traps: 100 uses the coupon rate; 103 ignores discounting."
+   ]
+  },
+  {
+   "id": "stbonds.03",
+   "q": "What is yield to maturity, and what does it assume?",
+   "takeaway": "Yield to maturity is the single discount rate that makes a bond's cash flows equal its price; it assumes you hold to maturity and reinvest coupons at that same rate.",
+   "a": "Yield to maturity, or YTM, is the one interest rate which, used to discount all of a bond's remaining payments, gives exactly its current market price. It is the bond's internal rate of return, the annual return you earn if you buy at today's price. It lets traders compare bonds with different coupons and maturities on a common scale, which is why bonds are often quoted by yield rather than price. A bond trading at 102.72 with three years left and a 6% coupon has a YTM of 5%, as the pricing calculation shows. YTM is found by trial and error, or with a calculator or spreadsheet, because there is no simple formula once there are several cash flows. It rests on assumptions. You must hold the bond to maturity, since selling early exposes you to whatever the price is then. The issuer must pay in full and on time. And each coupon must be reinvested at the same yield, which rarely happens exactly, so the realised return can differ from the YTM. That risk is called reinvestment risk.",
+   "points": [
+    "The single discount rate that equates cash flows to price.",
+    "Lets bonds with different coupons and maturities be compared.",
+    "Assumes holding to maturity, no default and reinvestment at the same yield."
+   ]
+  },
+  {
+   "id": "stbonds.04",
+   "q": "Why do bond prices fall when yields rise?",
+   "takeaway": "A bond's payments are fixed, so if the market demands a higher return, the only way to deliver it is a lower price today.",
+   "a": "A bond's cash flows are fixed when it is issued. If market yields rise, say because the central bank raises rates, new bonds offer higher coupons, and nobody will pay the old price for an existing bond paying less. Its price must fall until its yield to maturity matches the new market yield. Mathematically, the price is a sum of fixed payments divided by (1 + y) raised to powers; increasing y increases every denominator and lowers the price. The effect is strongest for long-dated bonds, because their payments are discounted over more years. A 30-year zero-coupon bond, which pays only £100 at maturity, is worth 41.20 at a 3% yield, 30.83 at 4% and 23.14 at 5%. Notice that the curve is not a straight line: each rise in yield cuts the price by less in pounds than the previous one. That curvature is called convexity. For a trader, this inverse relationship is the foundation of all rates risk: being long bonds means you lose when yields rise.",
+   "diagram": "line([('30-year zero price', [55.21, 41.20, 30.83, 23.14, 17.41, 13.14, 9.94], 'blue')], ['2%', '3%', '4%', '5%', '6%', '7%', '8%'], title='PRICE OF A 30-YEAR ZERO PER £100 BY YIELD', h=190)",
+   "points": [
+    "Fixed payments mean higher required yields can only come from lower prices.",
+    "Long bonds move most: 30-year zero 41.20, 30.83, 23.14 at 3%, 4%, 5%.",
+    "The curve bends: that is convexity."
+   ]
+  },
+  {
+   "id": "stbonds.05",
+   "q": "When does a bond trade above, at or below par, and what is pull to par?",
+   "takeaway": "Coupon above yield means a premium, equal means par, below means a discount; as maturity approaches, the price drifts towards 100.",
+   "a": "Par is 100, the face value. A bond trades at a premium, above 100, when its coupon is higher than the market yield, because it pays more than investors currently require. It trades at par when coupon equals yield, and at a discount, below 100, when its coupon is lower than the yield. Take a ten-year bond at a 5% yield: with a 2% coupon it is worth 76.83, with a 5% coupon exactly 100, with an 8% coupon 123.17. As time passes and the bond nears maturity, its price moves towards 100, because at maturity the holder receives exactly the face value. This is pull to par. If yields stay the same, the premium bond loses a little value each year and the discount bond gains a little. That does not mean premium bonds are bad investments: the higher coupons compensate for the gradual loss of price. Low-coupon discount bonds can, however, suit taxpayers in some countries, because the price gain can be taxed more lightly than income.",
+   "diagram": "table(['Ten-year bond', 'Coupon', 'Yield', 'Price'], [['Discount', '2%', '5%', '76.83'], ['Par', '5%', '5%', '100.00'], ['Premium', '8%', '5%', '123.17']], widths=[140, 100, 100, 100], title='SAME YIELD, DIFFERENT COUPONS')",
+   "points": [
+    "Coupon above yield: premium; equal: par; below: discount.",
+    "At a 5% yield, ten-year 2%, 5%, 8% coupons price 76.83, 100, 123.17.",
+    "Prices drift to 100 as maturity nears."
+   ]
+  },
+  {
+   "id": "stbonds.06",
+   "q": "What is current yield, and why does it differ from yield to maturity?",
+   "takeaway": "Current yield is the annual coupon divided by price; it ignores the gain or loss as the price pulls to par, so it understates YTM for discount bonds.",
+   "a": "Current yield is the simplest measure of a bond's income: annual coupon divided by clean price. A bond with a 4% coupon trading at 95 has a current yield of 4 ÷ 95 = 4.21%. It tells an investor how much income they receive each year on the money invested, which is why income-focused investors quote it. But it misses something important. If that bond has five years left, the holder also gains 5 points as the price rises from 95 to 100 at maturity. Yield to maturity captures this, and for this bond it is about 5.16%, well above the current yield. For a premium bond the reverse holds: the price falls towards par, so yield to maturity is below the current yield. Only for a bond at par are coupon rate, current yield and yield to maturity all equal. Traders use yield to maturity for comparing value; current yield is mainly a quick income measure, and confusing the two leads to wrong comparisons between high and low coupon bonds.",
+   "points": [
+    "Current yield = coupon ÷ price: 4 ÷ 95 = 4.21%.",
+    "YTM adds the pull to par: about 5.16% over five years here.",
+    "Equal only for a bond at par."
+   ]
+  },
+  {
+   "id": "stbonds.07",
+   "q": "What is the price of a five-year zero-coupon bond yielding 4%?",
+   "takeaway": "A zero pays only its face value at maturity, so its price is 100 ÷ 1.04⁵ = 82.19.",
+   "a": "The price is 82.19. A zero-coupon bond, or zero, pays no coupons at all; it is bought at a discount and pays £100 at maturity, so the whole return comes from the price rising to par. Its price is simply the present value of that one payment: 100 ÷ (1.04)⁵. Since 1.04⁵ = 1.2167, the price is 100 ÷ 1.2167 = 82.19. Subtracting 4 points a year, giving 80.00, uses simple rather than compound interest. Dividing by 1.20, giving 83.33, also ignores compounding. Multiplying by 0.96 five times, giving 81.54, discounts at the wrong rate, because 1 ÷ 1.04 is 0.9615, not 0.96. Zeros matter for three reasons. They are the building blocks of pricing, since any bond is a bundle of zeros, one for each payment. Governments' bonds can be split into separate zeros, known as strips. And with no coupons to reinvest, a zero's duration equals its maturity, so it is the most rate-sensitive bond for its maturity, which makes long zeros popular with pension funds matching distant liabilities.",
+   "choices": [
+    "80.00",
+    "82.19",
+    "83.33",
+    "81.54"
+   ],
+   "answer": 1,
+   "points": [
+    "100 ÷ 1.04⁵ = 100 ÷ 1.2167 = 82.19.",
+    "Traps: 80.00 and 83.33 ignore compounding; 81.54 discounts at 0.96.",
+    "A zero's duration equals its maturity."
+   ]
+  },
+  {
+   "id": "stbonds.08",
+   "q": "What is accrued interest, and what is the difference between a clean and a dirty price?",
+   "takeaway": "The dirty price is what the buyer pays: the clean, quoted price plus the coupon interest earned since the last payment date.",
+   "a": "Coupons are paid on fixed dates, usually twice a year for gilts, but bonds trade every day. If you sell halfway between coupon dates, you have earned half a coupon, yet the next full coupon will go to the buyer. To compensate you, the buyer pays accrued interest, the share of the next coupon that has built up since the last one. Bond prices are quoted clean, excluding accrued interest, and the cash that changes hands is the dirty price, also called the full or invoice price: clean plus accrued. Take a bond with a 4% annual coupon paid semi-annually, so £2 every six months per 100, quoted at a clean price of 98, three months into a six-month period. Accrued interest is 2 × 3/6 = 1.00, so the buyer pays 99.00 per 100. Markets quote clean prices because the dirty price jumps down on each coupon date as the coupon is paid out, which would make price charts misleading. Real day counts, such as actual days over actual days in the period, are used in practice.",
+   "diagram": "formula([('Clean price\\n98.00', 'blue'), '+', ('Accrued\\n2 × 3/6 = 1.00', 'amber')], ('Dirty price\\npaid: 99.00', 'green'), title='WHAT THE BUYER ACTUALLY PAYS')",
+   "points": [
+    "Dirty = clean + accrued; the buyer pays dirty.",
+    "Example: 98 + 2 × 3/6 = 99.00 per 100.",
+    "Clean prices avoid the drop on each coupon date."
+   ]
+  },
+  {
+   "id": "stbonds.09",
+   "q": "Why does compounding frequency matter when comparing bond yields?",
+   "takeaway": "A yield quoted with semi-annual compounding is not directly comparable with an annual one: 5% semi-annual equals about 5.06% annually.",
+   "a": "Gilts and US Treasuries pay coupons twice a year, and their yields are usually quoted on a semi-annual basis: a 5% yield means 2.5% every six months. Many euro government bonds pay annually and quote annual yields. These are not the same. Earning 2.5% every six months and reinvesting it gives 1.025 × 1.025 = 1.050625 after a year, an effective annual yield of about 5.06%. So a gilt yielding 5% semi-annual is roughly equivalent to an annual-pay bond yielding 5.06%, a difference of about six basis points, or hundredths of a percentage point, which is large by trading standards. Converting the other way, an annual yield of 5% is about 4.94% semi-annual. When traders compare bonds across markets or price swaps against bonds, they convert yields to the same compounding basis first. In interviews, the point to make is that yields are only comparable when they are expressed on the same basis, and that the gap grows as yields rise.",
+   "points": [
+    "5% semi-annual: 1.025² = 1.050625, about 5.06% annual.",
+    "A gap of about six basis points matters to traders.",
+    "Convert to the same basis before comparing."
+   ]
+  },
+  {
+   "id": "stbonds.10",
+   "q": "Calculate the Macaulay duration of a three-year 5% annual coupon bond priced at par.",
+   "takeaway": "Macaulay duration is the present-value-weighted average time to each payment: 285.94 ÷ 100 = 2.86 years.",
+   "a": "The Macaulay duration is about 2.86 years. It measures, on average, how long you wait to get your money back, with each payment weighted by its present value. At a 5% yield, the payments are worth 5 ÷ 1.05 = 4.76 in year one, 5 ÷ 1.05² = 4.54 in year two and 105 ÷ 1.05³ = 90.70 in year three, totalling 100. Multiply each present value by its time: 4.76 × 1 = 4.76, 4.54 × 2 = 9.07 and 90.70 × 3 = 272.11, which sum to 285.94. Divide by the price, 100, to get 2.86 years. It is less than the three-year maturity because the coupons arrive earlier. For a zero-coupon bond there are no early payments, so Macaulay duration equals maturity. The measure was introduced to describe a bond's timing, but its real use on a desk comes from the closely related modified duration, which turns it into a price sensitivity. Traders rarely compute it by hand; interviewers ask to check you understand what it means.",
+   "diagram": "table(['Year', 'Cash flow', 'PV at 5%', 'PV × year'], [['1', '5', '4.76', '4.76'], ['2', '5', '4.54', '9.07'], ['3', '105', '90.70', '272.11'], ['Total', '', '100.00', '285.94']], widths=[80, 110, 120, 130], title='MACAULAY DURATION: 285.94 ÷ 100 = 2.86 YEARS')",
+   "points": [
+    "Weight each payment's time by its present value.",
+    "4.76 × 1 + 4.54 × 2 + 90.70 × 3 = 285.94; ÷ 100 = 2.86 years.",
+    "Coupons pull it below maturity; a zero's equals maturity."
+   ]
+  },
+  {
+   "id": "stbonds.11",
+   "q": "A bond priced at 100 has a modified duration of 7. If its yield rises by 50bp, roughly what happens to its price?",
+   "takeaway": "Percentage price change ≈ −modified duration × change in yield: −7 × 0.5% = −3.5%, so the price falls to about 96.50.",
+   "a": "The price falls about 3.5%, to roughly 96.50. Modified duration converts Macaulay duration into a sensitivity: modified duration = Macaulay duration ÷ (1 + yield per period). It gives the approximate percentage change in price for a one percentage point change in yield, with the opposite sign. Here, a 50 basis point rise is 0.5 percentage points, so the price change is −7 × 0.5% = −3.5%, and 100 × (1 − 0.035) = 96.50. Common slips are getting the sign wrong, since prices fall when yields rise; treating 50bp as a full 1%, which gives −7.0%; or writing −0.35% by misplacing the decimal. A duration of 7 means, roughly, that each 1% rise in yields costs 7% of the bond's value. The estimate is a straight-line approximation: for larger moves it slightly overstates losses and understates gains, because of convexity. For the three-year par bond with a Macaulay duration of 2.86 years at 5%, modified duration is 2.86 ÷ 1.05 = 2.72.",
+   "diagram": "formula([('Modified\\nduration 7', 'blue'), '×', ('Yield change\\n+0.5%', 'amber')], ('Price change\\n−3.5%: to 96.50', 'green'), title='DURATION AS A PRICE SENSITIVITY')",
+   "choices": [
+    "+3.5%",
+    "−0.35%",
+    "−7.0%",
+    "−3.5%"
+   ],
+   "answer": 3,
+   "points": [
+    "−7 × 0.5% = −3.5%, so 100 becomes about 96.50.",
+    "Modified duration = Macaulay ÷ (1 + yield).",
+    "A straight-line estimate; convexity adjusts it for bigger moves."
+   ]
+  },
+  {
+   "id": "stbonds.12",
+   "q": "What makes one bond's duration longer than another's?",
+   "takeaway": "Duration rises with maturity and falls with higher coupons and higher yields, because each changes how much value sits in distant payments.",
+   "a": "Duration measures how far in the future a bond's value lies, so anything that pushes value later lengthens it. Longer maturity is the biggest driver: a 30-year bond has far more distant cash flow than a 2-year one. A lower coupon also lengthens duration, because less value arrives early and more sits in the final repayment. At a 5% yield, a ten-year zero has a Macaulay duration of 10.0 years, a ten-year 2% coupon bond about 9.0, a 5% coupon bond about 8.1 and an 8% coupon bond about 7.5. A lower yield lengthens duration slightly too, because distant payments are discounted less heavily and so carry more weight: the ten-year 5% coupon bond has a duration of about 8.3 years at a 3% yield and about 7.9 at 7%. These patterns matter for traders choosing hedges or expressing views. A pension fund wanting maximum sensitivity to long yields buys long, low-coupon bonds or zeros; an investor wanting to reduce rate risk shortens maturity or moves to floating-rate notes.",
+   "diagram": "hbars([('Ten-year zero', 10.0, 'ink', ''), ('2% coupon', 9.0, 'blue', ''), ('5% coupon', 8.1, 'blue', ''), ('8% coupon', 7.5, 'amber', '')], title='MACAULAY DURATION AT A 5% YIELD, YEARS', unit=' yrs')",
+   "points": [
+    "Longer maturity, lower coupon and lower yield all lengthen duration.",
+    "Ten-year durations at 5%: zero 10.0, 2% 9.0, 5% 8.1, 8% 7.5 years.",
+    "Investors choose bonds for the rate sensitivity they want."
+   ]
+  },
+  {
+   "id": "stbonds.13",
+   "q": "What is the DV01 of £10m nominal of a bond priced at 100 with a modified duration of 8?",
+   "takeaway": "DV01 is the value change for a one basis point move in yield: £10m × 8 × 0.0001 = £8,000.",
+   "a": "The DV01 is £8,000. DV01, the dollar value of a basis point, also called PV01 in sterling markets, is how much a position's value changes when its yield moves by one basis point, 0.01%. It is the main way traders measure and limit interest rate risk, because it is in money rather than percentages and can be added across positions. The calculation: market value × modified duration × 0.0001. Market value is £10m × 100/100 = £10m; £10m × 8 = £80m; times 0.0001 gives £8,000. So if the yield rises 1bp the holder loses about £8,000, and a 10bp rise costs about £80,000. Using 1% instead of 0.01% gives £800,000, and slipping a decimal place either way gives £80,000 or £800. Use the dirty market value, not the face value, when the price is far from 100: at a price of 90, the DV01 would be £7,200. Desks report DV01 by maturity bucket because yields at different maturities do not move by the same amount.",
+   "choices": [
+    "£8,000",
+    "£800",
+    "£80,000",
+    "£800,000"
+   ],
+   "answer": 0,
+   "points": [
+    "£10m × 8 × 0.0001 = £8,000 per basis point.",
+    "A 10bp move is about £80,000.",
+    "Use market value, not face value, when price is far from 100."
+   ]
+  },
+  {
+   "id": "stbonds.14",
+   "q": "How would you hedge the interest rate risk on £10m of a corporate bond with a DV01 of £8,000?",
+   "takeaway": "Sell government bonds with the same DV01: if the gilt's DV01 is £640 per £1m, sell £12.5m. The hedge removes rate risk, not credit risk.",
+   "a": "Hedging rate risk means adding a position that gains when the bond loses from a change in yields. The usual hedge is a short position in a liquid government bond or futures contract of similar maturity, sized so that the DV01s match rather than the nominal amounts. Say a ten-year gilt has a DV01 of £640 per £1m nominal, because its price is 100 and modified duration 6.4. To offset £8,000 of DV01 you sell £8,000 ÷ £640 = 12.5 lots of £1m, or £12.5m of the gilt. If gilt and corporate yields both rise 10bp, the bond loses about £80,000 and the short gilt gains about £80,000. Selling £10m to match nominal would leave the position under-hedged. What remains is the credit spread risk: if the company's spread over gilts widens, the bond falls while the gilt does not. That is the risk a credit trader is paid to manage. The hedge also assumes the two yields move together, which is only approximately true, and it needs rebalancing as durations change over time.",
+   "points": [
+    "Match DV01s, not nominals: £8,000 ÷ £640 = £12.5m of gilts.",
+    "A parallel 10bp rise then nets to roughly zero.",
+    "Credit spread risk and basis risk remain."
+   ]
+  },
+  {
+   "id": "stbonds.15",
+   "q": "What is convexity, and why do bondholders value it?",
+   "takeaway": "Convexity is the curvature of the price-yield line: prices rise more when yields fall than they drop when yields rise by the same amount.",
+   "a": "Duration treats the link between price and yield as a straight line, but it is a curve that bends towards the origin. That curvature is convexity. Take a 30-year zero-coupon bond yielding 4%, priced at 30.83. Its modified duration is 30 ÷ 1.04 = 28.8, so duration predicts a 28.8% move for a one percentage point change in either direction. In fact, if yields fall to 3% the price rises to 41.20, a gain of 33.6%, and if yields rise to 5% the price falls to 23.14, a loss of 25.0%. The gain is bigger than duration predicts and the loss smaller. That asymmetry is valuable: a holder of a convex bond does better than a straight-line estimate in both directions, more so when yields are volatile. Convexity is greatest for long-dated, low-coupon bonds. Because it is valuable, markets price it in, so very convex long bonds tend to yield slightly less than they otherwise would. Traders who are long convexity benefit from big moves; those short it lose.",
+   "diagram": "hbars([('Yields fall 1%', 33.6, 'green', 'actual gain'), ('Duration estimate', 28.8, 'faint', 'either way'), ('Yields rise 1%', 25.0, 'amber', 'actual loss')], title='30-YEAR ZERO AT 4%: PRICE CHANGE, %', unit='%')",
+   "points": [
+    "Thirty-year zero at 4%: −100bp gives +33.6%, +100bp gives −25.0%.",
+    "Duration predicts ±28.8% either way.",
+    "Long, low-coupon bonds are most convex and yield slightly less for it."
+   ]
+  },
+  {
+   "id": "stbonds.16",
+   "q": "A bond has modified duration 7.72 and convexity 75. Estimate its price change if yields rise by 1%.",
+   "takeaway": "Add the convexity term to the duration estimate: −7.72% + ½ × 75 × (0.01)² = −7.72% + 0.375% ≈ −7.35%.",
+   "a": "The estimated change is about −7.35%. The full approximation is: percentage price change ≈ −modified duration × Δy + ½ × convexity × (Δy)², with Δy the change in yield as a decimal. The duration term is −7.72 × 0.01 = −7.72%. The convexity term is 0.5 × 75 × 0.0001 = 0.00375, or +0.375%. The total is −7.345%, about −7.35%. These are the figures for a ten-year 5% annual coupon bond yielding 5%, and repricing it exactly at 6% gives 92.64, a fall of 7.36%, so the estimate is very close. The convexity term is always positive for an ordinary bond, so it reduces losses and adds to gains. Subtracting it, a sign error, gives about −8.10%. Ignoring it leaves −7.72%. Forgetting the half gives −6.97%. Note that the convexity term grows with the square of the yield change, so it barely matters for a 10bp move but becomes significant for moves of 1% or more, which is why it matters most in volatile markets.",
+   "choices": [
+    "−8.10%",
+    "−7.35%",
+    "−7.72%",
+    "−6.97%"
+   ],
+   "answer": 1,
+   "points": [
+    "−7.72% + 0.5 × 75 × 0.0001 = −7.35%; exact repricing gives −7.36%.",
+    "Traps: −8.10% subtracts it, −7.72% ignores it, −6.97% drops the half.",
+    "The convexity term grows with the square of the move."
+   ]
+  },
+  {
+   "id": "stbonds.17",
+   "q": "What is negative convexity, and which bonds have it?",
+   "takeaway": "Bonds the issuer can repay early, such as callable bonds and mortgage securities, gain little when yields fall, because repayment caps their price.",
+   "a": "An ordinary bond's price curve bends upwards, so it gains more than it loses for equal moves in yield. Some bonds behave the other way. A callable bond gives the issuer the right to repay early at a set price, often 100. If yields fall well below its coupon, the issuer will call it and refinance more cheaply, so investors will not pay much above the call price: gains are capped while losses when yields rise are not. Mortgage-backed securities, bonds paid from pools of home loans, behave similarly because homeowners refinance when rates fall, returning money just when it can only be reinvested at lower yields, and repay slowly when rates rise, lengthening the bond when that hurts. This is negative convexity. Investors are compensated with a higher yield, effectively for having sold an option to the issuer or borrowers. Holders of such bonds often hedge by buying options or adjusting duration hedges frequently, and their hedging can amplify moves in government bond markets when rates move sharply.",
+   "diagram": "split('POSITIVE CONVEXITY', ['Ordinary fixed-rate bond', 'Gains more than it loses', 'Benefits from volatility', 'Yields a little less'], 'NEGATIVE CONVEXITY', ['Callable or mortgage bond', 'Gains capped near call price', 'Hurt by volatility', 'Pays extra yield'])",
+   "points": [
+    "Callable and mortgage bonds have capped upside as yields fall.",
+    "Investors have effectively sold an option, so earn extra yield.",
+    "Their hedging can amplify sharp rate moves."
+   ]
+  },
+  {
+   "id": "stbonds.18",
+   "q": "Why does a floating-rate note have almost no interest rate duration?",
+   "takeaway": "Its coupon resets to market rates every few months, so its price returns close to par at each reset; duration is roughly the time to the next reset.",
+   "a": "A floating-rate note, or FRN, pays a coupon that resets periodically to a benchmark short-term rate plus a fixed margin, for example the overnight sterling rate SONIA compounded over each quarter plus 0.5%. If market rates rise, the next coupons rise with them, so the investor is not stuck with a below-market payment the way a fixed-rate bondholder is. At each reset date the note is worth roughly par, provided the issuer's credit quality has not changed, because it will pay exactly the market rate from then on. Between resets only the current coupon is fixed, so the interest rate duration is about the time to the next reset: under 0.25 years for a quarterly note, compared with about 4.5 years for a five-year fixed bond. FRNs still carry credit risk: if the issuer's credit worsens, the fixed margin becomes too low and the price falls, so they have meaningful spread duration. They suit investors, such as banks and money funds, who want income without much rate risk.",
+   "points": [
+    "Coupons reset to market rates, so the price returns near par.",
+    "Rate duration is about the time to the next reset, under 0.25 years.",
+    "Credit risk, and so spread duration, remains."
+   ]
+  },
+  {
+   "id": "stbonds.19",
+   "q": "Why do traders price bonds off a curve of zero-coupon rates rather than a single yield?",
+   "takeaway": "Each payment date has its own market interest rate, so discounting each cash flow at its own zero rate gives a consistent price across bonds.",
+   "a": "Yield to maturity uses one rate for every cash flow, but money due in one year and money due in ten years are not worth the same rate in the market. A zero-coupon rate, or spot rate, is the yield on a single payment at one date. A desk builds a curve of these from liquid bonds, a process called bootstrapping, and prices every bond by discounting each payment at the spot rate for its date. Say the one-year spot rate is 4% and the two-year is 5%. A two-year bond with a 5% annual coupon is worth 5 ÷ 1.04 + 105 ÷ 1.05² = 4.81 + 95.24 = 100.05. Its yield to maturity is about 4.98%, a blend of the two spot rates weighted towards the larger final payment. Using spot rates lets traders compare bonds fairly: if a bond trades cheaper than the curve implies, it may be good value, or there may be a reason such as poor liquidity. Swaps, futures and forward rates are all priced off the same idea.",
+   "diagram": "table(['Year', 'Cash flow', 'Spot rate', 'Present value'], [['1', '5', '4%', '4.81'], ['2', '105', '5%', '95.24'], ['Price', '', '', '100.05']], widths=[90, 110, 110, 130], title='PRICING A 2-YEAR 5% BOND OFF SPOT RATES')",
+   "points": [
+    "Each cash flow is discounted at its own spot rate.",
+    "5 ÷ 1.04 + 105 ÷ 1.05² = 4.81 + 95.24 = 100.05.",
+    "Bonds cheap or rich to the curve signal value or a reason."
+   ]
+  },
+  {
+   "id": "stbonds.20",
+   "q": "What are the limits of duration as a measure of interest rate risk?",
+   "takeaway": "Duration assumes a small, parallel shift in one yield; real curves twist, large moves add convexity, and spreads move separately.",
+   "a": "Duration and DV01 answer one question: what happens if all yields move by a small, equal amount? Real markets break each assumption. Curves rarely shift in parallel: two-year yields might fall 20bp while 30-year yields rise 5bp, so a portfolio that looks hedged on total DV01 can still lose. Desks handle this with key rate durations, or bucketed DV01, measuring sensitivity to each maturity separately, say 2, 5, 10 and 30 years. Large moves bring convexity into play, so the straight-line estimate becomes inaccurate. Duration also changes over time and as yields move, so hedges must be rebalanced. For bonds with embedded options, such as callables, cash flows themselves change with rates, and an effective duration from a pricing model is needed. And duration covers only the government yield component: a corporate bond also has spread duration, sensitivity to its credit spread, which can move in the opposite direction to government yields in a sell-off. Knowing these limits is what separates using a number from understanding it.",
+   "points": [
+    "Curves twist: use key rate or bucketed DV01.",
+    "Large moves need convexity; hedges need rebalancing.",
+    "Callables need effective duration; spreads add separate risk."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stbonds.t1",
+   "q": "Explain why bond prices and yields move in opposite directions, and why long bonds move more.",
+   "a": "A bond's coupons and repayment are fixed, so its price is those payments discounted at the market yield. If yields rise, each payment is discounted more heavily and the price falls, because the only way a fixed set of payments can offer a higher return is through a lower price. Long-dated bonds have payments further in the future, discounted over more years, so they have higher duration and move more for the same change in yield.",
+   "key": [
+    "fixed",
+    "discounted",
+    "duration",
+    "long-dated"
+   ],
+   "ideas": [
+    {
+     "idea": "Payments are fixed, so a higher return needs a lower price.",
+     "match": [
+      [
+       "fixed"
+      ],
+      [
+       "lower price"
+      ]
+     ]
+    },
+    {
+     "idea": "Price is cash flows discounted at the yield.",
+     "match": [
+      [
+       "discount"
+      ],
+      [
+       "present value"
+      ]
+     ]
+    },
+    {
+     "idea": "Long bonds have more distant payments and higher duration.",
+     "match": [
+      [
+       "duration"
+      ],
+      [
+       "further in the future"
+      ],
+      [
+       "more years"
+      ],
+      [
+       "long dated"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stbonds.t2",
+   "q": "What is the difference between clean and dirty prices, and why are bonds quoted clean?",
+   "a": "The dirty price, also called the full or invoice price, is what the buyer actually pays: the clean price plus accrued interest, the part of the next coupon earned by the seller since the last coupon date. Bonds are quoted clean because the dirty price drops on each coupon date when the coupon is paid, which would make price movements misleading; the clean price shows market moves only.",
+   "key": [
+    "accrued interest",
+    "dirty price",
+    "coupon date",
+    "clean price"
+   ],
+   "ideas": [
+    {
+     "idea": "Dirty price is what the buyer pays.",
+     "match": [
+      [
+       "dirty price"
+      ],
+      [
+       "full price"
+      ],
+      [
+       "invoice price"
+      ]
+     ]
+    },
+    {
+     "idea": "Dirty equals clean plus accrued interest.",
+     "match": [
+      [
+       "accrued interest"
+      ],
+      [
+       "clean price plus"
+      ]
+     ]
+    },
+    {
+     "idea": "Accrued is the coupon earned by the seller since the last coupon.",
+     "match": [
+      [
+       "since the last coupon"
+      ],
+      [
+       "earned by the seller"
+      ],
+      [
+       "coupon date"
+      ]
+     ]
+    },
+    {
+     "idea": "Clean quotes avoid the drop on coupon dates.",
+     "match": [
+      [
+       "drops"
+      ],
+      [
+       "misleading"
+      ],
+      [
+       "market moves only"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stbonds.t3",
+   "q": "Define Macaulay duration, modified duration and DV01, and how they relate.",
+   "a": "Macaulay duration is the present-value-weighted average time to a bond's cash flows, in years. Modified duration equals Macaulay duration divided by one plus the yield per period, and gives the approximate percentage price change for a one percentage point change in yield. DV01 converts this to money: market value times modified duration times 0.0001, the change in value for a one basis point move in yield, which traders use to size hedges and limits.",
+   "key": [
+    "weighted average",
+    "modified duration",
+    "basis point",
+    "market value"
+   ],
+   "ideas": [
+    {
+     "idea": "Macaulay is the PV-weighted average time to cash flows.",
+     "match": [
+      [
+       "weighted average"
+      ],
+      [
+       "average time"
+      ]
+     ]
+    },
+    {
+     "idea": "Modified duration is Macaulay over one plus yield; it gives percentage price sensitivity.",
+     "match": [
+      [
+       "modified duration"
+      ],
+      [
+       "percentage price change"
+      ],
+      [
+       "divided by one plus"
+      ]
+     ]
+    },
+    {
+     "idea": "DV01 is the money change for a one basis point move.",
+     "match": [
+      [
+       "dv01"
+      ],
+      [
+       "basis point"
+      ],
+      [
+       "0 0001"
+      ]
+     ]
+    },
+    {
+     "idea": "DV01 is used to size hedges and limits.",
+     "match": [
+      [
+       "hedge"
+      ],
+      [
+       "limits"
+      ],
+      [
+       "market value"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stbonds.t4",
+   "q": "What is convexity, and why is positive convexity valuable to an investor?",
+   "a": "Convexity is the curvature of the price-yield relationship. Duration assumes a straight line, but for an ordinary bond the curve bends so that prices rise more when yields fall than they drop when yields rise by the same amount. A holder therefore does better than the duration estimate in both directions, especially when yields are volatile. Because it is valuable, very convex bonds tend to yield slightly less. Callable and mortgage bonds have negative convexity.",
+   "key": [
+    "curvature",
+    "straight line",
+    "volatile",
+    "negative convexity"
+   ],
+   "ideas": [
+    {
+     "idea": "Convexity is the curvature of the price-yield curve.",
+     "match": [
+      [
+       "curvature"
+      ],
+      [
+       "curve bends"
+      ]
+     ]
+    },
+    {
+     "idea": "Prices rise more than they fall for equal yield moves.",
+     "match": [
+      [
+       "rise more"
+      ],
+      [
+       "asymmetr"
+      ],
+      [
+       "better than the duration"
+      ]
+     ]
+    },
+    {
+     "idea": "It is most valuable when yields are volatile, so convex bonds yield less.",
+     "match": [
+      [
+       "volatile"
+      ],
+      [
+       "yield slightly less"
+      ]
+     ]
+    },
+    {
+     "idea": "Callable and mortgage bonds have negative convexity.",
+     "match": [
+      [
+       "negative convexity"
+      ],
+      [
+       "callable"
+      ],
+      [
+       "mortgage"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stbonds.t5",
+   "q": "How would you hedge the interest rate risk of a corporate bond position, and what risk would remain?",
+   "a": "Calculate the position's DV01, then sell a liquid government bond or futures contract of similar maturity in an amount whose DV01 matches, not the same nominal. For example, £8,000 of DV01 against a gilt with £640 per £1m means selling £12.5m. A parallel move in yields then roughly nets to zero. What remains is credit spread risk, plus basis risk because the two yields do not move exactly together, and the hedge needs rebalancing.",
+   "key": [
+    "DV01",
+    "government bond",
+    "credit spread",
+    "rebalancing"
+   ],
+   "ideas": [
+    {
+     "idea": "Measure the position's DV01.",
+     "match": [
+      [
+       "dv01"
+      ],
+      [
+       "pv01"
+      ]
+     ]
+    },
+    {
+     "idea": "Sell government bonds or futures sized to match DV01, not nominal.",
+     "match": [
+      [
+       "government bond"
+      ],
+      [
+       "futures"
+      ],
+      [
+       "not the same nominal"
+      ],
+      [
+       "12 5m"
+      ]
+     ]
+    },
+    {
+     "idea": "Credit spread risk remains.",
+     "match": [
+      [
+       "credit spread"
+      ],
+      [
+       "spread risk"
+      ]
+     ]
+    },
+    {
+     "idea": "Basis risk and the need for rebalancing.",
+     "match": [
+      [
+       "basis risk"
+      ],
+      [
+       "rebalanc"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

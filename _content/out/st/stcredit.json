@@ -1,0 +1,665 @@
+{
+ "id": "stcredit",
+ "tag": "Credit",
+ "name": "Credit trading",
+ "description": "Credit spreads, ratings, default and recovery, CDS and indices, the basis, and how credit desks make markets.",
+ "intro": "Credit desks trade the risk that companies fail to pay their debts, through corporate bonds, credit default swaps and credit indices. Interviews test whether you understand what a spread pays for, can turn a spread into a default probability or a loss on a position, and know how a CDS works. This deck covers investment grade and high yield, what drives spreads, recovery, the credit triangle, spread duration and the main spread measures, then credit default swaps, upfront payments, credit events, indices and index defaults. It ends with fallen angels, bond liquidity, how desks make markets, the credit cycle, the CDS-bond basis, CDS curves and why a bond is like a short put.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "stcredit.01",
+   "q": "What does a credit trading desk trade, and what is a credit spread?",
+   "takeaway": "Credit desks trade the risk that borrowers fail to pay; the credit spread is the extra yield over a government bond that pays investors for that risk.",
+   "a": "Credit trading covers corporate bonds, loans, credit default swaps and credit indices: instruments whose value depends on whether a borrower, usually a company, pays its debts. A corporate bond's yield can be split into two parts. The first is the yield on a government bond of the same maturity, treated as free of default risk, which moves with interest rates. The second is the credit spread, the extra yield investors demand for lending to the company instead. If a five-year gilt, a UK government bond, yields 4.0% and the company's five-year bond yields 5.5%, the spread is 1.5%, or 150 basis points, where a basis point is a hundredth of a percentage point. Credit traders focus mainly on the spread, because the interest-rate part is easy to hedge with government bonds or swaps. A widening spread means investors see more risk or want more pay for it, and bond prices fall; tightening means the opposite. Credit is a large business for banks because companies borrow heavily in bond markets and investors want to trade that debt.",
+   "diagram": "formula([('5-year gilt\\nyield 4.0%', 'blue'), '+', ('Credit spread\\n1.5% (150bp)', 'amber')], ('Corporate bond\\nyield 5.5%', 'green'), title='WHAT A CORPORATE BOND YIELD IS MADE OF')",
+   "points": [
+    "Products: corporate bonds, loans, CDS and credit indices.",
+    "Yield = government yield + credit spread: 4.0% + 1.5% = 5.5%.",
+    "Rates risk is hedged away, so traders focus on spread."
+   ]
+  },
+  {
+   "id": "stcredit.02",
+   "q": "What is the difference between investment grade and high yield, and why does the line between them matter?",
+   "takeaway": "Ratings of BBB− and above are investment grade, below are high yield; many investors may only hold the former, so the boundary drives prices.",
+   "a": "Credit rating agencies grade borrowers' ability to repay, from AAA, the strongest, through AA, A and BBB, then BB, B, CCC and below, with plus and minus notches. Ratings of BBB− and above are investment grade (IG); BB+ and below are high yield (HY), also called junk or sub-investment grade. The split matters because many investors, such as insurers, some pension funds and IG bond funds, are limited by their rules or capital requirements to investment grade, so the two markets have different buyers. IG spreads are lower, say around 1-2% in normal markets, IG bonds trade largely on spread and interest-rate moves, and default is rare. HY spreads are much wider, often 3-6% or more, default is a real risk, and HY bonds behave more like equity, moving with company results and stock markets. That is why HY bonds are often quoted in price, such as 92.5 per 100 of face value, while IG bonds are quoted as a spread over government bonds. HY bonds also often let the issuer repay early.",
+   "diagram": "table(['', 'Investment grade', 'High yield'], [['Ratings', 'AAA to BBB−', 'BB+ and below'], ['Typical spread', 'Around 1-2%', 'Often 3-6%+'], ['Quoted as', 'Spread over govts', 'Price, e.g. 92.5'], ['Key risk', 'Rates and spread', 'Default'], ['Main buyers', 'Insurers, pensions', 'HY and hedge funds']], title='TWO CREDIT MARKETS (ILLUSTRATIVE SPREADS)', widths=[120, 160, 160])",
+   "points": [
+    "BBB− and above is investment grade; BB+ and below is high yield.",
+    "Many insurers and pension funds may hold only investment grade.",
+    "High yield trades more like equity and is often quoted in price."
+   ]
+  },
+  {
+   "id": "stcredit.03",
+   "q": "What makes up a credit spread, and what makes spreads widen or tighten?",
+   "takeaway": "A spread pays for expected default losses, a risk premium for bearing uncertainty and a liquidity premium; all three rise when the economy or sentiment turns.",
+   "a": "Investors demand a spread for three reasons. The first is expected loss: the chance of default multiplied by the share of money lost if it happens. The second is a risk premium, because defaults bunch together in recessions, exactly when investors can least afford losses, so they want paying for bearing that uncertainty, not just the average loss. The third is a liquidity premium, because corporate bonds are harder to sell quickly than government bonds. In an illustrative 150 basis point spread, expected loss might be 40, the risk premium 70 and liquidity 40: most of a typical investment-grade spread is not expected default at all. Spreads widen when the economy weakens, when a company borrows more relative to its earnings, when results disappoint, when markets become fearful and when there is heavy new issuance or money leaving bond funds. They tighten when growth is solid, when investors have cash to put to work and when central banks buy corporate bonds. Interviewers like candidates who separate fundamentals from technicals, meaning supply and demand.",
+   "diagram": "waterfall(('Expected\\nloss', 40), [('Risk\\npremium', 70, 'blue'), ('Liquidity\\npremium', 40, 'amber')], ('Spread', 150), title='AN ILLUSTRATIVE 150BP SPREAD, BP')",
+   "points": [
+    "Expected loss, risk premium and liquidity premium.",
+    "Most of an investment-grade spread is not expected default.",
+    "Fundamentals: growth, leverage, results. Technicals: issuance, fund flows."
+   ]
+  },
+  {
+   "id": "stcredit.04",
+   "q": "What determines how much investors recover when a company defaults?",
+   "takeaway": "Recovery depends mostly on seniority and security: secured lenders are paid first from the assets, subordinated creditors later, and equity usually gets nothing.",
+   "a": "When a company defaults, its creditors are repaid from whatever its assets and business are worth, in order of priority. Secured lenders, typically banks and loan investors with a claim on specific assets, come first and often recover most of their money. Senior unsecured bondholders come next, with recoveries that have historically averaged somewhere around 30-50%, across a very wide range. Subordinated bondholders, who agreed to be paid after senior creditors, recover less, and shareholders come last and are usually wiped out. Recovery also depends on the industry and the economy: companies with hard assets such as property or equipment tend to recover more than service or technology companies whose value lies in their people, and recoveries are lower in recessions, when many companies fail at once and buyers for their assets are scarce. In credit derivatives, 40% is the standard recovery assumption for senior unsecured debt, which is why that figure appears in so many interview questions.",
+   "points": [
+    "Order: secured lenders, senior unsecured, subordinated, then equity.",
+    "Hard assets recover more; recessions push recoveries down.",
+    "40% is the standard senior unsecured assumption in CDS."
+   ]
+  },
+  {
+   "id": "stcredit.05",
+   "q": "A bond trades at a spread of 300bp and recovery on default is expected to be 40%. Roughly what annual default probability does that imply?",
+   "takeaway": "Spread ≈ default probability × loss given default, so default probability ≈ 3% ÷ 60% = 5% a year, ignoring risk and liquidity premiums.",
+   "a": "About 5% a year. If a bond defaults, investors typically recover part of their money; with 40% recovery they lose 60%, the loss given default. The spread needs to cover expected losses: each year, probability of default × 60% must roughly equal the 3% spread. So default probability ≈ 3% ÷ 0.6 = 5%. This shortcut is called the credit triangle, and traders use it in both directions: a 2% default probability with 40% recovery implies a spread of about 1.2%, or 120bp. Dividing by the recovery rate instead of the loss gives 7.5%; ignoring recovery gives 3%; multiplying by 60% gives 1.8%. The answer is a risk-neutral probability, the one implied by market prices, which is higher than historical default rates would suggest because spreads also pay for risk and illiquidity. A BB-rated bond trading at 300bp does not mean one in twenty such companies will default each year; historically far fewer have.",
+   "diagram": "formula([('Spread\\n3.0%', 'blue'), '÷', ('Loss if default\\n1 − 40% = 60%', 'amber')], ('Default prob.\\n≈ 5% a year', 'green'), title='THE CREDIT TRIANGLE')",
+   "choices": [
+    "7.5%",
+    "5%",
+    "1.8%",
+    "3%"
+   ],
+   "answer": 1,
+   "points": [
+    "3% ÷ (1 − 40%) = 5% a year.",
+    "Reverse: 2% × 60% = 1.2%, a 120bp spread.",
+    "Market-implied probabilities exceed historical default rates."
+   ]
+  },
+  {
+   "id": "stcredit.06",
+   "q": "You hold £10m of a bond with spread duration 5. If its spread widens by 40bp, roughly how much do you lose?",
+   "takeaway": "Loss ≈ notional × spread duration × change in spread: £10m × 5 × 0.40% = £200,000. The CS01 is £5,000 per basis point.",
+   "a": "About £200,000. Spread duration measures the percentage change in a bond's price for a one percentage point change in its spread: with spread duration 5, a 1% widening cuts the price by about 5%. A 40 basis point widening is 0.40%, so the price falls about 5 × 0.40% = 2%, and 2% of £10m is £200,000. Traders usually think in CS01, the change in value for a one basis point move in spread: £10m × 5 × 0.01% = £5,000 per basis point, so 40bp costs 40 × £5,000 = £200,000. Reading 40bp as 4% gives £2m and as 0.04% gives £20,000; stopping at the CS01 gives £5,000. For a fixed-rate bond, spread duration is close to its ordinary interest-rate duration, which is why longer bonds lose more when spreads widen. A floating-rate note has almost no interest-rate duration but still has spread duration, because its fixed margin over the benchmark rate does not reset when market spreads change.",
+   "diagram": "formula([('CS01: £10m × 5\\n× 0.01% = £5,000', 'blue'), '×', ('Widening\\n40bp', 'amber')], ('Loss\\n£200,000', 'green'), title='SPREAD DURATION IN PRACTICE')",
+   "choices": [
+    "£20,000",
+    "£2,000,000",
+    "£5,000",
+    "£200,000"
+   ],
+   "answer": 3,
+   "points": [
+    "Price change ≈ 5 × 0.40% = 2%, or £200,000.",
+    "CS01 = £10m × 5 × 0.01% = £5,000 per basis point.",
+    "Floating-rate notes have spread duration but little rate duration."
+   ]
+  },
+  {
+   "id": "stcredit.07",
+   "q": "What are G-spread, Z-spread and asset swap spread, and why do credit traders use them?",
+   "takeaway": "All measure a bond's extra yield, against different benchmarks: government bonds for the G-spread, the swap curve for the Z-spread and asset swap spread.",
+   "a": "A spread only means something against a benchmark, and credit desks use several. The G-spread is the bond's yield minus the yield of a government bond of the same maturity: simple and intuitive, and the basis of sterling quotes against gilts. The Z-spread, or zero-volatility spread, is the constant amount that must be added to every point of the swap curve, the market's curve of interest rate swap rates, for the bond's discounted cash flows to equal its price; it uses the whole curve rather than one point. The asset swap spread is the margin over a floating rate that an investor earns by buying the bond and swapping its fixed coupons into floating payments through an interest rate swap. Banks and many hedge funds fund themselves at floating rates, so for them asset swap spreads are the natural measure, and they are the right comparison with CDS spreads. For bonds the issuer can repay early, traders use the option-adjusted spread, which strips out the value of that call option.",
+   "points": [
+    "G-spread: yield minus a same-maturity government bond yield.",
+    "Z-spread: constant spread over the whole swap curve.",
+    "Asset swap spread: floating margin earned; compare it with CDS."
+   ]
+  },
+  {
+   "id": "stcredit.08",
+   "q": "How does a credit default swap work?",
+   "takeaway": "The protection buyer pays a regular premium; if the reference company defaults, the seller pays par minus recovery. It works like insurance on a company's debt.",
+   "a": "A credit default swap (CDS) is a contract in which one party, the protection buyer, pays a regular premium to the other, the protection seller, in return for compensation if a named borrower, the reference entity, suffers a credit event such as bankruptcy or failing to pay its debts. The premium is quoted as an annual spread on the notional and paid quarterly. Say the buyer takes £10m of five-year protection at 100 basis points: it pays £100,000 a year, £25,000 a quarter. If the company defaults and its bonds are worth 40% of face value, the seller pays the buyer £10m × (1 − 40%) = £6m, the loss on the bonds. If there is no default, the seller simply keeps the premiums. The buyer need not own the company's bonds, which lets investors bet against a company's credit, or hedge a loan, without trading the bonds. Contracts run to standard quarterly dates, and five years is the most traded maturity.",
+   "diagram": "split('Protection buyer', ['Pays 100bp a year on £10m', '= £25,000 a quarter', 'Is short the credit'], 'Protection seller', ['Receives the premiums', 'On default pays 100% − recovery', 'At 40% recovery: £6m', 'Is long the credit'])",
+   "points": [
+    "£10m at 100bp costs £100,000 a year, paid quarterly.",
+    "On default at 40% recovery the seller pays £6m.",
+    "The buyer need not own the bonds; five years is the main maturity."
+   ]
+  },
+  {
+   "id": "stcredit.09",
+   "q": "Why is selling CDS protection economically similar to owning the bond, and why might an investor prefer the CDS?",
+   "takeaway": "Both earn a spread and lose par minus recovery on default; the CDS does it without cash, funding or having to find the bond.",
+   "a": "An investor who buys a company's bond for cash earns the credit spread on top of a risk-free rate and loses roughly par minus recovery if the company defaults. A protection seller earns the CDS premium and pays par minus recovery on default: the same credit exposure, without paying for the bond. So selling protection is being long credit, and buying protection is being short credit. CDS has practical advantages. It needs no cash up front beyond margin, so it is unfunded, which suits investors with high funding costs. It references the company rather than one bond, so a trader can take a view even when the bonds are scarce or illiquid. Shorting a bond requires borrowing it, which can be costly or impossible; buying protection is a cleaner way to bet against a company. Banks buy protection to hedge loans to clients. The two are not identical, though: different funding, contract terms and supply mean their spreads differ, a gap called the basis.",
+   "points": [
+    "Selling protection is long credit; buying protection is short credit.",
+    "CDS is unfunded and references the company, not one bond.",
+    "Easier than shorting a bond; banks use it to hedge loans."
+   ]
+  },
+  {
+   "id": "stcredit.10",
+   "q": "A company's five-year CDS spread is 300bp, the contract's fixed coupon is 100bp and its risky duration is 4.5. What upfront payment changes hands on £10m?",
+   "takeaway": "Upfront ≈ (spread − coupon) × risky duration × notional = 2% × 4.5 × £10m = £900,000, paid by the protection buyer.",
+   "a": "About £900,000, paid by the protection buyer. To make contracts interchangeable, CDS trade with standard coupons, mainly 100bp for investment-grade names and 500bp for high yield, rather than at each company's market spread. The difference is settled as a single payment at the start. Here the market spread is 300bp but the buyer will pay only 100bp a year, so it is underpaying by 200bp a year and must compensate the seller up front. Premiums stop at default, so the value today of 1bp a year is captured by the risky duration, here 4.5. Upfront ≈ (3% − 1%) × 4.5 = 9% of notional, which on £10m is £900,000. Getting the direction wrong has the seller paying; forgetting the risky duration gives £200,000; using the whole 300bp gives £1.35m. If the spread were below the coupon, the seller would pay the buyer instead. Distressed names trade almost entirely on upfront, quoted in points, so traders talk about a name trading at, say, 30 points upfront.",
+   "diagram": "formula([('Spread − coupon\\n300 − 100bp = 2%', 'blue'), '×', ('Risky duration\\n4.5', 'amber')], ('Upfront 9%\\n= £900,000', 'green'), title='CDS UPFRONT ON £10M')",
+   "choices": [
+    "£900,000, seller pays",
+    "£200,000, buyer pays",
+    "£900,000, buyer pays",
+    "£1,350,000, buyer pays"
+   ],
+   "answer": 2,
+   "points": [
+    "(3% − 1%) × 4.5 = 9% of £10m = £900,000.",
+    "The buyer pays because the 100bp coupon is below the 300bp spread.",
+    "£200,000 forgets risky duration; £1.35m uses the whole spread."
+   ]
+  },
+  {
+   "id": "stcredit.11",
+   "q": "What happens to a CDS when the reference company defaults?",
+   "takeaway": "A committee confirms the credit event, an auction sets the recovery price, and protection sellers pay par minus that price, usually in cash.",
+   "a": "Standard CDS contracts list the credit events that trigger a payout, chiefly bankruptcy, failure to pay and, for some contracts, restructuring of the debt on worse terms. When something happens, an industry committee of dealers and investors decides whether it counts, so buyers and sellers do not end up in court over each case. Once a credit event is confirmed, an auction is held in which dealers submit prices for the company's bonds, establishing a single recovery price for all contracts. If the auction sets recovery at 35, a seller of £10m of protection pays the buyer £10m × (100% − 35%) = £6.5m, in cash. The auction replaced physical settlement, where buyers had to deliver actual bonds to receive par, which caused squeezes when outstanding CDS exceeded the bonds available. The buyer also pays the premium accrued since the last payment date. For a credit desk the period around a default is intense: positions in bonds, single-name CDS and indices all have to be settled against the final recovery.",
+   "diagram": "flow(['Credit event\\n(e.g. failure\\nto pay)', 'Committee\\nconfirms', 'Auction sets\\nrecovery: 35', 'Seller pays\\n£10m × 65%\\n= £6.5m'], title='SETTLING £10M OF CDS AFTER A DEFAULT')",
+   "points": [
+    "Triggers: bankruptcy, failure to pay and, in some contracts, restructuring.",
+    "An auction fixes one recovery price for all contracts.",
+    "Recovery of 35 means £6.5m paid on £10m of protection."
+   ]
+  },
+  {
+   "id": "stcredit.12",
+   "q": "What is a CDS index, and why is it the most liquid credit instrument?",
+   "takeaway": "A CDS index bundles protection on a standard basket, such as 125 investment-grade names, into one contract: the quickest way to trade credit as a whole.",
+   "a": "A CDS index is a single contract giving protection on an equally weighted basket of companies. The main investment-grade indices in Europe and North America each contain about 125 companies, and there are high-yield and crossover indices for weaker credits, crossover meaning names near the investment-grade boundary. Each index has a fixed coupon, and the market quotes a spread for the whole basket. New series are launched every six months with updated members, and trading moves to the newest, on-the-run series, an event called the roll. Because one trade covers a whole market, index CDS is far more liquid than single-name CDS or individual bonds, with tight bid/offer spreads and large sizes. Investors use it to hedge a bond portfolio quickly, to express a macro view on credit and to adjust exposure when bonds are hard to trade. Bank credit desks hedge their bond inventories with indices. If a member defaults, it is settled through the usual auction, and the index continues with one fewer name and a smaller notional.",
+   "points": [
+    "About 125 equally weighted names in the main investment-grade indices.",
+    "New series every six months; liquidity moves to the on-the-run series.",
+    "Used for fast hedging, macro views and hedging dealer inventory."
+   ]
+  },
+  {
+   "id": "stcredit.13",
+   "q": "You have sold £100m of protection on a 125-name index. One company defaults with 40% recovery. What do you pay?",
+   "takeaway": "Each name is 1/125 of the notional, £800,000; the seller pays its 60% loss, £480,000, and the index notional falls to £99.2m.",
+   "a": "You pay £480,000. In an equally weighted index each company is 1/125, or 0.8%, of the notional, so the defaulted name accounts for £100m ÷ 125 = £800,000. The protection seller pays par minus recovery on that slice: £800,000 × (1 − 40%) = £480,000. Afterwards the contract continues on the remaining 124 names with the notional reduced to £99.2m, and premiums are paid on the smaller amount. Paying the full £800,000 forgets recovery; £320,000 pays the recovered amount rather than the loss; £4.8m slips a decimal place. For comparison, a seller of £100m of single-name protection on that company would pay £60m. Diversification across 125 names limits the damage from any one default, which is why sellers of index protection worry more about many defaults at once in a recession than about any single company, and why index spreads move with the economic outlook.",
+   "choices": [
+    "£4,800,000",
+    "£800,000",
+    "£320,000",
+    "£480,000"
+   ],
+   "answer": 3,
+   "points": [
+    "£100m ÷ 125 = £800,000 per name.",
+    "£800,000 × 60% = £480,000; notional falls to £99.2m.",
+    "Single-name protection on £100m would have cost £60m."
+   ]
+  },
+  {
+   "id": "stcredit.14",
+   "q": "What is a fallen angel, and why can its spread overshoot around the downgrade?",
+   "takeaway": "A fallen angel is cut from investment grade to high yield; forced selling by investment-grade holders pushes spreads wider than fundamentals justify.",
+   "a": "A fallen angel is a company whose rating falls from investment grade to high yield, for example from BBB− to BB+. That move matters far more than any other one-notch downgrade because of who owns the bonds. Many investment-grade funds, insurers and index trackers must sell, or are penalised for holding high-yield debt, and the bonds drop out of investment-grade indices. Meanwhile high-yield investors may lack room to absorb a large issuer quickly. Selling therefore runs ahead of buying: spreads typically start widening months before, as the market anticipates the downgrade, jump around the event, and then often partly recover as high-yield funds buy bonds that now look cheap for their rating. In an illustrative case the spread goes from 150bp six months before to 320bp at the downgrade, then back to 260bp six months later. Credit desks see big flows in fallen angels, and some investors specialise in buying them. A rising star, upgraded to investment grade, tends to tighten as a larger investor base becomes able to buy.",
+   "diagram": "line([('Spread, bp', [150, 170, 220, 320, 300, 260], 'amber')], ['−6m', '−3m', '−1m', 'Downgrade', '+3m', '+6m'], title='FALLEN ANGEL SPREAD, BP (ILLUSTRATIVE)')",
+   "points": [
+    "BBB− to BB+ forces many investment-grade holders to sell.",
+    "Spreads widen in anticipation, overshoot, then partly recover.",
+    "Illustrative: 150bp to 320bp at downgrade, back to 260bp."
+   ]
+  },
+  {
+   "id": "stcredit.15",
+   "q": "Why are corporate bonds less liquid than shares, and how has trading adapted?",
+   "takeaway": "A company has one share but many bonds, most of which rarely trade, and dealers hold less inventory than before, so electronic and portfolio trading have grown.",
+   "a": "A large company usually has one class of listed shares but may have dozens of bonds outstanding, with different maturities, currencies and terms. Most bonds are bought at issue by long-term investors and held, so many trade only a few times a month. There is no central exchange: bonds trade over the counter, with clients asking dealers for prices. Liquidity therefore depends on dealers' willingness to hold inventory, and since the 2008 financial crisis stricter capital rules have made that more expensive, so banks hold far fewer bonds relative to the size of the market. The market has adapted. Electronic platforms let clients send requests for quote, RFQs, to several dealers at once, and smaller trades are increasingly automated. Portfolio trading lets a client trade hundreds of bonds as one basket at a single price. Credit ETFs and index CDS give quick exposure when individual bonds are hard to trade. Even so, liquidity tends to vanish when it is most needed, in sell-offs, when bid/offer spreads can widen sharply.",
+   "points": [
+    "Dozens of bonds per issuer, mostly held to maturity, traded over the counter.",
+    "Capital rules shrank dealer inventories after 2008.",
+    "RFQ platforms, portfolio trades, ETFs and index CDS fill the gap."
+   ]
+  },
+  {
+   "id": "stcredit.16",
+   "q": "How does a credit desk make markets in corporate bonds?",
+   "takeaway": "The trader prices client requests off fair value, adjusts for inventory and axes, then hedges rates and broad credit risk while working out of the position.",
+   "a": "A client typically sends a request for quote to several dealers at once, say to sell £5m of a seven-year bond. The trader estimates fair value from the bond's recent trades, the issuer's other bonds and comparable companies, and shows a bid as a spread, a few basis points wider than fair value to cover the cost of holding the position. Inventory matters: if the desk already owns a lot of the bond, it bids lower; if it knows of a buyer or is short, it bids higher. Desks publish axes, lists of bonds they would like to buy or sell, to sales teams and clients so that natural offsetting interest is found. Once the bond is on the book, the trader hedges interest-rate risk with government bonds or swaps and may hedge broad credit risk with index CDS, leaving mainly the issuer-specific risk. The bond is funded through repo, borrowing cash against it as collateral. Profit comes from the bid/offer and good inventory management; losses come from being left holding bonds when spreads widen.",
+   "points": [
+    "Price off fair value, then shade for inventory and known interest.",
+    "Axes advertise what the desk wants to buy or sell.",
+    "Hedge rates with government bonds or swaps; broad credit with index CDS."
+   ]
+  },
+  {
+   "id": "stcredit.17",
+   "q": "How do credit spreads behave over the economic cycle?",
+   "takeaway": "Spreads tighten slowly in expansions as defaults stay low and leverage builds, then widen fast in downturns, usually before default rates rise.",
+   "a": "Credit follows a cycle. Early in a recovery, defaults are falling and companies are repairing their balance sheets, so spreads tighten quickly from wide levels. In a mature expansion spreads are tight, investors chase yield and companies borrow more, with weaker covenants, the promises lenders extract to protect themselves, and more aggressive deals such as debt-funded buyouts. When growth slows, spreads widen ahead of actual defaults, because markets anticipate them; by the time default rates peak, spreads have often already started to recover. High yield moves more than investment grade at each stage, and lower ratings more than higher ones. Spreads also tend to rise with equity market volatility, since both reflect fear about company values. For a trader, knowing where you are in the cycle often matters more than any single company's news. Asked whether spreads are tight or wide, the right approach is to compare them with expected defaults and the pay for bearing risk, not just with past levels.",
+   "points": [
+    "Recovery: spreads tighten fast. Late cycle: tight spreads, weak covenants.",
+    "Spreads widen before defaults rise and recover before they peak.",
+    "High yield and lower ratings move most."
+   ]
+  },
+  {
+   "id": "stcredit.18",
+   "q": "What is the CDS-bond basis, and how would you trade a negative basis?",
+   "takeaway": "Basis = CDS spread − bond spread. When negative, buy the bond and buy protection: credit risk is hedged and you earn the gap, if you can fund the bond cheaply.",
+   "a": "In theory, owning a bond and buying CDS protection on the same company removes the credit risk, so the bond's spread over a floating benchmark, usually its asset swap spread or Z-spread, should equal the CDS spread. The difference, CDS spread minus bond spread, is the basis. Suppose the bond's spread is 180bp and the five-year CDS is 150bp: the basis is −30bp. A trader buys the bond, earning 180bp, and buys protection, paying 150bp, keeping 30bp a year with the default risk hedged. The catch is funding: the trade needs cash or repo to hold the bond, and if the trader's funding costs 30bp above the benchmark rate, the profit disappears. That is why the basis goes deeply negative in crises, when funding is scarce and investors are forced to sell bonds. A positive basis can occur when protection is in heavy demand as a hedge, or because a CDS buyer effectively gets the cheapest bond in the auction, an option with value. Basis trades are a classic relative value strategy for hedge funds and bank desks.",
+   "diagram": "formula([('CDS spread\\n150bp', 'blue'), '−', ('Bond spread\\n180bp', 'amber')], ('Basis\\n−30bp', 'green'), title='A NEGATIVE BASIS')",
+   "points": [
+    "180bp bond spread, 150bp CDS: basis −30bp.",
+    "Buy the bond and protection to earn 30bp with default hedged.",
+    "Funding costs decide the profit; crises push the basis negative."
+   ]
+  },
+  {
+   "id": "stcredit.19",
+   "q": "What does the shape of a company's CDS curve tell you?",
+   "takeaway": "A normal CDS curve slopes upwards; an inverted curve, with short protection dearer than long, signals the market sees near-term default risk.",
+   "a": "A CDS curve plots a company's CDS spreads against maturity, from six months to ten years or more. For a healthy company it usually slopes upwards: default within a year is very unlikely, but over ten years much more can go wrong, so longer protection costs more per year. As a company gets into trouble, the short end rises fastest, because the risk is now that it fails soon, perhaps when a large bond falls due and cannot be refinanced. When one-year protection costs more per year than five-year, the curve is inverted, a classic sign of distress: buyers pay up for near-term protection, and if the company survives the danger period its outlook improves. At that stage CDS usually trades on upfront points rather than spread, and bonds trade on price, reflecting expected recovery more than coupons. Traders express views with curve trades, for example selling short-dated protection and buying long-dated if they think the company will survive its next refinancing, which profits if the curve steepens back.",
+   "points": [
+    "Healthy names: upward-sloping curve.",
+    "Inverted curve: near-term default fear, often around a refinancing.",
+    "Curve trades bet on survival through the danger period."
+   ]
+  },
+  {
+   "id": "stcredit.20",
+   "q": "Why is owning a corporate bond like selling a put option on the company?",
+   "takeaway": "Bondholders get at most their coupons and principal but lose if the company's value falls below its debt: limited upside, large downside, like a put seller.",
+   "a": "Think of a company with assets worth 150 and debt of 100 due in one year. If the assets are still worth more than 100 at maturity, bondholders are repaid in full and get no more however well the company does; shareholders keep the rest. If the assets fall to 60, the company defaults and bondholders take the assets, recovering 60. So the bondholder's payoff equals a risk-free 100 minus a put on the company's assets with a strike of 100: in effect the bondholder has sold the shareholders the right to hand over the company instead of paying in full. This view, the basis of structural credit models, explains several things. Spreads widen when the company's value falls or its leverage rises, since the put moves closer to the money. They widen when volatility rises, because puts are worth more, which is why credit spreads and equity volatility move together. And credit has negative skew: small gains most of the time, occasional large losses. It is also why credit and equity desks watch each other's markets closely.",
+   "diagram": "line([('Bondholder payoff', [0, 25, 50, 75, 100, 100, 100], 'blue')], ['0', '25', '50', '75', '100', '125', '150'], title='BONDHOLDER PAYOFF BY ASSET VALUE, DEBT 100')",
+   "points": [
+    "Assets above 100: paid in full. Assets at 60: recover 60.",
+    "Bond = risk-free debt minus a put on the company's assets.",
+    "Higher leverage or volatility widens spreads, as for any short put."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stcredit.t1",
+   "q": "What drives a company's credit spread, and how would you estimate the default probability it implies?",
+   "a": "A credit spread pays investors for expected default losses, a risk premium for bearing uncertainty that peaks in recessions, and a liquidity premium. It widens with weaker growth, higher leverage, poor results, fearful markets and heavy supply. The credit triangle gives a rough implied default probability: spread divided by loss given default, which is one minus recovery. A 300bp spread with 40% recovery implies about 5% a year. That is a risk-neutral figure, higher than historical default rates, because spreads include the risk and liquidity premiums.",
+   "key": [
+    "expected",
+    "liquidity premium",
+    "loss given default",
+    "risk-neutral"
+   ],
+   "ideas": [
+    {
+     "idea": "A spread pays for expected loss, a risk premium and a liquidity premium.",
+     "match": [
+      [
+       "expected default"
+      ],
+      [
+       "expected loss"
+      ],
+      [
+       "risk premium"
+      ],
+      [
+       "liquidity premium"
+      ]
+     ]
+    },
+    {
+     "idea": "Spreads widen with weaker growth, higher leverage, poor results and heavy supply.",
+     "match": [
+      [
+       "leverage"
+      ],
+      [
+       "recession"
+      ],
+      [
+       "weaker growth"
+      ],
+      [
+       "supply"
+      ],
+      [
+       "fearful"
+      ]
+     ]
+    },
+    {
+     "idea": "Implied default probability is roughly spread divided by loss given default.",
+     "match": [
+      [
+       "credit triangle"
+      ],
+      [
+       "loss given default"
+      ],
+      [
+       "one minus recovery"
+      ],
+      [
+       "divided by"
+      ]
+     ]
+    },
+    {
+     "idea": "The result is risk-neutral and exceeds historical default rates.",
+     "match": [
+      [
+       "risk neutral"
+      ],
+      [
+       "historical"
+      ],
+      [
+       "overstate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcredit.t2",
+   "q": "Explain how a credit default swap works from the point of view of a protection seller.",
+   "a": "The protection seller receives a regular premium, quoted as an annual spread on the notional and paid quarterly. In return it promises to pay par minus recovery if the reference company suffers a credit event such as bankruptcy or failure to pay. Recovery is fixed by an auction after the event. Economically the seller is long credit, like owning the bond, but without paying cash up front, so the position is unfunded. Contracts trade with standard coupons, so if the market spread differs from the coupon an upfront payment settles the difference.",
+   "key": [
+    "premium",
+    "par minus recovery",
+    "auction",
+    "long credit"
+   ],
+   "ideas": [
+    {
+     "idea": "The seller receives a quarterly premium quoted as an annual spread.",
+     "match": [
+      [
+       "premium"
+      ],
+      [
+       "quarterly"
+      ],
+      [
+       "annual spread"
+      ]
+     ]
+    },
+    {
+     "idea": "On a credit event it pays par minus recovery.",
+     "match": [
+      [
+       "par minus recovery"
+      ],
+      [
+       "credit event"
+      ],
+      [
+       "bankruptcy"
+      ],
+      [
+       "failure to pay"
+      ]
+     ]
+    },
+    {
+     "idea": "Selling protection is long credit, like an unfunded bond position.",
+     "match": [
+      [
+       "long credit"
+      ],
+      [
+       "owning the bond"
+      ],
+      [
+       "unfunded"
+      ],
+      [
+       "like a bond"
+      ]
+     ]
+    },
+    {
+     "idea": "Standard coupons mean an upfront payment; recovery is set by auction.",
+     "match": [
+      [
+       "upfront"
+      ],
+      [
+       "auction"
+      ],
+      [
+       "standard coupon"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcredit.t3",
+   "q": "What is a fallen angel, and why does its spread move the way it does?",
+   "a": "A fallen angel is a bond downgraded from investment grade to high yield. Many holders, such as insurers, investment-grade funds and index trackers, are forced to sell or face penalties, and the bonds leave investment-grade indices. Because selling runs ahead of buying, spreads tend to widen in anticipation before the downgrade and overshoot around it. High-yield investors then often step in because the bonds look cheap for their new rating, so spreads frequently recover part of the move. Desks see heavy flows, and some investors specialise in buying fallen angels.",
+   "key": [
+    "downgraded",
+    "forced to sell",
+    "indices",
+    "overshoot"
+   ],
+   "ideas": [
+    {
+     "idea": "A fallen angel is downgraded from investment grade to high yield.",
+     "match": [
+      [
+       "downgrade"
+      ],
+      [
+       "investment grade to high yield"
+      ],
+      [
+       "junk"
+      ],
+      [
+       "bbb"
+      ]
+     ]
+    },
+    {
+     "idea": "Investment-grade-only holders are forced to sell.",
+     "match": [
+      [
+       "forced"
+      ],
+      [
+       "must sell"
+      ],
+      [
+       "mandate"
+      ],
+      [
+       "index trackers"
+      ]
+     ]
+    },
+    {
+     "idea": "Spreads widen early and overshoot around the downgrade.",
+     "match": [
+      [
+       "overshoot"
+      ],
+      [
+       "anticipat"
+      ],
+      [
+       "before the downgrade"
+      ],
+      [
+       "widen"
+      ]
+     ]
+    },
+    {
+     "idea": "High-yield buyers step in and spreads partly recover.",
+     "match": [
+      [
+       "recover"
+      ],
+      [
+       "high yield investors"
+      ],
+      [
+       "look cheap"
+      ],
+      [
+       "step in"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcredit.t4",
+   "q": "How would you trade a negative CDS-bond basis, and what are the risks?",
+   "a": "The basis is the CDS spread minus the bond's spread, usually its asset swap spread or Z-spread. If it is negative, say CDS at 150bp and the bond at 180bp, buy the bond and buy CDS protection: the default risk is hedged and you keep about 30bp a year. The main risk is funding: holding the bond requires repo or balance sheet, and if funding costs rise the carry disappears. The basis can also widen further before it converges, causing mark-to-market losses, and the bond and CDS may not pay out identically in a default.",
+   "key": [
+    "asset swap",
+    "protection",
+    "funding",
+    "mark-to-market"
+   ],
+   "ideas": [
+    {
+     "idea": "Basis is the CDS spread minus the bond's asset swap or Z-spread.",
+     "match": [
+      [
+       "minus the bond"
+      ],
+      [
+       "asset swap"
+      ],
+      [
+       "z spread"
+      ],
+      [
+       "basis is"
+      ]
+     ]
+    },
+    {
+     "idea": "Buy the bond and buy protection to hedge default and keep the gap.",
+     "match": [
+      [
+       "buy the bond"
+      ],
+      [
+       "buy cds"
+      ],
+      [
+       "protection"
+      ],
+      [
+       "buy both"
+      ]
+     ]
+    },
+    {
+     "idea": "Funding the bond through repo or balance sheet can eat the profit.",
+     "match": [
+      [
+       "funding"
+      ],
+      [
+       "repo"
+      ],
+      [
+       "balance sheet"
+      ]
+     ]
+    },
+    {
+     "idea": "The basis can widen further before converging, causing mark-to-market losses.",
+     "match": [
+      [
+       "mark to market"
+      ],
+      [
+       "widen further"
+      ],
+      [
+       "converge"
+      ],
+      [
+       "not pay out identically"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcredit.t5",
+   "q": "Why are corporate bonds hard to trade in size, and what tools do dealers and clients use to cope?",
+   "a": "Each issuer may have dozens of bonds, most held to maturity by long-term investors, so many trade rarely and there is no central exchange. Dealers provide liquidity from inventory, but capital rules have made holding bonds more expensive, so inventories are smaller than before the 2008 crisis. Clients now use electronic RFQ platforms to ask several dealers at once, portfolio trading to move hundreds of bonds as one basket, and credit ETFs and index CDS for fast exposure or hedging. Dealers publish axes to find natural buyers and sellers, and hedge their inventory with index CDS.",
+   "key": [
+    "inventory",
+    "RFQ",
+    "portfolio trading",
+    "index CDS"
+   ],
+   "ideas": [
+    {
+     "idea": "Many bonds per issuer, mostly held to maturity, with no central exchange.",
+     "match": [
+      [
+       "dozens of bonds"
+      ],
+      [
+       "rarely"
+      ],
+      [
+       "held to maturity"
+      ],
+      [
+       "no central exchange"
+      ],
+      [
+       "over the counter"
+      ]
+     ]
+    },
+    {
+     "idea": "Capital rules have shrunk dealer inventories.",
+     "match": [
+      [
+       "inventor"
+      ],
+      [
+       "capital rules"
+      ],
+      [
+       "balance sheet"
+      ]
+     ]
+    },
+    {
+     "idea": "Clients use RFQ platforms, portfolio trades and ETFs.",
+     "match": [
+      [
+       "rfq"
+      ],
+      [
+       "portfolio trading"
+      ],
+      [
+       "etf"
+      ],
+      [
+       "electronic"
+      ]
+     ]
+    },
+    {
+     "idea": "Dealers use axes and hedge with index CDS.",
+     "match": [
+      [
+       "axes"
+      ],
+      [
+       "index cds"
+      ],
+      [
+       "hedge"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

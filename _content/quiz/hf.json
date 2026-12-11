@@ -1,0 +1,196 @@
+{
+ "id": "hfquickmaths",
+ "name": "Quick Maths",
+ "track": "hf",
+ "description": "Mental arithmetic for hedge fund interviews: exposure, short P&L, sizing, Sharpe, fees and arbitrage.",
+ "intro": "Hedge fund interviews include arithmetic done out loud, in the language of the desk: exposure, borrow, beta, Sharpe ratios, fees and spreads. Nobody expects a calculator. They expect you to turn a long and a short into a net number without tripping over the sign, to size a position from what you are willing to lose, and to know that a fund down 25% needs 33% to get back. This set works differently from a flip deck. Each question has four answers, and the wrong ones are the mistakes candidates actually make. Whichever you pick, the working appears, along with what each wrong answer got wrong, so a miss teaches as much as a hit. The numbers are round on purpose: the test is method and control, not speed.",
+ "cards": [
+  {
+   "id": "hfquickmaths.01",
+   "q": "A fund runs 150% gross and 30% net exposure on £100m of capital. How big are its long and short books?",
+   "choices": [
+    "£120m long, £30m short",
+    "£90m long, £60m short",
+    "£150m long, £120m short",
+    "£60m long, £90m short"
+   ],
+   "answer": 1,
+   "takeaway": "Gross is longs plus shorts, net is longs minus shorts: add the two and halve to get the long book.",
+   "a": "It is £90m long and £60m short. Gross exposure is the long book plus the short book, a measure of how much the fund has at work in total; net exposure is longs minus shorts, a measure of how much it is betting on the market's direction. Both are quoted as a percentage of capital, so here longs plus shorts are £150m and longs minus shorts are £30m. Add the two and the shorts cancel: twice the long book is £180m, so longs are £90m and shorts £60m. Check it: 90 plus 60 is 150, and 90 minus 60 is 30. The £120m and £30m answer reads the net figure as the short book. £150m and £120m treats gross as if it were the long book alone. £60m long and £90m short gets the sign of net backwards, which would make the fund net short, betting on a fall."
+  },
+  {
+   "id": "hfquickmaths.02",
+   "q": "A fund is long £20m of one bank and short £15m of another. The first rises 10% and the second rises 20%. What is the pair's profit or loss?",
+   "choices": [
+    "+£5.0m",
+    "−£2.0m",
+    "−£1.0m",
+    "−£1.5m"
+   ],
+   "answer": 2,
+   "takeaway": "Price each leg on its own size: a short loses when its stock rises, and with unequal legs the relative move alone is not the answer.",
+   "a": "It is a £1.0m loss. Take each leg separately. The long gains 10% of £20m, which is £2.0m. The short, shares borrowed and sold in the hope of buying them back cheaper, loses when the price rises: 20% of £15m is a £3.0m loss. Net, £2.0m minus £3.0m is −£1.0m. The +£5.0m answer counts the short as gaining on a rise, the commonest sign error on a desk. The −£2.0m and −£1.5m answers both apply the 10-point gap in performance to one leg, as if the pair were equally sized; that shortcut only works when long and short are the same size. Here the fund was £5m net long, which the rising market helped, but the shorted bank's stronger rise more than cancelled it. A pair trade is meant to isolate the relative call, so a fund that sizes its legs unevenly is also taking some market risk.",
+   "diagram": "table(['Leg', 'Position', 'Move', 'Profit/loss'], [['Long bank A', '£20m', '+10%', '+£2.0m'], ['Short bank B', '£15m', '+20%', '−£3.0m'], ['Pair', '£5m net long', '', '−£1.0m']], title='AN UNEQUAL PAIR IN A RISING MARKET', widths=[130, 110, 80, 120])"
+  },
+  {
+   "id": "hfquickmaths.03",
+   "q": "You short £20m of a hard-to-borrow stock with a borrow fee of 8% a year. Six months later it is down 15%. What is your profit, charging the fee on the original £20m?",
+   "choices": [
+    "£3.0m",
+    "£1.4m",
+    "−£3.8m",
+    "£2.2m"
+   ],
+   "answer": 3,
+   "takeaway": "Short profit is the price fall times the size, minus the borrow fee for the time you actually held it.",
+   "a": "It is £2.2m. Shorting means borrowing shares, selling them and buying them back later, so you profit when the price falls. A 15% fall on £20m is a £3.0m gain. Against that sits the borrow fee, the annual rate the lender charges for the shares, which is a fraction of a percent for most large stocks but climbs steeply for ones many funds want to short. Eight percent a year for half a year is 4%, and 4% of £20m is £0.8m, leaving £2.2m. The £3.0m answer forgets the borrow cost altogether. £1.4m charges a full year's fee for six months' holding. −£3.8m treats the fall as a loss, the sign error, and then adds the fee on top. In practice the fee is charged daily on the current value of the borrowed shares, so it shrinks a little as the price falls, and the short seller must also pay any dividends. Neither changes the method."
+  },
+  {
+   "id": "hfquickmaths.04",
+   "q": "A fund runs 400% gross and 0% net exposure. Its longs fall 5% and its shorts rise 5%. What does it lose, as a share of capital?",
+   "choices": [
+    "Nothing, it is market neutral",
+    "5%",
+    "10%",
+    "20%"
+   ],
+   "answer": 3,
+   "takeaway": "Net exposure hides spread risk: at 400% gross, a 5% move against each side costs 20% of capital.",
+   "a": "It loses 20%. At 400% gross and 0% net, the long and short books are equal and together worth four times capital, so each is 200% of capital. Longs falling 5% cost 5% of 200%, which is 10% of capital. Shorts rising 5% cost the same again, because a short loses when its stock rises. Together that is 20%. The 'nothing' answer confuses net exposure with risk: zero net protects the fund from the whole market moving one way, not from its longs and shorts moving apart, which is the risk it is paid to take. 5% repeats the move without scaling it by the size of the books, and 10% counts only one leg. This is why risk managers watch gross exposure, the measure of leverage, as closely as net, and why highly levered market-neutral funds can suffer sharp losses when crowded positions unwind together."
+  },
+  {
+   "id": "hfquickmaths.05",
+   "q": "A fund returns 12% a year with 20% volatility while cash pays 4%. What is its Sharpe ratio, and what does doubling its leverage do to it?",
+   "choices": [
+    "0.4, rising to 0.8 when levered",
+    "0.6, unchanged when levered",
+    "0.4, unchanged when levered",
+    "2.5, unchanged when levered"
+   ],
+   "answer": 2,
+   "takeaway": "Sharpe is excess return over volatility; leverage scales both by the same factor, so it leaves the ratio where it was.",
+   "a": "It is 0.4, and leverage leaves it there. The Sharpe ratio is the return above cash, called the excess return, divided by volatility, the standard deviation of returns: 12% minus 4% is 8%, and 8% over 20% is 0.4. Now double up by borrowing an amount equal to capital at the cash rate. The fund earns 24% on its assets but pays 4% on the loan, so it returns 20%, an excess return of 16%. Volatility doubles to 40%. 16 over 40 is still 0.4. That is the point of the ratio: it measures return per unit of risk, which leverage alone cannot improve. The 0.8 answer doubles the return but forgets that volatility doubles too. 0.6 forgets to subtract the cash rate, and 2.5 divides volatility by excess return, upside down. In practice a fund borrows above the cash rate, so leverage nudges its Sharpe ratio slightly down."
+  },
+  {
+   "id": "hfquickmaths.06",
+   "q": "A fund falls 25% below its high-water mark. What gain gets it back, and how much performance fee does it earn on that gain?",
+   "choices": [
+    "25%, and no performance fee",
+    "33%, and no performance fee",
+    "33%, with 20% of it as a fee",
+    "20%, and no performance fee"
+   ],
+   "answer": 1,
+   "takeaway": "Losses need bigger gains to repair, because the recovery starts from a smaller base; under a high-water mark the recovery is fee-free.",
+   "a": "It needs about 33%, and earns no performance fee on it. A 25% fall turns £100 into £75, and getting from £75 back to £100 needs £25 on a base of £75, a third. The general rule is that a loss of x needs a gain of x divided by one minus x, so a 10% loss needs 11% and a 50% loss needs 100%. The high-water mark is the highest value the fund has previously reached for its investors; performance fees are charged only on gains above it, so the manager is not paid twice for losing money and winning it back. The recovery from £75 to £100 is therefore fee-free. The 25% answer assumes losses and gains are symmetric. 20% divides the £25 loss by £125, the wrong base. Charging 20% on the recovery ignores the high-water mark, which is exactly why investors insist on one. It also explains why managers deep under water are tempted to close a fund and start again."
+  },
+  {
+   "id": "hfquickmaths.07",
+   "q": "A fund holds £50m of shares with an average beta of 1.2. How much of an index future must it short to be beta-neutral?",
+   "choices": [
+    "£60m",
+    "£50m",
+    "£41.7m",
+    "£10m"
+   ],
+   "answer": 0,
+   "takeaway": "Beta-adjusted exposure is position size times beta, so a high-beta book needs a hedge bigger than its own value.",
+   "a": "It is £60m. Beta measures how much a share tends to move for each 1% move in the market, so a beta of 1.2 means a 10% market fall would typically take the book down 12%. The book's beta-adjusted exposure is £50m times 1.2, or £60m, and an index future, a contract that tracks the market and so has a beta of 1, must be shorted for the same amount. Check it: if the market falls 10%, the shares lose about £6m and the short future gains £6m. The £50m answer hedges in pounds, which is dollar-neutral but leaves £10m of market exposure, so the fund still loses about £1m in that fall. £41.7m divides by beta instead of multiplying. £10m hedges only the extra beta above 1. Beta is estimated from past prices and drifts, so the hedge needs re-checking, and it removes market risk only, not the risk specific to the shares themselves."
+  },
+  {
+   "id": "hfquickmaths.08",
+   "q": "A £500m fund lets each position lose at most 0.5% of NAV. You buy at £8 with a stop-loss at £7. How big can the position be?",
+   "choices": [
+    "£2.5m",
+    "£0.3m",
+    "£20m",
+    "£17.5m"
+   ],
+   "answer": 2,
+   "takeaway": "Size from the loss you accept: the risk budget divided by the loss per share gives the share count.",
+   "a": "It is £20m. NAV, net asset value, is the fund's capital, so the risk budget is 0.5% of £500m, £2.5m. A stop-loss is a price at which you commit to sell, which caps the loss on each share at £8 minus £7, £1. Divide the budget by the loss per share: £2.5m over £1 is 2.5m shares, and at the £8 purchase price that is a £20m position, 4% of NAV. If the stop is hit, 2.5m shares each lose £1, exactly the £2.5m allowed. The £2.5m answer confuses the amount you may lose with the amount you may hold. £0.3m multiplies the budget by the 12.5% stop distance instead of dividing by it. £17.5m values the shares at the stop price rather than at what you pay for them. A wider stop forces a smaller position, which is the discipline: size follows risk, not conviction. A share can gap through the stop overnight, so the real loss can exceed the plan.",
+   "diagram": "formula([('Risk budget\\n£2.5m', 'blue'), '÷', ('Loss per share\\n£8 − £7 = £1', 'amber')], ('2.5m shares\\n× £8 = £20m', 'green'), title='POSITION SIZE FROM A STOP-LOSS')"
+  },
+  {
+   "id": "hfquickmaths.09",
+   "q": "A trader is right on 40% of trades. How large must the average winner be, relative to the average loser, just to break even?",
+   "choices": [
+    "0.67 times",
+    "1.0 times",
+    "2.5 times",
+    "1.5 times"
+   ],
+   "answer": 3,
+   "takeaway": "The break-even payoff ratio is the loss rate over the win rate: a low hit rate only works with winners bigger than losers.",
+   "a": "It is 1.5 times. Over ten trades, four win and six lose. To break even, four winners must cover six losers, so each winner must be six-quarters, 1.5 times, the size of a loser. In general the payoff ratio needed is the share of trades lost divided by the share won, here 60% over 40%. Check it: four wins of £1.50 make £6, and six losses of £1 cost £6. The 0.67 answer turns the ratio upside down, which would only break even if the trader were right 60% of the time. 1.0 times assumes winners and losers are the same size, which at a 40% hit rate loses money steadily. 2.5 times is one over the hit rate, which overshoots. Many good investors are right barely half the time; what keeps them profitable is cutting losers early and letting winners run, which is why funds track hit rate and payoff ratio together."
+  },
+  {
+   "id": "hfquickmaths.10",
+   "q": "A fund owns call options on 100,000 shares with a delta of 0.5. The shares are £40 and each option cost £3. What is its delta-adjusted exposure?",
+   "choices": [
+    "£4m",
+    "£2m",
+    "£300,000",
+    "£8m"
+   ],
+   "answer": 1,
+   "takeaway": "Delta-adjusted exposure is shares × price × delta: the stock position that would move by the same amount for a small move.",
+   "a": "It is £2m. A call option is the right to buy a share at a fixed price, and its delta is how much the option's value moves for each £1 move in the share, here 50p. So for small moves, options on 100,000 shares behave like 50,000 shares, and at £40 that is £2m of exposure. Risk systems count options this way so they can be added to the stock positions. The £4m answer is the notional, the value of all the underlying shares, which overstates the exposure because the option captures only part of each move until it is deep in profit. £300,000 is what the options cost, 100,000 times £3, which is the most the fund can lose but not how much it moves with the market. £8m divides by delta instead of multiplying. Delta changes as the share price moves, rising towards 1 as the option goes further into profit, so the figure needs updating as the market moves."
+  },
+  {
+   "id": "hfquickmaths.11",
+   "q": "A fund charges 2% of starting assets plus 20% of the gain after that fee. What gross return does it need to give investors 8% net?",
+   "choices": [
+    "10%",
+    "11.6%",
+    "12%",
+    "12.5%"
+   ],
+   "answer": 2,
+   "takeaway": "Work backwards: divide the net return by 0.8 to undo the performance fee, then add back the management fee.",
+   "a": "It is 12%. Under 2 and 20, the classic hedge fund terms, the management fee is 2% of assets whatever happens and the performance fee is 20% of the profit. Investors keep 80% of whatever gain is left after the management fee, so 8% net means 8% is 80% of that gain: 8 divided by 0.8 is 10%. Add back the 2% management fee and the gross return is 12%. Check it forwards: 12% less 2% is 10%, and 10% less a fifth of 10% is 8%. The 10% answer adds back only the management fee. 11.6% charges the performance fee on the 8% net return rather than on the 10% it is really charged on. 12.5% applies the 20% to the whole gross return before the management fee comes off. A third of the gross return going to the manager is why fee drag dominates conversations with investors.",
+   "diagram": "waterfall(('Gross return', 12), [('Management fee', -2, 'amber'), ('Performance fee', -2, 'amber')], ('Net return', 8), title='2 AND 20 ON A 12% GROSS RETURN, %')"
+  },
+  {
+   "id": "hfquickmaths.12",
+   "q": "A fund puts £50m of capital into £500m of bonds yielding 4.5%, borrowing the rest at 4.0%. What is its annual return on capital, before price moves?",
+   "choices": [
+    "0.5%",
+    "4.5%",
+    "5%",
+    "9%"
+   ],
+   "answer": 3,
+   "takeaway": "Levered carry is the yield on the capital plus the spread on the borrowed money: leverage turns a thin spread into a big return, and a big risk.",
+   "a": "It is 9%. The bonds pay 4.5% of £500m, £22.5m a year. The fund put in £50m, so it borrowed £450m, and 4.0% of that costs £18m. The difference, called the carry, is £4.5m, which is 9% of the £50m of capital. Another way to see it: the capital earns the full 4.5% yield, and each of the nine borrowed pounds per pound of capital earns the 0.5% spread, adding another 4.5%. The 5% answer assumes all £500m was borrowed, forgetting the capital itself. 0.5% is the spread before leverage, and 4.5% is the bond yield, ignoring both funding and leverage. The risk is the mirror image: at ten times leverage, a 1% fall in bond prices costs £5m, wiping out 10% of capital, more than a year's carry. When lenders raise borrowing costs or demand more collateral, trades like this can be forced to unwind all at once.",
+   "diagram": "waterfall(('Bond income', 22.5), [('Funding cost', -18, 'amber')], ('Net carry', 4.5), title='LEVERED CARRY ON £50M OF CAPITAL, £M')"
+  },
+  {
+   "id": "hfquickmaths.13",
+   "q": "A target has a £10.00 cash offer and trades at £9.50. If the deal fails it falls to £7.00. You put completion at 90%. What is the expected gain per share?",
+   "choices": [
+    "50p",
+    "45p",
+    "25p",
+    "20p"
+   ],
+   "answer": 3,
+   "takeaway": "Expected value weights both outcomes: the small, likely gain and the large, unlikely loss.",
+   "a": "It is 20p. Merger arbitrage means buying a takeover target below the offer price and waiting for the deal to close. Weight each outcome by its probability: 90% of £10.00 is £9.00 and 10% of £7.00 is 70p, so on your numbers the shares are worth £9.70, 20p above the £9.50 price, an expected return of about 2%. Equivalently, 90% of the 50p gain is 45p, 10% of the £2.50 loss is 25p, and 45p minus 25p is 20p. The 50p answer assumes the deal is certain. 45p weights the upside but forgets the downside, and 25p subtracts the weighted downside from the full, unweighted upside. The shape matters: you risk £2.50 to make 50p, so being a little too optimistic about completion turns the trade negative. The break-even chance is £2.50 over £3.00, about 83%, and if you think completion is less likely than that you should not own it.",
+   "diagram": "table(['Outcome', 'Chance', 'Value', 'Weighted'], [['Deal completes', '90%', '£10.00', '£9.00'], ['Deal fails', '10%', '£7.00', '£0.70'], ['Expected value', '', '', '£9.70'], ['Less price paid', '', '', '£9.50 → +20p']], title='MERGER ARBITRAGE: EXPECTED VALUE', widths=[140, 80, 90, 130])"
+  },
+  {
+   "id": "hfquickmaths.14",
+   "q": "A buyer offers 0.5 of its own shares, trading at £20, for each target share. The target trades at £9.20. What is the spread, and how do you hedge it?",
+   "choices": [
+    "8.7%; short 0.5 buyer shares each",
+    "8.0%; short 0.5 buyer shares each",
+    "8.7%; short 2 buyer shares each",
+    "8.7%; no hedge, the price is fixed"
+   ],
+   "answer": 0,
+   "takeaway": "In a share-for-share deal the offer moves with the buyer's price, so the arbitrageur shorts the buyer in the exchange ratio to lock in the spread.",
+   "a": "It is 8.7%, hedged by shorting half a buyer share for each target share. The offer is worth 0.5 times £20, £10.00, so the gap is 80p. As a return on money invested, divide by what you pay, £9.20, which gives about 8.7%. The exchange ratio, 0.5, fixes how many buyer shares each target share becomes, not their value, so if the buyer falls 10% the offer is worth only £9.00. Shorting 0.5 buyer shares for each target share bought cancels that: on completion each target share turns into exactly the half share needed to close the short, and the 80p is locked in whatever the buyer's price does. The 8.0% answer divides by the offer value instead of the price paid. Shorting two shares inverts the ratio and leaves the fund heavily short. 'No hedge' treats it as a cash deal, where the offer really is fixed. The hedge costs borrow fees and any dividends on the short, which come off the spread."
+  }
+ ]
+}

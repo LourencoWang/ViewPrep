@@ -1,0 +1,809 @@
+{
+ "id": "hfmodelling",
+ "tag": "Modelling",
+ "name": "Financial modelling",
+ "description": "How investors build driver-based models, test scenarios and turn forecasts into trading decisions.",
+ "intro": "A hedge fund analyst models a company to decide whether to own it, short it or ignore it, not to support a deal. That changes everything about the model: it is built around the few drivers that move earnings, measured against consensus, stress-tested in scenarios and updated every time new information arrives. Interviewers test this because it shows whether you understand how a business makes money and where the market might be wrong. This deck covers driver-based and top-down forecasts, key drivers by sector, operating leverage, mix, interest, tax, share count and currency effects, cash flow, alternative data, consensus bridges, previews and post-results updates, scenarios and skew, sense checks, and how a model becomes a trade.",
+ "track": "hf",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "hfmodelling.01",
+   "q": "How does a hedge fund analyst's model differ from the model a banker builds for a deal?",
+   "takeaway": "A banker's model supports a price for a transaction; an investor's model exists to find where the market's expectations are wrong.",
+   "a": "A banker's model is built to support a transaction: a merger model, a leveraged buyout or a valuation for a sale, with a full three-statement structure, financing schedules and outputs a client and lawyers can rely on. It needs to be complete and defensible. A hedge fund analyst's model has a different job: to decide whether to own or short a share, and how much. It is built around the handful of drivers that move earnings, such as volumes, prices and margins, and its key output is the gap between your forecasts and consensus, the average forecast of the analysts who cover the company, because the share price already reflects consensus. It is updated every quarter and often every week as new data arrives, and it is usually lighter elsewhere: an investor rarely needs a detailed debt schedule for a company with little debt. A good investor model answers one question clearly: what does the market have to believe at today's price, and why is it wrong?",
+   "diagram": "split('BANKER MODEL', ['Supports a deal price', 'Complete three statements', 'Financing and structure', 'Built once per deal', 'Must be defensible'], 'INVESTOR MODEL', ['Supports a trade', 'Few key drivers', 'Gap versus consensus', 'Updated constantly', 'Must find the edge'])",
+   "points": [
+    "Banker: complete, defensible three-statement model with financing schedules for a client.",
+    "Investor: built around the few drivers of earnings; key output is the gap to consensus.",
+    "Updated quarterly or weekly; answers what the price implies and why that is wrong."
+   ]
+  },
+  {
+   "id": "hfmodelling.02",
+   "q": "What is a driver-based forecast, and why is it better than growing last year's revenue by a percentage?",
+   "takeaway": "A driver-based forecast builds revenue and costs from the operating quantities that cause them, so each assumption can be checked and argued.",
+   "a": "A lazy forecast takes last year's revenue and adds, say, 5%. That number cannot be tested, because nobody can say what has to happen for it to be right. A driver-based forecast breaks the line into the operating quantities that produce it. A retailer's revenue is the number of stores times sales per store; a subscription software company's is customers times average revenue per customer; a hotel group's is rooms available times occupancy times the average room rate. Each driver can be compared with the company's history, its guidance, its competitors and outside data. If you forecast 5% growth, you can now say it comes from 2% more stores and 3% higher sales per store, and an interviewer or portfolio manager can challenge either part. It also shows where your view differs from the market: if consensus assumes occupancy recovers and you do not, the model tells you exactly how much that disagreement is worth.",
+   "diagram": "formula([('Stores', 'blue'), '×', ('Sales per\\nstore', 'amber')], ('Revenue', 'green'), title='A RETAILER: REVENUE FROM ITS DRIVERS')",
+   "points": [
+    "Examples: stores × sales per store; customers × revenue per customer; rooms × occupancy × room rate.",
+    "Each driver can be checked against history, guidance, competitors and outside data.",
+    "Shows exactly how much a disagreement with consensus, e.g. on occupancy, is worth."
+   ]
+  },
+  {
+   "id": "hfmodelling.03",
+   "q": "What is the difference between a top-down and a bottom-up revenue forecast, and why use both?",
+   "takeaway": "Top-down starts from the market and a share of it; bottom-up builds from units and prices. When they disagree, one of them is wrong.",
+   "a": "A top-down forecast starts with the size of the market and the company's share of it. If a company's market is worth £3bn, growing 4% a year, and it has a 10% share, its revenue is about £300m, rising to £312m next year if share holds. A bottom-up forecast builds from the company's own operations: products sold times price, or customers times spend. The two methods test each other. If a bottom-up model shows revenue growing 15% a year for five years in a market growing 4%, it is implicitly assuming a big rise in market share, from 10% to about 16.5%. That may be justified, perhaps the company is taking share from a weak competitor, but it should be a stated view rather than an accident. Investors use top-down checks to catch forecasts that quietly assume a company can outgrow its market forever, one of the most common errors in optimistic models.",
+   "points": [
+    "Top-down: £3bn market × 10% share = £300m, £312m next year if share holds.",
+    "15% growth for five years in a 4% market implies share rising from 10% to about 16.5%.",
+    "Catches forecasts that quietly assume a company outgrows its market forever."
+   ]
+  },
+  {
+   "id": "hfmodelling.04",
+   "q": "Which drivers would you focus on when modelling a retailer, an airline, a software company and a bank?",
+   "takeaway": "Every sector has a few operating numbers that drive its profits; knowing them shows you understand how the business makes money.",
+   "a": "For a retailer, the drivers are like-for-like sales growth, the change in sales from stores open in both periods, which strips out openings; the change in selling space; and gross margin, which depends on pricing and discounting. For an airline, capacity, the seats and distance flown; load factor, the share of seats filled; yield, the average fare per passenger per kilometre; and fuel cost. For a subscription software company, annual recurring revenue, the yearly value of current subscriptions; new customer wins; churn, the share of customers who leave; and net revenue retention, how much existing customers spend this year compared with last. For a bank, loan growth; net interest margin, the gap between what it earns on loans and pays on deposits; and impairments, the losses it expects on bad loans. Interviewers ask this to see whether you think in drivers. Naming them is the start; knowing which one the market is currently debating for a given company is what makes a model useful.",
+   "diagram": "table(['Sector', 'Key drivers'], [['Retailer', 'Like-for-like sales, space, gross margin'], ['Airline', 'Capacity, load factor, yield, fuel'], ['Software', 'Recurring revenue, churn, retention'], ['Bank', 'Loan growth, interest margin, bad debts']], title='WHAT DRIVES EACH SECTOR', widths=[100, 340])",
+   "points": [
+    "Retailer: like-for-like sales, space, gross margin. Airline: capacity, load factor, yield, fuel.",
+    "Software: recurring revenue, wins, churn, net revenue retention. Bank: loan growth, net interest margin, impairments.",
+    "Know which driver the market is debating now."
+   ]
+  },
+  {
+   "id": "hfmodelling.05",
+   "q": "A retailer has 400 stores each selling £2.5m a year. Next year like-for-like sales grow 3% and it opens 20 stores at the start of the year, each selling £2.0m. What is revenue?",
+   "takeaway": "Grow the existing estate by like-for-like growth, then add new stores at their own, usually lower, first-year sales.",
+   "a": "Start with the existing estate: 400 stores × £2.5m is £1,000m this year. Like-for-like growth of 3% applies only to stores already trading, giving £1,000m × 1.03 = £1,030m. The 20 new stores open at the start of the year and sell £2.0m each in their first year, adding £40m. Total revenue is £1,070m, growth of 7%: 3 percentage points from like-for-like and 4 from new space. New stores typically take a few years to reach the sales of a mature store, which is why their first-year figure is lower. The common slips are forgetting the new stores, giving £1,030m; treating them as mature stores also growing 3%, giving £1,081.5m; or simply multiplying 420 stores by £2.5m, giving £1,050m, which ignores both like-for-like growth and the ramp-up. Splitting growth like this matters to investors because like-for-like growth shows whether the existing business is healthy, while space growth can be bought with capital spending.",
+   "diagram": "waterfall(('This year', 1000), [('Like-for-like\\n+3%', 30, 'blue'), ('20 new\\nstores', 40, 'green')], ('Next year', 1070), title='REVENUE BRIDGE, £M')",
+   "choices": [
+    "£1,050m",
+    "£1,030m",
+    "£1,081.5m",
+    "£1,070m"
+   ],
+   "answer": 3,
+   "points": [
+    "Existing: 400 × £2.5m = £1,000m; × 1.03 = £1,030m.",
+    "New stores: 20 × £2.0m = £40m; total £1,070m, 7% growth.",
+    "Traps: forget new stores £1,030m; treat as mature £1,081.5m; 420 × £2.5m = £1,050m."
+   ]
+  },
+  {
+   "id": "hfmodelling.06",
+   "q": "Revenue is £1,000m, variable costs are 60% of revenue and fixed costs are £300m. If revenue rises 5%, by how much does operating profit rise?",
+   "takeaway": "With high fixed costs, a small change in revenue causes a much larger change in profit; that is operating leverage.",
+   "a": "Operating profit today is £1,000m − £600m − £300m = £100m. A 5% rise takes revenue to £1,050m. Variable costs, which move with sales, rise to 60% of that, £630m, while fixed costs, such as rent and central staff, stay at £300m. Operating profit becomes £1,050m − £630m − £300m = £120m, a 20% rise from a 5% rise in revenue. Each extra pound of revenue drops through to profit at 40p, the contribution margin, revenue minus variable costs as a share of revenue. This is operating leverage, and it is why investors care about it: a business with high fixed costs sees its earnings swing far more than its sales, upwards and downwards. A 5% fall in revenue would cut profit by 20% too. Assuming the 10% margin holds, giving +5%, is the commonest mistake; treating all costs as fixed, giving +50%, is the other.",
+   "diagram": "waterfall(('Profit now', 100), [('Extra revenue', 50, 'green'), ('Extra variable\\ncosts', -30, 'amber')], ('Profit after', 120), title='5% MORE REVENUE, OPERATING PROFIT £M')",
+   "choices": [
+    "+20%",
+    "+5%",
+    "+50%",
+    "+40%"
+   ],
+   "answer": 0,
+   "points": [
+    "Today: £1,000m − £600m − £300m = £100m.",
+    "After 5%: £1,050m − £630m − £300m = £120m, up 20%; contribution margin 40p per pound.",
+    "Traps: margin held gives +5%; all costs fixed gives +50%."
+   ]
+  },
+  {
+   "id": "hfmodelling.07",
+   "q": "Why do investors focus on a few key variables instead of modelling every line in detail?",
+   "takeaway": "A handful of drivers explain most of the change in profits; precision on everything else adds work without adding insight.",
+   "a": "Most of the uncertainty in a company's earnings comes from two or three drivers. Take an airline with £10bn of revenue, a £2.5bn fuel bill, £2bn of staff costs and £500m of operating profit. A 10% move in the fuel price, which happens often, changes profit by £250m, half of it, before hedging. A 2% change in average fares, with passenger numbers unchanged, moves profit by £200m. A 2% change in staff costs moves it by only £40m. Spending hours forecasting office costs to the nearest million adds nothing; getting a view on fares and fuel is the whole game. So investors run sensitivities, testing how profit changes for realistic moves in each driver, then concentrate their research where the answer is large and the market's view is most uncertain. A model that produces earnings to three decimal places from fifty assumptions conveys false precision; a model that shows which two numbers decide the outcome is far more useful to a portfolio manager.",
+   "diagram": "hbars([('Fuel price ±10%', 250, 'amber', '50% of profit'), ('Average fare ±2%', 200, 'blue', '40% of profit'), ('Staff costs ±2%', 40, 'ink', '8% of profit')], title='AIRLINE PROFIT SENSITIVITY, £M', unit='')",
+   "points": [
+    "Airline example: 10% fuel move shifts profit £250m, 2% fares £200m, 2% staff costs only £40m.",
+    "Run sensitivities, then research where impact is large and the market's view most uncertain.",
+    "Fifty assumptions to three decimal places is false precision."
+   ]
+  },
+  {
+   "id": "hfmodelling.08",
+   "q": "How can a company's group margin rise when none of its divisions improves its margin?",
+   "takeaway": "Group margin is a weighted average, so faster growth in the higher-margin division lifts it even if each division's margin is flat.",
+   "a": "Group margin is a weighted average of its divisions' margins, weighted by revenue, so a change in mix, the share of revenue from each division, moves it on its own. Say a company has a premium division with £600m of revenue at a 20% margin, £120m of profit, and a basic division with £400m at 5%, £20m. Group profit is £140m on £1,000m, a 14.0% margin. Next year the premium division grows to £700m and the basic division is flat, with both margins unchanged. Profit becomes £140m plus £20m, £160m on £1,100m of revenue, a 14.5% margin. Modelling at group level would miss this, or wrongly credit management with cost control. The reverse is a common source of earnings disappointment: if the fast-growing part of a business is the low-margin part, group margins fall even while every division performs as planned. Investors therefore model significant segments separately and treat mix as a driver in its own right.",
+   "diagram": "table(['', 'Year 1', 'Year 2'], [['Premium revenue (20%)', '£600m', '£700m'], ['Basic revenue (5%)', '£400m', '£400m'], ['Group profit', '£140m', '£160m'], ['Group margin', '14.0%', '14.5%']], title='MIX LIFTS GROUP MARGIN', widths=[200, 120, 120])",
+   "points": [
+    "Before: £120m + £20m = £140m on £1,000m, a 14.0% margin.",
+    "After premium grows to £700m: £160m on £1,100m, a 14.5% margin.",
+    "Reverse risk: fast growth in a low-margin part cuts group margin; model segments separately."
+   ]
+  },
+  {
+   "id": "hfmodelling.09",
+   "q": "Why should an investor model interest, tax and share count carefully rather than focusing only on operating profit?",
+   "takeaway": "Earnings per share depend on what sits below operating profit, and a floating-rate debt load or a buyback can move EPS as much as trading does.",
+   "a": "Share prices are often valued on earnings per share, EPS, which is profit after interest and tax divided by the number of shares. Several things between operating profit and EPS can change it materially. Interest: say a company makes £100m of operating profit and has £800m of floating-rate debt, debt whose rate moves with market rates, at 5%, so interest is £40m and pre-tax profit £60m. If rates rise one percentage point, interest becomes £48m and pre-tax profit £52m, a fall of over 13% with no change in the business. Tax: a change in the tax rate or the mix of countries where profit is earned moves net income directly. Share count: a company buying back 5% of its shares lifts EPS by about 5.3%, since the same profit is divided among 95% of the shares. Many earnings surprises come from these lines rather than from trading, so an investor model has to get them right, especially for highly indebted companies.",
+   "points": [
+    "£800m floating debt at 5%: interest £40m; one point higher gives £48m, pre-tax profit down over 13%.",
+    "Tax rate or country mix changes move net income directly.",
+    "A 5% buyback lifts EPS about 5.3%, as profit spreads over 95% of shares."
+   ]
+  },
+  {
+   "id": "hfmodelling.10",
+   "q": "A UK company earns half its £200m profit in dollars. If the pound strengthens 10% against the dollar, what happens to its reported sterling profit?",
+   "takeaway": "A stronger pound shrinks the sterling value of overseas profits; the effect on the group is roughly the overseas share times the currency move.",
+   "a": "Say the pound moves from $1.25 to $1.375, a 10% strengthening. The dollar profits were $125m, worth £100m at $1.25. At $1.375 the same $125m is worth $125m ÷ 1.375 = £90.9m, about 9.1% less. The UK half is unchanged at £100m, so group profit falls from £200m to £190.9m, about 4.5%. The fall on the dollar half is 9.1% rather than 10% because a 10% rise in the pound reduces the sterling value of dollars by 1 − 1/1.10. This is translation exposure: converting overseas profits into the reporting currency. Separately, transaction exposure arises when costs and revenues are in different currencies, such as a UK manufacturer paying for parts in dollars. Companies often hedge some of these exposures, so the model should reflect the hedges disclosed. Analysts flag these effects because results can beat or miss purely on currency, which investors then look through by focusing on constant-currency growth.",
+   "diagram": "table(['', 'At $1.25', 'At $1.375', 'Change'], [['UK profit', '£100m', '£100m', '0%'], ['Profit of $125m', '£100m', '£90.9m', '−9.1%'], ['Group profit', '£200m', '£190.9m', '−4.5%']], title='A 10% STRONGER POUND', widths=[155, 95, 95, 95])",
+   "choices": [
+    "−5.0%",
+    "−4.5%",
+    "−9.1%",
+    "+4.5%"
+   ],
+   "answer": 1,
+   "points": [
+    "Dollar half: $125m ÷ 1.375 = £90.9m, down 9.1%, not 10%.",
+    "Group: £100m + £90.9m = £190.9m, about −4.5%.",
+    "This is translation exposure; investors look through it using constant-currency growth."
+   ]
+  },
+  {
+   "id": "hfmodelling.11",
+   "q": "Why does an investor model forecast cash flow and working capital, not just earnings?",
+   "takeaway": "Earnings can be flattered by accounting; cash is harder to fake, and a growing gap between profit and cash is often an early warning.",
+   "a": "Reported profit includes judgements, such as when revenue is recognised and how long assets are depreciated over, while cash either arrived or did not. An investor model therefore forecasts free cash flow, the cash left after running the business and paying for capital spending, and tracks cash conversion, free cash flow as a share of profit. A big driver is working capital, the cash tied up in stock and money owed by customers, less money owed to suppliers. Investors model it in days. Say revenue is £365m, £1m a day, and customers take 60 days to pay, so receivables, the amounts customers owe, are £60m. If revenue grows 10% on the same terms, receivables rise to £66m, absorbing £6m of cash; if terms stretch to 75 days, they reach £82.5m, absorbing £22.5m, and the profit line shows none of it. Inventory days and payable days work the same way. Cash flow also funds what investors care about directly: dividends, buybacks, acquisitions and debt reduction. A company with strong earnings but weak cash conversion usually deserves a lower valuation, and the gap is often the first sign of trouble.",
+   "diagram": "table(['', 'Daily sales', 'Days', 'Receivables', 'Cash used'], [['Today', '£1.0m', '60', '£60m', '—'], ['Revenue +10%', '£1.1m', '60', '£66m', '£6m'], ['Terms stretch', '£1.1m', '75', '£82.5m', '£22.5m']], title='RECEIVABLES = DAILY SALES × DAYS', widths=[115, 85, 60, 95, 85])",
+   "points": [
+    "Track free cash flow and cash conversion, free cash flow as a share of profit.",
+    "£1m a day at 60 days is £60m receivables; 75 days makes £82.5m, absorbing £22.5m.",
+    "Cash funds dividends, buybacks, acquisitions and debt reduction."
+   ]
+  },
+  {
+   "id": "hfmodelling.12",
+   "q": "What are leading indicators and alternative data, and how do investors use them in a model?",
+   "takeaway": "Outside data that tracks a company's drivers before it reports lets an investor update forecasts ahead of consensus, provided it is lawfully obtained.",
+   "a": "Companies report quarterly or half-yearly, but their drivers move every day. Leading indicators are published figures that move ahead of, or with, a company's results: industry sales statistics, airport passenger numbers, housing transactions, commodity prices. Alternative data is less conventional information, such as aggregated and anonymised card spending, website traffic, app downloads, job adverts or prices scraped from websites. A fund modelling a retailer might track weekly card spending at its stores; if that points to like-for-like growth of 5% while consensus assumes 2%, the model shows how much earnings would beat. The data is noisy, so it is checked against past reported figures before it is trusted. It must also be lawfully sourced. In the UK, trading on inside information, precise non-public information that would move the price, is market abuse under rules the FCA enforces, so funds run compliance checks on data sources, for example to confirm that personal data has been anonymised and that the provider had the right to sell it.",
+   "points": [
+    "Leading indicators: industry sales, airport passengers, housing transactions, commodity prices.",
+    "Alternative data: card spending, web traffic, app downloads, job adverts, scraped prices; test against past results.",
+    "Trading on inside information is market abuse, so funds check sources and anonymisation."
+   ]
+  },
+  {
+   "id": "hfmodelling.13",
+   "q": "How do you show the difference between your forecast and consensus, and why is that the output that matters most?",
+   "takeaway": "A bridge from consensus to your forecast shows exactly which assumptions you disagree on; if you cannot explain the gap, you do not have a view.",
+   "a": "Because the share price already reflects consensus, a forecast only matters to an investor where it differs. The clearest way to show that is a bridge: start from consensus operating profit and walk to your own figure one driver at a time. Say consensus expects £200m. You expect £10m more from higher volumes, because industry data shows demand holding up; £25m more from gross margin, because input costs have fallen faster than analysts have assumed; and £5m less from higher wage costs. Your forecast is £230m, 15% above consensus, and most of the difference comes from one argument about margins. That tells you what to research further, what evidence would prove you wrong, and what to listen for on the next results call. A model that lands 15% above consensus without a clear reason is more likely to contain an error than an insight.",
+   "diagram": "waterfall(('Consensus', 200), [('Volumes', 10, 'green'), ('Gross margin', 25, 'green'), ('Wages', -5, 'amber')], ('Our forecast', 230), title='CONSENSUS TO OUR FORECAST, OPERATING PROFIT £M')",
+   "points": [
+    "Bridge from consensus £200m: +£10m volumes, +£25m margin, −£5m wages = £230m.",
+    "That is 15% above consensus, mostly from one margin argument.",
+    "It shows what to research, what would prove you wrong and what to listen for."
+   ]
+  },
+  {
+   "id": "hfmodelling.14",
+   "q": "What is an earnings preview, and how does a model feed into it?",
+   "takeaway": "A preview sets out what consensus expects, what the fund expects, and which numbers will move the shares, before results are published.",
+   "a": "Before a company reports, an analyst writes a preview for the portfolio manager. It sets out what consensus expects for the headline numbers and the key operating metrics; what the fund's own model expects; what management guided to; and, most importantly, which number the market will focus on. For a software company that might not be revenue but net revenue retention, because the debate is about whether existing customers are cutting spend. The model provides the forecasts and also the sensitivities, such as how much earnings change if that metric comes in a point higher. The preview then sets out a plan: whether to add, trim or hold into results, based on how the shares have moved and what is priced in, and what each likely outcome would mean for the thesis. Having that plan written down in advance stops the team reacting emotionally to the first headline on results morning.",
+   "points": [
+    "Covers consensus, the fund's model, guidance and which number the market will focus on.",
+    "Model provides forecasts and sensitivities, e.g. earnings impact of one point on retention.",
+    "Set a written plan to add, trim or hold, avoiding emotional reactions."
+   ]
+  },
+  {
+   "id": "hfmodelling.15",
+   "q": "After a company reports results, how should you update your model?",
+   "takeaway": "Update the base, decide what was one-off and what is a trend, reset the drivers, then ask whether the thesis has changed, not just the numbers.",
+   "a": "First, put the actual results in, so that the starting point for every forecast is correct. Second, compare them with your forecast line by line to find which drivers surprised: a revenue beat from price rather than volume tells you something different from one driven by a single large order. Third, decide whether each surprise is one-off or a trend. A margin beat from a delayed marketing campaign reverses next quarter; one from lower input costs may persist. Fourth, take in new guidance and management's comments, then reset the forward drivers and see where your forecasts now sit against consensus, which will itself move over the following days as analysts update. Finally, and most important, ask whether the thesis has changed. If you owned the shares because margins would expand and they did, the question is what remains to be priced in. If they did not, the honest answer may be to sell rather than to find a reason the miss does not count.",
+   "points": [
+    "Enter actuals, then compare line by line to find which drivers surprised.",
+    "Price-led beats differ from one-off orders; delayed marketing reverses, lower input costs may persist.",
+    "Take in guidance, reset drivers, compare to consensus; sell if the thesis failed."
+   ]
+  },
+  {
+   "id": "hfmodelling.16",
+   "q": "A share trades at £8. Your bear, base and bull values are £6, £10 and £15, with probabilities of 25%, 50% and 25%. What is the probability-weighted value and upside?",
+   "takeaway": "Weight each scenario by its probability, then compare the result with the current price; the base case alone can mislead.",
+   "a": "Multiply each scenario value by its probability and add them up. The bear case contributes 25% × £6 = £1.50, the base case 50% × £10 = £5.00, and the bull case 25% × £15 = £3.75. The probability-weighted value is £10.25. Against a share price of £8, the expected upside is £2.25 ÷ £8, about 28%. Scenarios are built by changing the key drivers together in a consistent way, so the bear case might combine lower volumes with weaker pricing, not just a lower multiple. The common slips are taking a simple average of the three values, £10.33, which ignores the probabilities; using only the base case, £10, a 25% upside; or dividing the £2.25 gain by £10.25 instead of by the £8 paid, which understates the upside at 22%. The probabilities are judgements, so the exercise is only as good as the thinking behind each scenario, but it forces an analyst to face the downside explicitly.",
+   "diagram": "bars([('Bear', 6, 'amber'), ('Base', 10, 'blue'), ('Bull', 15, 'green'), ('Weighted', 10.25, 'ink'), ('Price', 8, 'amber')], title='SCENARIO VALUES, £ PER SHARE')",
+   "choices": [
+    "£10.25, 22% upside",
+    "£10.33, 29% upside",
+    "£10.00, 25% upside",
+    "£10.25, 28% upside"
+   ],
+   "answer": 3,
+   "points": [
+    "25% × £6 = £1.50; 50% × £10 = £5.00; 25% × £15 = £3.75; total £10.25.",
+    "£2.25 ÷ £8 = about 28% upside.",
+    "Traps: simple average £10.33; base case only £10; dividing by £10.25 gives 22%."
+   ]
+  },
+  {
+   "id": "hfmodelling.17",
+   "q": "Two shares at £10 have the same base case value. Why might an investor prefer one, and what is skew?",
+   "takeaway": "Skew compares how much you can make in the bull case with how much you can lose in the bear case; investors prefer favourable skew to a high base case alone.",
+   "a": "Two shares can have the same base case and very different risk. Say both trade at £10 and are worth £12 in the base case. Share A's bull case is £14 and its bear case £8: it can gain 40% or lose 20%, so the upside is twice the downside. Share B's bull case is £16 and its bear case £4: it can gain 60% or lose 60%, a ratio of one to one. Skew, sometimes called the risk-reward, is the balance between those outcomes. Most investors would rather own A, because they can be wrong more often and still make money, and because large losses are hard to recover from: a 60% fall needs a 150% gain to get back to where you started. Hedge funds care about skew particularly because they are judged on absolute returns and drawdowns, the size of falls from a peak. A model that shows only a base case hides this; showing the bear and bull values alongside it makes the trade-off visible.",
+   "diagram": "ranges([('Share A', 8, 14, 'blue'), ('Share B', 4, 16, 'amber')], 0, 20, title='BEAR TO BULL VALUE, £ PER SHARE (PRICE £10)', unit='')",
+   "points": [
+    "Share A: +40% or −20%, upside twice downside. Share B: +60% or −60%.",
+    "Prefer A: you can be wrong more often and still make money.",
+    "A 60% fall needs a 150% gain to recover; funds are judged on drawdowns."
+   ]
+  },
+  {
+   "id": "hfmodelling.18",
+   "q": "What checks tell you that a forecast is unrealistic?",
+   "takeaway": "Test forecasts against market size, history, peers, returns on capital and cash: a model that breaks these without a reason is wishful.",
+   "a": "Several sense checks expose optimistic models. Market share: if revenue grows faster than the market for years, the implied share keeps rising, so ask whether that is plausible against strong competitors. Margins: a forecast margin far above the company's own history or its best peers needs a specific explanation, such as a change in mix or a cost programme with evidence behind it. Returns on capital: if profits grow strongly while the asset base barely changes, returns on capital rise to levels that would attract competitors and are unlikely to last. Investment: capital spending persistently below depreciation implies the asset base is shrinking, which rarely fits with growth. Cash: profits growing faster than cash flow for several years is a warning sign in itself. And the hockey stick: flat history followed by a sudden acceleration just beyond the next year, which usually reflects hope rather than evidence. Each check is a question to answer, not an automatic rejection, but an investor should be able to defend every one.",
+   "points": [
+    "Implied market share rising for years; margins far above history or best peers.",
+    "Returns on capital rising on a flat asset base invite competition; capex persistently below depreciation.",
+    "Profits outpacing cash, and hockey-stick forecasts; each needs an evidenced reason."
+   ]
+  },
+  {
+   "id": "hfmodelling.19",
+   "q": "How does a model turn into a trading decision?",
+   "takeaway": "A model becomes a trade when it shows a gap to consensus, a probability-weighted return with good skew, and a reason the gap will close soon.",
+   "a": "A model on its own is not a trade. The chain runs like this. The drivers produce earnings forecasts, which are compared with consensus to find where the fund disagrees. Valuing those forecasts in bear, base and bull scenarios gives a probability-weighted value and the skew between upside and downside. Then comes timing: what catalyst, an event such as results, a strategy day or a regulatory decision, will make the market see what the model sees, and roughly when? A large upside with no catalyst for two years ties up capital. Finally, the portfolio manager sets the position size from the expected return, the downside, the confidence in the key driver and how the position fits with the rest of the book, and agrees in advance what would make the fund exit. The model stays live after the trade: each new data point either supports the variant view or erodes it, and the position should change with it.",
+   "diagram": "flow(['Drivers', 'Earnings vs\\nconsensus', 'Scenario\\nvaluation', 'Return\\nand skew', 'Catalyst\\nand timing', 'Position\\nsize'], title='FROM MODEL TO TRADE')",
+   "points": [
+    "Drivers to forecasts, compared with consensus; scenarios give probability-weighted value and skew.",
+    "A catalyst must show the market what the model sees; no catalyst ties up capital.",
+    "Size from return, downside, confidence and fit; agree exit triggers in advance."
+   ]
+  },
+  {
+   "id": "hfmodelling.20",
+   "q": "You have one hour to build a view on a company you have never looked at. What do you model, and in what order?",
+   "takeaway": "In a short time, find the few drivers that matter, compare them with consensus, and test the downside; skip anything that cannot change the decision.",
+   "a": "Start with how the company makes money: read the latest annual report summary and results presentation to identify its segments and the two or three drivers that explain most of its profit. Build a simple model of those drivers for the next two years, with revenue from volume and price, a margin assumption grounded in history, and a rough path from operating profit to earnings per share. Compare your numbers with consensus to see where you differ and whether that difference rests on something you can support. Run quick sensitivities on the biggest driver to see how much a realistic miss would cost. Check the balance sheet for debt and cash, since leverage can turn a disappointment into a disaster. Then turn it into valuation scenarios and a rough skew. Detailed working capital schedules, small cost lines and a long forecast can wait. The goal is not a finished model but enough of one to know whether the idea deserves another week of work.",
+   "points": [
+    "Read the annual report summary and results presentation to find segments and two or three drivers.",
+    "Model two years, compare with consensus, run sensitivities on the biggest driver, check debt.",
+    "Skip working capital detail and small costs; decide if it deserves another week."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "hfmodelling.t1",
+   "q": "What is the purpose of a hedge fund analyst's model, and how is it built differently from a deal model?",
+   "a": "An investor's model exists to support a trade, not a transaction. It is built around a few key drivers, such as volumes, prices and margins, rather than complete financing schedules, because those drivers explain most of the change in earnings. Its most important output is the gap between the analyst's forecasts and consensus, since the share price already reflects consensus. It is then turned into bear, base and bull scenarios to estimate an expected return and the skew between upside and downside, and it is updated constantly as new data arrives.",
+   "key": [
+    "key drivers",
+    "consensus",
+    "scenarios",
+    "expected return"
+   ],
+   "ideas": [
+    {
+     "idea": "The model supports a trade, not a transaction, so it centres on a few key drivers, not full financing schedules.",
+     "match": [
+      [
+       "key driver"
+      ],
+      [
+       "few driver"
+      ],
+      [
+       "drivers"
+      ],
+      [
+       "volume",
+       "price"
+      ],
+      [
+       "not a transaction"
+      ],
+      [
+       "support a trade"
+      ],
+      [
+       "own or short"
+      ]
+     ]
+    },
+    {
+     "idea": "Its main output is the gap between your forecasts and consensus, because the price already reflects consensus.",
+     "match": [
+      [
+       "consensus"
+      ],
+      [
+       "street"
+      ],
+      [
+       "market expect"
+      ],
+      [
+       "variant"
+      ],
+      [
+       "gap",
+       "forecast"
+      ],
+      [
+       "priced in"
+      ]
+     ]
+    },
+    {
+     "idea": "It is turned into bear, base and bull scenarios to estimate expected return and skew.",
+     "match": [
+      [
+       "scenario"
+      ],
+      [
+       "bear"
+      ],
+      [
+       "bull"
+      ],
+      [
+       "expected return"
+      ],
+      [
+       "skew"
+      ],
+      [
+       "probability"
+      ]
+     ]
+    },
+    {
+     "idea": "It is updated constantly as new data arrives.",
+     "match": [
+      [
+       "updated"
+      ],
+      [
+       "update"
+      ],
+      [
+       "new data"
+      ],
+      [
+       "constantly"
+      ],
+      [
+       "every quarter"
+      ],
+      [
+       "weekly"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfmodelling.t2",
+   "q": "Explain why two companies with the same revenue growth can report very different profit growth.",
+   "a": "The answer is operating leverage. A company with high fixed costs, such as rent and central staff, sees each extra pound of revenue drop through to profit at its contribution margin, revenue less variable costs. If variable costs are 60% of revenue and fixed costs are large, a 5% rise in revenue can raise operating profit by 20%. A company with mostly variable costs keeps roughly the same margin, so profit grows in line with revenue. Mix also matters: faster growth in a higher-margin division lifts group profit faster than revenue.",
+   "key": [
+    "operating leverage",
+    "fixed costs",
+    "variable costs",
+    "contribution margin"
+   ],
+   "ideas": [
+    {
+     "idea": "The main reason is operating leverage.",
+     "match": [
+      [
+       "operating leverage"
+      ],
+      [
+       "operational leverage"
+      ],
+      [
+       "operating gearing"
+      ]
+     ]
+    },
+    {
+     "idea": "With high fixed costs, each extra pound of revenue drops through to profit at the contribution margin.",
+     "match": [
+      [
+       "fixed cost"
+      ],
+      [
+       "contribution margin"
+      ],
+      [
+       "drop through"
+      ],
+      [
+       "drops through"
+      ],
+      [
+       "incremental margin"
+      ],
+      [
+       "overhead"
+      ]
+     ]
+    },
+    {
+     "idea": "A company with mostly variable costs keeps a similar margin, so profit grows in line with revenue.",
+     "match": [
+      [
+       "variable cost"
+      ],
+      [
+       "in line with revenue"
+      ],
+      [
+       "same margin"
+      ],
+      [
+       "margin",
+       "constant"
+      ],
+      [
+       "margin",
+       "stable"
+      ]
+     ]
+    },
+    {
+     "idea": "Mix matters: faster growth in a higher-margin division lifts profit faster than revenue.",
+     "match": [
+      [
+       "mix"
+      ],
+      [
+       "higher margin division"
+      ],
+      [
+       "segment"
+      ],
+      [
+       "division",
+       "margin"
+      ],
+      [
+       "weighted average"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfmodelling.t3",
+   "q": "How would you use scenarios to decide whether a share is worth owning?",
+   "a": "Build a bear case and a bull case alongside the base case by changing the key drivers together consistently, then value each. Assign probabilities to each scenario and calculate the probability-weighted value, comparing it with the share price to find the expected return. Then look at the skew: how much the share could rise in the bull case compared with how much it could fall in the bear case. A share with a modest base case but limited downside can be a better trade than one with a high base case and a severe bear case, because large losses are hard to recover from.",
+   "key": [
+    "bear case",
+    "bull case",
+    "probabilities",
+    "skew"
+   ],
+   "ideas": [
+    {
+     "idea": "Build bear and bull cases alongside the base case by changing the key drivers together consistently.",
+     "match": [
+      [
+       "bear case"
+      ],
+      [
+       "bull case"
+      ],
+      [
+       "bear"
+      ],
+      [
+       "bull"
+      ],
+      [
+       "downside case"
+      ],
+      [
+       "upside case"
+      ],
+      [
+       "scenario"
+      ]
+     ]
+    },
+    {
+     "idea": "Assign probabilities and compute a probability-weighted value to compare with the share price.",
+     "match": [
+      [
+       "probabilit"
+      ],
+      [
+       "weighted"
+      ],
+      [
+       "expected value"
+      ],
+      [
+       "expected return"
+      ],
+      [
+       "likelihood"
+      ]
+     ]
+    },
+    {
+     "idea": "Look at skew: how much the share could rise in the bull case versus fall in the bear case.",
+     "match": [
+      [
+       "skew"
+      ],
+      [
+       "risk reward"
+      ],
+      [
+       "upside",
+       "downside"
+      ],
+      [
+       "asymmetr"
+      ],
+      [
+       "payoff"
+      ]
+     ]
+    },
+    {
+     "idea": "Limited downside can beat a high base case, because large losses are hard to recover from.",
+     "match": [
+      [
+       "limited downside"
+      ],
+      [
+       "hard to recover"
+      ],
+      [
+       "large loss"
+      ],
+      [
+       "severe bear"
+      ],
+      [
+       "capital preservation"
+      ],
+      [
+       "drawdown"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfmodelling.t4",
+   "q": "How would you check whether a company's long-term forecasts are realistic?",
+   "a": "Compare revenue growth with the growth of its market to see what implied market share the forecast needs, and ask whether competitors would allow it. Compare forecast margins with the company's own history and with its best peers. Check return on capital: profits rising strongly on a flat asset base usually invite competition. Make sure capital spending is consistent with growth, and that cash flow keeps pace with profit. A sudden acceleration just beyond the near term, a hockey stick, is a warning sign. Each departure from these checks needs a specific, evidenced reason.",
+   "key": [
+    "market share",
+    "margins",
+    "return on capital",
+    "history"
+   ],
+   "ideas": [
+    {
+     "idea": "Compare revenue growth with market growth to see the implied market share and whether competitors would allow it.",
+     "match": [
+      [
+       "market share"
+      ],
+      [
+       "market growth"
+      ],
+      [
+       "implied share"
+      ],
+      [
+       "outgrow"
+      ],
+      [
+       "competitor"
+      ],
+      [
+       "tam"
+      ]
+     ]
+    },
+    {
+     "idea": "Compare forecast margins with the company's own history and its best peers.",
+     "match": [
+      [
+       "margin"
+      ],
+      [
+       "history"
+      ],
+      [
+       "historic"
+      ],
+      [
+       "peer"
+      ],
+      [
+       "competitor",
+       "margin"
+      ]
+     ]
+    },
+    {
+     "idea": "Check return on capital: strong profit growth on a flat asset base usually invites competition.",
+     "match": [
+      [
+       "return on capital"
+      ],
+      [
+       "roce"
+      ],
+      [
+       "roic"
+      ],
+      [
+       "asset base"
+      ],
+      [
+       "returns",
+       "competition"
+      ]
+     ]
+    },
+    {
+     "idea": "Check that capital spending fits growth, cash keeps pace with profit, and there is no hockey stick.",
+     "match": [
+      [
+       "capex"
+      ],
+      [
+       "capital spend"
+      ],
+      [
+       "cash flow"
+      ],
+      [
+       "cash conversion"
+      ],
+      [
+       "hockey stick"
+      ],
+      [
+       "sudden acceleration"
+      ],
+      [
+       "depreciation"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfmodelling.t5",
+   "q": "How can a fund use data from outside the company to get ahead of reported results, and what are the limits?",
+   "a": "Leading indicators, such as industry statistics or passenger numbers, and alternative data, such as anonymised card spending, web traffic or app downloads, track a company's drivers between reports. A fund can map that data to the drivers in its model and estimate whether results will beat or miss consensus before they are published. The data is noisy, so it must be tested against past reported figures. It must also be lawfully obtained: trading on inside information is market abuse, so funds check that sources are legitimate and that personal data has been anonymised.",
+   "key": [
+    "leading indicators",
+    "alternative data",
+    "consensus",
+    "inside information"
+   ],
+   "ideas": [
+    {
+     "idea": "Leading indicators like industry statistics or passenger numbers track a company's drivers between reports.",
+     "match": [
+      [
+       "leading indicator"
+      ],
+      [
+       "industry stat"
+      ],
+      [
+       "industry data"
+      ],
+      [
+       "passenger"
+      ],
+      [
+       "industry",
+       "figure"
+      ],
+      [
+       "third party data"
+      ]
+     ]
+    },
+    {
+     "idea": "Alternative data such as card spending, web traffic or app downloads can also be mapped to model drivers.",
+     "match": [
+      [
+       "alternative data"
+      ],
+      [
+       "alt data"
+      ],
+      [
+       "card spend"
+      ],
+      [
+       "credit card"
+      ],
+      [
+       "web traffic"
+      ],
+      [
+       "app download"
+      ],
+      [
+       "satellite"
+      ],
+      [
+       "scrap"
+      ]
+     ]
+    },
+    {
+     "idea": "This lets a fund estimate a beat or miss against consensus before results are published.",
+     "match": [
+      [
+       "consensus"
+      ],
+      [
+       "beat"
+      ],
+      [
+       "miss"
+      ],
+      [
+       "ahead of result"
+      ],
+      [
+       "before result"
+      ],
+      [
+       "before",
+       "report"
+      ]
+     ]
+    },
+    {
+     "idea": "Limits: data is noisy and needs testing, and must be lawfully obtained, as trading on inside information is market abuse.",
+     "match": [
+      [
+       "inside information"
+      ],
+      [
+       "insider"
+      ],
+      [
+       "market abuse"
+      ],
+      [
+       "noisy"
+      ],
+      [
+       "lawful"
+      ],
+      [
+       "legal"
+      ],
+      [
+       "anonymis"
+      ],
+      [
+       "anonymiz"
+      ],
+      [
+       "compliance"
+      ],
+      [
+       "mnpi"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

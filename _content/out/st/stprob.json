@@ -1,0 +1,664 @@
+{
+ "id": "stprob",
+ "tag": "Probability",
+ "name": "Probability and expected value",
+ "description": "Probability rules, Bayes, counting, expected value, waiting times, stopping rules and sizing a bet.",
+ "intro": "Trading is the business of pricing uncertain outcomes, so interviewers use probability puzzles to see how you reason when the answer is not obvious. This deck builds from the basic rules for 'and', 'or' and 'not' through conditional probability and Bayes' rule, counting with permutations and combinations, and expected value, including the linearity trick that cracks many puzzles. It then covers dice and card games, waiting times solved by recursion, gambler's ruin, optimal stopping, and finally variance, risk and Kelly sizing of a favourable bet. This depth matters most for trading and quantitative trading roles; for bank sales, the earlier cards are usually enough. Every answer shows the working, so you can reuse the method on a new puzzle.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "stprob.01",
+   "q": "Why do trading interviews ask probability and expected value questions, and how should you tackle them?",
+   "takeaway": "Trading is pricing uncertain outcomes, so interviewers test whether you can list outcomes, weigh them and decide calmly; structure matters more than speed.",
+   "a": "A trader's job is to put a price on something uncertain and decide how much to risk on it, which is exactly what a probability puzzle asks. Interviewers use dice, coins and cards because the odds are simple and nobody has an advantage from prior knowledge, so the test is pure reasoning. A reliable routine helps. First, list the possible outcomes and check whether they are equally likely. Second, attach a probability to each, using the complement, one minus the chance of the opposite, whenever 'at least one' appears. Third, combine them: expected value, the probability-weighted average payoff, tells you the fair price, and variance, a measure of how spread out the results are, tells you the risk. Finally, decide: would you play, at what price and for how much? Say your working aloud and sanity-check the answer, for example that a probability lies between 0 and 1. A clean method with one slip usually scores better than a silent guess, and interviewers often add a twist to see how you update.",
+   "diagram": "flow(['List the\\noutcomes', 'Assign\\nprobabilities', 'Combine:\\nEV and risk', 'Decide and\\nsize the bet'], title='HOW TO ATTACK A PROBABILITY QUESTION')",
+   "points": [
+    "List outcomes, assign probabilities, combine, then decide and size.",
+    "Expected value gives the fair price; variance gives the risk.",
+    "Talk through the working and sanity-check the answer."
+   ]
+  },
+  {
+   "id": "stprob.02",
+   "q": "You draw one card from a standard 52-card deck. What is the probability that it is a heart or a king?",
+   "takeaway": "For 'A or B', add the two probabilities and subtract the overlap so it is not counted twice: 13 + 4 − 1 = 16 cards, so 4/13.",
+   "a": "The probability is 16/52, which simplifies to 4/13, about 30.8%. There are 13 hearts and 4 kings, but the king of hearts is in both groups, so simply adding gives 17 cards and counts it twice. The general addition rule is that the probability of A or B equals the probability of A plus the probability of B minus the probability of both: 13/52 plus 4/52 minus 1/52. Only when two events cannot happen together, such as drawing a heart or a spade, can you add without subtracting anything. The multiplication rule handles 'and': the chance of a heart and a king is the chance of a heart, 1/4, times the chance of a king given it is a heart, 1/13, which is 1/52. The common wrong answers are 17/52, forgetting the overlap; 1/52, answering 'and' instead of 'or'; and 1/4, giving only the hearts. Interviewers ask this to see whether you check for overlap automatically.",
+   "diagram": "formula([('Hearts\\n13/52', 'blue'), '+', ('Kings\\n4/52', 'blue'), '−', ('King of\\nhearts 1/52', 'amber')], ('16/52\\n= 4/13', 'green'), title='THE ADDITION RULE WITH AN OVERLAP')",
+   "choices": [
+    "17/52, about 32.7%",
+    "4/13, about 30.8%",
+    "1/52, about 1.9%",
+    "1/4, 25%"
+   ],
+   "answer": 1,
+   "points": [
+    "Hearts 13 + kings 4 − king of hearts 1 = 16 cards.",
+    "16/52 = 4/13 ≈ 30.8%; 17/52 double counts.",
+    "Add without subtracting only when events cannot happen together."
+   ]
+  },
+  {
+   "id": "stprob.03",
+   "q": "What is the difference between independent events and mutually exclusive events?",
+   "takeaway": "Independent events do not affect each other's chances; mutually exclusive events cannot both happen. Two exclusive events with positive chances are never independent.",
+   "a": "Two events are independent if knowing one happened does not change the probability of the other, so the chance of both is the product of their chances. Two coin flips are independent: a head on the first leaves the second at 50%, so two heads has probability a quarter. Events are mutually exclusive if they cannot happen together, so the chance of both is zero and the chance of either is the sum. People often mix the two up, but they are close to opposites. If two events are mutually exclusive and each is possible, learning that one happened tells you the other did not, which is the strongest dependence there is. Independence also has to be checked, not assumed. On one die, 'even' and 'above 3' each have probability a half, so if they were independent both would happen a quarter of the time. In fact both happen only on a 4 or a 6, two faces out of six, a third, so they are dependent. In markets, assuming independence when assets move together is how risk gets badly underestimated.",
+   "points": [
+    "Independent: P(A and B) = P(A) × P(B).",
+    "Mutually exclusive: P(A and B) = 0, so P(A or B) = P(A) + P(B).",
+    "On a die, even and above 3 overlap a third of the time, not a quarter."
+   ]
+  },
+  {
+   "id": "stprob.04",
+   "q": "How many ways can you choose a committee of 3 from 10 people, and how many ways can you fill a chair, secretary and treasurer?",
+   "takeaway": "When order or roles matter, count permutations: 10 × 9 × 8 = 720. When they do not, divide by the 3 × 2 × 1 = 6 orderings of each group: 120.",
+   "a": "There are 120 possible committees and 720 ways to fill the three named roles. For the roles, order matters: any of 10 people can be chair, then 9 remain for secretary and 8 for treasurer, so 10 times 9 times 8 is 720. This is a permutation, an ordered selection. For a plain committee the roles disappear, so each group of three people has been counted once for every way of ordering them. Three people can be ordered in 3 factorial ways, 3 times 2 times 1, which is 6. Dividing 720 by 6 gives 120 combinations, unordered selections. The formula is n factorial divided by k factorial times n minus k factorial, written 'n choose k'. A useful check is symmetry: choosing 3 to sit on the committee is the same as choosing 7 to leave off, so 10 choose 3 equals 10 choose 7. The question to ask yourself every time is whether swapping two chosen items gives a different outcome. If it does, use permutations; if not, divide out the orderings.",
+   "diagram": "formula([('10 × 9 × 8\\n= 720 orders', 'blue'), '÷', ('3 × 2 × 1 = 6\\norders each', 'amber')], ('120\\ncommittees', 'green'), title='FROM PERMUTATIONS TO COMBINATIONS')",
+   "points": [
+    "Roles matter: 10 × 9 × 8 = 720 permutations.",
+    "Plain committee: 720 ÷ 6 orderings = 120 combinations.",
+    "Ask whether swapping two chosen items changes the outcome."
+   ]
+  },
+  {
+   "id": "stprob.05",
+   "q": "You draw two cards from a shuffled deck without replacement. What is the probability that they are the same suit?",
+   "takeaway": "Whatever the first card is, 12 of the remaining 51 cards share its suit, so the probability is 12/51 = 4/17, about 23.5%.",
+   "a": "The probability is 12/51, which is 4/17, about 23.5%. The trick is that the first card can be anything, so it contributes a probability of 1. All that matters is the second card: 51 cards are left, and 12 of them share the first card's suit. Drawing without replacement changes the odds because the deck shrinks and loses a card of that suit. With replacement the answer would be 13/52, exactly a quarter, which is the most common wrong answer. Other errors are squaring a quarter to get 1/16, which wrongly demands a particular suit, and using 12/52, which removes the card from the suit but not from the deck. The same thinking gives the chance of two aces: 4/52 for the first, then 3/51 for the second, which multiplies to 12/2,652, or 1 in 221, about 0.45%. Conditioning on what has already been drawn, card by card, is the standard way to handle any drawing problem without replacement.",
+   "choices": [
+    "1/4, 25%",
+    "1/16, about 6.3%",
+    "3/13, about 23.1%",
+    "4/17, about 23.5%"
+   ],
+   "answer": 3,
+   "points": [
+    "The first card is free; 12 of the 51 left match its suit.",
+    "12/51 = 4/17 ≈ 23.5%; with replacement it would be 1/4.",
+    "Two aces: 4/52 × 3/51 = 1/221 ≈ 0.45%."
+   ]
+  },
+  {
+   "id": "stprob.06",
+   "q": "You roll a die, then flip that many fair coins. How many heads do you expect?",
+   "takeaway": "Average the expected heads over each possible roll: each roll n gives n/2 heads on average, and the average roll is 3.5, so 1.75 heads.",
+   "a": "You expect 1.75 heads. The law of total expectation says the overall average equals the average of the averages in each scenario, weighted by how likely each scenario is. If the die shows n, you flip n coins and expect n/2 heads. Each roll from 1 to 6 has a one-in-six chance, so the expected number of heads is the average of 0.5, 1, 1.5, 2, 2.5 and 3, which is 1.75. Equivalently, it is the expected roll, 3.5, multiplied by the chance of a head, a half. Breaking a problem into cases like this, working out the expected value within each case, then averaging, is one of the most useful habits in interview puzzles, because many games have a first random step that sets up a second. Note what the method does not give you: the probability of any particular number of heads, which needs more work. Traders use the same logic constantly, for example estimating expected loss on a loan book as the chance of each economic scenario times the expected loss in that scenario.",
+   "points": [
+    "If the die shows n, expect n/2 heads.",
+    "Average over rolls: 3.5 × ½ = 1.75 heads.",
+    "Condition on the first step, then average the scenario expectations."
+   ]
+  },
+  {
+   "id": "stprob.07",
+   "q": "You roll two dice and are paid the higher of the two numbers in pounds. What is the game worth?",
+   "takeaway": "Count the ways each maximum can occur: the higher die is k in 2k − 1 of the 36 outcomes, giving an expected value of 161/36, about £4.47.",
+   "a": "The game is worth 161/36, about £4.47. The maximum is k when both dice show k or less, but not both show less than k. That is k squared minus k minus 1 squared outcomes, which is 2k minus 1. So a maximum of 1 happens in 1 of the 36 outcomes, 2 in 3, 3 in 5, 4 in 7, 5 in 9 and 6 in 11, which sum to 36. The expected value is 1 times 1, plus 2 times 3, plus 3 times 5, plus 4 times 7, plus 5 times 9, plus 6 times 11, which totals 161, divided by 36. It helps to compare with related games. A single die is worth £3.50. The game where you see one roll and may reroll it is worth £4.25, less than this one because you must decide before seeing the second roll; here you effectively see both and take the better. The lower of two dice is worth 7 minus 4.47, about £2.53, because the higher and lower always add up to the total of the two dice, which averages 7.",
+   "diagram": "bars([('1', 1, 'faint'), ('2', 3, 'faint'), ('3', 5, 'blue'), ('4', 7, 'blue'), ('5', 9, 'blue'), ('6', 11, 'amber')], title='WAYS FOR THE HIGHER DIE TO BE EACH NUMBER, OF 36')",
+   "choices": [
+    "About £4.47",
+    "£3.50",
+    "£4.25",
+    "About £2.53"
+   ],
+   "answer": 0,
+   "points": [
+    "Maximum k occurs in 2k − 1 of 36 outcomes.",
+    "EV = 161/36 ≈ £4.47; the minimum is worth about £2.53.",
+    "Beats the reroll game, £4.25, because you see both rolls."
+   ]
+  },
+  {
+   "id": "stprob.08",
+   "q": "A family has two children and at least one is a boy. What is the probability that both are boys?",
+   "takeaway": "List the equally likely families: boy-boy, boy-girl, girl-boy. Only one of the three is two boys, so 1/3, not 1/2.",
+   "a": "The probability is 1/3. Write out the four equally likely ordered families, older child first: boy-boy, boy-girl, girl-boy and girl-girl. Being told that at least one is a boy rules out only girl-girl, leaving three cases of equal weight, and just one of them is two boys. Conditional probability is the probability of an event once you restrict attention to the cases consistent with what you know: here, one favourable case out of three. The intuitive answer of a half comes from treating boy-girl and girl-boy as one case, the same mistake as counting unordered dice pairs. The wording matters a great deal. If you are told instead that the older child is a boy, only boy-boy and boy-girl remain, and the answer is a half. The two statements carry different information, because 'at least one' is true of three families while 'the older one' is true of two. Interviewers use this puzzle to test whether you condition on exactly what you have been told, not on what it sounds like.",
+   "diagram": "table(['Older, younger', 'At least one boy?', 'Older is a boy?'], [['Boy, boy', 'Yes', 'Yes'], ['Boy, girl', 'Yes', 'Yes'], ['Girl, boy', 'Yes', 'No'], ['Girl, girl', 'No', 'No'], ['Chance of two boys', '1 of 3', '1 of 2']], widths=[160, 140, 140], title='CONDITIONING ON WHAT YOU ARE TOLD')",
+   "points": [
+    "Ordered families: BB, BG, GB, GG; 'at least one boy' removes GG.",
+    "One of the three remaining is BB: 1/3.",
+    "If the older child is a boy, the answer becomes 1/2."
+   ]
+  },
+  {
+   "id": "stprob.09",
+   "q": "There are three doors, one hiding a prize. You pick one, the host opens another to show it is empty, and offers a switch. Should you switch?",
+   "takeaway": "Yes: your first pick is right only 1/3 of the time, and whenever it is wrong the host's choice leaves the prize behind the other closed door, so switching wins 2/3.",
+   "a": "You should switch, which wins two thirds of the time. The key is that the host knows where the prize is and always opens an empty door you did not pick. Your first choice is right with probability one third, and nothing the host does changes that, because he can always find an empty door to open. In the other two thirds of cases you picked an empty door, the host is forced to open the only other empty one, and the prize must be behind the door you can switch to. So sticking wins one third and switching wins two thirds. The common error is to say two doors remain, so it is 50:50, which ignores how the host's action was chosen. If the host opened a door at random and just happened to reveal an empty one, the chances really would be even, since his choice would then carry no information. The lesson for trading is that the reason someone shows you information matters as much as the information itself, much as a client's choice to trade with you tells you something.",
+   "diagram": "table(['Prize is behind', 'Stick wins?', 'Switch wins?'], [['Your door (1/3)', 'Yes', 'No'], ['Other door A (1/3)', 'No', 'Yes'], ['Other door B (1/3)', 'No', 'Yes'], ['Chance of winning', '1/3', '2/3']], widths=[170, 135, 135], title='WHY SWITCHING WINS TWO THIRDS OF THE TIME')",
+   "points": [
+    "First pick right 1/3 of the time; the host cannot change that.",
+    "When the first pick is wrong, switching always wins: 2/3.",
+    "It matters that the host knows and must reveal an empty door."
+   ]
+  },
+  {
+   "id": "stprob.10",
+   "q": "How many people do you need in a room for a better than even chance that two share a birthday?",
+   "takeaway": "Just 23, because what grows quickly is the number of pairs, 253 of them; the chance that all birthdays differ falls below a half at 23.",
+   "a": "You need 23 people, ignoring leap years and assuming birthdays are spread evenly. Work out the complement, the chance that all birthdays differ, by adding people one at a time. The second person avoids the first's birthday with probability 364/365, the third avoids both with 363/365, and so on. Multiplying these fractions for 23 people gives about 49.3%, so the chance of at least one match is about 50.7%. The result feels too small because people compare it with the chance that someone shares their own birthday, which needs about 253 others. What matters is the number of pairs: 23 people form 23 times 22 divided by 2, which is 253 pairs, and each pair has a small chance of matching. The probability climbs quickly: about 41% for 20 people, 71% for 30 and 97% for 50. The same effect explains why coincidences are common in large data sets: test enough pairs of trading signals and some will look related purely by chance.",
+   "diagram": "bars([('10', 11.7, 'faint'), ('20', 41.1, 'blue'), ('23', 50.7, 'amber'), ('30', 70.6, 'blue'), ('40', 89.1, 'blue'), ('50', 97.0, 'blue')], title='CHANCE OF A SHARED BIRTHDAY BY GROUP SIZE', unit='%')",
+   "points": [
+    "All different for 23 people: about 49.3%, so a match is 50.7%.",
+    "23 people form 253 pairs; pairs drive the result.",
+    "About 41% at 20 people, 71% at 30, 97% at 50."
+   ]
+  },
+  {
+   "id": "stprob.11",
+   "q": "How many shortest routes are there across a 4-by-4 grid from the bottom-left to the top-right corner, moving only right or up?",
+   "takeaway": "Every shortest route is 8 moves, 4 of them right; choosing which 4 gives 8 choose 4 = 70 routes, the same count as 4 heads in 8 flips.",
+   "a": "There are 70 shortest routes. Any shortest route takes exactly 8 steps, 4 to the right and 4 up, in some order. A route is fixed entirely by deciding which 4 of the 8 steps are the rightward ones, so the count is 8 choose 4: 8 factorial divided by 4 factorial times 4 factorial, which is 40,320 divided by 576, or 70. This is the same counting as coin flips. A sequence of 8 flips with exactly 4 heads is a choice of which 4 positions are heads, so it can also happen in 70 ways out of 2 to the power of 8, 256 equally likely sequences, a probability of about 27.3%. That link is the binomial distribution, the probability of k successes in n independent tries, and it is the basis of the simple tree models used to price options, where the price moves up or down at each step and many paths lead to the same final price. Recognising that a counting puzzle is really 'which positions get which label' turns many hard-looking questions into one combination.",
+   "points": [
+    "8 moves; choose which 4 go right: 8 choose 4 = 70.",
+    "Same as exactly 4 heads in 8 flips: 70/256 ≈ 27.3%.",
+    "Binomial counting underlies tree models for pricing options."
+   ]
+  },
+  {
+   "id": "stprob.12",
+   "q": "Of three coins, one is double-headed. You pick one at random and flip it three times, getting three heads. What is the chance it is the double-headed coin?",
+   "takeaway": "Use odds: they start at 1 to 2 against the trick coin, and each head doubles them, since it is twice as likely from the trick coin. After three heads, 8 to 2, so 4/5.",
+   "a": "The chance is 4/5, or 80%. Bayes' rule updates a probability when evidence arrives, and the odds form is quickest in your head. Before any flip, the odds are 1 to 2: one trick coin against two fair coins. A head is certain with the trick coin and has a half chance with a fair coin, so each head is twice as likely under the trick-coin explanation, which doubles the odds. After one head the odds are 2 to 2, a probability of a half. After two heads, 4 to 2, which is two thirds. After three heads, 8 to 2, which is four fifths. Check with the formula: the chance of three heads and the trick coin is 1/3; the chance of three heads and a fair coin is 2/3 times 1/8, which is 1/12; so the answer is 1/3 divided by 1/3 plus 1/12, which is 4/5. A single tail would end the question, since the trick coin cannot show one. This is how traders should treat a signal: each piece of evidence shifts the odds by how much more likely it is under one explanation than another.",
+   "diagram": "table(['Evidence', 'Odds, trick : fair', 'Chance of trick coin'], [['Before flipping', '1 : 2', '1/3'], ['One head', '2 : 2', '1/2'], ['Two heads', '4 : 2', '2/3'], ['Three heads', '8 : 2', '4/5']], widths=[140, 140, 160], title='UPDATING THE ODDS ONE HEAD AT A TIME')",
+   "points": [
+    "Prior odds 1 : 2; each head doubles them.",
+    "After three heads, 8 : 2, so 4/5 = 80%.",
+    "Check: (1/3) ÷ (1/3 + 1/12) = 4/5."
+   ]
+  },
+  {
+   "id": "stprob.13",
+   "q": "Ten people leave their hats at a cloakroom and get them back at random. How many people do you expect to receive their own hat?",
+   "takeaway": "Exactly one, whatever the number of people: each person has a 1/n chance of their own hat, and expected values add even when events are linked.",
+   "a": "You expect one person to get their own hat, and the answer is one for any number of people. The tool is linearity of expectation: the expected value of a sum equals the sum of the expected values, whether or not the parts are independent. Give each person an indicator that is 1 if they get their own hat and 0 if not. Its expected value is just the probability of a match, 1/10, since their hat is equally likely to go to any of the ten. Adding ten of these gives 10 times 1/10, which is 1. The matches are not independent, since if nine people have their own hats the tenth must too, but linearity does not care. Trying to list the probability of exactly 0, 1, 2 matches and so on is far harder. A related fact: the chance that nobody gets their own hat tends to about 36.8%, which is 1 divided by e, the constant 2.718, once there are more than a handful of people. Breaking a count into indicators and adding their probabilities solves many puzzles about expected numbers of matches, runs or pairs.",
+   "points": [
+    "Indicator per person: chance of own hat is 1/10.",
+    "Sum: 10 × 1/10 = 1 match expected, for any number.",
+    "Linearity works even though the matches are dependent."
+   ]
+  },
+  {
+   "id": "stprob.14",
+   "q": "Two players take turns rolling a die, and the first to roll a six wins. What is the chance that the player who goes first wins?",
+   "takeaway": "The first player wins 1/6 now or the game restarts after two misses, so P = 1/6 + (25/36)P, giving 6/11, about 54.5%.",
+   "a": "The first player wins with probability 6/11, about 54.5%. Let P be the first player's chance. On their first roll they win immediately with probability 1/6. If they miss, 5/6, and the second player also misses, another 5/6, the game is back where it started, with the first player to roll again; that happens with probability 25/36. So P equals 1/6 plus 25/36 times P. Rearranging, 11/36 times P equals 1/6, so P equals 6/11. The second player's chance is 5/11. A shortcut gives the same answer: in any round the first player wins with weight 1/6 and the second with weight 5/6 times 1/6, which is 5/36, so their chances are in the ratio 6 to 5. The common wrong answer is a half, ignoring the advantage of going first; another is 1/6. Self-similar games like this, where the situation after a round looks like the start, are solved by writing the probability in terms of itself, which is the same move as the recursions used for waiting times.",
+   "points": [
+    "P = 1/6 + (25/36)P, so P = 6/11 ≈ 54.5%.",
+    "Per round, weights 1/6 versus 5/36: a ratio of 6 to 5.",
+    "When the game restarts, write the probability in terms of itself."
+   ]
+  },
+  {
+   "id": "stprob.15",
+   "q": "You turn over cards from a shuffled deck one at a time. On average, at which card does the first ace appear?",
+   "takeaway": "The 48 non-aces are spread evenly across the 5 gaps around the 4 aces, so 48/5 = 9.6 come before the first ace, which arrives at card 10.6 on average.",
+   "a": "The first ace appears on average at card 10.6. The neat way to see it uses symmetry. The 4 aces split the deck into 5 gaps: before the first ace, between each pair of aces and after the last. By symmetry, each of the 48 other cards is equally likely to fall in any of the 5 gaps, so on average each gap holds 48/5, which is 9.6 cards. The first ace therefore comes after 9.6 non-aces, at position 10.6. The general rule, with n cards of which k are special, is that the first special card arrives at position n plus 1 divided by k plus 1, here 53/5. The tempting wrong answer is 13, the 52/4 you would get if cards were drawn with replacement, since a 1-in-13 chance each time gives 13 draws on average. Without replacement, the aces cannot run out of the deck, so they arrive sooner. Linearity gives the same result: each non-ace has a 1-in-5 chance of being ahead of all four aces, and 48 of them gives 9.6.",
+   "points": [
+    "4 aces make 5 gaps; 48 ÷ 5 = 9.6 non-aces per gap.",
+    "First ace at card 10.6, or (n + 1)/(k + 1) = 53/5.",
+    "13 is the with-replacement answer, so it is too late."
+   ]
+  },
+  {
+   "id": "stprob.16",
+   "q": "Why does it take 6 flips on average to see two heads in a row but only 4 to see a head then a tail?",
+   "takeaway": "After a head, a tail wrecks progress towards HH but completes HT, while a head keeps you halfway to HT; so HT needs 4 flips and HH needs 6.",
+   "a": "Both patterns have a 1/4 chance at any given pair of flips, yet their waiting times differ because of what happens after a failure. Track states. Waiting for HT: you first wait for a head, which takes 2 flips on average. Once you have a head, you never lose it, because another head still leaves you one tail away, so the tail also takes 2 flips on average. The total is 4. Waiting for HH: from a head, a tail sends you back to the start. Writing E for the expected flips from the start and F for the expected flips after a head, F equals 1 plus a half of E, and E equals 2 plus F, so E equals 3 plus a half of E, and E is 6, with F equal to 4. Despite this, if HH and HT race in the same sequence of flips, each wins half the time: after the first head, the very next flip settles it. Waiting time and winning a race are different questions. The lesson is to set up states carefully rather than trust the symmetry of the patterns.",
+   "diagram": "split('WAITING FOR HH', ['From a head, a tail sends', 'you back to the start', 'After a head: 4 more flips', 'From the start: 6 flips'], 'WAITING FOR HT', ['From a head, another head', 'keeps you one tail away', 'After a head: 2 more flips', 'From the start: 2 + 2 = 4'])",
+   "points": [
+    "HT: 2 flips for a head, then 2 for a tail = 4.",
+    "HH: E = 2 + F and F = 1 + E/2, so E = 6.",
+    "In a head-to-head race, HH and HT each win half the time."
+   ]
+  },
+  {
+   "id": "stprob.17",
+   "q": "How many rolls of a die do you expect to need before you have seen every face at least once?",
+   "takeaway": "Split the wait into stages: once you have seen k faces, a new one comes with chance (6 − k)/6 and takes 6/(6 − k) rolls, so 6/6 + 6/5 + … + 6/1 = 14.7.",
+   "a": "You expect to need 14.7 rolls. This is the coupon collector problem, and the trick is to split the wait into stages, one for each new face. The first roll always gives a new face: 1 roll. With one face seen, a new one has probability 5/6, so you wait 6/5, which is 1.2 rolls on average, using the rule that an event with probability p takes 1/p tries. With two seen, the chance is 4/6, so 1.5 rolls; then 2 rolls; then 3 rolls; and the last face, at 1/6, takes 6 rolls on its own. Linearity of expectation lets you add the stages: 1 plus 1.2 plus 1.5 plus 2 plus 3 plus 6 is 14.7, which is 6 times the sum of 1 plus a half plus a third and so on up to a sixth. The last few faces take most of the time, a pattern that shows up whenever you need to complete a set. The common wrong answer is 6, which would only work if no roll ever repeated a face.",
+   "diagram": "hbars([('1st new face', 1.0, 'faint', 'chance 6/6'), ('2nd new face', 1.2, 'faint', 'chance 5/6'), ('3rd new face', 1.5, 'blue', 'chance 4/6'), ('4th new face', 2.0, 'blue', 'chance 3/6'), ('5th new face', 3.0, 'blue', 'chance 2/6'), ('6th new face', 6.0, 'amber', 'chance 1/6')], title='EXPECTED ROLLS FOR EACH NEW FACE, TOTAL 14.7')",
+   "points": [
+    "Stage waits: 1, 1.2, 1.5, 2, 3 and 6 rolls.",
+    "Total 14.7 = 6 × (1 + ½ + ⅓ + ¼ + ⅕ + ⅙).",
+    "The last face alone takes 6 rolls on average."
+   ]
+  },
+  {
+   "id": "stprob.18",
+   "q": "You roll a die up to three times, and must stop on any roll you choose and take its face value in pounds. What is the game worth?",
+   "takeaway": "Work backwards: one roll is worth £3.50, two rolls £4.25, so on the first of three rolls keep only a 5 or 6, giving 11/6 + (4/6) × 4.25 = 14/3, about £4.67.",
+   "a": "The game is worth 14/3, about £4.67. Solve from the end. With one roll left you take whatever comes, worth £3.50 on average. With two rolls left, keep anything above £3.50, a 4, 5 or 6, and reroll otherwise: that is worth £4.25. With three rolls left, compare the first roll with £4.25, the value of the two-roll game you get by continuing. Only a 5 or 6 beats it, so keep those and roll again on 1 to 4. Keeping contributes 5 plus 6, 11, divided by 6, about £1.83. Rerolling happens with probability 4/6 and is worth £4.25, contributing about £2.83. The total is 14/3. The tempting mistake is to reuse the £3.50 threshold and also keep a 4 on the first roll, which gives £4.625: close, but you are throwing away value, because the right threshold rises as more chances remain. Answering £4.25 ignores the third roll. This backward induction, comparing what you hold with the value of continuing, is how early-exercise options are valued.",
+   "diagram": "table(['Rolls left', 'Keep the roll if', 'Value of game'], [['1', 'Anything', '£3.50'], ['2', '4, 5 or 6', '£4.25'], ['3', '5 or 6', '14/3 ≈ £4.67']], widths=[120, 170, 150], title='A DIE GAME SOLVED BACKWARDS')",
+   "choices": [
+    "£4.25",
+    "About £4.63",
+    "About £4.67",
+    "£5.00"
+   ],
+   "answer": 2,
+   "points": [
+    "Values: one roll £3.50, two rolls £4.25, three rolls 14/3 ≈ £4.67.",
+    "On the first of three, keep only 5 or 6.",
+    "The keep threshold rises as more chances remain."
+   ]
+  },
+  {
+   "id": "stprob.19",
+   "q": "How does the variance of a sum of bets behave, and why does it matter for a trading book?",
+   "takeaway": "Variances of independent bets add, so the standard deviation grows only with the square root of the number of bets; correlation adds twice the covariance.",
+   "a": "Variance measures spread: the average squared distance of outcomes from their mean. Its square root, the standard deviation, is in the same units as the outcome. For one die roll the mean is 3.5 and the variance is 35/12, about 2.92, a standard deviation of about 1.71. For independent bets, variances add, so the sum of 100 dice has mean 350 and variance about 292, a standard deviation of about 17.1. The mean grew 100 times but the spread only 10 times, the square root of 100, which is why many small independent bets produce a steadier total than one large one. When bets are correlated, meaning they tend to move together, the variance of the sum gains an extra term: twice the covariance, a measure of how they co-move. Two positions each with a standard deviation of £10,000 have a combined standard deviation of about £14,100 if independent, £20,000 if perfectly correlated and zero if perfectly opposite. That is diversification in one line, and why risk managers watch correlations, which tend to rise in a crisis exactly when diversification is needed.",
+   "points": [
+    "One die: variance 35/12, standard deviation about 1.71.",
+    "100 dice: mean 350, standard deviation about 17.1, √100 times one die.",
+    "Two £10,000 risks: £14,100 independent, £20,000 correlated, zero if opposite."
+   ]
+  },
+  {
+   "id": "stprob.20",
+   "q": "A fair coin game pays £1 per head and costs £1 per tail. Starting with £3, you stop at £0 or £10. What is your chance of reaching £10?",
+   "takeaway": "In a fair game your expected wealth never changes, so 3 = 10 × P + 0, giving P = 30%; with even a small negative edge, the odds fall fast over long games.",
+   "a": "The chance is 30%. This is the gambler's ruin problem. In a fair game, your expected wealth stays at £3 however long you play, because each bet adds nothing on average. When the game ends you hold either £10, with probability P, or £0, so the expected final wealth is 10 times P. Setting that equal to £3 gives P equal to 0.3. In general, starting with i and stopping at 0 or N, the chance of reaching N is i divided by N, and the expected number of bets is i times N minus i, here 3 times 7, which is 21. With an edge against you the picture changes sharply over long games. If each bet wins with probability 49% instead of 50%, starting with £5 and aiming for £10 still gives about a 45% chance, close to fair, but starting with £50 and aiming for £100 gives only about 12%, against 50% in a fair game. Small negative edges compound over many bets, which is why casinos win and why traders care so much about transaction costs.",
+   "points": [
+    "Fair game: 3 = 10P, so P = 30%; expected length 3 × 7 = 21 bets.",
+    "At 49% per bet, £5 to £10 is about 45%.",
+    "At 49%, £50 to £100 drops to about 12%."
+   ]
+  },
+  {
+   "id": "stprob.21",
+   "q": "Cards from a shuffled deck are turned over one by one. At any moment you may bet that the next card is red. What strategy maximises your chance of winning?",
+   "takeaway": "No strategy beats 1/2. Whenever you stop, the chance the next card is red equals the share of red left, and on average that share stays at a half.",
+   "a": "Every strategy wins with probability exactly a half, so none is better than betting on the first card. It feels as if you should wait until more black cards than red have gone, leaving the deck rich in red. The catch is that this may never happen: if red cards come out early, you can be left with a deck rich in black, or forced to bet on the last card. The clean argument: at any moment, the chance that the next card is red equals the chance that the last card in the deck is red, because the remaining cards are in random order. So any strategy for choosing when to bet on the next card wins exactly as often as betting on the last card, which is red with probability a half. More formally, the proportion of red cards left is a martingale, a process whose expected next value equals its current value, and no stopping rule can change the expected value of a martingale. The same idea explains why trying to time entries in a fair market cannot create an edge where none exists.",
+   "points": [
+    "Next card red has the same chance as the last card being red.",
+    "The share of red left is a martingale: on average it does not drift.",
+    "No stopping rule turns a fair game into a favourable one."
+   ]
+  },
+  {
+   "id": "stprob.22",
+   "q": "You see 100 candidates in random order and must accept or reject each on the spot. How do you maximise the chance of picking the best?",
+   "takeaway": "Reject the first 37 or so, then take the first candidate better than all of them; this picks the best about 37% of the time, roughly 1/e.",
+   "a": "This is the secretary problem. Reject roughly the first 37% of candidates outright, using them only to learn the standard, then accept the first candidate who beats everyone seen so far. With 100 candidates the best rule is to reject the first 37, and it finds the very best candidate about 37.1% of the time. As the number of candidates grows, both the cut-off and the success rate approach 1 divided by e, about 36.8%. The reasoning is a trade-off. Stop too early and you have too little information, so you may accept a mediocre candidate. Wait too long and the best has probably already gone by, since a rejected candidate cannot be recalled. The rule fails only if the best candidate is among those used for learning, or if someone better than the learning group, but not the best, arrives before the best does. A 37% success rate sounds low, but picking at random would give 1%. The broader lesson for trading is that a pre-set rule for when you have seen enough to act beats waiting indefinitely for the perfect price.",
+   "points": [
+    "Reject the first 37, then take the first who beats them all.",
+    "Success about 37.1% for 100 candidates; tends to 1/e ≈ 36.8%.",
+    "Balance learning the standard against letting the best pass."
+   ]
+  },
+  {
+   "id": "stprob.23",
+   "q": "If a bet has positive expected value, why might you still refuse to stake everything on it?",
+   "takeaway": "Expected value ignores ruin: staking all on a 60% even-money bet ten times has huge expected wealth but leaves you broke 99.4% of the time.",
+   "a": "Expected value is an average across many imagined worlds, but you only live in one, and losses that wipe you out cannot be averaged away. Take a bet that wins 60% of the time and pays even money, so each £1 staked returns £1.20 on average. Stake everything ten times in a row and your expected wealth is 1.2 to the power of 10, about 6.2 times what you started with. Yet you survive only if all ten bets win, a chance of 0.6 to the power of 10, about 0.6%. In 99.4% of worlds you end with nothing; the average is propped up by one rare, enormous outcome. The typical result, the median, is zero. Two other points matter. Variance, the spread of results, determines how likely you are to be forced out before your edge pays off. And money has diminishing value: losing your whole stake hurts more than doubling it helps. So traders judge a bet by its expected value, its variance and the worst case, and they size positions so that a bad run is survivable.",
+   "points": [
+    "All-in ten times at 60%: expected wealth about 6.2 times.",
+    "Survival only 0.6^10 ≈ 0.6%; the median outcome is zero.",
+    "Judge bets on EV, variance and worst case; size to survive."
+   ]
+  },
+  {
+   "id": "stprob.24",
+   "q": "A bet wins 60% of the time and pays even money. According to the Kelly criterion, what fraction of your bankroll should you stake each time?",
+   "takeaway": "For an even-money bet Kelly stakes the edge, p − q = 0.6 − 0.4 = 20%; more than double that and your wealth shrinks over time despite the positive EV.",
+   "a": "Kelly says to stake 20% of your bankroll each time. The Kelly criterion picks the stake that maximises the long-run growth rate of wealth, which means maximising the expected logarithm of wealth rather than expected wealth itself. For an even-money bet the fraction is the probability of winning minus the probability of losing, 0.6 minus 0.4. In general, for a bet paying b to 1, it is p minus q divided by b, where p and q are the chances of winning and losing. At 20%, wealth grows at about 2.0% per bet in log terms, roughly a 7.5-fold increase over 100 bets on a typical path. Betting 10%, half Kelly, still grows at about 1.5% with far smaller swings, while 30% grows only about 1.5% with bigger swings, and 40%, double Kelly, shrinks wealth over time. The common wrong answers are 60%, the win probability, and 100%, which maximises expected wealth but courts ruin. In practice the edge is estimated with error, so traders usually bet a fraction of Kelly, often half.",
+   "diagram": "table(['Stake each bet', 'Log growth per bet', 'Verdict'], [['10% (half Kelly)', '+1.50%', 'Slower, steadier'], ['20% (Kelly)', '+2.01%', 'Fastest growth'], ['30%', '+1.47%', 'Riskier, slower'], ['40% (double Kelly)', '−0.25%', 'Shrinks over time']], widths=[160, 150, 130], title='KELLY SIZING FOR A 60% EVEN-MONEY BET')",
+   "choices": [
+    "60%",
+    "100%",
+    "10%",
+    "20%"
+   ],
+   "answer": 3,
+   "points": [
+    "Even money: Kelly fraction = p − q = 0.6 − 0.4 = 20%.",
+    "General: p − q/b for a bet paying b to 1.",
+    "Double Kelly shrinks wealth; traders often bet half Kelly."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stprob.t1",
+   "q": "Explain why switching doors in the three-door game show wins more often than sticking.",
+   "a": "Your first pick is right with probability one third. The host knows where the prize is and always opens an empty door you did not choose, so his action cannot change that one third. In the other two thirds of cases you picked an empty door, the host is forced to reveal the only other empty one, and switching wins. So switching wins two thirds of the time. The answer would be 50:50 only if the host opened a door at random, which shows that how information is revealed matters.",
+   "key": [
+    "one third",
+    "host knows",
+    "two thirds",
+    "at random"
+   ],
+   "ideas": [
+    {
+     "idea": "The first pick is right one third of the time, and the host's action cannot change that.",
+     "match": [
+      [
+       "one third"
+      ],
+      [
+       "1 3"
+      ],
+      [
+       "1/3"
+      ]
+     ]
+    },
+    {
+     "idea": "The host knows where the prize is and must open an empty door.",
+     "match": [
+      [
+       "host knows"
+      ],
+      [
+       "knows where"
+      ],
+      [
+       "empty door"
+      ],
+      [
+       "forced"
+      ]
+     ]
+    },
+    {
+     "idea": "Switching wins two thirds of the time.",
+     "match": [
+      [
+       "two thirds"
+      ],
+      [
+       "2 3"
+      ],
+      [
+       "2/3"
+      ]
+     ]
+    },
+    {
+     "idea": "If the host opened a door at random, the odds would be even.",
+     "match": [
+      [
+       "at random"
+      ],
+      [
+       "randomly"
+      ],
+      [
+       "50 50"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stprob.t2",
+   "q": "What is linearity of expectation, and how does it solve the hat-check problem?",
+   "a": "Linearity of expectation says the expected value of a sum is the sum of the expected values, even when the parts are dependent. In the hat-check problem, give each person an indicator equal to 1 if they get their own hat. Its expected value is the chance of a match, 1 in n. Adding n of these gives an expected one match, whatever the number of people, without working out the full distribution of matches.",
+   "key": [
+    "sum",
+    "dependent",
+    "indicator",
+    "one match"
+   ],
+   "ideas": [
+    {
+     "idea": "The expected value of a sum equals the sum of expected values.",
+     "match": [
+      [
+       "sum of the expected"
+      ],
+      [
+       "expected value of a sum"
+      ],
+      [
+       "add",
+       "expected"
+      ]
+     ]
+    },
+    {
+     "idea": "It holds even when the parts are dependent.",
+     "match": [
+      [
+       "dependent"
+      ],
+      [
+       "not independent"
+      ],
+      [
+       "linked"
+      ]
+     ]
+    },
+    {
+     "idea": "Use an indicator for each person, worth 1 if they get their own hat.",
+     "match": [
+      [
+       "indicator"
+      ],
+      [
+       "1 if"
+      ]
+     ]
+    },
+    {
+     "idea": "Each has a 1 in n chance, so the expected number of matches is one.",
+     "match": [
+      [
+       "one match"
+      ],
+      [
+       "1 match"
+      ],
+      [
+       "exactly one"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stprob.t3",
+   "q": "Why is the expected wait for two heads in a row longer than for a head followed by a tail?",
+   "a": "Set up states and recursions. For HT, you wait 2 flips on average for a head, and once you have one you never lose it, since another head still leaves you a tail away, so another 2 flips: 4 in total. For HH, a tail after a head sends you back to the start. Writing E from the start and F after a head, E = 2 + F and F = 1 + E/2, giving E = 6. The patterns are equally likely at any pair, but failures cost different amounts.",
+   "key": [
+    "states",
+    "back to the start",
+    "4",
+    "6"
+   ],
+   "ideas": [
+    {
+     "idea": "Set up states and write a recursion for the expected wait from each.",
+     "match": [
+      [
+       "states"
+      ],
+      [
+       "recursion"
+      ],
+      [
+       "equation"
+      ]
+     ]
+    },
+    {
+     "idea": "For HT a head is never lost, so the wait is 2 plus 2, which is 4.",
+     "match": [
+      [
+       "never lose"
+      ],
+      [
+       "4 in total"
+      ],
+      [
+       "2 flips"
+      ]
+     ]
+    },
+    {
+     "idea": "For HH a tail sends you back to the start.",
+     "match": [
+      [
+       "back to the start"
+      ],
+      [
+       "start again"
+      ],
+      [
+       "reset"
+      ]
+     ]
+    },
+    {
+     "idea": "Solving the recursion gives 6 flips for HH.",
+     "match": [
+      [
+       "e 6"
+      ],
+      [
+       "6 flips"
+      ],
+      [
+       "giving e"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stprob.t4",
+   "q": "Describe the optimal strategy in the secretary problem and why it works.",
+   "a": "Reject roughly the first 37% of candidates, using them only to learn the standard, then accept the first candidate better than all of them. With 100 candidates you reject the first 37 and pick the best about 37% of the time, tending to 1/e as numbers grow. It balances two risks: stopping too early with too little information, and waiting so long that the best has already passed and cannot be recalled.",
+   "key": [
+    "37%",
+    "learn",
+    "1/e",
+    "too early"
+   ],
+   "ideas": [
+    {
+     "idea": "Reject about the first 37% of candidates to learn the standard.",
+     "match": [
+      [
+       "37%"
+      ],
+      [
+       "first 37"
+      ],
+      [
+       "learn"
+      ]
+     ]
+    },
+    {
+     "idea": "Then accept the first candidate better than all those seen.",
+     "match": [
+      [
+       "first candidate better"
+      ],
+      [
+       "better than all"
+      ],
+      [
+       "beats everyone"
+      ]
+     ]
+    },
+    {
+     "idea": "Success rate is about 37%, tending to 1/e.",
+     "match": [
+      [
+       "1 e"
+      ],
+      [
+       "36 8"
+      ],
+      [
+       "about 37"
+      ]
+     ]
+    },
+    {
+     "idea": "It trades off stopping too early against letting the best pass.",
+     "match": [
+      [
+       "too early"
+      ],
+      [
+       "already passed"
+      ],
+      [
+       "cannot be recalled"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stprob.t5",
+   "q": "How would you size a repeated favourable bet, and why not simply bet everything?",
+   "a": "Betting everything maximises expected wealth but makes ruin almost certain over many bets: ten all-in even-money bets at 60% survive only about 0.6% of the time. The Kelly criterion instead maximises the long-run growth rate by maximising the expected log of wealth. For an even-money bet it stakes p minus q, here 20% of the bankroll. Because the edge is estimated with error and swings are large, traders often bet half Kelly.",
+   "key": [
+    "ruin",
+    "Kelly criterion",
+    "growth rate",
+    "half Kelly"
+   ],
+   "ideas": [
+    {
+     "idea": "Betting everything risks ruin even though expected wealth is high.",
+     "match": [
+      [
+       "ruin"
+      ],
+      [
+       "0 6%"
+      ],
+      [
+       "broke"
+      ]
+     ]
+    },
+    {
+     "idea": "Kelly maximises the long-run growth rate, the expected log of wealth.",
+     "match": [
+      [
+       "growth rate"
+      ],
+      [
+       "log of wealth"
+      ],
+      [
+       "kelly criterion"
+      ]
+     ]
+    },
+    {
+     "idea": "For an even-money bet stake p minus q, 20% at 60%.",
+     "match": [
+      [
+       "p minus q"
+      ],
+      [
+       "20%"
+      ]
+     ]
+    },
+    {
+     "idea": "Edges are uncertain, so traders often bet half Kelly.",
+     "match": [
+      [
+       "half kelly"
+      ],
+      [
+       "fraction of kelly"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

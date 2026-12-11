@@ -1,0 +1,817 @@
+{
+ "id": "hfshort",
+ "tag": "Short selling",
+ "name": "Short selling",
+ "description": "How shorting works, what it costs, why the risk is lopsided and how to find a short in the accounts.",
+ "intro": "Being able to short is what lets a hedge fund profit from falling prices and control its market exposure, so interviewers test whether you understand both the mechanics and the judgement. The mechanics are borrowing shares through a prime broker, the carry cost of fees and dividends, and the recall risk that can force you out. The judgement is why shorts carry asymmetric risk, how squeezes happen, what separates a good short from an expensive stock, and how to read a set of accounts for the warning signs. This deck builds from how a short sale works to sizing, red flags and the debate about whether short sellers help markets.",
+ "track": "hf",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "hfshort.01",
+   "q": "What is short selling, and why do hedge funds do it?",
+   "takeaway": "Shorting means selling borrowed shares and buying them back later; you profit if the price falls, and it lets a fund hedge as well as bet.",
+   "a": "Short selling means borrowing shares you do not own, selling them at today's price, and buying them back later to return to the lender. If the price has fallen in between, you keep the difference. Borrow 100 shares, sell them at £50 for £5,000, buy them back at £40 for £4,000, return them, and the profit is £1,000 before costs. Hedge funds short for two reasons. The first is alpha, a return that comes from skill rather than from the market rising: a fund that thinks a company is overvalued or deteriorating can profit from that view directly instead of simply not owning it. The second is hedging: shorting weaker companies against the ones it owns reduces the fund's exposure to the market as a whole, so returns depend more on stock picking. That ability to make money in falling markets and to control market exposure is a large part of what separates a hedge fund from a long-only fund.",
+   "diagram": "flow(['Borrow 100\\nshares', 'Sell at £50\\n= £5,000', 'Buy back at\\n£40 = £4,000', 'Return shares\\nProfit £1,000'], title='A short sale from start to finish')",
+   "points": [
+    "Example: sell 100 borrowed shares at £50, buy back at £40: £1,000 profit before costs.",
+    "Alpha: profit directly from an overvalued or deteriorating company rather than just not owning it.",
+    "Hedging: shorting weaker names cuts market exposure, so returns depend on stock picking."
+   ]
+  },
+  {
+   "id": "hfshort.02",
+   "q": "How does a hedge fund actually borrow the shares it sells short?",
+   "takeaway": "The prime broker sources shares from long-term holders through securities lending, against collateral, and the lender can ask for them back.",
+   "a": "The fund goes through its prime broker, the bank that provides it with financing, custody and trade settlement. The prime broker either lends shares from its own inventory and other clients' margin accounts or borrows them from long-term holders such as pension funds, insurers and index funds, usually through their custodian acting as agent lender. The lender earns a fee and is protected by collateral, typically cash or bonds worth slightly more than the shares, often around 102% to 105%, topped up daily as the price moves. The lender keeps the economic exposure: if the company pays a dividend, the borrower must pay an equal amount, a manufactured dividend. What the lender gives up is the vote, because legal title has passed. Before shorting, rules in the UK and US require the seller to have borrowed the shares, arranged to borrow them, or at least confirmed they can be located; selling without one, known as naked shorting, is restricted.",
+   "points": [
+    "Lenders are pension funds, insurers and index funds, often via custodians as agent lenders.",
+    "Collateral around 102-105%, topped up daily; borrower pays manufactured dividends; lender loses the vote.",
+    "Must borrow, arrange or locate shares first; naked shorting is restricted."
+   ]
+  },
+  {
+   "id": "hfshort.03",
+   "q": "You short £10m of a stock with a 3% dividend yield and a 2% annual borrow fee. The price ends the year unchanged. Ignoring interest on the proceeds, what do you lose?",
+   "takeaway": "A short pays to be held: the borrow fee plus every dividend, so a flat stock is a losing short.",
+   "a": "You lose £500,000, or 5% of the position. The borrow fee is charged on the value of the borrowed shares: 2% of £10m is £200,000. The dividends are the part people forget. The lender still owns the economic interest, so every dividend the company pays must be paid by the short seller to the lender: 3% of £10m is another £300,000. With the share price flat there is no gain to offset either, so the total carry cost, the cost of holding the position over time, is £500,000. In practice the fund also earns some interest on the cash raised by the sale, known as the short rebate, which can offset part of this, but for an expensive borrow that rebate can turn negative. The lesson is that a short needs the price to fall by more than its carry just to break even, which is why high-dividend, hard-to-borrow stocks are costly to short for long periods.",
+   "diagram": "formula([('Borrow fee\\n£200k', 'amber'), '+', ('Dividends\\npaid £300k', 'amber')], ('Annual carry\\n£500k', 'green'), title='Cost of a flat year on a £10m short')",
+   "choices": [
+    "£200,000",
+    "£500,000",
+    "£300,000",
+    "Nothing, the price is flat"
+   ],
+   "answer": 1,
+   "points": [
+    "Borrow fee: 2% × £10m = £200,000.",
+    "Dividends paid to lender: 3% × £10m = £300,000; total carry £500,000.",
+    "Trap: forgetting dividends gives £200,000; the short rebate offsets part."
+   ]
+  },
+  {
+   "id": "hfshort.04",
+   "q": "Why is the risk of a short position described as asymmetric?",
+   "takeaway": "A long can lose at most 100% but gain without limit; a short is the mirror image, capped gain and uncapped loss.",
+   "a": "When you buy a share at £100, the worst case is that it goes to zero and you lose £100, while the upside has no ceiling. A short reverses that. Short at £100 and the best possible outcome is the company failing, a £100 gain, or 100%. But nothing stops the price going to £300 or £500, so the potential loss is unlimited. The distribution of outcomes matters too. Share prices tend to drift up over time as companies grow and markets reward risk, so a short fights that drift every year it is held, on top of paying its carry. And the big moves against a short often arrive suddenly, through a takeover bid or a squeeze, rather than gradually. This is why short books are usually built from more, smaller positions than long books, and why risk limits on shorts tend to be tighter.",
+   "diagram": "table(['Price moves to', 'Long 1 share', 'Short 1 share'], [['£0', '−£100', '+£100'], ['£50', '−£50', '+£50'], ['£150', '+£50', '−£50'], ['£300', '+£200', '−£200']], title='P&L from a £100 entry price', widths=[150, 145, 145])",
+   "points": [
+    "Short at £100: best case is a £100 gain, but the price could reach £300 or £500.",
+    "Shares drift up over time, so a short fights that drift and pays carry.",
+    "Big adverse moves come suddenly via bids or squeezes; use more, smaller shorts."
+   ]
+  },
+  {
+   "id": "hfshort.05",
+   "q": "A fund with £100m of capital shorts £5m of a stock. The stock then rises 50%. What is the short now as a percentage of the fund?",
+   "takeaway": "Losing shorts get bigger as a share of the fund, while losing longs shrink, so shorts must be actively cut back.",
+   "a": "The short is now about 7.7% of the fund. The stock has risen 50%, so the £5m position is now worth £7.5m and the fund has lost £2.5m, taking capital from £100m to £97.5m. Dividing, £7.5m by £97.5m is 7.7%. Compare a long position that goes wrong: a £5m long that falls 50% becomes £2.5m out of a fund of £97.5m, about 2.6%, so the market automatically shrinks the mistake. A short does the opposite. The more wrong you are, the larger the position becomes and the bigger the next move costs. Winning shorts, meanwhile, shrink as the price falls, so the profitable ideas fade from the book. This is why short positions need explicit maximum sizes and regular trimming, rather than the hold-and-wait approach that can work on the long side.",
+   "diagram": "table(['', 'Before', 'After +50%'], [['Short position', '£5.0m', '£7.5m'], ['Fund capital', '£100.0m', '£97.5m'], ['Short as % of fund', '5.0%', '7.7%']], title='A losing short grows', widths=[180, 130, 130])",
+   "choices": [
+    "5.0%",
+    "7.5%",
+    "2.6%",
+    "7.7%"
+   ],
+   "answer": 3,
+   "points": [
+    "Position £5m × 1.5 = £7.5m; capital £100m − £2.5m = £97.5m.",
+    "£7.5m ÷ £97.5m = 7.7%.",
+    "A failed long shrinks to 2.6%; shorts need maximum sizes and trimming."
+   ]
+  },
+  {
+   "id": "hfshort.06",
+   "q": "What is a recall, and what happens if the fund is bought in?",
+   "takeaway": "The lender can demand its shares back at any time; if no replacement borrow exists, the short is closed for you at the market price.",
+   "a": "Stock loans are usually open-ended, so the lender can ask for the shares back whenever it likes, most often because it wants to sell them or vote them at a shareholder meeting. When that happens, the prime broker tries to find another lender. In a liquid stock that is routine and the fund never notices. In a hard-to-borrow stock there may be no other supply, and the fund must then buy shares in the market to return them, a buy-in, whether or not its view has changed and whatever the price. Recalls cluster at awkward moments: before a contested vote, after a sharp price rise when lenders want to sell, or when many funds are short the same name. A forced buy-in in a crowded short adds buying pressure exactly when it hurts most. Recall risk is therefore a reason to keep shorts in illiquid or crowded names small, even when the thesis is strong.",
+   "points": [
+    "Lenders recall mostly to sell or vote; in liquid stocks the prime broker finds a new lender.",
+    "Recalls cluster before contested votes, after sharp rises and in crowded shorts.",
+    "A forced buy-in adds buying pressure when it hurts most, so keep these shorts small."
+   ]
+  },
+  {
+   "id": "hfshort.07",
+   "q": "What do the borrow fee and utilisation tell you about a short?",
+   "takeaway": "Rising utilisation and fees mean supply is running out and the short is crowded, which raises cost, recall risk and squeeze risk.",
+   "a": "Most large, liquid shares are easy to borrow and cost a fraction of a percent a year, known as general collateral. When demand to short a stock outstrips the shares available to lend, it becomes hard to borrow, or special, and the fee can climb into double digits. Utilisation measures how much of the lendable supply is already out on loan: if lenders offer 20 million shares and 18 million are borrowed, utilisation is 90%. High utilisation with a rising fee says several things. Other investors share your bearish view, so the story may already be in the price. The short is expensive to hold, so the fall has to come quickly to pay for the carry. Recalls are harder to replace. And if the news turns positive, many short sellers will try to buy at once. A fund will often prefer an idea the market has not crowded into, even with a smaller expected fall.",
+   "points": [
+    "Easy stocks cost a fraction of a percent (general collateral); special names can reach double digits.",
+    "Example: 18m of 20m lendable shares borrowed = 90% utilisation.",
+    "High readings mean the view may be priced, carry is costly and many may buy at once."
+   ]
+  },
+  {
+   "id": "hfshort.08",
+   "q": "A stock has 12m shares sold short, average daily volume of 1.5m shares and a free float of 60m. What is days to cover?",
+   "takeaway": "Days to cover is short interest divided by average daily volume: how many days of normal trading it would take shorts to buy back.",
+   "a": "Days to cover is 8. Short interest, the total number of shares currently sold short, is 12m; average daily volume, the number of shares that normally trade in a day, is 1.5m; 12 divided by 1.5 is 8. It answers a practical question: if every short seller wanted out, how long would it take if they were the only buyers and took all the normal volume? The other figure here measures crowding from a different angle. The free float is the shares available to trade, excluding those locked up by founders or strategic holders, and 12m out of 60m means 20% of the float is short. Both numbers are high. Many investors would treat short interest above 10% of float, or more than about five days to cover, as a warning that an exit could be slow and painful, and that any good news could set off a scramble to buy.",
+   "diagram": "formula([('Short interest\\n12m shares', 'blue'), '÷', ('Daily volume\\n1.5m shares', 'amber')], ('Days to\\ncover: 8', 'green'), title='How crowded is the exit?')",
+   "choices": [
+    "8 days",
+    "40 days",
+    "0.125 days",
+    "20 days"
+   ],
+   "answer": 0,
+   "points": [
+    "12m ÷ 1.5m = 8 days to cover.",
+    "12m ÷ 60m float = 20% of float short.",
+    "Warning levels: above 10% of float or about five days to cover."
+   ]
+  },
+  {
+   "id": "hfshort.09",
+   "q": "What is a short squeeze, and how does it feed on itself?",
+   "takeaway": "In a squeeze, short sellers buying back to cut losses push the price up, which forces more of them to buy.",
+   "a": "A short squeeze is a sharp price rise driven by short sellers closing their positions. It usually starts with a trigger: better results than feared, a bid rumour, or a coordinated buying campaign. As the price rises, short sellers lose money, risk managers hit their limits, prime brokers ask for more margin and lenders recall shares. Each of those forces someone to buy the stock back, and that buying pushes the price up further, which pushes the next short seller over their limit. The rise therefore has little to do with the company's value and a lot to do with who is trapped. Options can amplify it: when investors buy call options, the dealers who sold them hedge by buying the shares, adding fuel. Squeezes can carry a weak company's shares several times higher in days before they fall back, and a fund caught in one can lose more on a single position than its whole short book was meant to make.",
+   "diagram": "flow(['Positive\\nsurprise', 'Price jumps,\\nshorts lose', 'Shorts buy\\nto cover', 'Buying lifts\\nprice further'], title='The squeeze loop')",
+   "points": [
+    "Triggers: better results than feared, bid rumours or coordinated buying.",
+    "Losses, risk limits, margin calls and recalls force buying, which lifts the price further.",
+    "Dealers hedging sold call options add fuel; one squeeze can exceed the short book's expected gains."
+   ]
+  },
+  {
+   "id": "hfshort.10",
+   "q": "Which features make a stock especially vulnerable to a short squeeze?",
+   "takeaway": "Crowded short interest, a small float, thin trading, costly borrow and a possible good-news catalyst are the classic squeeze set-up.",
+   "a": "Squeezes need fuel and a spark. The fuel is a crowded short: high short interest as a share of free float, many days to cover, high utilisation of the lendable supply and a high borrow fee, all of which mean many sellers would have to buy at once into limited liquidity. A small free float makes it worse, because founders or a strategic holder lock up much of the stock, so a modest amount of buying moves the price a long way. Heavy retail interest and active trading in short-dated call options add more potential buyers. The spark is anything that might move the price up quickly: results, a regulatory decision, a refinancing, a bid. Fundamental short sellers therefore check the technical position before the story. A good thesis in a crowded, illiquid stock can still be a bad trade, because the fund may be forced out before the thesis has time to play out.",
+   "points": [
+    "Fuel: high short interest versus float, many days to cover, high utilisation and borrow fee.",
+    "Locked-up stock, retail interest and short-dated call options add potential buyers.",
+    "Spark: results, regulatory decisions, refinancing or a bid; check technicals before the story."
+   ]
+  },
+  {
+   "id": "hfshort.11",
+   "q": "What kinds of company tend to make the best short ideas, and why is a high valuation alone not enough?",
+   "takeaway": "The best shorts are businesses whose problems the market is underestimating, such as structural decline, stretched balance sheets or peak earnings, not merely expensive ones.",
+   "a": "Overvaluation alone is a weak reason to short, because expensive shares can get more expensive for years while the short pays carry and faces an unlimited loss. Good shorts usually come from a few recurring types. Structural decliners are companies whose market is shrinking or being taken by a new technology, while forecasts still assume stability. Over-borrowed companies face debt that must be refinanced at worse terms, so a small fall in profit can wipe out the equity. Cyclicals at peak earnings look cheap on this year's profit just before it falls. Fads and one-product companies trade on growth that competitors or fashion will erode. Aggressive accounting, profit that is not turning into cash, can hide a weaker business than the headline numbers suggest. What these share is a fundamental problem the market underestimates, which consensus forecasts, the average of analysts' estimates, have not yet absorbed. The idea becomes a trade only with a catalyst that will reveal the problem, a borrow that is cheap and stable, and little chance of a bid, which is why weak, indebted companies that no buyer wants make safer shorts than cheap, attractive ones.",
+   "points": [
+    "Expensive shares can get more expensive for years while the short pays carry.",
+    "Types: structural decline, over-borrowed, peak-earnings cyclicals, fads, aggressive accounting.",
+    "Needs a catalyst, cheap stable borrow, and little bid chance."
+   ]
+  },
+  {
+   "id": "hfshort.12",
+   "q": "What are the main types of short position a hedge fund runs?",
+   "takeaway": "Shorts range from pure alpha bets on single names to hedges on an index or sector; knowing which one you are running sets the size and the exit.",
+   "a": "The first type is the single-name alpha short, a view that one company's shares will fall, for reasons like those in a stock pitch. The second is the hedge: shorting an index future, a sector exchange-traded fund or a basket of similar companies to remove market or sector exposure from the longs, so that the fund is betting only on its picks. The third is the pair trade, long one company and short a close competitor, which isolates a relative view, for instance that one retailer will take share from another, and is indifferent to whether the sector as a whole rises or falls. The fourth is the event short, built around a specific situation such as a share issue that will dilute holders, a merger likely to fail or a lock-up expiry when insiders can sell. Each behaves differently, so a fund sizes, monitors and exits them differently.",
+   "diagram": "table(['Type', 'What it bets on', 'Exit when'], [['Single-name alpha', 'This stock falls', 'Thesis plays out'], ['Index or sector', 'Removes market risk', 'Longs change'], ['Pair trade', 'A beats B', 'Gap closes'], ['Event short', 'Deal, dilution', 'Event passes']], title='Four kinds of short', widths=[140, 160, 140])",
+   "points": [
+    "Single-name alpha short: one company will fall.",
+    "Hedge: index future, sector ETF or basket removes market or sector exposure; pair trade isolates a relative view.",
+    "Event short: dilutive share issue, likely failed merger or lock-up expiry."
+   ]
+  },
+  {
+   "id": "hfshort.13",
+   "q": "Apart from the share price rising on fundamentals, what specific risks does a short seller face?",
+   "takeaway": "Takeover bids, recalls, squeezes, special dividends and crowding can all hurt a short regardless of whether the thesis is right.",
+   "a": "The most dangerous is a takeover. Bidders usually pay a premium, often 30% or more over the undisturbed price, so a short wakes up to an overnight loss with no chance to exit, and cheap, struggling companies are exactly the ones that attract bids. Second, corporate actions: a special dividend has to be paid to the lender in full, and a spin-off or rights issue can complicate the borrow. Third, technical risks covered elsewhere: recalls, buy-ins, rising borrow fees and squeezes. Fourth, crowding: if many funds hold the same short, a few of them closing at once can move the price sharply even with no news. Fifth, time: a short pays carry every day, so being right in three years is often a loss. These risks are why short sellers often prefer companies a bidder would not want, such as those with heavy debt, legal liabilities or structural decline, and why they look at the shareholder register before shorting.",
+   "points": [
+    "Takeovers: bids often 30% or more above the undisturbed price, overnight, with no exit.",
+    "Special dividends paid in full; recalls, buy-ins, rising fees, squeezes and crowding.",
+    "Prefer companies bidders avoid: heavy debt, legal liabilities, structural decline."
+   ]
+  },
+  {
+   "id": "hfshort.14",
+   "q": "A company's reported profit keeps rising but its operating cash flow is falling. Why does that worry a short seller?",
+   "takeaway": "Profit is an accounting estimate; cash is harder to fake, so a widening gap between them is the first thing to investigate.",
+   "a": "Profit under accrual accounting records revenue when it is earned and costs when they are incurred, which involves judgement about timing and value. Operating cash flow records the cash that actually came in and went out of the business. Over several years the two should broadly track each other. Suppose net income rises from £80m to £90m to £100m while cash from operations falls from £70m to £50m to £30m. Somewhere, profit is being booked that is not turning into cash. The innocent explanations exist, such as a growing business needing more stock, but the gap can also mean revenue recognised before the customer pays, receivables that will never be collected, or costs left on the balance sheet instead of the income statement. A short seller reads the cash flow statement and the working capital notes to find which line is absorbing the difference. A persistent and widening gap is among the most reliable early signs of aggressive accounting.",
+   "diagram": "line([('Net income', [80, 90, 100], 'blue'), ('Operating cash flow', [70, 50, 30], 'amber')], ['Y1', 'Y2', 'Y3'], title='Profit up, cash down, £m')",
+   "points": [
+    "Example: net income £80m to £100m while operating cash falls £70m to £30m.",
+    "Innocent cause: growing stock needs; worrying: early revenue, uncollectable receivables, capitalised costs.",
+    "Read the cash flow statement and working capital notes."
+   ]
+  },
+  {
+   "id": "hfshort.15",
+   "q": "Revenue rises from £400m to £440m while receivables rise from £60m to £90m. What happens to days sales outstanding?",
+   "takeaway": "When receivables grow much faster than sales, customers are paying more slowly or revenue is being booked too early.",
+   "a": "Days sales outstanding, or DSO, measures how many days of sales are sitting unpaid: receivables divided by revenue, times 365. In the first year it is £60m divided by £400m, times 365, or about 55 days. In the second it is £90m divided by £440m, times 365, or about 75 days. Revenue grew 10% but receivables grew 50%. The benign readings are a change in the customer mix or longer payment terms offered to win business, which is itself a sign of weak demand. The worrying readings are that the company is pulling sales forward, shipping goods before customers want them, or booking revenue that will never be collected. Each of these flatters reported revenue and profit today and reverses later, often with a write-off. Short sellers compare DSO with past years and with competitors, and read the notes for changes in payment terms, provisions for bad debts and any sale of receivables to a financing company.",
+   "diagram": "table(['', 'Year 1', 'Year 2'], [['Revenue', '£400m', '£440m'], ['Receivables', '£60m', '£90m'], ['DSO (days)', '55', '75']], title='Receivables outrun sales', widths=[160, 140, 140])",
+   "choices": [
+    "From about 55 to about 82 days",
+    "From about 15 to about 20 days",
+    "From about 55 to about 75 days",
+    "From about 6.7 to about 4.9 days"
+   ],
+   "answer": 2,
+   "points": [
+    "Year 1: £60m ÷ £400m × 365 ≈ 55 days.",
+    "Year 2: £90m ÷ £440m × 365 ≈ 75 days; revenue +10%, receivables +50%.",
+    "Causes: longer terms, pulled-forward sales or uncollectable revenue; check bad-debt provisions."
+   ]
+  },
+  {
+   "id": "hfshort.16",
+   "q": "How can capitalising costs flatter a company's profit, and how would you spot it?",
+   "takeaway": "Capitalising spending moves it from this year's costs to the balance sheet, lifting profit and operating cash flow while the cash still leaves.",
+   "a": "Capitalising a cost means recording it as an asset and spreading it over future years through amortisation or depreciation, rather than charging it all as an expense now. Some capitalisation is legitimate, such as building a factory. The judgement areas are development costs, software, customer acquisition costs and maintenance spending. Take a company earning £80m before £50m of development spending. Expense it all and operating profit is £30m. Capitalise £40m of it, expense the other £10m, and charge the first year of five-year amortisation, £8m, and operating profit becomes £62m. Operating cash flow also improves, because the £40m moves to the investing section of the cash flow statement. Free cash flow, which deducts that investment, is unchanged, so it exposes the difference. Warning signs are capitalised costs growing faster than revenue, longer amortisation periods than competitors and a recent change in accounting policy. The same logic applies to stretching the useful lives of assets to cut depreciation.",
+   "diagram": "bars([('All expensed', 30, 'amber'), ('£40m capitalised', 62, 'blue')], title='Same spending, operating profit, £m')",
+   "points": [
+    "£80m before £50m development: expensing all gives £30m.",
+    "Capitalise £40m, expense £10m, amortise £8m: profit £62m; operating cash flow also improves.",
+    "Free cash flow is unchanged and exposes it; watch policy changes and long amortisation."
+   ]
+  },
+  {
+   "id": "hfshort.17",
+   "q": "Why does a large gap between adjusted and statutory profit interest a short seller?",
+   "takeaway": "Adjusted profit strips out costs management calls one-off; if they recur every year, the adjusted figure overstates what the business earns.",
+   "a": "Statutory profit is the figure prepared under accounting standards and audited. Many companies also publish an adjusted profit that adds back items management considers unusual: restructuring, acquisition costs, impairments and often share-based pay, the cost of rewarding staff in shares. Some adjustments are fair. The problem is when one-off items appear every year. Suppose statutory operating profit is £20m, and the company adds back £15m of reorganisation costs, £10m of share-based pay and £5m of deal costs to report adjusted operating profit of £50m. If reorganisations happen annually and staff are always paid in shares, the business earns much closer to £20m than £50m, and a valuation multiple on £50m is two and a half times too generous. Short sellers track the gap over time, check whether the same adjustments recur, and compare the adjusted figure with cash flow. A gap that keeps widening while management bonuses are tied to adjusted measures is a classic warning sign.",
+   "diagram": "waterfall(('Statutory', 20), [('Reorg\\ncosts', 15, 'amber'), ('Share\\npay', 10, 'amber'), ('Deal\\ncosts', 5, 'amber')], ('Adjusted', 50), title='Building adjusted profit, £m')",
+   "points": [
+    "Example: statutory £20m plus £15m reorganisation, £10m share-based pay, £5m deals = £50m adjusted.",
+    "If these recur, a multiple on £50m is two and a half times too generous.",
+    "Warning: widening gap while bonuses depend on adjusted measures."
+   ]
+  },
+  {
+   "id": "hfshort.18",
+   "q": "Beyond the numbers, what governance and disclosure red flags do short sellers look for?",
+   "takeaway": "Auditor or CFO departures, related-party deals, constant acquisitions and heavy insider selling often precede bad news.",
+   "a": "Some of the strongest warnings are about people and process rather than ratios. An auditor resigning, or a finance director leaving without a successor lined up, can mean a disagreement about the accounts. Delayed results, restated figures or a qualified audit opinion, where the auditor cannot fully sign off, are louder versions of the same signal. Related-party transactions, deals between the company and businesses owned by its directors, can move value out of the company. Serial acquisitions make it hard to see organic growth, growth from the existing business, and give repeated chances to reset the accounts. Directors selling large amounts of stock suggests insiders see less upside than the market. Supply-chain finance, where a bank pays suppliers early and the company repays later, can make operating cash flow look stronger than it is if it is not clearly disclosed. None of these proves wrongdoing, but several together justify a deep look at the notes.",
+   "points": [
+    "Auditor or finance director leaving, delayed results, restatements or a qualified audit opinion.",
+    "Related-party deals, serial acquisitions hiding organic growth, heavy director selling.",
+    "Undisclosed supply-chain finance can flatter operating cash flow."
+   ]
+  },
+  {
+   "id": "hfshort.19",
+   "q": "How do hedge funds limit the damage when a short goes wrong?",
+   "takeaway": "Small starting sizes, hard loss limits, trimming as the price rises and sometimes buying put options instead of shorting.",
+   "a": "Because losses on a short are uncapped and a losing short grows, funds manage them more tightly than longs. Starting positions are smaller, often a half or a third of a typical long, with a maximum size the position may never exceed as it moves. Many funds use stop-losses or review points, for example a forced reassessment if the stock rises 20% against them, and they trim into strength so the position stays inside its limit. They pair shorts with longs in the same sector so that a sector rally hurts less, and they watch the technicals daily: borrow fee, utilisation and short interest. An alternative is buying a put option, the right to sell at a set price. A put caps the loss at the premium paid and cannot be recalled or squeezed out, but the premium is lost if the fall comes late, and options on crowded stocks are expensive. Funds choose between the two by weighing certainty of cost against cost of being early.",
+   "diagram": "split('Short the stock', ['Loss uncapped', 'Pays borrow and dividends', 'Can be recalled', 'No time limit', 'Gains fully if price falls'], 'Buy a put option', ['Loss capped at premium', 'Premium decays over time', 'No recall risk', 'Expires on a set date', 'Pricey in crowded names'])",
+   "points": [
+    "Start at a half or a third of a typical long, with a hard maximum size.",
+    "Review if the stock rises 20%; pair with sector longs; watch borrow and utilisation.",
+    "Puts cap loss at the premium and can't be recalled, but are lost if early."
+   ]
+  },
+  {
+   "id": "hfshort.20",
+   "q": "Is short selling good or bad for markets?",
+   "takeaway": "Short sellers add liquidity and price discovery and expose fraud; the case against them is that they can amplify falls, which regulators police.",
+   "a": "The case for short sellers is strong. They make prices more accurate, because pessimistic investors can act on their views rather than simply staying away, which stops overvalued shares drifting ever higher. They add liquidity, since every short sale is extra supply and every covering is extra demand. And short sellers who research companies in depth have exposed accounting frauds well before auditors or regulators. The case against is that heavy shorting can deepen a sell-off in a fragile company, particularly a bank whose survival depends on confidence, and that spreading false negative stories to profit from a short, sometimes called short and distort, is market manipulation. Regulators mostly respond with rules rather than bans: net short positions above set thresholds must be reported to the regulator, and naked shorting is restricted. At the time of writing, the UK publishes only an anonymised total of large short positions in each company, while the EU names the largest individual holders. The temporary bans on shorting bank and other financial shares in 2008 were found by most studies to have reduced liquidity and slowed price discovery without stopping prices falling.",
+   "points": [
+    "For: more accurate prices, extra liquidity, and exposing frauds before auditors or regulators.",
+    "Against: can deepen falls in confidence-dependent banks; short and distort is manipulation.",
+    "2008 bans cut liquidity and slowed price discovery without stopping falls."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "hfshort.t1",
+   "q": "Walk through what happens, step by step, when a hedge fund shorts a share, and what it pays along the way.",
+   "a": "The fund arranges a borrow through its prime broker, which sources the shares from a long-term holder through securities lending, against collateral of slightly more than the shares' value. The fund sells the borrowed shares in the market. While the short is open it pays a borrow fee on the value of the shares and must pay the lender a manufactured dividend equal to any dividend paid. Later the fund buys the shares back and returns them, keeping the difference if the price has fallen. The lender can recall the shares at any time.",
+   "key": [
+    "prime broker",
+    "collateral",
+    "borrow fee",
+    "dividend"
+   ],
+   "ideas": [
+    {
+     "idea": "The fund borrows the shares through its prime broker, which sources them from long-term holders via securities lending.",
+     "match": [
+      [
+       "prime broker"
+      ],
+      [
+       "borrow"
+      ],
+      [
+       "securities lend"
+      ],
+      [
+       "stock loan"
+      ],
+      [
+       "lender",
+       "shares"
+      ],
+      [
+       "pension",
+       "lend"
+      ]
+     ]
+    },
+    {
+     "idea": "The borrow is secured by collateral worth slightly more than the shares.",
+     "match": [
+      [
+       "collateral"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "102%"
+      ],
+      [
+       "105%"
+      ],
+      [
+       "security",
+       "deposit"
+      ]
+     ]
+    },
+    {
+     "idea": "It sells the borrowed shares, then later buys them back and returns them, keeping the difference if the price fell.",
+     "match": [
+      [
+       "buy back"
+      ],
+      [
+       "buys back"
+      ],
+      [
+       "buy them back"
+      ],
+      [
+       "return",
+       "shares"
+      ],
+      [
+       "sell",
+       "borrowed"
+      ],
+      [
+       "cover"
+      ],
+      [
+       "repurchase"
+      ]
+     ]
+    },
+    {
+     "idea": "While open it pays a borrow fee and manufactured dividends, and the lender can recall the shares.",
+     "match": [
+      [
+       "borrow fee"
+      ],
+      [
+       "lending fee"
+      ],
+      [
+       "dividend"
+      ],
+      [
+       "recall"
+      ],
+      [
+       "fee",
+       "borrow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfshort.t2",
+   "q": "Why does a short seller face unlimited losses, and how does that change the way shorts are sized and managed?",
+   "a": "A share can fall at most to zero, so the most a short can make is 100%, but there is no ceiling on how high the price can go, so the possible loss is unlimited. A losing short also grows as a share of the fund because its value rises while the fund's capital falls, which is the opposite of a losing long. Funds therefore start shorts smaller, set a maximum size, trim as the price rises and often use stop-loss review points. Some buy put options instead to cap the loss at the premium.",
+   "key": [
+    "unlimited",
+    "100%",
+    "grows",
+    "smaller"
+   ],
+   "ideas": [
+    {
+     "idea": "A share can only fall to zero, capping the gain at 100%, but has no ceiling, so losses are unlimited.",
+     "match": [
+      [
+       "unlimited"
+      ],
+      [
+       "100%"
+      ],
+      [
+       "no ceiling"
+      ],
+      [
+       "no limit"
+      ],
+      [
+       "infinite"
+      ],
+      [
+       "uncapped"
+      ],
+      [
+       "capped"
+      ]
+     ]
+    },
+    {
+     "idea": "A losing short grows as a share of the fund, unlike a losing long, which shrinks.",
+     "match": [
+      [
+       "grows"
+      ],
+      [
+       "gets bigger"
+      ],
+      [
+       "larger"
+      ],
+      [
+       "bigger share"
+      ],
+      [
+       "position",
+       "increas"
+      ]
+     ]
+    },
+    {
+     "idea": "So shorts start smaller, with a maximum size, and are trimmed as the price rises.",
+     "match": [
+      [
+       "smaller"
+      ],
+      [
+       "maximum size"
+      ],
+      [
+       "max size"
+      ],
+      [
+       "trim"
+      ],
+      [
+       "cut back"
+      ],
+      [
+       "size",
+       "limit"
+      ]
+     ]
+    },
+    {
+     "idea": "Funds use stop-loss review points, or buy put options to cap the loss at the premium.",
+     "match": [
+      [
+       "stop"
+      ],
+      [
+       "put option"
+      ],
+      [
+       "puts"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "review point"
+      ],
+      [
+       "loss limit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfshort.t3",
+   "q": "Explain the mechanics of a short squeeze and the warning signs that a stock is at risk of one.",
+   "a": "A squeeze begins when good news or heavy buying lifts the price of a heavily shorted stock. Short sellers lose money, hit risk limits, face margin calls and recalls, and buy shares back to close, which pushes the price higher and forces others to cover in turn. Warning signs are high short interest as a share of free float, many days to cover relative to average daily volume, high utilisation and a rising borrow fee, a small float and a catalyst that could surprise positively.",
+   "key": [
+    "short interest",
+    "days to cover",
+    "free float",
+    "borrow fee"
+   ],
+   "ideas": [
+    {
+     "idea": "Good news or heavy buying lifts the price of a heavily shorted stock.",
+     "match": [
+      [
+       "good news"
+      ],
+      [
+       "heavy buying"
+      ],
+      [
+       "price rise"
+      ],
+      [
+       "price rises"
+      ],
+      [
+       "trigger"
+      ],
+      [
+       "heavily shorted"
+      ],
+      [
+       "lifts the price"
+      ]
+     ]
+    },
+    {
+     "idea": "Short sellers hit limits, margin calls and recalls and buy back, pushing the price higher and forcing others to cover.",
+     "match": [
+      [
+       "cover"
+      ],
+      [
+       "buy back"
+      ],
+      [
+       "buy shares back"
+      ],
+      [
+       "margin call"
+      ],
+      [
+       "recall"
+      ],
+      [
+       "feed"
+      ],
+      [
+       "spiral"
+      ],
+      [
+       "forced",
+       "buy"
+      ]
+     ]
+    },
+    {
+     "idea": "Warning signs include high short interest as a share of free float and many days to cover.",
+     "match": [
+      [
+       "short interest"
+      ],
+      [
+       "days to cover"
+      ],
+      [
+       "free float"
+      ],
+      [
+       "float"
+      ],
+      [
+       "daily volume"
+      ]
+     ]
+    },
+    {
+     "idea": "Also high utilisation, a rising borrow fee and a catalyst that could surprise positively.",
+     "match": [
+      [
+       "utilisation"
+      ],
+      [
+       "utilization"
+      ],
+      [
+       "borrow fee"
+      ],
+      [
+       "borrow cost"
+      ],
+      [
+       "catalyst"
+      ],
+      [
+       "cost to borrow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfshort.t4",
+   "q": "An investor says a stock is a short because it trades on a far higher multiple than its peers. What would you need to add to make it a real short thesis?",
+   "a": "Being expensive is not enough, because expensive shares can keep rising while the short pays carry and risks unlimited losses. A real short thesis needs a fundamental problem the market underestimates, such as falling demand or unsustainable margins, a reason consensus forecasts are too high, and a catalyst with a date that will reveal the problem. It also needs a downside that is large relative to the upside risk, and technicals that work: cheap and stable borrow, enough liquidity to exit and little chance of a takeover bid.",
+   "key": [
+    "fundamental",
+    "consensus",
+    "catalyst",
+    "borrow"
+   ],
+   "ideas": [
+    {
+     "idea": "Being expensive is not enough: expensive shares can keep rising while the short pays carry and risks unlimited loss.",
+     "match": [
+      [
+       "not enough"
+      ],
+      [
+       "keep rising"
+      ],
+      [
+       "carry"
+      ],
+      [
+       "unlimited"
+      ],
+      [
+       "get more expensive"
+      ],
+      [
+       "stay expensive"
+      ]
+     ]
+    },
+    {
+     "idea": "It needs a fundamental problem the market underestimates, so consensus forecasts are too high.",
+     "match": [
+      [
+       "fundamental"
+      ],
+      [
+       "consensus"
+      ],
+      [
+       "forecasts",
+       "too high"
+      ],
+      [
+       "falling demand"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "underestimat"
+      ],
+      [
+       "earnings",
+       "fall"
+      ]
+     ]
+    },
+    {
+     "idea": "It needs a dated catalyst that will reveal the problem.",
+     "match": [
+      [
+       "catalyst"
+      ],
+      [
+       "trigger"
+      ],
+      [
+       "event"
+      ],
+      [
+       "reveal"
+      ]
+     ]
+    },
+    {
+     "idea": "Technicals must work: cheap stable borrow, enough liquidity to exit, little takeover risk, and good downside versus upside risk.",
+     "match": [
+      [
+       "borrow"
+      ],
+      [
+       "liquidity"
+      ],
+      [
+       "takeover"
+      ],
+      [
+       "bid"
+      ],
+      [
+       "squeeze"
+      ],
+      [
+       "technical"
+      ],
+      [
+       "downside",
+       "upside"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hfshort.t5",
+   "q": "Name three signs in a company's accounts that might suggest profits are overstated, and explain why each matters.",
+   "a": "First, operating cash flow falling while net income rises, which means profit is being booked that is not turning into cash. Second, receivables growing faster than revenue, which pushes up days sales outstanding and can mean revenue is recognised too early or will not be collected. Third, rising capitalised costs, which move spending from the income statement to the balance sheet and flatter both profit and operating cash flow. A widening gap between adjusted and statutory profit, where one-off costs recur every year, is a fourth warning.",
+   "key": [
+    "cash flow",
+    "receivables",
+    "capitalised",
+    "adjusted"
+   ],
+   "ideas": [
+    {
+     "idea": "Operating cash flow falling while net income rises means profit is not turning into cash.",
+     "match": [
+      [
+       "cash flow"
+      ],
+      [
+       "cash conversion"
+      ],
+      [
+       "operating cash"
+      ],
+      [
+       "not turning into cash"
+      ],
+      [
+       "cash",
+       "profit"
+      ]
+     ]
+    },
+    {
+     "idea": "Receivables growing faster than revenue raises days sales outstanding, suggesting early or uncollectable revenue.",
+     "match": [
+      [
+       "receivable"
+      ],
+      [
+       "debtors"
+      ],
+      [
+       "dso"
+      ],
+      [
+       "days sales"
+      ],
+      [
+       "payment terms"
+      ],
+      [
+       "collect"
+      ]
+     ]
+    },
+    {
+     "idea": "Rising capitalised costs move spending to the balance sheet, flattering profit and operating cash flow.",
+     "match": [
+      [
+       "capitalis"
+      ],
+      [
+       "capitaliz"
+      ],
+      [
+       "balance sheet"
+      ],
+      [
+       "amortis"
+      ],
+      [
+       "amortiz"
+      ],
+      [
+       "useful li"
+      ],
+      [
+       "depreciation"
+      ]
+     ]
+    },
+    {
+     "idea": "A widening gap between adjusted and statutory profit, with recurring one-offs, is another warning.",
+     "match": [
+      [
+       "adjusted"
+      ],
+      [
+       "statutory"
+      ],
+      [
+       "one off"
+      ],
+      [
+       "exceptional"
+      ],
+      [
+       "underlying"
+      ],
+      [
+       "add back"
+      ],
+      [
+       "non gaap"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

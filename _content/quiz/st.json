@@ -1,0 +1,195 @@
+{
+ "id": "stquickmaths",
+ "name": "Quick Maths",
+ "track": "st",
+ "description": "Desk arithmetic for sales and trading interviews: spreads, DV01, carry, FX forwards and options.",
+ "intro": "Sales and trading interviews include arithmetic done out loud, in the language of the desk: basis points and pips, bid and offer, DV01 and carry, forward points, option breakevens and delta. Nobody expects a calculator. They expect you to turn a yield move into pounds without losing a decimal place, to get the sign right when rates fall, and to know that an at-the-money call costs more than the put. This set works differently from a flip deck. Each question has four answers, and the wrong ones are the mistakes candidates actually make. Whichever you pick, the working appears, along with what each wrong answer got wrong, so a miss teaches as much as a hit. The numbers are round on purpose: the test is method and control, not speed.",
+ "cards": [
+  {
+   "id": "stquickmaths.01",
+   "q": "A client's £250m bond portfolio is down 12 basis points today. How much has it lost in pounds?",
+   "choices": [
+    "£30,000",
+    "£300,000",
+    "£3.0m",
+    "£30m"
+   ],
+   "answer": 1,
+   "takeaway": "A basis point is a hundredth of a percent: 1bp of £1m is £100, so 12bp of £250m is 12 × 250 × £100.",
+   "a": "It has lost £300,000. A basis point, bp, is one hundredth of one percent, or 0.0001 as a decimal, and desks use it because a percent is too coarse for the moves they trade. The quickest route is to remember that 1bp of £1m is £100. The portfolio is 250 lots of £1m, so 1bp is £25,000, and 12bp is 12 × £25,000 = £300,000. As a check, 12bp is 0.12%, and 0.12% of £250m is £0.3m. The £3.0m answer reads 12bp as 1.2%, a slip of one decimal place. £30m reads it as 12%, which would be a very bad day for a bond portfolio. £30,000 reads it as 0.012%, a tenth of the right figure. Saying the £100-per-million rule out loud on every calculation is the habit that stops these slips."
+  },
+  {
+   "id": "stquickmaths.02",
+   "q": "You quote a bond at 99.80–100.00, buy £10m nominal from one client at your bid and sell it to another at your offer. What do you make?",
+   "choices": [
+    "£20,000",
+    "£200,000",
+    "£10,000",
+    "£2,000"
+   ],
+   "answer": 0,
+   "takeaway": "Bond prices are per 100 of nominal, so a 0.20 spread is 0.2% of the nominal: £20,000 on £10m.",
+   "a": "You make £20,000. The bid is the price at which you buy and the offer the price at which you sell, so turning the bond over captures the whole spread between them: 100.00 minus 99.80 is 0.20. Bond prices are quoted per 100 of nominal, the face amount the issuer repays, so 0.20 is 0.2% of nominal. On £10m that is £20,000. The £200,000 answer treats 0.20 points as 2%. £2,000 treats it as 0.02%, confusing a price point with a basis point. £10,000 counts only half the spread, which is what each trade earns against the mid-price of 99.90: that is the right way to think about one trade on its own, but here you did both. In practice the second client rarely arrives at once, and the bond sits on your book in the meantime, exposed to rates moving, which is why market makers are paid a spread at all."
+  },
+  {
+   "id": "stquickmaths.03",
+   "q": "You buy €10m against dollars at a EUR/USD rate of 1.0800 and sell at 1.0950. What is your profit?",
+   "choices": [
+    "€150,000",
+    "$1.5m",
+    "$15,000",
+    "$150,000"
+   ],
+   "answer": 3,
+   "takeaway": "A currency pair's P&L lands in the second currency: the move in the rate times the amount of the first.",
+   "a": "It is $150,000. EUR/USD is quoted as dollars per euro, so the euro is the base currency, the one you buy or sell an amount of, and the dollar is the quote currency, the one the price is in. The rate rose from 1.0800 to 1.0950, a move of 0.0150 dollars per euro, or 150 pips, a pip being the fourth decimal place. On €10m that is 10,000,000 × 0.0150 = $150,000. The €150,000 answer has the right number in the wrong currency, a common slip that matters once the P&L is converted into sterling for the books. $1.5m treats a pip as 0.001, and $15,000 treats it as 0.00001. A quick sanity check: the euro rose about 1.4%, and 1.4% of the roughly $10.8m the position was worth is about $150,000."
+  },
+  {
+   "id": "stquickmaths.04",
+   "q": "You hold £20m nominal of a gilt priced at par with a modified duration of 8. Yields rise 15bp. Roughly what do you make or lose?",
+   "choices": [
+    "+£240,000",
+    "−£240,000",
+    "−£2.4m",
+    "−£30,000"
+   ],
+   "answer": 1,
+   "takeaway": "DV01 is nominal × price × duration × 0.0001; multiply by the move, and remember a long bond loses when yields rise.",
+   "a": "You lose about £240,000. Modified duration is the percentage change in a bond's price for a one percentage point change in its yield, so a duration of 8 means a 1% rise in yield takes about 8% off the price. DV01, the pound value of one basis point, is the desk's way of saying this per bp: £20m × 8 × 0.0001 = £16,000 for every bp. Yields up 15bp is therefore 15 × £16,000 = £240,000, and it is a loss, because bond prices fall when yields rise. The +£240,000 answer gets the sign backwards, the most common error with bonds. −£2.4m reads 15bp as 1.5%. −£30,000 multiplies the nominal by 0.15% and forgets duration, which would be right only for a bond with a duration of one year. Duration is a straight-line estimate, so for very large moves it slightly overstates losses, but for 15bp it is close.",
+   "diagram": "formula([('DV01\\n£20m × 8 × 0.0001', 'blue'), '×', ('Move\\n+15bp', 'amber')], ('P&L\\n−£240,000', 'green'), title='LONG GILT, YIELDS UP 15BP')"
+  },
+  {
+   "id": "stquickmaths.05",
+   "q": "A bond priced at 95.00 has a modified duration of 6.5. Its yield falls 40bp. Roughly what is its new price?",
+   "choices": [
+    "97.60",
+    "92.53",
+    "97.47",
+    "95.25"
+   ],
+   "answer": 2,
+   "takeaway": "Duration gives a percentage change, so apply it to the price, not straight to the points: 2.6% of 95 is 2.47.",
+   "a": "It is about 97.47. With a modified duration of 6.5, a 1% fall in yield adds about 6.5% to the price, so a 40bp fall, 0.40%, adds 6.5 × 0.40% = 2.6%. The bond is priced at 95.00, so 2.6% of 95 is 2.47 points, and 95.00 plus 2.47 is 97.47. The 97.60 answer adds 2.6 points instead of 2.6%, which only works for a bond priced at exactly 100. 92.53 moves the price the wrong way: yields falling means prices rising, because the bond's fixed coupons are now worth more against the lower rates available elsewhere. 95.25 reads 40bp as 0.04%, a factor of ten too small. The true price would be a touch above 97.47, because of convexity, the curve in the price-yield relationship that makes rallies slightly bigger and sell-offs slightly smaller than duration predicts. For a 40bp move that difference is a few hundredths of a point."
+  },
+  {
+   "id": "stquickmaths.06",
+   "q": "You buy £10m of a five-year bond at par with a 4.5% coupon and fund it in repo at 3.5%. What is your carry over three months?",
+   "choices": [
+    "£25,000",
+    "£100,000",
+    "£112,500",
+    "−£25,000"
+   ],
+   "answer": 0,
+   "takeaway": "Carry is what you earn minus what it costs to fund, for the time you hold: 1% a year for a quarter on £10m is £25,000.",
+   "a": "It is £25,000. Carry is the income a position earns while nothing moves: here the bond's coupon minus the cost of borrowing the money to buy it. Repo, a sale and agreed repurchase of the bond, is how desks fund bond holdings, and its rate is the funding cost. You earn 4.5% a year and pay 3.5%, a net 1.0% a year. For three months that is a quarter of 1.0%, or 0.25%, and 0.25% of £10m is £25,000. The £100,000 answer is a full year's carry for a quarter's holding. £112,500 counts three months of coupon and forgets the funding. −£25,000 gets the sign backwards: carry is negative only when funding costs more than the bond yields, as it often does when the yield curve is inverted. Carry ignores roll-down, the extra gain as a bond slides to a shorter maturity on an upward-sloping curve, which desks usually add to it."
+  },
+  {
+   "id": "stquickmaths.07",
+   "q": "A bond position carries £25,000 over the next three months and has a DV01 of £4,500. How far can yields rise over that time before it loses money?",
+   "choices": [
+    "About 0.6bp",
+    "About 5.6bp",
+    "About 22bp",
+    "100bp"
+   ],
+   "answer": 1,
+   "takeaway": "Breakeven is carry divided by DV01: it converts the income cushion into basis points of adverse move.",
+   "a": "About 5.6bp. The carry is a cushion: over the quarter you earn £25,000 if nothing moves, and each basis point rise in yields costs £4,500. Divide one by the other: £25,000 ÷ £4,500 = 5.6bp. If yields rise less than that over three months, the trade still makes money; more, and it loses. Desks quote this breakeven because it puts the income and the risk in the same unit, basis points, which can be compared with how much yields usually move. The 0.6bp answer slips a decimal place. 22bp divides a full year's carry, £100,000, by the DV01, a cushion the position will not have earned within three months. 100bp is the gap between the bond's yield and its funding rate, which is not a price move at all. A breakeven that is small compared with normal daily moves, as 5.6bp often is, says carry is a pleasant extra, not a reason on its own to hold the risk."
+  },
+  {
+   "id": "stquickmaths.08",
+   "q": "You are long £10m of a 10-year gilt with a DV01 of £840 per £1m. The 2-year has a DV01 of £210 per £1m. How much 2-year do you sell to be DV01-neutral?",
+   "choices": [
+    "£10m",
+    "£50m",
+    "£2.5m",
+    "£40m"
+   ],
+   "answer": 3,
+   "takeaway": "Hedge risk, not nominal: divide the DV01 to be hedged by the hedge's DV01 per million.",
+   "a": "You sell £40m. A DV01-neutral hedge matches basis point risk, not face value. The 10-year position has a DV01 of 10 × £840 = £8,400 per bp. Each £1m of 2-year carries £210 per bp, so you need £8,400 ÷ £210 = 40 lots of £1m. Check: £40m × £210 = £8,400 per bp, the same as the long. The £10m answer matches nominal, which leaves you hedging only a quarter of the risk, because a 2-year bond moves far less for each bp than a 10-year. £50m scales by the ratio of maturities, ten years over two, which is a rough guess at duration but not the figures you were given. £2.5m puts the ratio upside down. A DV01-neutral pair still has curve risk: it makes or loses money if 2-year and 10-year yields move by different amounts, which is exactly what a curve trade is designed to bet on.",
+   "diagram": "table(['Leg', 'Nominal', 'DV01 per £1m', 'DV01'], [['Long 10-year', '£10m', '£840', '£8,400'], ['Short 2-year', '£40m', '£210', '£8,400']], title='MATCHING BASIS POINT RISK', widths=[130, 90, 120, 100])"
+  },
+  {
+   "id": "stquickmaths.09",
+   "q": "A client pays fixed on £100m of a five-year swap with a DV01 of £470 per £1m. The swap rate falls 8bp. What is the client's profit or loss?",
+   "choices": [
+    "−£376,000",
+    "+£376,000",
+    "−£47,000",
+    "−£3,760"
+   ],
+   "answer": 0,
+   "takeaway": "A fixed-rate payer is short rates like a short bond: it loses when swap rates fall. Scale DV01 to the full notional.",
+   "a": "The client loses £376,000. In an interest rate swap one side pays a fixed rate and the other pays a floating rate, such as SONIA, the sterling overnight rate. Paying fixed is like being short a bond: you have locked in paying a rate, so if market rates fall, you are paying more than the new going rate and the swap is worth less to you. The DV01 is £470 for each £1m, so on £100m it is £47,000 per bp, and 8bp is 8 × £47,000 = £376,000, a loss. The +£376,000 answer has the payer gaining when rates fall, the sign error. −£47,000 is one basis point's worth and forgets the size of the move. −£3,760 multiplies the per-million DV01 by 8 and forgets to scale it up to £100m. Receiving fixed is the mirror image, gaining when rates fall, which is why receivers are how clients usually bet on rate cuts."
+  },
+  {
+   "id": "stquickmaths.10",
+   "q": "GBP/USD spot is 1.2500. One-year rates are 4.0% in sterling and 3.0% in dollars. What is the one-year outright forward rate?",
+   "choices": [
+    "1.2621",
+    "1.2500",
+    "1.2380",
+    "1.2488"
+   ],
+   "answer": 2,
+   "takeaway": "The higher-yielding currency trades at a discount in the forward: forward = spot × (1 + quote rate) ÷ (1 + base rate).",
+   "a": "It is 1.2380. GBP/USD is dollars per pound, so the forward is spot × (1 + dollar rate) ÷ (1 + sterling rate) = 1.2500 × 1.03 ÷ 1.04 = 1.2380, forward points of −120. The logic is no-arbitrage. £1 deposited in sterling grows to £1.04. Changed into $1.25 and deposited in dollars, it grows to $1.2875. Both must be worth the same in a year, so the forward has to be $1.2875 ÷ 1.04 = 1.2380. The higher-yielding currency is always at a discount in the forward, which cancels its interest advantage. 1.2621 puts the rates the wrong way up and gives sterling a premium. 1.2500 assumes the forward is the market's forecast of spot, which it is not: it is set by the interest rate gap. 1.2488 gets the direction right but misplaces the decimal, moving 12 pips instead of 120. The shortcut, spot × the rate gap, gives 1.2375, close but not exact.",
+   "diagram": "table(['Route for £1', 'Today', 'In one year'], [['Deposit in sterling', '£1.00', '£1.04'], ['Convert, deposit in $', '$1.25', '$1.2875'], ['Forward rate', '', '1.2875 ÷ 1.04 = 1.2380']], title='NO ARBITRAGE SETS THE FORWARD', widths=[160, 90, 190])"
+  },
+  {
+   "id": "stquickmaths.11",
+   "q": "You buy a 100-strike call for 4 and a 100-strike put for 3 on the same stock and expiry. At expiry, where does the position lose money?",
+   "choices": [
+    "Between 97 and 104",
+    "Between 96.5 and 103.5",
+    "Between 93 and 107",
+    "Below 93 or above 107"
+   ],
+   "answer": 2,
+   "takeaway": "A long straddle needs the stock to move by more than the total premium paid, in either direction.",
+   "a": "It loses between 93 and 107. Buying a call and a put with the same strike is a long straddle, a bet that the stock moves a lot, either way. You pay 4 + 3 = 7 in total. At expiry, the call is worth the amount the stock is above 100 and the put the amount it is below, and only one can pay out. To recover 7 the stock must finish above 107 or below 93, so anywhere in between is a loss, worst at exactly 100, where both expire worthless and you lose the full 7. The 97 to 104 answer gives each option its own breakeven, forgetting that both premiums must be earned back by whichever leg pays. 96.5 to 103.5 splits the premium in half each way. Below 93 or above 107 describes where you make money, the opposite of the question, and is the loss zone for the seller of the straddle.",
+   "diagram": "table(['Stock at expiry', '85', '93', '100', '107', '115'], [['Payout', '15', '7', '0', '7', '15'], ['Less premium', '−7', '−7', '−7', '−7', '−7'], ['Profit', '+8', '0', '−7', '0', '+8']], title='LONG 100 STRADDLE, PREMIUM 7', widths=[120, 64, 64, 64, 64, 64])"
+  },
+  {
+   "id": "stquickmaths.12",
+   "q": "A stock is at 50 and pays no dividend. A one-year 50-strike call costs 5.00 and the one-year rate is 4%. What should the 50-strike put cost?",
+   "choices": [
+    "5.00",
+    "3.08",
+    "6.92",
+    "1.92"
+   ],
+   "answer": 1,
+   "takeaway": "Put-call parity: call minus put equals spot minus the present value of the strike, so an at-the-money call costs more than the put.",
+   "a": "It should cost about 3.08. Put-call parity says that a call minus a put, same strike and expiry, equals the stock price minus the present value of the strike: C − P = S − K ÷ (1 + r). Both sides pay the same at expiry, the stock less the strike, so they must cost the same today. Here S − K ÷ 1.04 = 50 − 48.08 = 1.92, so the put is 5.00 − 1.92 = 3.08. The 5.00 answer assumes at-the-money calls and puts cost the same, which is true only when rates are zero: buying the call lets you pay the strike later, and that delay is worth interest, so the call is dearer. 6.92 adds the 1.92 instead of subtracting it. 1.92 is the gap between the call and the put, not the put's price. If the put traded at 4.00, a trader could sell it, buy the call, short the stock and lock in about 0.92."
+  },
+  {
+   "id": "stquickmaths.13",
+   "q": "You sell 1,000 call contracts, each on 100 shares, with a delta of 0.40. What do you trade in the stock to be delta-neutral?",
+   "choices": [
+    "Sell 40,000 shares",
+    "Buy 400 shares",
+    "Buy 40,000 shares",
+    "Buy 60,000 shares"
+   ],
+   "answer": 2,
+   "takeaway": "Delta is shares of exposure per option: contracts × shares per contract × delta, with the sign of your position.",
+   "a": "You buy 40,000 shares. Delta is how much an option's price moves for a one-unit move in the stock, so a call with a delta of 0.40 behaves, for small moves, like 0.40 of a share. 1,000 contracts of 100 shares each are options on 100,000 shares, worth 0.40 × 100,000 = 40,000 shares of exposure. You sold the calls, so you are short that exposure: you lose if the stock rises. Buying 40,000 shares cancels it. Selling 40,000 doubles the risk instead, the sign error. Buying 400 forgets the 100 shares per contract. Buying 60,000 uses one minus the delta, which is the delta of the matching put, not of the call. The hedge does not stay right: as the stock rises the call's delta climbs, so a short-option position must keep buying into rallies and selling into falls, and that cost of rebalancing is what the option premium pays for."
+  },
+  {
+   "id": "stquickmaths.14",
+   "q": "A stock's implied volatility is 16% a year. Roughly what size of daily move does that imply, one standard deviation?",
+   "choices": [
+    "About 0.06%",
+    "About 1%",
+    "About 1.3%",
+    "About 4%"
+   ],
+   "answer": 1,
+   "takeaway": "Volatility scales with the square root of time: with about 256 trading days a year, divide annual vol by 16 for a day.",
+   "a": "About 1% a day. Implied volatility is the market's estimate of how much a price will move, quoted as one standard deviation over a year. Because daily moves are roughly independent, variance adds up over time, so volatility grows with the square root of time, not in proportion to it. A year has about 256 trading days, and the square root of 256 is 16, so a day's volatility is the annual figure divided by 16: 16% ÷ 16 = 1%. Using 252 days gives 1.01%, the same for desk purposes. 0.06% divides by the number of days instead of its square root, as if volatility added up like interest. 1.3% divides by 12, giving a monthly figure, not a daily one. 4% takes the square root of the vol itself. The rule of 16 works both ways: a stock that keeps moving 2% a day is realising about 32% volatility, and comparing that with implied is how options traders judge whether options are cheap or dear."
+  }
+ ]
+}

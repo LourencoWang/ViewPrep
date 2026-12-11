@@ -1,0 +1,593 @@
+{
+ "id": "strates",
+ "tag": "Rates and curves",
+ "name": "Rates and the yield curve",
+ "description": "Gilts, curve shapes and drivers, forwards, breakevens and how rates desks size curve trades.",
+ "intro": "Rates is the largest business on most trading floors, and interviews for it test whether you can read and trade the yield curve. This deck starts with how the gilt market works and who holds gilts, then covers curve shapes, what sets long yields, and the term premium. It explains bull and bear steepeners and flatteners, butterflies, forward rates and what they do and do not predict, and carry and roll-down. It then covers real yields, breakevens and inflation trades, the instruments desks use for different views, sizing a DV01-neutral steepener and working out its P&L, beta-weighting, auctions, QE and QT, and the role of pension funds at the long end.",
+ "track": "st",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "strates.01",
+   "q": "What does a rates desk do, and why does the government bond market matter so much?",
+   "takeaway": "A rates desk makes markets in government bonds, swaps and futures; government yields are the base price of money that every other asset is priced from.",
+   "a": "A rates desk trades instruments whose value depends mainly on interest rates: government bonds, called gilts in the UK, interest rate swaps, which exchange fixed for floating interest payments, futures on bonds and short-term rates, and options on all of these. Its clients include pension funds and insurers matching long-term liabilities, asset managers, hedge funds taking views, banks managing their own balance sheets, central banks and companies hedging borrowing. In the UK the Debt Management Office, which issues gilts for the Treasury, sells them through auctions to a group of banks called gilt-edged market makers, who must bid at auctions and quote prices to clients in return for privileges such as direct access to auctions and to the Debt Management Office's dealing facilities. The market matters beyond the desk because government yields are the risk-free benchmark: mortgage rates, company borrowing costs, the discount rates used to value shares and the pricing of pension liabilities all start from them. That makes rates the largest and most liquid part of most markets divisions.",
+   "diagram": "flow(['Debt Management\\nOffice auctions\\ngilts', 'Gilt-edged\\nmarket makers\\nbid', 'Distribute\\nto clients', 'Secondary\\ntrading and\\nhedging'], title='HOW GILTS REACH INVESTORS')",
+   "points": [
+    "Trades gilts, swaps, futures and options for a wide client base.",
+    "Gilt-edged market makers bid at auctions and quote to clients.",
+    "Government yields are the benchmark every other asset prices from."
+   ]
+  },
+  {
+   "id": "strates.02",
+   "q": "What is the difference between conventional and index-linked gilts, and who holds them?",
+   "takeaway": "Conventional gilts pay fixed sterling coupons; index-linked gilts adjust coupons and principal for inflation. Pension funds and insurers are key holders of both.",
+   "a": "A conventional gilt pays a fixed coupon twice a year and repays its face value at maturity, so its real value is eroded by inflation. An index-linked gilt, or linker, has its coupon and principal uplifted in line with an inflation index, the retail prices index or RPI in the UK, so the holder receives a fixed return above inflation, called the real yield. Gilts are issued across a wide range of maturities, including very long bonds of 30 to 50 years, which is unusual internationally and reflects strong demand from UK defined benefit pension schemes, which promise retirement income linked to salaries and often to inflation, and from insurers paying annuities. Other large holders include overseas investors, banks holding liquid assets for regulatory reasons, and the Bank of England through its past bond purchases. That investor mix shapes the curve: heavy pension demand has at times pushed very long yields below medium-term ones, and changes in pension behaviour can move the long end sharply.",
+   "points": [
+    "Conventional gilts pay fixed coupons; linkers uplift with RPI.",
+    "Very long maturities exist because pension funds and insurers want them.",
+    "The holder mix shapes the long end of the curve."
+   ]
+  },
+  {
+   "id": "strates.03",
+   "q": "What shapes can the yield curve take, and what does each suggest?",
+   "takeaway": "Upward-sloping suggests normal expectations plus a term premium; flat suggests a turning point; inverted suggests the market expects rate cuts ahead.",
+   "a": "The yield curve plots government bond yields against maturity. An upward-sloping or normal curve, with long yields above short ones, is the usual shape: investors expect short rates to stay stable or rise and demand extra return, a term premium, for lending longer. A flat curve, with similar yields at all maturities, often appears when the central bank has been raising rates and the market thinks it is near the peak. An inverted curve, with short yields above long ones, means the market expects the central bank to cut rates in future, typically because current policy is tight enough to slow the economy; inversions have often come before recessions, with variable lags. A humped curve rises then falls, often when cuts are expected only after a further period of high rates. Traders summarise the shape with spreads between maturities, such as 2s10s, the ten-year yield minus the two-year. The shape itself is information about expected policy, growth and inflation, and changes in the shape are tradable.",
+   "diagram": "line([('Normal', [3.0, 3.6, 4.0, 4.4, 4.8], 'blue'), ('Flat', [4.0, 4.0, 4.0, 4.0, 4.0], 'faint'), ('Inverted', [5.0, 4.6, 4.0, 3.5, 3.2], 'amber')], ['3m', '2y', '5y', '10y', '30y'], title='THREE CURVE SHAPES, % (ILLUSTRATIVE)', h=200)",
+   "points": [
+    "Normal: stable or rising expected rates plus term premium.",
+    "Flat: near a turning point; inverted: cuts expected.",
+    "Spreads such as 2s10s summarise the shape."
+   ]
+  },
+  {
+   "id": "strates.04",
+   "q": "What determines the level of long-dated yields?",
+   "takeaway": "A long yield is roughly the average short rate expected over its life plus a term premium for the extra risk of lending long.",
+   "a": "Think of a ten-year gilt as an alternative to rolling over short-term deposits for ten years. If investors expect the policy rate to average 3.8% over the decade, the ten-year yield should be close to 3.8%, otherwise investors would favour one strategy over the other. That is the expectations component. On top sits the term premium, the extra return investors demand for locking money up at a fixed rate, bearing the risk that inflation, rates or government borrowing turn out higher than expected. If that premium is 0.6%, the ten-year yields about 4.4%. The term premium cannot be observed directly; it is estimated with models, and estimates differ. Still, the split is useful. A move in long yields driven by changing rate expectations usually shows up in short and medium maturities too, while a move driven by the term premium, for example after a surprise increase in planned borrowing, tends to concentrate at the long end. Asking which component moved is the first step in explaining any curve move.",
+   "diagram": "formula([('Expected average\\nshort rate 3.8%', 'blue'), '+', ('Term premium\\n0.6%', 'amber')], ('10-year yield\\n4.4%', 'green'), title='BUILDING A LONG YIELD (ILLUSTRATIVE)')",
+   "points": [
+    "Long yield ≈ expected average short rate + term premium.",
+    "Example: 3.8% + 0.6% = 4.4%.",
+    "Term-premium moves concentrate at the long end."
+   ]
+  },
+  {
+   "id": "strates.05",
+   "q": "What pushes the term premium up or down?",
+   "takeaway": "Uncertainty about inflation and heavy bond supply push it up; central bank buying, strong pension demand and flight to safety push it down.",
+   "a": "The term premium compensates investors for the risks of holding long bonds, so anything that changes those risks or the balance of supply and demand moves it. It rises when inflation becomes harder to predict, because a long fixed-rate bond is badly hurt by unexpected inflation; when governments plan to borrow more, adding supply that investors must be paid to absorb; when the central bank sells its holdings or lets them mature, known as quantitative tightening; and when investors question fiscal credibility. It falls when the central bank buys long bonds through quantitative easing, removing supply; when pension funds and insurers need long assets to match their liabilities; and in a flight to safety, when long government bonds are a hedge against falling shares. For much of the decade after the 2008 crisis estimated term premiums were very low or negative, helped by bond buying and low inflation. A trader with a view on supply or inflation uncertainty can express it through the slope of the curve rather than its level.",
+   "points": [
+    "Up: inflation uncertainty, heavy supply, QT, fiscal doubts.",
+    "Down: QE, pension and insurer demand, flight to safety.",
+    "Express supply views through the curve's slope."
+   ]
+  },
+  {
+   "id": "strates.06",
+   "q": "What are bull and bear steepeners and flatteners?",
+   "takeaway": "Bull means yields fall, bear means they rise; steepener means the long minus short spread widens, flattener means it narrows.",
+   "a": "Traders describe curve moves with two words. The first says what happened to the level of yields: bull for falling yields, because bond prices rise, and bear for rising yields, because prices fall. The second says what happened to the slope, measured as a long yield minus a short one, such as the ten-year minus the two-year: steepener if the gap widens, flattener if it narrows. A bull steepener means yields fall with short yields falling more, typical when the market starts to expect rate cuts. A bear steepener means yields rise with long yields rising more, often a sign of term premium or supply worries. A bull flattener means yields fall with long yields falling more, often seen in a flight to safety or when long-run inflation expectations ease. A bear flattener means yields rise with short yields rising more, typical when the central bank is expected to hike. Using this vocabulary precisely, and linking each move to a cause, is something rates interviewers listen for.",
+   "diagram": "table(['Move', 'Short yields', 'Long yields', 'Typical cause'], [['Bull steepener', 'Fall more', 'Fall less', 'Cuts priced'], ['Bear steepener', 'Rise less', 'Rise more', 'Supply, term premium'], ['Bull flattener', 'Fall less', 'Fall more', 'Flight to safety'], ['Bear flattener', 'Rise more', 'Rise less', 'Hikes priced']], widths=[120, 90, 90, 140], title='FOUR WAYS A CURVE CAN MOVE')",
+   "points": [
+    "Bull or bear describes the level; steepener or flattener the slope.",
+    "Bull steepener: cuts priced; bear flattener: hikes priced.",
+    "Bear steepener often signals term premium or supply worries."
+   ]
+  },
+  {
+   "id": "strates.07",
+   "q": "The two-year gilt yield falls from 4.50% to 4.30% and the ten-year from 4.40% to 4.35%. How has the curve moved?",
+   "takeaway": "Yields fell, so it is a bull move; 2s10s went from −10bp to +5bp, steepening by 15bp. A bull steepener.",
+   "a": "It is a bull steepener of 15bp. Start with the level: both yields fell, so bond prices rose, which is a bull move. Then the slope: 2s10s is the ten-year yield minus the two-year. Before, it was 4.40% − 4.50% = −0.10%, or −10bp, an inverted curve. After, it is 4.35% − 4.30% = +5bp. The change is +5 − (−10) = +15bp, so the curve steepened, and in fact moved from inverted to positive. Equivalently, the two-year fell 20bp and the ten-year 5bp, and the difference between those moves, 15bp, is the steepening. Adding the moves instead of subtracting gives 25bp, and calling it a flattener confuses the sign of the slope. This pattern, short yields falling faster than long ones, is typical when markets start pricing rate cuts, for example after weak jobs data or a dovish central bank, because the two-year yield is most sensitive to expected policy. A trader positioned in a DV01-neutral steepener would have made money on this move.",
+   "diagram": "table(['Yield', 'Before', 'After', 'Change'], [['2-year', '4.50%', '4.30%', '−20bp'], ['10-year', '4.40%', '4.35%', '−5bp'], ['2s10s', '−10bp', '+5bp', '+15bp']], widths=[110, 110, 110, 110], title='A BULL STEEPENER')",
+   "choices": [
+    "Bear steepener, +15bp",
+    "Bull flattener, −15bp",
+    "Bull steepener, +25bp",
+    "Bull steepener, +15bp"
+   ],
+   "answer": 3,
+   "points": [
+    "2s10s from −10bp to +5bp: steepened 15bp.",
+    "Yields fell, so it is a bull move.",
+    "Short yields falling faster usually means cuts are being priced."
+   ]
+  },
+  {
+   "id": "strates.08",
+   "q": "The 2-year yields 4.00%, the 5-year 4.30% and the 10-year 4.40%. What is the 2s5s10s butterfly spread?",
+   "takeaway": "Fly = 2 × belly − (short wing + long wing) = 2 × 4.30 − (4.00 + 4.40) = +20bp: the 5-year is cheap relative to the wings.",
+   "a": "The butterfly is +20bp. A butterfly, or fly, compares the middle of the curve, the belly, with the two ends, the wings. The usual formula is twice the belly yield minus the sum of the wing yields: 2 × 4.30% − (4.00% + 4.40%) = 8.60% − 8.40% = 0.20%, or +20bp. A positive value means the belly yields more than a straight line between the wings would suggest, so it is cheap; a negative value means it is rich, or expensive. Some desks quote the fly as half this, the belly minus the average of the wings, which gives +10bp, so check the convention. Getting the sign the wrong way round gives −20bp, and taking just the five-year minus the two-year gives the 2s5s slope of 30bp, not the fly. Traders trade flies when they think the belly is mispriced against the wings, often because of supply concentrated in one maturity or because the market is pricing a particular path for rates over the next few years. The trade is sized so that it has no exposure to parallel moves or to the overall slope.",
+   "diagram": "formula([('2 × 5-year\\n2 × 4.30% = 8.60%', 'blue'), '−', ('2-year + 10-year\\n4.00% + 4.40%\\n= 8.40%', 'amber')], ('Butterfly\\n+20bp', 'green'), title='2S5S10S BUTTERFLY')",
+   "choices": [
+    "+20bp",
+    "−20bp",
+    "+30bp",
+    "+40bp"
+   ],
+   "answer": 0,
+   "points": [
+    "2 × 4.30 − (4.00 + 4.40) = +20bp.",
+    "Positive: belly cheap; negative: belly rich.",
+    "Some quote half (+10bp); check the convention."
+   ]
+  },
+  {
+   "id": "strates.09",
+   "q": "If the one-year rate is 4% and the two-year rate is 5%, what one-year rate in one year's time does the curve imply?",
+   "takeaway": "The forward rate makes both routes equal: 1.05² ÷ 1.04 − 1 = 6.01%. An upward-sloping curve implies higher forward rates.",
+   "a": "The implied one-year rate in one year, written 1y1y, is about 6.01%. There are two ways to invest for two years: lock in 5% a year for two years, growing £1 to 1.05² = £1.1025, or invest at 4% for one year, reaching £1.04, and then reinvest for the second year at whatever rate prevails then. The rate that makes the two routes give the same result is the forward rate: 1.04 × (1 + f) = 1.1025, so 1 + f = 1.1025 ÷ 1.04 = 1.0601, and f = 6.01%. A quick approximation is 2 × 5% − 4% = 6%. Answering 5.00% repeats the two-year rate, 4.50% averages the two, and 1.00% is just the gap between them. The intuition: if the two-year rate averages 5% and the first year is only 4%, the second year must be higher than 5% to make up the difference. Forward rates are not guesses; they are locked in by current prices, and traders can trade them directly through forward rate agreements or forward-starting swaps.",
+   "diagram": "formula([('Two-year growth\\n1.05² = 1.1025', 'blue'), '÷', ('One-year growth\\n1.04', 'amber')], ('1y1y forward\\n1.0601: 6.01%', 'green'), title='WHAT THE CURVE IMPLIES FOR NEXT YEAR')",
+   "choices": [
+    "5.00%",
+    "4.50%",
+    "6.01%",
+    "1.00%"
+   ],
+   "answer": 2,
+   "points": [
+    "1.04 × (1 + f) = 1.05², so f = 1.1025 ÷ 1.04 − 1 = 6.01%.",
+    "Quick check: 2 × 5% − 4% = 6%.",
+    "Forwards are locked in by current prices and can be traded."
+   ]
+  },
+  {
+   "id": "strates.10",
+   "q": "If forward rates are above today's rates, should you expect rates to rise?",
+   "takeaway": "Not necessarily: forwards include a term premium, so they tend to overstate where rates end up. Trading against forwards earns carry if rates rise less than implied.",
+   "a": "Forward rates show the break-even level: the future rate at which it makes no difference whether you lend long now or roll short. If forwards contained only expectations, they would be the market's forecast of future rates. In practice they also contain a term premium, so an upward-sloping curve partly reflects the extra return demanded for lending long rather than an expectation of rising rates. Historically, forward rates have on average overstated where short rates actually ended up, though not in every period. This creates a trading idea. If you buy a long bond on an upward-sloping curve and rates rise less than the forwards imply, you profit, because you are effectively locking in the forward rate. Traders therefore say a position makes money unless forwards are realised, meaning rates must rise by at least what is priced for the trade to lose. The useful interview point is that a view should be expressed relative to the forwards, not today's rates: 'I think rates will rise' is not a trade if the curve already prices more than you expect.",
+   "points": [
+    "Forwards include a term premium, not only expectations.",
+    "They have tended to overstate future short rates.",
+    "Express views relative to forwards, not to today's rates."
+   ]
+  },
+  {
+   "id": "strates.11",
+   "q": "What are carry and roll-down on a bond position?",
+   "takeaway": "Carry is the yield earned minus funding cost; roll-down is the price gain as a bond ages into a lower-yielding maturity on an upward-sloping curve.",
+   "a": "If the curve does not move, a bond position still earns or loses money in two ways. Carry is the income from holding the bond minus the cost of financing it, usually through repo, borrowing cash against the bond. A five-year gilt yielding 4.5% funded at 4.0% carries about 50bp a year. Roll-down comes from the passage of time: after a year the five-year bond has become a four-year bond, and on an upward-sloping curve four-year yields are lower. If the four-year yield is 4.3%, the bond's yield falls 20bp as it rolls down the curve, and with a duration of about 3.6 years that produces a price gain of about 0.20 × 3.6 = 0.72%. Together carry and roll-down give an expected return of about 1.22% over the year if the curve stays put. Traders compare this with how much yields would have to rise to wipe it out, here about 1.22 ÷ 3.6, or 34bp. Steep curves offer big roll-down; inverted curves produce negative carry and roll, so holding bonds costs money unless yields fall.",
+   "diagram": "formula([('Carry\\n4.5% − 4.0%\\n= 50bp', 'blue'), '+', ('Roll-down\\n20bp × 3.6\\n= 72bp', 'amber')], ('Return if curve\\nunchanged\\nabout 122bp', 'green'), title='ONE YEAR IN A 5-YEAR GILT (ILLUSTRATIVE)')",
+   "points": [
+    "Carry: 4.5% yield − 4.0% repo = 50bp a year.",
+    "Roll-down: 20bp × 3.6 duration = 0.72%; total about 1.22%.",
+    "Breakeven: yields can rise about 34bp before the trade loses."
+   ]
+  },
+  {
+   "id": "strates.12",
+   "q": "What is a real yield, and how do index-linked gilts give one?",
+   "takeaway": "A real yield is the return above inflation. Linkers uplift coupons and principal with inflation, so their yield is real; nominal minus real gives breakeven inflation.",
+   "a": "A nominal yield, the one quoted on a conventional gilt, is the return in pounds without adjusting for prices. A real yield is the return after inflation, which is what matters for purchasing power. An index-linked gilt, or linker, provides it directly: its principal is uplifted each period by the change in the retail prices index, RPI, and each coupon is a fixed percentage of that uplifted principal. If a linker yields 0.9% and a nominal gilt of the same maturity yields 4.6%, the difference, 3.7%, is the breakeven inflation rate: the average inflation at which the two would give the same return. If RPI averages more than 3.7%, the linker wins; if less, the nominal gilt wins. Breakevens are watched as the market's inflation expectation, though they also include an inflation risk premium and can be distorted by liquidity and by heavy pension demand for linkers. Because UK linkers track RPI, which has historically run above CPI, the target measure, UK breakevens are not a clean read of expected CPI inflation, at least until RPI is due to be aligned with CPIH in 2030.",
+   "points": [
+    "Linkers uplift principal and coupons with RPI, so they yield a real return.",
+    "Breakeven = nominal − real: 4.6% − 0.9% = 3.7%.",
+    "Breakevens include risk premia and RPI-CPI differences."
+   ]
+  },
+  {
+   "id": "strates.13",
+   "q": "How would a rates desk express a view that inflation will be higher than the market expects?",
+   "takeaway": "Buy index-linked gilts and sell nominal gilts in DV01-matched amounts, or pay fixed in an inflation swap: the trade profits if breakevens widen or realised inflation beats them.",
+   "a": "The direct way is a breakeven trade: buy the index-linked gilt and sell a nominal gilt of similar maturity. If inflation expectations rise, breakevens widen, as the linker's real yield falls relative to the nominal yield, and the trade gains. Sizing matters. The two legs should be matched by DV01 so that a parallel rise in real and nominal yields does not dominate the result, though in practice traders often adjust because real yields usually move less than nominal ones. Held to maturity, the trade pays off if realised inflation averages above the breakeven when it was entered. An alternative is an inflation swap, in which one side pays a fixed inflation rate and receives realised inflation; paying fixed profits if inflation turns out higher. These markets are dominated by UK pension funds, whose promises to members are often linked to inflation, so they are structural buyers of inflation protection. That demand can push UK breakevens higher than pure inflation expectations would justify, which matters for anyone trading against it.",
+   "points": [
+    "Long linker, short nominal, DV01-matched: gains if breakevens widen.",
+    "Or pay fixed in an inflation swap.",
+    "Pension demand can push UK breakevens above pure expectations."
+   ]
+  },
+  {
+   "id": "strates.14",
+   "q": "What instruments does a rates desk use to express different views?",
+   "takeaway": "Outright views use bonds, futures or swaps; curve and butterfly views use DV01-weighted pairs or trios; volatility views use options.",
+   "a": "The instrument should match the view. To bet on yields falling, a trader can buy gilts, buy gilt futures, contracts that rise in value as gilt prices rise, or receive fixed in an interest rate swap, which gains when rates fall. Futures and swaps need little cash up front, so they are popular for leverage and quick changes in exposure. To bet on the slope of the curve, the trader buys one maturity and sells another in DV01-neutral amounts, so a parallel move barely matters. To bet that the belly is cheap, a butterfly buys the middle and sells both wings. To bet on short-term policy, the trader uses short-rate futures or overnight index swaps tied to specific central bank meetings. To bet on the gap between swap rates and gilt yields, a swap spread trade pairs a gilt with a swap. To bet that rates will move a lot but without a view on direction, options such as swaptions, options to enter a swap, are bought. Choosing the cleanest, cheapest instrument for the view is itself a skill interviewers test.",
+   "diagram": "table(['View', 'Typical trade'], [['Yields fall', 'Buy gilts or futures'], ['Curve steepens', 'Buy 2y, sell 10y'], ['Belly cheap', 'Buy 5y, sell 2y and 10y'], ['Next meeting cut', 'Meeting-dated swap'], ['Big move, any way', 'Buy swaptions']], widths=[180, 260], title='MATCHING THE TRADE TO THE VIEW')",
+   "points": [
+    "Outright: bonds, futures or swaps.",
+    "Curve and fly: DV01-neutral pairs or trios.",
+    "Policy: meeting-dated swaps; big moves: options."
+   ]
+  },
+  {
+   "id": "strates.15",
+   "q": "You want a 2s10s steepener, selling £10m of a ten-year gilt with DV01 £800 per £1m. The two-year has DV01 £200 per £1m. How much two-year do you buy?",
+   "takeaway": "Match DV01s: £10m × £800 = £8,000 on the ten-year leg, so buy £8,000 ÷ £200 = 40 lots of £1m, or £40m of two-year.",
+   "a": "You buy £40m of the two-year gilt. A steepener profits if the ten-year yield rises relative to the two-year yield, so you go long the two-year, gaining if its yield falls, and short the ten-year, gaining if its yield rises. To make the trade about the slope rather than the level, each leg should have the same DV01, the value change for a one basis point move. The ten-year leg's DV01 is 10 × £800 = £8,000. The two-year bond has a much lower DV01, £200 per £1m, because its duration is about a quarter as long, so you need 8,000 ÷ 200 = 40, or £40m nominal. Buying the same £10m nominal would leave the position overwhelmingly short duration: a parallel fall in yields would lose money even if the curve steepened. Inverting the ratio gives £2.5m, and slipping a decimal gives £4m. With equal DV01s of £8,000, a parallel move nets to roughly zero, and each basis point of steepening earns about £8,000.",
+   "diagram": "formula([('10-year leg DV01\\n10 × £800\\n= £8,000', 'blue'), '÷', ('2-year DV01\\n£200 per £1m', 'amber')], ('Buy £40m\\nof 2-year', 'green'), title='SIZING A DV01-NEUTRAL STEEPENER')",
+   "choices": [
+    "£10m",
+    "£40m",
+    "£2.5m",
+    "£4m"
+   ],
+   "answer": 1,
+   "points": [
+    "Ten-year leg DV01: 10 × £800 = £8,000.",
+    "Two-year notional: £8,000 ÷ £200 per £1m = £40m.",
+    "Equal DV01s make the trade about slope, not level."
+   ]
+  },
+  {
+   "id": "strates.16",
+   "q": "A DV01-neutral steepener has £8,000 DV01 on each leg. The two-year yield falls 15bp and the ten-year falls 5bp. What is the P&L?",
+   "takeaway": "Each leg makes or loses DV01 × its yield move: +£120,000 − £40,000 = +£80,000, which is £8,000 × the 10bp of steepening.",
+   "a": "The trade makes £80,000. The long two-year leg gains when its yield falls: 15bp × £8,000 = £120,000. The short ten-year leg loses when its yield falls, because the bond you sold has risen in price: 5bp × £8,000 = £40,000. The net is £120,000 − £40,000 = £80,000. A quicker route gives the same answer: 2s10s steepened from whatever level it started by 15 − 5 = 10bp, and the trade earns £8,000 per basis point of steepening, so 10 × £8,000 = £80,000. This shows why DV01 matching matters. The overall level of yields fell, which would have helped a long position and hurt a short one, but because the legs are matched, the parallel part of the move, 5bp on each, cancels out and only the change in slope is left. In practice there are small extras: carry and roll-down on each leg, the cost of financing through repo, and the fact that DV01s change as yields move, so traders monitor and rebalance the hedge.",
+   "diagram": "waterfall(('Long 2y\\ngain', 120), [('Short 10y\\nloss', -40, 'amber')], ('Net P&L', 80), title='STEEPENER P&L, £000S, CURVE STEEPENS 10BP')",
+   "points": [
+    "Two-year: +15bp × £8,000 = +£120,000; ten-year: −£40,000.",
+    "Net £80,000 = 10bp steepening × £8,000.",
+    "The parallel 5bp cancels; only slope remains."
+   ]
+  },
+  {
+   "id": "strates.17",
+   "q": "Why might a trader beta-weight a curve trade instead of making it exactly DV01-neutral?",
+   "takeaway": "Short yields often move more than long ones in rate cycles, so a DV01-neutral steepener still has directional exposure; beta-weighting sizes legs by how they actually move.",
+   "a": "DV01 neutrality protects against parallel moves, but curves rarely move in parallel. When the market reprices central bank policy, two-year yields typically move much more than ten-year yields. Historically, a 10bp move in the ten-year might come with a 15bp move in the two-year during a cutting cycle. That means a DV01-neutral steepener behaves partly like a long position: it makes money when yields fall broadly, because steepening and rallies tend to happen together. A trader who wants a pure view on the slope, free of the level, can beta-weight: estimate from recent history how much the two-year moves for each basis point of the ten-year, and adjust the size of one leg so the trade is neutral to typical moves rather than to parallel ones. The cost is that betas are unstable and change between regimes, so a beta-weighted trade can carry hidden risk if the relationship breaks. Many traders keep DV01 neutrality and simply acknowledge the directional bias, or deliberately choose it as part of the view.",
+   "points": [
+    "Short yields often move more than long ones.",
+    "A DV01-neutral steepener then behaves partly like a long.",
+    "Beta-weighting targets typical moves, but betas are unstable."
+   ]
+  },
+  {
+   "id": "strates.18",
+   "q": "Why do gilts often cheapen ahead of an auction?",
+   "takeaway": "Dealers and investors make room for new supply by selling or shorting nearby bonds, so yields rise into the auction and often recover after.",
+   "a": "When the Debt Management Office auctions a gilt, gilt-edged market makers and investors must absorb a large amount of new bonds in a single day. Ahead of the auction, dealers often sell the bond being reopened, or bonds of similar maturity, so they can buy at the auction without taking on too much risk, and investors may wait for the auction rather than buy in the market. That selling pressure tends to push the bond's yield up relative to its neighbours on the curve, called a concession. After a well-received auction, with strong demand measured by the bid-to-cover ratio, the amount bid divided by the amount sold, and a small tail, the gap between the average and lowest accepted prices, the concession often unwinds and the bond richens again. A weak auction can do the opposite and spill over into the wider curve. Rates traders track the issuance calendar closely and may position for these patterns, often through curve or butterfly trades around the auctioned maturity.",
+   "points": [
+    "Dealers sell nearby bonds to make room for supply.",
+    "Strong cover and a small tail let the concession unwind.",
+    "A weak auction can spill across the curve."
+   ]
+  },
+  {
+   "id": "strates.19",
+   "q": "How do quantitative easing and quantitative tightening affect the yield curve?",
+   "takeaway": "QE buys long bonds, lowering term premium and flattening the curve; QT reverses it by adding supply, which tends to push long yields and the term premium up.",
+   "a": "Quantitative easing means the central bank creates money to buy government bonds, mostly at medium and long maturities. That removes bonds from private investors, who then buy other assets, and lowers long yields mainly by compressing the term premium. The policy rate, which drives the short end, is often already low when QE is used, so the effect is concentrated further out and the curve tends to flatten. QE also signals that the central bank intends to keep policy loose, lowering expected future short rates. Quantitative tightening is the reverse: the central bank lets bonds mature without reinvesting, and may actively sell them. Private investors must absorb more duration, so they demand a higher term premium, which tends to steepen the curve. The scale is uncertain, because QT is usually run slowly and announced well in advance, so much of its effect is priced when announced. In the UK, active gilt sales by the central bank add to the government's own issuance, so traders follow both calendars together.",
+   "points": [
+    "QE removes long bonds, compressing term premium and flattening.",
+    "QT adds supply investors must absorb, steepening.",
+    "Much of the effect is priced on announcement."
+   ]
+  },
+  {
+   "id": "strates.20",
+   "q": "Why do UK pension funds matter so much to the long end of the gilt curve?",
+   "takeaway": "Defined benefit schemes hedge long, inflation-linked liabilities with long gilts and linkers, often with leverage, so their demand and forced selling can move long yields sharply.",
+   "a": "A defined benefit pension scheme promises members an income, often rising with inflation, for decades. The present value of that promise rises when long yields fall, so schemes hedge it through liability-driven investment, or LDI: buying long gilts, index-linked gilts and swaps whose value rises when yields fall, matching the movement of their liabilities. Their steady demand helps explain why very long UK yields have often been low relative to medium maturities. Many schemes use leverage to hedge more of their liabilities than their assets alone allow, through repo and swaps, which require collateral when positions lose value. If long yields jump quickly, leveraged LDI funds face large collateral calls and may have to sell gilts to raise cash, which pushes yields higher and triggers further calls, a self-reinforcing spiral. UK markets have seen such an episode, which ended when the central bank stepped in to buy long gilts temporarily. Since then, regulators have required larger buffers. For a rates trader, pension flows are a key part of understanding the long end.",
+   "points": [
+    "LDI buys long gilts, linkers and swaps to match liabilities.",
+    "Leverage means sharp yield rises trigger collateral calls and forced selling.",
+    "Regulators now require bigger buffers."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "strates.t1",
+   "q": "Explain what bull steepeners and bear flatteners are and what typically causes each.",
+   "a": "Bull and bear describe the level of yields: bull means yields fall and prices rise, bear means yields rise. Steepener and flattener describe the slope, for example 2s10s, the ten-year minus the two-year. A bull steepener has short yields falling more than long ones, typical when markets start pricing rate cuts. A bear flattener has short yields rising more than long ones, typical when the central bank is expected to hike.",
+   "key": [
+    "level",
+    "slope",
+    "rate cuts",
+    "hike"
+   ],
+   "ideas": [
+    {
+     "idea": "Bull and bear describe the level of yields.",
+     "match": [
+      [
+       "level"
+      ],
+      [
+       "yields fall"
+      ],
+      [
+       "prices rise"
+      ]
+     ]
+    },
+    {
+     "idea": "Steepener and flattener describe the slope, such as 2s10s.",
+     "match": [
+      [
+       "slope"
+      ],
+      [
+       "2s10s"
+      ],
+      [
+       "ten year minus"
+      ]
+     ]
+    },
+    {
+     "idea": "Bull steepener: short yields fall more as cuts are priced.",
+     "match": [
+      [
+       "rate cuts"
+      ],
+      [
+       "cuts"
+      ],
+      [
+       "short yields falling more"
+      ]
+     ]
+    },
+    {
+     "idea": "Bear flattener: short yields rise more as hikes are priced.",
+     "match": [
+      [
+       "hike"
+      ],
+      [
+       "short yields rising more"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strates.t2",
+   "q": "What is a forward rate, how is it calculated, and does it predict future rates?",
+   "a": "A forward rate is the future interest rate implied by today's curve, the rate that makes locking in a long rate equal to rolling short rates. With a one-year rate of 4% and two-year of 5%, the one-year rate in one year is 1.05 squared divided by 1.04, minus one, about 6.01%. Forwards include a term premium, so they have tended to overstate future rates; views should be expressed relative to forwards.",
+   "key": [
+    "implied",
+    "6.01%",
+    "term premium",
+    "relative to forwards"
+   ],
+   "ideas": [
+    {
+     "idea": "A forward is the future rate implied by today's curve.",
+     "match": [
+      [
+       "implied"
+      ],
+      [
+       "break even"
+      ],
+      [
+       "locked in"
+      ]
+     ]
+    },
+    {
+     "idea": "Calculated so both routes give the same return, e.g. 6.01%.",
+     "match": [
+      [
+       "6 01%"
+      ],
+      [
+       "1 05 squared"
+      ],
+      [
+       "divided by 1 04"
+      ]
+     ]
+    },
+    {
+     "idea": "Forwards include a term premium and tend to overstate future rates.",
+     "match": [
+      [
+       "term premium"
+      ],
+      [
+       "overstate"
+      ]
+     ]
+    },
+    {
+     "idea": "Express views relative to forwards.",
+     "match": [
+      [
+       "relative to forwards"
+      ],
+      [
+       "priced"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strates.t3",
+   "q": "How do you size and analyse a DV01-neutral curve steepener?",
+   "a": "Buy the short maturity and sell the long maturity in amounts with equal DV01, the value change for one basis point. If the ten-year leg has £8,000 of DV01 and the two-year bond has £200 per £1m, buy £40m of two-year. Parallel moves then cancel, and the trade earns about £8,000 for each basis point the curve steepens. It may still carry directional bias, since short yields often move more, which beta-weighting addresses.",
+   "key": [
+    "equal DV01",
+    "parallel",
+    "steepens",
+    "beta-weighting"
+   ],
+   "ideas": [
+    {
+     "idea": "Buy short, sell long, with equal DV01 on each leg.",
+     "match": [
+      [
+       "equal dv01"
+      ],
+      [
+       "dv01 neutral"
+      ],
+      [
+       "match",
+       "dv01"
+      ]
+     ]
+    },
+    {
+     "idea": "Example sizing: £8,000 ÷ £200 per £1m = £40m.",
+     "match": [
+      [
+       "40m"
+      ],
+      [
+       "200 per"
+      ]
+     ]
+    },
+    {
+     "idea": "Parallel moves cancel; profit per basis point of steepening.",
+     "match": [
+      [
+       "parallel"
+      ],
+      [
+       "steepens"
+      ],
+      [
+       "per basis point"
+      ]
+     ]
+    },
+    {
+     "idea": "Residual directional bias can be addressed by beta-weighting.",
+     "match": [
+      [
+       "beta weight"
+      ],
+      [
+       "directional"
+      ],
+      [
+       "short yields often move more"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strates.t4",
+   "q": "What is breakeven inflation, and how would you trade a view that inflation will exceed it?",
+   "a": "Breakeven inflation is the nominal gilt yield minus the real yield on an index-linked gilt of the same maturity: the average inflation at which both give the same return. To bet inflation will exceed it, buy the index-linked gilt and sell the nominal gilt in DV01-matched amounts, or pay fixed in an inflation swap. UK linkers track RPI, and pension fund demand can push breakevens above pure inflation expectations.",
+   "key": [
+    "real yield",
+    "index-linked",
+    "inflation swap",
+    "RPI"
+   ],
+   "ideas": [
+    {
+     "idea": "Breakeven is nominal minus real yield.",
+     "match": [
+      [
+       "real yield"
+      ],
+      [
+       "nominal",
+       "minus"
+      ]
+     ]
+    },
+    {
+     "idea": "Buy the linker, sell the nominal, DV01-matched.",
+     "match": [
+      [
+       "index linked"
+      ],
+      [
+       "linker"
+      ],
+      [
+       "sell the nominal"
+      ]
+     ]
+    },
+    {
+     "idea": "Or pay fixed in an inflation swap.",
+     "match": [
+      [
+       "inflation swap"
+      ],
+      [
+       "pay fixed"
+      ]
+     ]
+    },
+    {
+     "idea": "RPI linkage and pension demand distort UK breakevens.",
+     "match": [
+      [
+       "rpi"
+      ],
+      [
+       "pension"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strates.t5",
+   "q": "What determines long-dated government bond yields, and what moves the term premium?",
+   "a": "A long yield is roughly the average short-term rate expected over its life plus a term premium, the extra return demanded for lending at a fixed rate for longer. The term premium rises with inflation uncertainty, heavier government borrowing, quantitative tightening and doubts about fiscal plans. It falls with quantitative easing, strong pension and insurer demand for long bonds, and flight-to-safety buying.",
+   "key": [
+    "expected",
+    "term premium",
+    "quantitative easing",
+    "borrowing"
+   ],
+   "ideas": [
+    {
+     "idea": "Long yield is the expected average short rate plus a premium.",
+     "match": [
+      [
+       "expected"
+      ],
+      [
+       "average short"
+      ]
+     ]
+    },
+    {
+     "idea": "The term premium compensates for lending long at a fixed rate.",
+     "match": [
+      [
+       "term premium"
+      ],
+      [
+       "lending",
+       "longer"
+      ]
+     ]
+    },
+    {
+     "idea": "Inflation uncertainty, borrowing and QT push it up.",
+     "match": [
+      [
+       "inflation uncertainty"
+      ],
+      [
+       "borrowing"
+      ],
+      [
+       "quantitative tightening"
+      ]
+     ]
+    },
+    {
+     "idea": "QE, pension demand and safety buying push it down.",
+     "match": [
+      [
+       "quantitative easing"
+      ],
+      [
+       "pension"
+      ],
+      [
+       "flight to safety"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

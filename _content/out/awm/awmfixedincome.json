@@ -1,0 +1,824 @@
+{
+ "id": "awmfixedincome",
+ "tag": "Fixed income",
+ "name": "Fixed income",
+ "description": "Bond prices and yields, duration and convexity, credit spreads, gilts and index-linked bonds.",
+ "intro": "Bonds make up a large part of most client portfolios, and fixed income questions are a staple of asset and wealth management interviews because they test whether you can link interest rates, inflation and credit risk to real portfolio decisions. This deck starts with what bonds are for, how they are quoted and why prices move opposite to yields, then covers yield to maturity, gilts and the yield curve. It works through duration and convexity with simple calculations, the difference between holding bonds and holding bond funds, credit spreads, ratings and expected default losses, and why high yield behaves like equity. It ends with index-linked gilts, why they fell in 2022, the tax appeal of low-coupon gilts and positioning for a recession.",
+ "track": "awm",
+ "level": "intermediate",
+ "cards": [
+  {
+   "id": "awmfixedincome.01",
+   "q": "What is fixed income, and why do client portfolios hold it?",
+   "takeaway": "Fixed income is lending in tradeable form; it supplies predictable income, steadier values and, often, protection when shares fall.",
+   "a": "Fixed income is the family of investments that pay a set schedule of interest and repay capital on a known date, mainly bonds issued by governments and companies. Buying a bond means lending money: the issuer pays a coupon, the interest, and returns the face value at maturity. Portfolios hold fixed income for four jobs. Income: a steady, contractual stream of payments, valued by retirees and charities. Capital preservation: high-quality bonds held to maturity return a known amount, so they suit money needed on a known date. Diversification: government bonds have often risen in value when shares fell in recessions, because central banks cut interest rates, cushioning a portfolio's losses. Liability matching: pension funds and insurers buy bonds whose payments line up with what they owe. Fixed income is also where an asset manager's views on interest rates, inflation and company creditworthiness come together, and many asset and wealth management graduates start on bond desks. The main risks, covered in this deck, are rising interest rates, default by the issuer and inflation eroding fixed payments.",
+   "points": [
+    "Buying a bond is lending: the issuer pays a coupon and returns face value at maturity.",
+    "Four jobs: income, capital preservation, diversification in recessions, liability matching.",
+    "Main risks: rising rates, issuer default, inflation."
+   ]
+  },
+  {
+   "id": "awmfixedincome.02",
+   "q": "What are a bond's coupon, face value and maturity, and how are gilt prices quoted?",
+   "takeaway": "A bond promises coupons and a final repayment of face value; prices are quoted per £100 of face value, so 98 means £98 for £100 back.",
+   "a": "A bond's face value, or nominal, is the amount the issuer repays at maturity, the final date. The coupon is the annual interest as a percentage of face value. A five-year bond with a 4% annual coupon pays £4 a year for every £100 of face value and then £104 in the final year, the last coupon plus the repayment. Gilts, bonds issued by the UK government, pay their coupon in two halves, so a 4% gilt pays £2 every six months. Prices are quoted per £100 of face value: a gilt priced at 98 costs £98 for each £100 that will be repaid, and one at 103 costs more than it will repay, which happens when its coupon is above current market rates. The quoted clean price excludes accrued interest, the share of the next coupon built up since the last payment; the buyer pays the seller that on top, giving the dirty price. Holding a bond to maturity means knowing every future cash flow in advance, provided the issuer pays, which is what makes bonds so useful for planning.",
+   "diagram": "bars([('Yr 1', 4, 'blue'), ('Yr 2', 4, 'blue'), ('Yr 3', 4, 'blue'), ('Yr 4', 4, 'blue'), ('Yr 5', 104, 'green')], title='Five-year 4% bond, annual cash flows per £100')",
+   "points": [
+    "4% coupon on £100 pays £4 a year, then £104 in the final year; gilts pay half-yearly.",
+    "Quoted per £100: above 100 when the coupon beats market rates.",
+    "Clean price excludes accrued interest; adding it gives the dirty price."
+   ]
+  },
+  {
+   "id": "awmfixedincome.03",
+   "q": "A one-year bond pays a 5% annual coupon and repays £100. If market yields for it rise to 6%, what should it now cost?",
+   "takeaway": "A bond's price is its cash flows discounted at the market yield: £105 ÷ 1.06 = £99.06, so higher yields mean lower prices.",
+   "a": "It should cost about £99.06. The bond will pay one final cash flow in a year, the £5 coupon plus the £100 face value, so £105. Its price today is that amount discounted at the yield investors now demand: £105 divided by 1.06, or £99.06. At that price a buyer earns £105.00 minus £99.06, about £5.94, on £99.06 invested, which is the 6% the market requires. Before the rise, at a 5% yield, the bond was worth exactly £100, because £105 divided by 1.05 is £100. The price had to fall because nobody would pay £100 for a 5% coupon when new bonds offered 6%. Discounting only the £100 face value gives £94.34, a slip that forgets the coupon, and simply knocking 1% off the price gives £99.00, close only because the bond is so short. This inverse relationship, prices down when yields up, holds for every fixed-rate bond, and it grows with maturity: a 20-year bond, with many years of below-market coupons locked in, would fall far more for the same rise in yields.",
+   "choices": [
+    "£99.06",
+    "£94.34",
+    "£100.00",
+    "£99.00"
+   ],
+   "answer": 0,
+   "points": [
+    "Final cash flow £105; £105 ÷ 1.06 = £99.06, earning about £5.94, which is 6%.",
+    "At a 5% yield it was £105 ÷ 1.05 = £100.",
+    "Traps: discounting only £100 gives £94.34; knocking 1% off gives £99.00."
+   ]
+  },
+  {
+   "id": "awmfixedincome.04",
+   "q": "What is the difference between a bond's coupon, its current yield and its yield to maturity?",
+   "takeaway": "The coupon is fixed at issue; current yield divides it by today's price; yield to maturity also counts the gain or loss to par and is the true expected return.",
+   "a": "Take a five-year bond with a 4% annual coupon trading at £95. The coupon is 4%, fixed when the bond was issued: £4 a year per £100 of face value. The current yield divides that income by today's price: £4 divided by £95 is about 4.21%. It tells an income-seeking investor how much cash the bond pays relative to what they spend, but it ignores the fact that the bond will repay £100, £5 more than its price. Yield to maturity, or redemption yield, is the single discount rate that makes the present value of all future coupons and the final repayment equal to the price. It counts both the income and the £5 gain spread over five years, and here it works out at about 5.16%. Yield to maturity is the standard measure for comparing bonds, because it is the annual return earned if the bond is held to maturity, the issuer pays in full and coupons are reinvested at the same rate. When commentators say gilt yields rose, they mean yields to maturity.",
+   "diagram": "table(['Measure', 'Calculation', 'Result'], [['Coupon', '£4 per £100 face value', '4.00%'], ['Current yield', '£4 ÷ £95 price', '4.21%'], ['Yield to maturity', 'Rate making PV of flows £95', '5.16%']], title='Five-year 4% bond priced at £95', widths=[120, 220, 100])",
+   "points": [
+    "Coupon 4% is fixed at issue; current yield = £4 ÷ £95 = about 4.21%.",
+    "Current yield ignores the £5 gain back to £100.",
+    "Yield to maturity discounts all flows to the price, about 5.16%: the standard comparison."
+   ]
+  },
+  {
+   "id": "awmfixedincome.05",
+   "q": "What are gilts, and why are they treated as the risk-free asset for sterling investors?",
+   "takeaway": "Gilts are UK government bonds; because the government borrows in its own currency, default risk is treated as negligible, leaving rate and inflation risk.",
+   "a": "Gilts are bonds issued by the UK government to fund the gap between its spending and its tax revenue, sold mainly through auctions run by the Debt Management Office, the Treasury agency that manages government borrowing. Conventional gilts pay a fixed coupon and repay a fixed amount; index-linked gilts adjust both for inflation. Maturities range from a few years to around fifty. Gilts are treated as risk-free in sterling terms because the government borrows in its own currency, can raise taxes and has a long record of paying in full, so the chance of default is regarded as negligible. That makes gilt yields the benchmark from which other sterling borrowing is priced: a company bond yielding 1.5 percentage points more than a gilt of similar maturity trades at a spread of 150 basis points, a basis point being one hundredth of a percentage point. Risk-free does not mean riskless, though. Long-dated gilts can lose a large share of their value when interest rates rise, as holders discovered in 2022, and inflation erodes conventional gilts' fixed payments.",
+   "points": [
+    "UK government bonds sold through Debt Management Office auctions; conventional or index-linked.",
+    "Own currency, tax powers, long record, so default is negligible; the benchmark for spreads.",
+    "Risk-free is not riskless: long gilts fell hard in 2022."
+   ]
+  },
+  {
+   "id": "awmfixedincome.06",
+   "q": "What does the yield curve tell a bond investor choosing between short and long maturities?",
+   "takeaway": "The curve shows yields by maturity; a long bond earns any extra yield only by accepting far more price risk if rates move.",
+   "a": "The yield curve plots the yields of bonds from the same issuer, usually the government, against their maturities. Short-dated yields are anchored by the central bank's policy rate and expectations for it over the next year or two. Long-dated yields reflect expected short rates over many years plus a term premium, the extra return investors demand for locking money up longer and bearing more price risk. Normally the curve slopes upwards, as in the illustration, with two-year gilts at 3.8% and thirty-year gilts at 4.8%. For an investor, the choice is a trade-off. A longer bond offers a higher yield, but its price is far more sensitive to interest rates, so a rise in yields can wipe out years of extra income. An investor who expects rates to fall by more than the market assumes should favour long bonds, which gain most; one who expects rates to rise should favour short bonds, which protect capital and can be reinvested at higher rates as they mature. When the curve inverts, with short yields above long ones, short bonds pay more for less risk, usually a sign the market expects rate cuts.",
+   "diagram": "line([('Gilt yields', [3.8, 3.9, 4.2, 4.6, 4.8], 'blue')], ['2 yrs', '5 yrs', '10 yrs', '20 yrs', '30 yrs'], title='Illustrative upward-sloping curve, %')",
+   "points": [
+    "Short yields anchored by the policy rate; long yields add a term premium.",
+    "Longer bonds yield more but are far more rate-sensitive: favour them if expecting bigger cuts than priced.",
+    "Inverted curve: short pays more for less risk, signalling expected cuts."
+   ]
+  },
+  {
+   "id": "awmfixedincome.07",
+   "q": "What is duration, and why is it the key measure of a bond's interest rate risk?",
+   "takeaway": "Duration is the weighted-average time to a bond's cash flows; modified duration gives the approximate % price change for a 1-point move in yield.",
+   "a": "Duration has two closely related meanings. Macaulay duration is the weighted-average time until a bond's cash flows are received, each payment weighted by its present value as a share of the price. A five-year bond with a 4% coupon, yielding 4%, has a Macaulay duration of about 4.6 years: less than five, because some money comes back early as coupons. Modified duration converts that into price sensitivity: Macaulay duration divided by one plus the yield, here about 4.5. It means that for a one percentage point rise in yield, the bond's price falls by roughly 4.5%, and for a one point fall it rises by roughly the same. Duration matters because it puts all bonds, and whole portfolios, on one scale. A manager who expects yields to fall lengthens duration to gain more; one who fears rising yields shortens it. Bond fund factsheets show duration so investors can see how much interest rate risk they hold, and mandates often cap it. It is an approximation that works best for small moves in yield, for reasons covered under convexity.",
+   "points": [
+    "Macaulay: present-value-weighted time to cash flows; 5-year 4% bond about 4.6 years.",
+    "Modified = Macaulay ÷ (1 + yield), about 4.5: price moves about 4.5% per point.",
+    "Puts all bonds on one scale; best for small moves."
+   ]
+  },
+  {
+   "id": "awmfixedincome.08",
+   "q": "What makes one bond's duration longer than another's?",
+   "takeaway": "Duration rises with maturity and falls with higher coupons and higher yields; a zero-coupon bond's duration equals its maturity.",
+   "a": "Three features set duration. Maturity is the biggest: the further away the final repayment, the longer the duration, so a 30-year gilt is far more sensitive to interest rates than a two-year one. Coupon comes next: a higher coupon returns more money earlier, pulling the weighted-average time forward, so a high-coupon bond has a shorter duration than a low-coupon bond of the same maturity. A zero-coupon bond, which pays nothing until maturity, has a Macaulay duration exactly equal to its maturity, the longest possible for that date. The yield level matters too: at higher yields, distant cash flows are discounted more heavily and count for less, so duration shortens. The illustrative figures, all at a 4% yield, show the effect: modified duration is about 1.9 for a two-year 4% bond, 8.1 for a ten-year, 9.6 for a ten-year zero and 17.3 for a thirty-year. By the duration estimate, a one point rise in yields would cost the thirty-year bond around 17%, a little less in practice because of convexity, but the two-year about 2%. Low-coupon, long-dated gilts issued when rates were near zero carry particularly high duration.",
+   "diagram": "table(['Bond, all at 4% yield', 'Modified duration', 'Est. fall if yield +1pt'], [['2-year, 4% coupon', '1.9', 'about 1.9%'], ['10-year, 4% coupon', '8.1', 'about 8.1%'], ['10-year, zero coupon', '9.6', 'about 9.6%'], ['30-year, 4% coupon', '17.3', 'about 17.3%']], title='Duration rises with maturity, falls with coupon', widths=[160, 120, 160])",
+   "points": [
+    "Maturity matters most; higher coupons shorten duration; a zero's Macaulay duration equals maturity.",
+    "Higher yields shorten duration.",
+    "At 4%: two-year about 1.9, ten-year 8.1, ten-year zero 9.6, thirty-year 17.3."
+   ]
+  },
+  {
+   "id": "awmfixedincome.09",
+   "q": "A bond portfolio is split equally between bonds with modified duration 2 and 12. Yields fall 0.5 points across the curve. Roughly how does its value change?",
+   "takeaway": "Portfolio duration is the weighted average, here 7, so a 0.5-point fall in yields lifts value by about 7 × 0.5 = 3.5%.",
+   "a": "The portfolio gains about 3.5%. A portfolio's duration is the value-weighted average of its holdings' durations: half at 2 and half at 12 gives 7. Multiply duration by the change in yield and flip the sign, because prices move opposite to yields: 7 times a fall of 0.5 points gives a rise of about 3.5%. Checking by parts, the short bonds gain about 1% and the long bonds about 6%, averaging 3.5%. Getting the sign wrong gives −3.5%, and forgetting to scale by the 0.5-point move gives 7%. Two caveats matter. The calculation assumes yields at all maturities move by the same amount, a parallel shift. This portfolio is a barbell, short and long bonds with nothing in between, and it would behave very differently from a portfolio of seven-year bonds with the same duration if the curve twisted, for example if long yields rose while short yields fell. And duration is a straight-line approximation, so for larger moves convexity adds a little to gains and softens losses. Managers therefore watch exposure to each part of the curve, not just total duration.",
+   "diagram": "formula([('Duration\\n(2 + 12) ÷ 2 = 7', 'blue'), '×', ('Yield change\\n−0.5 points', 'amber')], ('Price change\\nabout +3.5%', 'green'), title='Portfolio duration at work')",
+   "choices": [
+    "−3.5%",
+    "+7.0%",
+    "+3.5%",
+    "+0.35%"
+   ],
+   "answer": 2,
+   "points": [
+    "Portfolio duration: average of 2 and 12 = 7.",
+    "7 × 0.5 point fall = about +3.5% (short +1%, long +6%).",
+    "Traps: wrong sign −3.5%, forgetting the 0.5 gives 7%; a barbell suffers if the curve twists."
+   ]
+  },
+  {
+   "id": "awmfixedincome.10",
+   "q": "What is convexity, and why do bond investors value it?",
+   "takeaway": "Convexity is the curve in the price-yield relationship: prices rise more when yields fall than they drop when yields rise by the same amount.",
+   "a": "Duration treats the link between price and yield as a straight line, but the real relationship is curved. The illustration shows a ten-year zero-coupon bond. At a 5% yield it is worth about 61.4 per 100 of face value. If the yield falls to 4%, the price rises to 67.6, a gain of about 10%; if it rises to 6%, the price falls to 55.8, a loss of about 9%. The gain is bigger than the loss for the same move. That asymmetry is convexity, and duration alone, which predicts about 9.5% either way, misses it. For ordinary bonds convexity is positive, and it is valuable: the holder gains more from falling yields and loses less from rising ones than duration suggests, and the benefit grows with the size of the move, so it matters most in volatile markets and for long-dated bonds. Investors generally pay for it by accepting slightly lower yields. Some bonds have negative convexity, notably callable bonds, which the issuer can repay early when yields fall, capping the price gain just when the holder would want it.",
+   "diagram": "line([('Price per 100', [82.0, 74.4, 67.6, 61.4, 55.8, 50.8, 46.3], 'blue')], ['2%', '3%', '4%', '5%', '6%', '7%', '8%'], title='Ten-year zero-coupon bond: price at each yield')",
+   "points": [
+    "Ten-year zero: 61.4 at 5%, 67.6 at 4% (+10%), 55.8 at 6% (−9%).",
+    "Duration predicts about 9.5% either way; convexity means bigger gains, smaller losses.",
+    "Paid for with lower yields; callable bonds have negative convexity."
+   ]
+  },
+  {
+   "id": "awmfixedincome.11",
+   "q": "If a client holds a bond to maturity, do price falls along the way matter?",
+   "takeaway": "Held to maturity, a high-quality bond's price pulls back to par, so interim falls reverse; their real cost is the higher yield the money could have earned.",
+   "a": "For a bond that pays in full, price moves along the way do not change what the holder receives: the coupons and face value are fixed. A bond bought below face value rises towards it as maturity approaches, and one bought above it falls towards it, an effect called pull to par. The illustration shows a five-year bond with a 2% coupon bought at about 89 when yields are 4.5%; if yields stay put, its price climbs steadily to 100 at maturity, and any temporary fall in between reverses by the end. So for a client who has matched a bond to a known future need, such as school fees in five years, interim volatility is largely irrelevant. Two qualifications matter. The loss is not imaginary: a price fall means the client is locked into a lower yield than new bonds now pay, an opportunity cost. And the comfort applies only if the client really can hold to the end and the issuer does not default; anyone forced to sell early takes the market price. This is a key difference between individual bonds and bond funds.",
+   "diagram": "line([('Price if yields stay at 4.5%', [89.0, 91.0, 93.1, 95.3, 97.6, 100], 'blue')], ['Buy', 'Yr 1', 'Yr 2', 'Yr 3', 'Yr 4', 'Maturity'], title='Pull to par: five-year 2% bond')",
+   "points": [
+    "Pull to par: a 2% bond bought at about 89 climbs to 100 at maturity if the issuer pays.",
+    "Interim volatility hardly matters for a bond matched to a known need.",
+    "But a lower locked-in yield is an opportunity cost, and forced sellers take the market price."
+   ]
+  },
+  {
+   "id": "awmfixedincome.12",
+   "q": "How does a bond fund differ from holding individual bonds?",
+   "takeaway": "A bond fund never matures: it keeps its duration roughly constant by rolling holdings, so there is no date on which a set amount is due back.",
+   "a": "An individual bond has a maturity date and a known final payment. A typical bond fund does not. It holds many bonds and, as they shorten, sells them or lets them mature and buys longer ones to keep its duration and character roughly constant. That has advantages: instant diversification across dozens or hundreds of issuers, professional credit analysis, easy dealing in small amounts and automatic reinvestment of income. It also changes the risk. Because the fund never matures, a price fall caused by rising yields is not guaranteed to be recovered by any fixed date. Instead, the fund's income rises as it reinvests at the higher yields, and over a period roughly equal to its duration the extra income tends to offset the initial loss. A client told that bonds are safe if held to maturity, who then sees their bond fund fall 15%, needs that difference explained. Some funds are built differently: fixed-maturity bond funds hold bonds maturing around a set year and then wind up, behaving more like a single bond.",
+   "points": [
+    "A fund never matures; it rolls bonds to keep duration roughly constant.",
+    "Benefits: diversification, credit analysis, small dealing, automatic reinvestment.",
+    "Losses are not repaid on a date; higher reinvested income offsets them over about the duration."
+   ]
+  },
+  {
+   "id": "awmfixedincome.13",
+   "q": "What is a credit spread, and what is an investor being paid for when they earn it?",
+   "takeaway": "The spread is the extra yield over a similar gilt; it pays for expected default losses, the risk of downgrades and bad-time losses, and lower liquidity.",
+   "a": "A credit spread is the difference between the yield on a company's bond and the yield on a government bond of similar maturity. If a seven-year gilt yields 4.0% and a seven-year bond from a supermarket chain yields 5.5%, the spread is 1.5 percentage points, or 150 basis points. The spread compensates for several things. First, expected losses from default: the chance the company fails to pay, multiplied by how much would be lost. Second, a risk premium on top, because defaults cluster in recessions, when investors can least afford losses, and because a downgrade can cut the bond's price well before any default. Third, a liquidity premium, because corporate bonds trade less easily than gilts, especially in stressed markets. A corporate bond's yield therefore moves for two separate reasons: changes in gilt yields, driven by interest rates and inflation, and changes in its spread, driven by the company's prospects and investors' appetite for risk. In a recession the two can pull in opposite directions, with gilt yields falling as spreads widen.",
+   "diagram": "formula([('Gilt yield\\n4.0%', 'blue'), '+', ('Credit spread\\n1.5%', 'amber')], ('Corporate yield\\n5.5%', 'green'), title='Seven-year bond yields, illustrative')",
+   "points": [
+    "Example: seven-year gilt 4.0%, corporate 5.5%, spread 150 basis points.",
+    "Covers expected default losses, a premium for defaults clustering in recessions, and illiquidity.",
+    "In recession gilt yields can fall while spreads widen."
+   ]
+  },
+  {
+   "id": "awmfixedincome.14",
+   "q": "What do credit ratings mean, and why does the line between investment grade and high yield matter so much?",
+   "takeaway": "Ratings rank default risk from AAA down; BBB− is the lowest investment grade, and a downgrade below it can trigger forced selling.",
+   "a": "Credit rating agencies assess how likely an issuer is to pay its debts in full and on time, and express it on a letter scale. The top is AAA, then AA, A and BBB, each split into finer notches with pluses and minuses; one major scale uses different labels, such as Baa3 for the equivalent of BBB−. These top four bands are investment grade. Below them, BB, B, CCC and lower, sit high-yield bonds, also called sub-investment grade or junk. The line between BBB− and BB+ matters disproportionately because many investors, such as pension funds, insurers and investment grade bond funds, are restricted by their mandates or by regulation to investment grade bonds. A company downgraded across the line, a fallen angel, can face forced selling by those holders, so its bond price may fall sharply on the downgrade itself. Ratings are useful shorthand but not infallible: they change slowly, can lag the market, and are paid for by the issuers being rated. Fund managers therefore do their own credit analysis rather than relying on ratings alone.",
+   "diagram": "spectrum('Strongest credit', 'Weakest credit', [('AAA', 0.04, 'blue'), ('AA', 0.16, 'blue'), ('A', 0.28, 'blue'), ('BBB', 0.42, 'blue'), ('BB', 0.58, 'amber'), ('B', 0.72, 'amber'), ('CCC', 0.88, 'amber')], title='Blue: investment grade. Amber: high yield')",
+   "points": [
+    "Investment grade: AAA, AA, A, BBB; below BBB− is high yield.",
+    "Mandate limits mean fallen angels face forced selling across the line.",
+    "Ratings lag, are issuer-paid; managers do their own analysis."
+   ]
+  },
+  {
+   "id": "awmfixedincome.15",
+   "q": "A high-yield bond has a 2% annual chance of default, with 40% of face value recovered if it defaults. What is the expected annual loss from default?",
+   "takeaway": "Expected loss is default probability × loss given default: 2% × (1 − 40%) = 1.2% a year, so a 3.5% spread leaves 2.3% as reward for risk.",
+   "a": "The expected annual loss is 1.2%. Expected loss equals the probability of default times the loss given default, the share of face value lost if the issuer fails. If 40% is recovered, 60% is lost, so the expected loss is 2% times 60%, or 1.2% a year. Multiplying by the recovery rate instead gives 0.8%, a common slip. Now compare it with the spread. If the bond yields 3.5 percentage points more than a similar gilt, only 1.2 points of that is needed, on average, to cover defaults; the remaining 2.3 points is the premium for bearing default risk at the worst moments, for price swings and for lower liquidity. Over long periods, spreads have usually more than covered realised default losses on diversified portfolios, which is why credit has rewarded investors over time. The averages hide timing, though: defaults bunch together in recessions, and spreads widen sharply when they do, so a credit portfolio can suffer large losses in a downturn even if it earns its premium over the full cycle. Diversifying across many issuers is essential.",
+   "diagram": "formula([('Default chance\\n2%', 'blue'), '×', ('Loss if default\\n60%', 'amber')], ('Expected loss\\n1.2% a year', 'green'), title='Expected loss from default')",
+   "choices": [
+    "2.0%",
+    "0.8%",
+    "3.5%",
+    "1.2%"
+   ],
+   "answer": 3,
+   "points": [
+    "Loss given default = 100% − 40% = 60%; 2% × 60% = 1.2%.",
+    "Trap: multiplying by recovery gives 0.8%.",
+    "A 3.5-point spread leaves 2.3 points as premium; defaults bunch in recessions."
+   ]
+  },
+  {
+   "id": "awmfixedincome.16",
+   "q": "Why do high-yield bonds often behave more like equities than like gilts?",
+   "takeaway": "High-yield bond prices depend mainly on the issuer's survival, the same thing that drives its shares, so they tend to fall with equities in recessions.",
+   "a": "A high-quality bond's price is driven mostly by interest rates, because default is unlikely and the payments are close to certain. A high-yield bond's price is driven mostly by the issuer's health: whether it can keep paying and refinance its debt. That is also what drives the company's shares. So when the economy weakens, high-yield bonds tend to fall alongside equities, as spreads widen on fears of default, even while gilt yields fall and gilt prices rise. In a severe recession high-yield bond markets have lost 20% or more. Their returns sit between government bonds and equities: higher income than investment grade bonds and a claim that ranks ahead of shareholders if the company fails, but less upside than shares, since the most a bondholder can receive is the coupons and face value. For a portfolio, high yield is best treated as part of the growth or risk budget rather than as defensive bonds. A client whose bond allocation is mostly high yield has less protection in a downturn than the word bonds suggests.",
+   "points": [
+    "Prices driven by issuer health, like shares, rather than mainly by rates.",
+    "Fall with equities as spreads widen in downturns, even as gilts rally; can lose 20%+.",
+    "Ranks ahead of shareholders but upside capped; treat as growth budget."
+   ]
+  },
+  {
+   "id": "awmfixedincome.17",
+   "q": "How do index-linked gilts work, and what is breakeven inflation?",
+   "takeaway": "Index-linked gilts raise coupons and principal with inflation, so they lock in a real yield; breakeven is the gap to the nominal gilt yield.",
+   "a": "Index-linked gilts are UK government bonds whose coupons and final repayment are scaled up in line with an inflation index, the retail prices index (RPI). If a linker has a 1% coupon and prices have risen 10% since issue, the face value used for payments has risen from £100 to £110, and each coupon is 1% of the higher amount. Because the payments keep pace with inflation, linkers are priced in terms of real yield: the return above inflation the investor locks in by holding to maturity. Comparing a linker with a conventional gilt of the same maturity shows what inflation the market is pricing. If the conventional gilt yields 4.2% and the linker a real 0.8%, breakeven inflation is about 3.4%. If inflation averages more than that over the bond's life, the linker does better; if less, the conventional gilt wins. Breakeven is not a pure forecast, since it includes a premium for inflation risk and is pushed around by heavy pension fund demand for linkers, but it is the market's best summary of inflation expectations.",
+   "points": [
+    "Coupon and repayment scale with RPI: 10% inflation lifts £100 to £110.",
+    "Priced on real yield; conventional 4.2% − real 0.8% = breakeven about 3.4%.",
+    "Breakeven includes an inflation risk premium and pension demand."
+   ]
+  },
+  {
+   "id": "awmfixedincome.18",
+   "q": "Why can an inflation-linked bond lose money in a year of high inflation?",
+   "takeaway": "Linker prices move with real yields; when real yields jump, long-dated linkers can fall sharply even while their inflation uplift is high.",
+   "a": "An index-linked gilt protects against inflation in a specific sense: held to maturity, it delivers the real yield locked in at purchase, whatever inflation turns out to be. Its market price in the meantime depends on real yields, and those can move a lot. When central banks raise interest rates faster than inflation expectations rise, real yields climb, and linkers fall in price like any other bond. Long-dated UK linkers are especially sensitive, because their very low coupons and long maturities give them very long durations, several decades for the longest. In 2022, UK inflation reached double digits, yet the longest index-linked gilts lost well over half their value at the worst point, because real yields rose from deeply negative levels to positive ones. Investors who had bought them as inflation protection were shocked; pension schemes holding them to hedge long-term liabilities, which also fell in value, were broadly hedged. The lesson for clients is to match a linker's maturity to the horizon of the need, and to recognise that short-dated linkers give inflation protection with far less price risk.",
+   "points": [
+    "Held to maturity it delivers the real yield; meanwhile prices move with real yields.",
+    "Long linkers have very long durations; in 2022 the longest fell over half as real yields rose.",
+    "Match maturity to the need; short linkers have less price risk."
+   ]
+  },
+  {
+   "id": "awmfixedincome.19",
+   "q": "Why do some UK private clients favour low-coupon gilts held outside tax wrappers?",
+   "takeaway": "Gilt gains are free of capital gains tax for individuals while coupons are taxed, so a gilt priced below par turns taxable income into tax-free gain.",
+   "a": "For UK individuals, gains on gilts are exempt from capital gains tax, while coupons are taxed as income. That asymmetry matters for anyone investing outside an ISA or pension. Many gilts issued when interest rates were near zero carry very low coupons and, after rates rose, trade well below their £100 face value. Take an illustrative gilt with a 0.5% coupon priced at 96 and maturing in two years. Its yield to maturity is about 2.6%, but only the 0.5% coupon is taxable; the rest comes from the price rising from 96 to 100, which is tax-free. For someone paying 40% tax on savings income, the after-tax return is about 2.4% a year, and a fully taxed investment would need to yield about 4% to match it. That is why private investors' demand for low-coupon gilts grew strongly once rates rose. The advice point is to compare investments after tax, on the client's own tax position, and to check that the gilt's maturity suits when the money is needed, since the full tax advantage depends on holding to redemption.",
+   "points": [
+    "Gilt gains are CGT-exempt; coupons are taxed as income.",
+    "0.5% coupon at 96, two years: yield about 2.6%, mostly tax-free price gain.",
+    "40% taxpayer: about 2.4% after tax, like a 4% taxed yield; hold to redemption."
+   ]
+  },
+  {
+   "id": "awmfixedincome.20",
+   "q": "How would you position a bond portfolio if you expected a recession that the market had not yet priced?",
+   "takeaway": "Lengthen duration to gain as rates are cut, move up in credit quality as spreads widen, and keep liquidity, while knowing what happens if inflation persists.",
+   "a": "Think about the two drivers of bond returns separately: interest rates and credit spreads. In a recession central banks usually cut rates, and government bond yields fall, especially at short and medium maturities where policy expectations dominate. A manager expecting that would lengthen duration, adding medium and long gilts, so the portfolio gains more as yields fall. Credit moves the other way. Default fears rise and spreads widen, so high-yield and weaker investment grade bonds fall even as gilts rally. The manager would move up in quality, cutting high yield and lower-rated issuers, and favour gilts and strong companies in defensive sectors. Keeping some liquidity matters, because corporate bonds become hard to sell in a downturn, and wider spreads later offer a chance to buy good bonds cheaply. The key risk is being wrong about inflation: if growth slows but inflation stays high, central banks may not cut, and long duration could lose money, as in 2022. Because the view must differ from what the market already prices, positions should be sized modestly, with a clear idea of what would prove them wrong.",
+   "diagram": "table(['Move', 'Why', 'Risk if wrong'], [['Lengthen duration', 'Rate cuts lift prices', 'Inflation stays high'], ['Move up in quality', 'Spreads widen', 'Give up spread income'], ['Cut high yield', 'Most equity-like', 'Miss the rebound'], ['Keep liquidity', 'Credit hard to sell', 'Lower income meanwhile']], title='Positioning for an unpriced recession', widths=[140, 150, 150])",
+   "points": [
+    "Lengthen duration: yields fall as central banks cut.",
+    "Move up in quality as spreads widen; keep liquidity to buy cheaply later.",
+    "Risk: sticky inflation stops cuts, as in 2022; size modestly with clear exit signals."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "awmfixedincome.t1",
+   "q": "Explain why bond prices fall when yields rise, and why long-dated bonds are hit hardest.",
+   "a": "A bond's price is the present value of its fixed coupons and face value, found by discounting each cash flow at the market yield. If yields rise, those same cash flows are discounted more heavily, so the price falls until a new buyer earns the higher yield. The longer the maturity, the more cash flows lie far in the future and the more years of below-market coupons are locked in, so long-dated bonds have higher duration and lose much more for the same rise in yields.",
+   "key": [
+    "present value",
+    "discount",
+    "yield",
+    "maturity"
+   ],
+   "ideas": [
+    {
+     "idea": "A bond's price is the present value of its fixed coupons and face value, discounted at the market yield.",
+     "match": [
+      [
+       "present value"
+      ],
+      [
+       "discount"
+      ],
+      [
+       "fixed",
+       "coupon"
+      ],
+      [
+       "fixed",
+       "payment"
+      ],
+      [
+       "fixed",
+       "cash flow"
+      ]
+     ]
+    },
+    {
+     "idea": "When yields rise, the cash flows are discounted more heavily, so the price falls until buyers earn the new yield.",
+     "match": [
+      [
+       "inverse"
+      ],
+      [
+       "opposite"
+      ],
+      [
+       "price",
+       "fall"
+      ],
+      [
+       "new bond",
+       "pay more"
+      ],
+      [
+       "higher yield"
+      ],
+      [
+       "yields rise"
+      ],
+      [
+       "less attractive"
+      ]
+     ]
+    },
+    {
+     "idea": "Long-dated bonds have more cash flows far in the future and lock in more years of below-market coupons.",
+     "match": [
+      [
+       "far in the future"
+      ],
+      [
+       "more years"
+      ],
+      [
+       "further",
+       "future"
+      ],
+      [
+       "locked"
+      ],
+      [
+       "below market"
+      ],
+      [
+       "longer",
+       "maturit"
+      ],
+      [
+       "long dated"
+      ]
+     ]
+    },
+    {
+     "idea": "So long bonds have higher duration and lose more for the same rise in yields.",
+     "match": [
+      [
+       "duration"
+      ],
+      [
+       "more sensitive"
+      ],
+      [
+       "sensitiv"
+      ],
+      [
+       "lose more"
+      ],
+      [
+       "fall more"
+      ],
+      [
+       "hit hardest"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfixedincome.t2",
+   "q": "What is modified duration, and how would a portfolio manager use it?",
+   "a": "Modified duration measures a bond's price sensitivity to interest rate changes: the approximate percentage change in price for a one percentage point change in yield. A bond with modified duration 8 falls about 8% if its yield rises one point. A portfolio's duration is the value-weighted average of its holdings, so a manager lengthens it when expecting yields to fall and shortens it when expecting them to rise, and mandates often set limits on it. It is an approximation that ignores convexity and assumes all yields move together.",
+   "key": [
+    "modified duration",
+    "interest rate",
+    "percentage",
+    "portfolio"
+   ],
+   "ideas": [
+    {
+     "idea": "Modified duration is the approximate percentage price change for a one point change in yield.",
+     "match": [
+      [
+       "percentage"
+      ],
+      [
+       "one point"
+      ],
+      [
+       "one percentage"
+      ],
+      [
+       "1 point"
+      ],
+      [
+       "sensitiv"
+      ],
+      [
+       "price change"
+      ],
+      [
+       "per point"
+      ]
+     ]
+    },
+    {
+     "idea": "For example, a duration of 8 means a fall of about 8% if yields rise one point.",
+     "match": [
+      [
+       "eight"
+      ],
+      [
+       "for example"
+      ],
+      [
+       "fall",
+       "about"
+      ],
+      [
+       "duration of"
+      ]
+     ]
+    },
+    {
+     "idea": "Portfolio duration is the value-weighted average; managers lengthen it to gain from falling yields and shorten it otherwise.",
+     "match": [
+      [
+       "lengthen"
+      ],
+      [
+       "shorten"
+      ],
+      [
+       "weighted average"
+      ],
+      [
+       "extend"
+      ],
+      [
+       "reduce",
+       "duration"
+      ],
+      [
+       "increase",
+       "duration"
+      ]
+     ]
+    },
+    {
+     "idea": "Mandates often limit duration, and it is only an approximation ignoring convexity and assuming parallel moves.",
+     "match": [
+      [
+       "convex"
+      ],
+      [
+       "approximat"
+      ],
+      [
+       "parallel"
+      ],
+      [
+       "limit"
+      ],
+      [
+       "mandate"
+      ],
+      [
+       "small moves"
+      ],
+      [
+       "move together"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfixedincome.t3",
+   "q": "What does a corporate bond's credit spread compensate investors for, and how does it behave in a recession?",
+   "a": "The credit spread is the extra yield over a government bond of similar maturity. It covers expected losses from default, a risk premium because defaults and downgrades cluster in bad times, and a liquidity premium because corporate bonds are harder to trade than gilts. In a recession, default fears rise and investors demand more compensation, so spreads widen and corporate bond prices fall, even though gilt yields may be falling at the same time.",
+   "key": [
+    "credit spread",
+    "default",
+    "liquidity",
+    "recession"
+   ],
+   "ideas": [
+    {
+     "idea": "The credit spread is the extra yield over a government bond of similar maturity.",
+     "match": [
+      [
+       "extra yield"
+      ],
+      [
+       "over",
+       "gilt"
+      ],
+      [
+       "above",
+       "gilt"
+      ],
+      [
+       "over",
+       "government"
+      ],
+      [
+       "above",
+       "government"
+      ],
+      [
+       "difference",
+       "yield"
+      ],
+      [
+       "additional yield"
+      ]
+     ]
+    },
+    {
+     "idea": "It covers expected default losses plus a risk premium because defaults and downgrades cluster in bad times.",
+     "match": [
+      [
+       "default"
+      ],
+      [
+       "downgrad"
+      ],
+      [
+       "credit risk"
+      ],
+      [
+       "risk premium"
+      ],
+      [
+       "bankrupt"
+      ]
+     ]
+    },
+    {
+     "idea": "It includes a liquidity premium because corporate bonds are harder to trade than gilts.",
+     "match": [
+      [
+       "liquid"
+      ],
+      [
+       "harder to trade"
+      ],
+      [
+       "harder to sell"
+      ],
+      [
+       "trade less"
+      ]
+     ]
+    },
+    {
+     "idea": "In a recession spreads widen and corporate bond prices fall, even while gilt yields may fall.",
+     "match": [
+      [
+       "widen"
+      ],
+      [
+       "recession",
+       "fall"
+      ],
+      [
+       "spreads",
+       "rise"
+      ],
+      [
+       "spreads",
+       "increase"
+      ],
+      [
+       "gilt yields",
+       "fall"
+      ],
+      [
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfixedincome.t4",
+   "q": "How do index-linked gilts protect against inflation, and what is the limit of that protection?",
+   "a": "Index-linked gilts raise both coupons and the final repayment in line with RPI inflation, so an investor holding to maturity earns the real yield locked in at purchase, whatever inflation does. Comparing their real yield with a conventional gilt's yield gives breakeven inflation. The limit is that their market price moves with real yields, and long-dated linkers have very long durations, so if real yields rise sharply, as in 2022, they can lose a lot of value before maturity.",
+   "key": [
+    "index-linked",
+    "real yield",
+    "breakeven",
+    "inflation"
+   ],
+   "ideas": [
+    {
+     "idea": "Coupons and the final repayment rise with RPI inflation.",
+     "match": [
+      [
+       "rpi"
+      ],
+      [
+       "index"
+      ],
+      [
+       "uplift"
+      ],
+      [
+       "scaled"
+      ],
+      [
+       "adjust",
+       "inflation"
+      ],
+      [
+       "rise",
+       "inflation"
+      ],
+      [
+       "linked"
+      ]
+     ]
+    },
+    {
+     "idea": "Held to maturity, the investor earns the real yield locked in at purchase, whatever inflation does.",
+     "match": [
+      [
+       "real yield"
+      ],
+      [
+       "real return"
+      ],
+      [
+       "locked"
+      ],
+      [
+       "held to maturity"
+      ],
+      [
+       "hold to maturity"
+      ],
+      [
+       "above inflation"
+      ]
+     ]
+    },
+    {
+     "idea": "Comparing with a conventional gilt's yield gives breakeven inflation.",
+     "match": [
+      [
+       "breakeven"
+      ],
+      [
+       "break even"
+      ],
+      [
+       "conventional"
+      ],
+      [
+       "implied inflation"
+      ],
+      [
+       "inflation expectation"
+      ]
+     ]
+    },
+    {
+     "idea": "Before maturity prices move with real yields; long linkers have long durations and fell sharply in 2022.",
+     "match": [
+      [
+       "real yields",
+       "rise"
+      ],
+      [
+       "duration"
+      ],
+      [
+       "2022"
+      ],
+      [
+       "price",
+       "fall"
+      ],
+      [
+       "lose",
+       "value"
+      ],
+      [
+       "before maturity"
+      ],
+      [
+       "long dated"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awmfixedincome.t5",
+   "q": "A client asks why their bond fund has fallen when they were told bonds are safe if held to maturity. How do you explain it?",
+   "a": "An individual bond has a maturity date, and if the issuer pays, its price pulls back to face value however much it fell along the way. A bond fund has no maturity: it keeps its duration roughly constant by selling shorter bonds and buying longer ones, so a fall caused by rising yields is not repaid on a fixed date. Instead, the fund can reinvest at the higher yields, and over a period roughly equal to its duration the extra income tends to make up the loss.",
+   "key": [
+    "maturity",
+    "bond fund",
+    "duration",
+    "reinvest"
+   ],
+   "ideas": [
+    {
+     "idea": "An individual bond has a maturity date, and its price pulls back to face value if the issuer pays.",
+     "match": [
+      [
+       "pull to par"
+      ],
+      [
+       "face value"
+      ],
+      [
+       "par"
+      ],
+      [
+       "maturity date"
+      ],
+      [
+       "repaid"
+      ],
+      [
+       "get back",
+       "100"
+      ]
+     ]
+    },
+    {
+     "idea": "A bond fund has no maturity: it keeps duration constant by selling shorter bonds and buying longer ones.",
+     "match": [
+      [
+       "no maturity"
+      ],
+      [
+       "never matur"
+      ],
+      [
+       "does not mature"
+      ],
+      [
+       "doesn t mature"
+      ],
+      [
+       "roll"
+      ],
+      [
+       "constant",
+       "duration"
+      ],
+      [
+       "buying longer"
+      ]
+     ]
+    },
+    {
+     "idea": "So a fall caused by rising yields is not repaid on any fixed date.",
+     "match": [
+      [
+       "not repaid"
+      ],
+      [
+       "no fixed date"
+      ],
+      [
+       "not guaranteed"
+      ],
+      [
+       "rising yield"
+      ],
+      [
+       "rising rate"
+      ],
+      [
+       "rates",
+       "rose"
+      ],
+      [
+       "yields",
+       "rose"
+      ]
+     ]
+    },
+    {
+     "idea": "The fund reinvests at higher yields, and over about its duration the extra income tends to make up the loss.",
+     "match": [
+      [
+       "reinvest"
+      ],
+      [
+       "higher income"
+      ],
+      [
+       "extra income"
+      ],
+      [
+       "make up"
+      ],
+      [
+       "recover"
+      ],
+      [
+       "over time"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

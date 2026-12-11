@@ -1,0 +1,647 @@
+{
+ "id": "stcommod",
+ "tag": "Commodities",
+ "name": "Commodities",
+ "description": "Energy, metals and agriculture: hedging, futures curves, roll yield, spreads and what moves prices.",
+ "intro": "Commodities desks trade the raw materials of the economy: oil, gas, power, metals and crops. Interviewers like the topic because it tests whether you understand that these markets are physical, so storage, shipping, seasons and inventories shape prices in ways that shares and bonds never face. This deck starts with who trades commodities and how futures work, then covers hedging by producers and consumers, basis risk, contango and backwardation, cost of carry, convenience yield and roll yield, the trap that catches many commodity investors. It then looks at what moves oil, gas, gold, copper and crops, and ends with calendar, crack and other spreads. All prices used are illustrative.",
+ "track": "st",
+ "level": "beginner",
+ "cards": [
+  {
+   "id": "stcommod.01",
+   "q": "What are commodities, and why do banks run commodities desks?",
+   "takeaway": "Commodities are raw materials traded in standard grades; banks help producers and consumers manage price risk and make markets for investors.",
+   "a": "Commodities are raw materials sold in standard grades, so one barrel of a given crude oil or one tonne of a given grade of copper is interchangeable with another. They fall into three broad groups: energy (crude oil, refined products such as diesel, natural gas and power), metals (precious metals such as gold, and base metals such as copper and aluminium used in industry) and agriculture (grains such as wheat and corn, softs such as sugar and coffee, and livestock). Prices swing hard, so the businesses that produce or use them carry large risks they did not choose. An oil producer's profit depends on the oil price; an airline's on the cost of jet fuel. A bank's commodities desk sells these clients hedges, trades that offset that price risk, and makes markets in futures, swaps and options for investors who want exposure. The desk earns the bid-offer spread, the gap between its buying and selling prices, and fees on tailored hedges, and it lays off much of the risk on exchanges.",
+   "diagram": "table(['Sector', 'Examples', 'Main drivers'], [['Energy', 'Oil, gas, power', 'Supply, weather'], ['Precious metals', 'Gold, silver', 'Real yields, fear'], ['Base metals', 'Copper, aluminium', 'Industrial demand'], ['Agriculture', 'Wheat, corn, sugar', 'Harvests, weather']], widths=[120, 150, 170], title='THE MAIN COMMODITY GROUPS')",
+   "points": [
+    "Three groups: energy, metals (precious and base) and agriculture.",
+    "Producers and consumers carry price risk they did not choose and pay to hedge it.",
+    "Desks earn the bid-offer spread and hedging fees, laying off risk on exchanges."
+   ]
+  },
+  {
+   "id": "stcommod.02",
+   "q": "How is trading commodities different from trading shares or bonds?",
+   "takeaway": "A commodity pays no income and has to be stored, shipped and insured, so its price is set by physical supply and demand rather than by discounted cash flows.",
+   "a": "A share is a claim on a company's future profits and a bond on future interest payments, so both can be valued by discounting cash flows. A barrel of oil pays nothing. Its price is set by physical supply and demand today and expected in future, and holding it costs money: storage, insurance and the interest forgone on the cash tied up. That makes the forward curve, the line of prices for delivery in successive months, central to the market, because each point reflects what it costs or is worth to hold the physical product until then. Commodities are also local and seasonal. Gas is dearer in winter, a harvest arrives once a year, and oil in one port can trade at a different price from oil somewhere else because shipping is costly. Supply often responds slowly, since a new mine or oilfield takes years, so small imbalances can move prices sharply. Traders therefore follow inventories, weather, shipping and production data as closely as they follow economic news.",
+   "points": [
+    "No income, so no discounted cash flow valuation; holding costs storage and financing.",
+    "The forward curve is central because each month's price reflects the cost of holding.",
+    "Local, seasonal and slow to adjust, so inventories and weather matter."
+   ]
+  },
+  {
+   "id": "stcommod.03",
+   "q": "What is a futures contract, and why do most commodity futures never end in physical delivery?",
+   "takeaway": "A future fixes today a price for delivery on a later date; most traders close or roll before expiry, so few contracts ever deliver.",
+   "a": "A futures contract is a standardised agreement, traded on an exchange, to buy or sell a set quantity of a commodity at a fixed price on a future date. The exchange's clearing house stands between buyer and seller, and both post margin, a cash deposit, with gains and losses settled daily, so neither side needs to trust the other. Some contracts end in physical delivery: the holder of a long position at expiry must take the commodity at a named location. Others are cash-settled against a published price. Most users never want the physical product. A hedger or investor closes the position before expiry, or rolls it, closing the expiring contract and opening the next one. Delivery still matters because it ties the futures price to the physical market: at expiry the future must converge on the price of the real commodity at that location. When storage near a US crude delivery point filled up in 2020, holders of the expiring contract had nowhere to put the oil and its price briefly fell below zero.",
+   "points": [
+    "Standardised, exchange-traded, cleared, with margin and daily settlement.",
+    "Most positions are closed or rolled before expiry; some contracts are cash-settled.",
+    "Delivery forces futures to converge on the physical price at expiry."
+   ]
+  },
+  {
+   "id": "stcommod.04",
+   "q": "Who trades commodities, and what does each group want?",
+   "takeaway": "Producers sell forward to lock in revenue, consumers buy forward to fix costs, and investors and speculators take the other side for a return.",
+   "a": "Producers, such as oil companies, miners and farmers, are naturally long the commodity: they own it or will produce it, so they lose when the price falls. They hedge by selling forward, locking in a price for future output so they can plan investment and service their debt. Consumers, such as airlines, refiners, utilities and food manufacturers, are naturally short: they must buy it, so they lose when the price rises, and they hedge by buying forward. The two groups rarely want to hedge the same amount at the same time, which leaves a gap filled by others. Investors, such as pension funds, buy commodity exposure through index products to diversify or to protect against inflation. Speculators, such as hedge funds and trading firms, take views on price moves or curve shapes. Commodity trading houses buy, store, ship and blend the physical product. Bank desks sit in the middle, pricing hedges for clients and managing the leftover risk, and the balance of hedging pressure can push futures prices away from expected future spot prices.",
+   "points": [
+    "Producers are naturally long and sell forward; consumers are naturally short and buy forward.",
+    "Investors, speculators and trading houses absorb the imbalance.",
+    "Banks price client hedges and manage the leftover risk."
+   ]
+  },
+  {
+   "id": "stcommod.05",
+   "q": "An oil producer sells futures for 100,000 barrels at $80. At expiry the oil price is $60. What price has it effectively received?",
+   "takeaway": "The $2m gain on the short futures exactly makes up the $2m shortfall on the physical sale, so the hedge locks in $80 a barrel whatever happens.",
+   "a": "The producer effectively receives $80 a barrel. It sells its oil in the physical market at $60, raising $6.0m on 100,000 barrels. It is short futures at $80, so as the price falls to $60 it gains $20 a barrel, $2.0m in total. Together that is $8.0m, or $80 a barrel. Had the price risen to $100, it would have sold its oil for $10.0m but lost $2.0m on the futures, again ending with $8.0m. That is the point of a hedge: it removes uncertainty in both directions, giving up the upside in exchange for protection on the downside. The common mistakes are taking only the physical price, $60, forgetting the futures gain; subtracting the gain instead of adding it, giving $40; or adding $20 to $80 and getting $100. In practice the result is rarely exact, because the producer's oil may differ in grade or location from the contract, which leaves basis risk.",
+   "diagram": "table(['', 'Price $60', 'Price $100'], [['Sale of oil', '$6.0m', '$10.0m'], ['Futures P&L', '+$2.0m', '−$2.0m'], ['Total', '$8.0m', '$8.0m'], ['Per barrel', '$80', '$80']], widths=[160, 140, 140], title='A PRODUCER SHORT FUTURES AT $80, 100,000 BBL')",
+   "choices": [
+    "$60 a barrel",
+    "$40 a barrel",
+    "$80 a barrel",
+    "$100 a barrel"
+   ],
+   "answer": 2,
+   "points": [
+    "Physical sale at $60 raises $6.0m; futures gain $20 × 100,000 = $2.0m.",
+    "Total $8.0m, or $80 a barrel; at $100 the futures loss offsets the higher sale.",
+    "A hedge gives up upside to remove downside."
+   ]
+  },
+  {
+   "id": "stcommod.06",
+   "q": "Why might an airline hedge fuel with options rather than futures?",
+   "takeaway": "Buying call options caps the fuel cost but keeps the benefit if prices fall, at the cost of an upfront premium.",
+   "a": "An airline must buy jet fuel, so rising prices hurt it. Buying futures or a swap fixes its cost: if the price rises it gains on the hedge, but if it falls it loses on the hedge and pays the old, higher price in effect. That can be painful if competitors are unhedged and cut fares as fuel gets cheaper. A call option, the right but not the obligation to buy at a set strike price, behaves differently. Say the airline buys calls with a strike of $90 a barrel, paying a premium of $4. If fuel rises to $120, the calls pay $30 and its net cost is capped at $94 including the premium. If fuel falls to $60, it lets the calls expire and buys at $60, a net $64. The trade-off is the premium, paid upfront whatever happens. To cut that cost, consumers often use a collar: buying a call and selling a put, so they give up savings below a floor in return for a cheaper or zero-cost cap.",
+   "points": [
+    "Futures fix the cost both ways; calls cap it and keep the downside benefit.",
+    "Strike $90, premium $4: capped at $94 net, or $64 if fuel falls to $60.",
+    "A collar sells a put to pay for the call."
+   ]
+  },
+  {
+   "id": "stcommod.07",
+   "q": "What is basis risk in a commodity hedge?",
+   "takeaway": "Basis is the gap between the price of what you own and the price of the hedge; it can move, so even a hedged position can lose money.",
+   "a": "Basis is the difference between the price of the physical commodity a business actually buys or sells and the price of the futures contract it uses to hedge. Hedges are rarely perfect matches. An airline buys jet fuel at a particular airport, but the most liquid futures are for crude oil or heating oil at a delivery hub. A farmer grows wheat of a local grade in one region, while the contract specifies another grade delivered elsewhere. The hedge protects against the general price level, but not against changes in the gap between the two prices. Say an airline hedges with crude, and over the year crude rises $10 while jet fuel rises $15 because refining capacity is short. The hedge gains $10, but its fuel bill rises by $15, so it is $5 a barrel worse off than it hoped. Hedgers choose between a liquid, cheap hedge with more basis risk and a tailored swap from a bank priced on the exact product and location, which costs more but matches better.",
+   "points": [
+    "Basis is physical price minus hedge price, and it moves over time.",
+    "Crude up $10, jet fuel up $15: the hedge leaves $5 unprotected.",
+    "Trade-off: liquid exchange hedge versus a tailored bank swap."
+   ]
+  },
+  {
+   "id": "stcommod.08",
+   "q": "What are contango and backwardation?",
+   "takeaway": "Contango: later futures cost more than near ones. Backwardation: later futures cost less, usually because the commodity is scarce now.",
+   "a": "Every commodity has a forward curve: the prices of futures for delivery in successive months. Contango means the curve slopes upwards, with later contracts priced above near ones, say spot oil at $70 and the 12-month future at $76. It is the normal state for a well-supplied market, because someone who buys oil today and holds it must pay for storage, insurance and financing, so oil for delivery later should cost more. Steep contango is a sign of a glut: inventories are high and storage is filling. Backwardation means the curve slopes downwards, say spot at $70 and the 12-month future at $65. It happens when the commodity is scarce now: inventories are low and users will pay a premium for barrels today rather than later. Traders read the shape of the curve as a gauge of how tight the physical market is, and a move from contango into backwardation is often a sign that supply is running short.",
+   "diagram": "line([('Contango', [70, 72, 74, 75, 76], 'blue'), ('Backwardation', [70, 68, 66.5, 65.5, 65], 'amber')], ['Spot', '3m', '6m', '9m', '12m'], title='TWO OIL FORWARD CURVES, $ PER BARREL', ylab='Illustrative')",
+   "points": [
+    "Contango: upward-sloping curve, the normal state when supply is ample.",
+    "Steep contango signals a glut; backwardation signals scarcity now.",
+    "The curve shape is a gauge of physical tightness."
+   ]
+  },
+  {
+   "id": "stcommod.09",
+   "q": "Spot oil is $70. Storage costs $0.50 a barrel a month and financing costs 6% a year. What is the full-carry six-month futures price?",
+   "takeaway": "Full carry is spot plus the cost of storing and financing the commodity until delivery; arbitrage stops futures rising far above it.",
+   "a": "The full-carry price is $75.10. Someone who buys a barrel today at $70 and holds it for six months pays storage of $0.50 a month, $3.00 in total, and loses interest on the $70, which at 6% a year for half a year is $2.10. So the barrel costs $75.10 to deliver in six months. This is the ceiling for contango. If the six-month future traded at $78, a trader could buy oil, store it, sell the future and lock in a profit of nearly $3 a barrel, known as a cash-and-carry arbitrage. Buying spot and selling futures would push the two prices together until the gap equals the cost of carry. The common mistakes are charging a full year's interest, giving $77.20; forgetting storage, $72.10; or forgetting financing, $73.00. Contango can be narrower than full carry, or turn into backwardation, because holding the physical commodity also has a benefit, the convenience yield.",
+   "diagram": "formula([('Spot\\n$70.00', 'blue'), '+', ('Storage + finance\\n$3.00 + $2.10', 'amber')], ('Full-carry future\\n$75.10', 'green'), title='SIX-MONTH FULL-CARRY PRICE, $ PER BARREL')",
+   "choices": [
+    "$75.10",
+    "$77.20",
+    "$72.10",
+    "$73.00"
+   ],
+   "answer": 0,
+   "points": [
+    "Storage $0.50 × 6 = $3.00; financing $70 × 6% × 0.5 = $2.10.",
+    "Full carry is $75.10; above it, cash-and-carry arbitrage pulls futures back.",
+    "Markets can trade below full carry because of convenience yield."
+   ]
+  },
+  {
+   "id": "stcommod.10",
+   "q": "What is convenience yield, and how does it explain backwardation?",
+   "takeaway": "Convenience yield is the benefit of holding the physical commodity now; when stocks are scarce it outweighs storage and financing costs.",
+   "a": "Convenience yield is the value of having the physical commodity on hand rather than a promise of it later. A refinery that runs out of crude must shut down, which is very costly, so a barrel in its tank is worth more than a barrel due in three months. A rough way to write the futures price is spot plus storage and financing costs minus convenience yield. When inventories are plentiful, nobody worries about running short, convenience yield is small, carry costs dominate and the market sits in contango. When inventories are low, every user wants barrels now, convenience yield rises above the cost of carry and the curve flips into backwardation: spot trades above futures. Owners of stock earn the convenience yield by lending or selling it to those who need it most urgently. This is why traders watch inventory data so closely: falling stocks tend to raise convenience yield and push the front of the curve up relative to later months, and building stocks do the reverse.",
+   "points": [
+    "Futures ≈ spot + storage + financing − convenience yield.",
+    "Low inventories raise convenience yield and flip the curve into backwardation.",
+    "Inventory data is watched because it drives the front of the curve."
+   ]
+  },
+  {
+   "id": "stcommod.11",
+   "q": "What is roll yield, and why does it matter to commodity investors?",
+   "takeaway": "Investors who keep rolling futures lose money in contango and gain in backwardation, even if the spot price does not move.",
+   "a": "Most commodity investors hold futures, not barrels, and before each contract expires they must roll: sell the expiring contract and buy the next one. The gain or loss from doing this, when the curve keeps its shape, is roll yield. In contango, the next contract is dearer than the one being sold, and as it approaches expiry it drifts down towards the spot price. Say the expiring contract is at $70 and the next at $72: if spot stays at $70, the new contract falls to $70 by its own expiry and the investor loses $2 without spot moving at all. In backwardation the opposite happens: the investor buys a cheaper later contract that rises towards spot, earning positive roll yield. Over a year this effect can dwarf the move in the spot price. Steep contango in oil has, at times, cost long-only funds a large share of their value while spot prices rose, which is why investors look at the curve, not only the headline price.",
+   "diagram": "split('CONTANGO: NEGATIVE ROLL', ['Sell expiring at $70', 'Buy next at $72', 'It drifts down to spot', 'Lose $2 if spot stays flat'], 'BACKWARDATION: POSITIVE ROLL', ['Sell expiring at $70', 'Buy next at $68', 'It drifts up to spot', 'Gain $2 if spot stays flat'])",
+   "points": [
+    "Rolling means selling the expiring contract and buying the next.",
+    "Contango gives negative roll yield; backwardation gives positive roll yield.",
+    "Roll yield can outweigh the move in spot over a year."
+   ]
+  },
+  {
+   "id": "stcommod.12",
+   "q": "An investor rolls from the expiring oil future at $80 into the next at $82. Spot stays at $80 and the curve keeps its shape. What is the return a month later?",
+   "takeaway": "The $82 contract rolls down to $80 as it nears expiry, so the investor loses $2, about 2.4%, while spot is unchanged.",
+   "a": "The return is a loss of about 2.4%. The investor buys the next contract at $82. If spot stays at $80 and the curve keeps its shape, then a month later that contract is the one nearing expiry, and it must converge on the spot price of $80. The position falls by $2 on an outlay of $82, which is 2 divided by 82, about 2.4%. Nothing happened to the oil price, yet the investor lost money: that is negative roll yield in contango. The common mistakes are to say there is no change because spot was flat, or to treat the higher price of the next contract as a gain. Repeated every month for a year, the loss compounds: 80 divided by 82 to the power of 12 is about 0.74, a loss of about 26%. That is why a long-only oil fund in steep contango can fall sharply even when the spot price is steady, and why investors compare the slope of the curve with their expected price rise.",
+   "diagram": "flow(['Sell expiring\\nat $80', 'Buy next\\nat $82', 'Rolls down\\nto $80', 'Lose $2,\\nabout 2.4%'], title='ONE MONTH OF ROLL IN CONTANGO')",
+   "choices": [
+    "No change: spot is flat",
+    "A loss of about 2.4%",
+    "A gain of about 2.4%",
+    "A gain of about 2.5%"
+   ],
+   "answer": 1,
+   "points": [
+    "Buy at $82; it converges to spot at $80 by expiry: −$2.",
+    "$2 ÷ $82 ≈ 2.4% a month, about 26% over a year.",
+    "Flat spot does not mean a flat return when the curve is in contango."
+   ]
+  },
+  {
+   "id": "stcommod.13",
+   "q": "Spot oil rose 10% over a year, yet a long oil futures fund lost money. How?",
+   "takeaway": "A futures fund's return is the spot move plus roll yield plus interest on its cash; heavy contango can wipe out a rising spot price.",
+   "a": "A fund that holds commodity futures has three sources of return. The first is the change in the spot price. The second is roll yield, the gain or loss from repeatedly selling expiring contracts and buying later ones. The third is collateral yield: futures need only a small margin deposit, so most of the fund's money sits in cash or short-dated government bills earning interest. Say spot oil rose 10% over the year, but the curve was in steep contango, so rolling cost 15%, and the cash earned 4%. Starting from 100, the fund ends at 99, a loss of 1%, while the headline oil price went up. Had the curve been in backwardation, roll yield would have added to the return instead. This decomposition is why interviewers like asking about commodity funds: it tests whether you know that investors own the futures curve, not the commodity, and that the shape of the curve, not only the direction of the price, decides what they earn.",
+   "diagram": "waterfall(('Start', 100), [('Spot move', 10, 'green'), ('Roll yield', -15, 'amber'), ('Interest\\non cash', 4, 'blue')], ('End', 99), title='ONE YEAR IN A LONG OIL FUTURES FUND')",
+   "points": [
+    "Return = spot change + roll yield + collateral yield.",
+    "Spot +10%, roll −15%, cash +4%: the fund loses 1%.",
+    "Investors own the futures curve, not the commodity itself."
+   ]
+  },
+  {
+   "id": "stcommod.14",
+   "q": "What moves the price of oil?",
+   "takeaway": "Oil is driven by supply decisions, global growth, inventories, the dollar and geopolitical risk, and the market reacts to surprises against expectations.",
+   "a": "On the supply side, the big swing factor is OPEC+, the group of oil-exporting countries that coordinates production targets: announcing cuts or increases moves prices immediately. Output from other producers matters too, especially US shale, which can respond within months because wells are quick to drill. Supply disruptions, such as conflict in a producing region, attacks on shipping or sanctions, add a risk premium. On the demand side, oil tracks global growth, especially in large importers, and seasonal driving and flying. Inventories link the two: weekly data on stockpiles show whether the market is in surplus or deficit, and they feed through to the shape of the forward curve. Oil is priced in dollars, so a stronger dollar makes it dearer for other buyers and tends to weigh on the price. Over longer horizons, energy efficiency and the shift to electric vehicles shape expected demand. As in any market, prices move on news relative to what was expected, so a production cut that was fully anticipated may leave the price unchanged.",
+   "points": [
+    "Supply: OPEC+ targets, shale output, disruptions and sanctions.",
+    "Demand: global growth and seasonal travel; inventories show the balance.",
+    "A strong dollar weighs on oil; prices move on surprises."
+   ]
+  },
+  {
+   "id": "stcommod.15",
+   "q": "Why is natural gas more volatile than oil, and why is its forward curve seasonal?",
+   "takeaway": "Gas is expensive to move and store and demand swings with the weather, so prices are regional, spiky, and higher for winter delivery.",
+   "a": "Oil is easy to ship by tanker, so it trades as one global market. Gas is harder to move: it travels through pipelines or must be cooled into liquefied natural gas, LNG, and shipped in specialist vessels, which limits how quickly supply can reach a region. Storage is also limited and costly. So gas prices are more regional and can spike when a cold snap, a pipeline outage or a delay to LNG cargoes hits a market with little spare supply. Demand is strongly seasonal in Europe and North America, where gas heats homes, so contracts for winter delivery trade well above summer ones. Gas is injected into storage in summer, when it is cheap, and withdrawn in winter, so the market watches how full storage is going into winter: low storage raises winter prices and widens the gap with summer. Gas also sets the price of electricity in many markets, because gas power stations are often the marginal generators, the last switched on to meet demand.",
+   "diagram": "line([('Gas futures', [80, 74, 76, 88, 110, 105, 82], 'blue')], ['Apr', 'Jun', 'Aug', 'Oct', 'Dec', 'Feb', 'Apr'], title='A SEASONAL GAS CURVE, PENCE PER THERM', ylab='Illustrative')",
+   "points": [
+    "Hard to ship and store, so gas markets are regional and spiky.",
+    "Winter contracts trade above summer; storage fills in summer and empties in winter.",
+    "Gas often sets power prices as the marginal fuel."
+   ]
+  },
+  {
+   "id": "stcommod.16",
+   "q": "What drives the price of gold?",
+   "takeaway": "Gold pays no income, so it rises when real yields fall, when the dollar weakens and when investors want a safe haven.",
+   "a": "Gold has little industrial use relative to the amount held, so its price is driven mostly by investment and central bank demand rather than consumption. Because it pays no interest or dividend, the main cost of holding it is the return given up elsewhere. The best guide is the real yield, the interest rate on government bonds after inflation: when real yields fall, holding a non-yielding asset costs less and gold tends to rise; when they rise, gold tends to fall. Gold is priced in dollars, so a weaker dollar usually lifts it. It is also a safe haven, bought in crises, wars and periods of doubt about the financial system or the value of paper money. Central banks hold gold as a reserve asset, and their buying, especially by countries that want to hold fewer dollars, has become a large source of demand. Gold's forward curve is almost always in mild contango, close to full carry, because vast stocks exist and storage is cheap relative to value.",
+   "points": [
+    "No income, so the opportunity cost is the real yield.",
+    "Weaker dollar, crises and central bank buying lift it.",
+    "Gold's curve sits in mild contango, near full carry."
+   ]
+  },
+  {
+   "id": "stcommod.17",
+   "q": "Why is copper seen as a gauge of the world economy?",
+   "takeaway": "Copper goes into buildings, power grids, cars and electronics, so its price tracks industrial activity, especially in China.",
+   "a": "Copper conducts electricity well and is used in wiring, power grids, construction, cars, machinery and electronics, so demand rises and falls with industrial activity. Traders sometimes call it the metal with a PhD in economics, because its price has often turned before the wider economy. China is the biggest swing factor, using around half the world's copper, much of it in property and infrastructure, so news on Chinese construction, lending and stimulus moves the price. Longer term, electrification matters: electric vehicles, wind and solar farms and grid upgrades use much more copper than the things they replace, which supports expectations of demand. Supply is slow to respond, because a new mine can take a decade or more from discovery to production, and existing mines face falling ore grades, strikes and political risk in producing countries. Inventories held in exchange warehouses are watched as a sign of tightness. Copper is priced in dollars, so like oil and gold it tends to rise when the dollar weakens.",
+   "points": [
+    "Used across industry, so it tracks global activity.",
+    "China uses around half the world's copper; electrification supports long-term demand.",
+    "New mines take a decade, so supply responds slowly."
+   ]
+  },
+  {
+   "id": "stcommod.18",
+   "q": "What drives agricultural commodity prices?",
+   "takeaway": "Weather, harvest cycles, government crop reports, stock levels and demand from feed and biofuels drive grains and softs.",
+   "a": "Agricultural prices are dominated by supply, and supply depends on the weather. A drought or flood in a major growing region during a key part of the season can move grain prices sharply, so traders follow weather forecasts, crop condition reports and official estimates of planting and harvests, which can cause large moves on release. Production arrives once or twice a year, so prices are seasonal and the forward curve has a step between old-crop and new-crop contracts, those for delivery before and after the next harvest. Stocks relative to usage are the key measure of tightness: when stocks are low, small changes in harvests move prices a lot. On the demand side, grains are used for food, animal feed and biofuels such as ethanol, which links corn to energy prices. Trade policy matters too: export bans or tariffs by large producers or buyers can redirect flows overnight. Some agricultural products, such as live cattle or certain fruits, are perishable, so they cannot be stored to smooth out shortages.",
+   "points": [
+    "Weather and official crop reports drive supply and big moves.",
+    "Seasonal harvests split the curve into old-crop and new-crop contracts.",
+    "Stocks-to-use ratio, biofuel demand and trade policy also matter."
+   ]
+  },
+  {
+   "id": "stcommod.19",
+   "q": "What is a calendar spread, and why would a trader use one instead of an outright position?",
+   "takeaway": "A calendar spread buys one delivery month and sells another, so it profits from a change in the curve's shape rather than the price level.",
+   "a": "A calendar spread is a long position in one futures month and a short position in another of the same commodity. It isolates the shape of the curve: if the whole curve moves up or down together, the two legs cancel. Say a trader expects inventories to fall, which tends to lift near-dated prices relative to later ones. They buy December oil at $78 and sell March at $80, a spread of minus $2. Later December is at $85 and March at $84, a spread of plus $1. The December leg gains $7 and the March leg loses $4, a profit of $3, exactly the change in the spread. Had both legs risen by the same amount, the profit would have been zero. Traders use spreads because the view is often about tightness rather than direction, because they carry far less risk than outright positions and so need less margin, and because they let storage owners and refiners hedge the value of holding stock over time.",
+   "diagram": "table(['', 'Entry', 'Later', 'P&L'], [['Buy December', '$78', '$85', '+$7'], ['Sell March', '$80', '$84', '−$4'], ['Spread', '−$2', '+$1', '+$3']], widths=[140, 100, 100, 100], title='A CALENDAR SPREAD, $ PER BARREL')",
+   "points": [
+    "Long one month, short another: profits from changes in curve shape.",
+    "Spread moves from −$2 to +$1; legs +$7 and −$4 give $3.",
+    "Less risk and margin than an outright position."
+   ]
+  },
+  {
+   "id": "stcommod.20",
+   "q": "Crude is $80 a barrel, petrol $2.50 a gallon and diesel $3.00 a gallon. What is the 3:2:1 crack spread? (42 gallons = 1 barrel)",
+   "takeaway": "The 3:2:1 crack spread is the value of two barrels of petrol and one of diesel minus three barrels of crude, divided by three: here $32 a barrel.",
+   "a": "The crack spread is $32 a barrel. It measures a refiner's gross margin: the value of the products it makes, minus the crude it uses. A common rule of thumb is that three barrels of crude make about two barrels of petrol and one of diesel. First convert products to barrels: petrol at $2.50 a gallon is $105 a barrel and diesel at $3.00 is $126. Two barrels of petrol are worth $210 and one of diesel $126, so the products are worth $336. Three barrels of crude cost $240. The margin is $96 on three barrels, or $32 per barrel of crude. The common mistakes are forgetting to divide by three, giving $96; using petrol alone, $105 minus $80, giving $25; or averaging the two product prices, giving $35.50. Refiners hedge by selling the crack spread, locking in their margin, and traders buy it when they expect product prices to rise faster than crude, for example when refineries close for maintenance.",
+   "diagram": "table(['Leg', 'Working', '$'], [['Petrol', '2 bbl × $105', '+210'], ['Diesel', '1 bbl × $126', '+126'], ['Crude', '3 bbl × $80', '−240'], ['Margin', 'On 3 barrels', '96'], ['Crack spread', '$96 ÷ 3', '32']], widths=[130, 190, 120], title='A 3:2:1 CRACK SPREAD')",
+   "choices": [
+    "$96 a barrel",
+    "$32 a barrel",
+    "$25 a barrel",
+    "$35.50 a barrel"
+   ],
+   "answer": 1,
+   "points": [
+    "Convert to barrels: petrol $105, diesel $126.",
+    "Products $210 + $126 = $336, less crude $240 = $96 on three barrels.",
+    "$96 ÷ 3 = $32 a barrel of crude."
+   ]
+  },
+  {
+   "id": "stcommod.21",
+   "q": "What other spreads do commodity traders watch, and what does each tell you?",
+   "takeaway": "Spreads capture the economics of transforming, storing or moving a commodity: crack for refining, spark for power, crush for soybeans, location for transport.",
+   "a": "Many commodity businesses earn a margin between two prices rather than on one, so traders watch spreads that mirror those businesses. The calendar spread, between two delivery months, reflects the value of storage. The crack spread, products such as petrol and diesel minus crude, is a refiner's margin. The spark spread is the price of electricity minus the cost of the gas needed to make it, so it measures the profit of a gas-fired power station; its coal equivalent is the dark spread. The crush spread is the value of soybean meal and soybean oil minus the cost of the soybeans they come from, the margin of a processing plant. Location spreads, the same commodity at two places, reflect transport costs and local shortages. Quality spreads, such as light against heavy crude, show the value of easier refining. Each spread lets a business hedge its actual margin, and lets a trader take a view on one link in the chain, such as refining capacity, without betting on the overall price level.",
+   "diagram": "table(['Spread', 'What it compares', 'Who cares'], [['Calendar', 'Two delivery months', 'Storage owners'], ['Crack', 'Products vs crude', 'Refiners'], ['Spark', 'Power vs gas cost', 'Gas power plants'], ['Crush', 'Meal + oil vs beans', 'Soy processors'], ['Location', 'Same product, two places', 'Shippers']], widths=[100, 190, 150], title='COMMON COMMODITY SPREADS')",
+   "points": [
+    "Spreads mirror real businesses: refining, power generation, processing, storage, shipping.",
+    "Spark is power minus gas cost; crush is meal plus oil minus soybeans.",
+    "They hedge a margin, or express a view without a price-level bet."
+   ]
+  }
+ ],
+ "test": [
+  {
+   "id": "stcommod.t1",
+   "q": "Explain contango and backwardation and what each says about the physical market.",
+   "a": "Contango means futures for later delivery are priced above near-dated ones, so the forward curve slopes upwards. It is normal when supply is ample, because holding the commodity costs storage and financing; steep contango signals a glut. Backwardation means later futures are cheaper than spot, usually because inventories are low and users will pay a premium for the commodity now, which is captured by the convenience yield. A move from contango into backwardation suggests the market is tightening.",
+   "key": [
+    "contango",
+    "backwardation",
+    "storage",
+    "convenience yield"
+   ],
+   "ideas": [
+    {
+     "idea": "Contango: later futures above near ones, normal when supply is ample.",
+     "match": [
+      [
+       "contango"
+      ],
+      [
+       "slopes upwards"
+      ],
+      [
+       "upward"
+      ],
+      [
+       "later",
+       "above"
+      ]
+     ]
+    },
+    {
+     "idea": "Holding the commodity costs storage and financing, so later delivery costs more.",
+     "match": [
+      [
+       "storage"
+      ],
+      [
+       "financing"
+      ],
+      [
+       "cost of carry"
+      ],
+      [
+       "carry"
+      ]
+     ]
+    },
+    {
+     "idea": "Backwardation: later futures below spot because supply is scarce now.",
+     "match": [
+      [
+       "backwardation"
+      ],
+      [
+       "inventories are low"
+      ],
+      [
+       "scarce"
+      ],
+      [
+       "low inventor"
+      ]
+     ]
+    },
+    {
+     "idea": "Convenience yield, the benefit of holding physical stock, explains backwardation.",
+     "match": [
+      [
+       "convenience yield"
+      ],
+      [
+       "premium",
+       "now"
+      ],
+      [
+       "benefit",
+       "holding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcommod.t2",
+   "q": "Why can an investor in a long oil futures fund lose money even when the oil price rises?",
+   "a": "The fund holds futures, not oil, and must roll them before expiry by selling the expiring contract and buying the next. In contango the next contract is dearer and drifts down towards spot, so each roll loses money: negative roll yield. The total return is the spot change plus roll yield plus interest earned on the cash collateral. If spot rises 10% but roll yield costs 15% and cash earns 4%, the fund loses 1%. In backwardation roll yield is positive instead.",
+   "key": [
+    "roll",
+    "contango",
+    "roll yield",
+    "collateral"
+   ],
+   "ideas": [
+    {
+     "idea": "The fund holds futures and must roll them, selling expiring and buying later contracts.",
+     "match": [
+      [
+       "roll"
+      ],
+      [
+       "expiring"
+      ],
+      [
+       "next contract"
+      ]
+     ]
+    },
+    {
+     "idea": "In contango the dearer later contract drifts down to spot, so rolling loses money.",
+     "match": [
+      [
+       "contango"
+      ],
+      [
+       "negative roll"
+      ],
+      [
+       "drifts down"
+      ],
+      [
+       "dearer"
+      ]
+     ]
+    },
+    {
+     "idea": "Total return is spot change plus roll yield plus interest on collateral.",
+     "match": [
+      [
+       "collateral"
+      ],
+      [
+       "interest",
+       "cash"
+      ],
+      [
+       "spot change"
+      ],
+      [
+       "total return"
+      ]
+     ]
+    },
+    {
+     "idea": "Backwardation gives positive roll yield instead.",
+     "match": [
+      [
+       "backwardation"
+      ],
+      [
+       "positive roll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcommod.t3",
+   "q": "How do commodity producers and consumers use futures and options to hedge, and what risk remains?",
+   "a": "A producer is naturally long, so it sells futures to lock in a price for future output; losses on the physical sale are offset by gains on the hedge. A consumer such as an airline is naturally short, so it buys futures, or buys call options to cap costs while keeping the benefit of falling prices in exchange for a premium. Basis risk remains, because the hedge contract may differ in grade or location from the physical product, and that gap can move.",
+   "key": [
+    "producer",
+    "consumer",
+    "call options",
+    "basis risk"
+   ],
+   "ideas": [
+    {
+     "idea": "Producers sell futures to lock in the price of future output.",
+     "match": [
+      [
+       "producer"
+      ],
+      [
+       "sells futures"
+      ],
+      [
+       "sell forward"
+      ],
+      [
+       "lock in"
+      ]
+     ]
+    },
+    {
+     "idea": "Consumers buy futures, or call options that cap costs for a premium.",
+     "match": [
+      [
+       "consumer"
+      ],
+      [
+       "call option"
+      ],
+      [
+       "premium"
+      ],
+      [
+       "buys futures"
+      ],
+      [
+       "cap"
+      ]
+     ]
+    },
+    {
+     "idea": "Basis risk remains because grade or location differs from the hedge.",
+     "match": [
+      [
+       "basis"
+      ],
+      [
+       "grade"
+      ],
+      [
+       "location"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcommod.t4",
+   "q": "Talk me through what drives gold and copper and why they can move differently.",
+   "a": "Gold pays no income, so its price is driven by real yields, the dollar, safe-haven demand in crises and buying by central banks. Copper is an industrial metal used in construction, grids and electric vehicles, so it follows economic activity, especially in China, with slow mine supply. In a recession scare with falling real yields, gold can rise as a safe haven while copper falls on weaker industrial demand.",
+   "key": [
+    "real yields",
+    "safe haven",
+    "industrial",
+    "China"
+   ],
+   "ideas": [
+    {
+     "idea": "Gold pays no income, so real yields set its opportunity cost.",
+     "match": [
+      [
+       "real yield"
+      ],
+      [
+       "no income"
+      ],
+      [
+       "opportunity cost"
+      ]
+     ]
+    },
+    {
+     "idea": "Gold is a safe haven also bought by central banks.",
+     "match": [
+      [
+       "safe haven"
+      ],
+      [
+       "central bank"
+      ],
+      [
+       "crises"
+      ]
+     ]
+    },
+    {
+     "idea": "Copper follows industrial activity, especially in China.",
+     "match": [
+      [
+       "industrial"
+      ],
+      [
+       "china"
+      ],
+      [
+       "construction"
+      ],
+      [
+       "economic activity"
+      ]
+     ]
+    },
+    {
+     "idea": "In a downturn gold can rise while copper falls.",
+     "match": [
+      [
+       "recession"
+      ],
+      [
+       "copper falls"
+      ],
+      [
+       "weaker",
+       "demand"
+      ],
+      [
+       "move differently"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stcommod.t5",
+   "q": "What is a crack spread, and how might a refiner and a trader each use it?",
+   "a": "A crack spread is the value of refined products such as petrol and diesel minus the cost of the crude oil used to make them, so it measures a refiner's gross margin. A 3:2:1 spread assumes three barrels of crude make two of petrol and one of diesel. A refiner sells the crack spread to lock in its margin. A trader buys it to bet that product prices will rise faster than crude, for example during refinery outages, without taking a view on the oil price level.",
+   "key": [
+    "refined products",
+    "margin",
+    "3:2:1",
+    "lock in"
+   ],
+   "ideas": [
+    {
+     "idea": "Products minus crude cost: a refiner's margin.",
+     "match": [
+      [
+       "refined products"
+      ],
+      [
+       "margin"
+      ],
+      [
+       "products",
+       "crude"
+      ]
+     ]
+    },
+    {
+     "idea": "A 3:2:1 spread uses three barrels of crude for two of petrol and one of diesel.",
+     "match": [
+      [
+       "3 2 1"
+      ],
+      [
+       "three barrels"
+      ]
+     ]
+    },
+    {
+     "idea": "Refiners sell the spread to lock in their margin.",
+     "match": [
+      [
+       "lock in"
+      ],
+      [
+       "refiner sells"
+      ],
+      [
+       "hedge"
+      ]
+     ]
+    },
+    {
+     "idea": "Traders buy it to bet on products outpacing crude, not on the price level.",
+     "match": [
+      [
+       "trader"
+      ],
+      [
+       "rise faster"
+      ],
+      [
+       "outage"
+      ],
+      [
+       "price level"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
