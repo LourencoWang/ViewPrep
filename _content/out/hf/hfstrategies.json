@@ -3,19 +3,19 @@
  "tag": "Fund strategies",
  "name": "Fund strategies",
  "description": "How the main hedge fund strategies make money, what makes each lose it, and how funds charge.",
- "intro": "Hedge funds are not one thing. A long/short equity fund, a global macro fund and a merger arbitrage fund make money in completely different ways, need different skills and blow up for different reasons. Interviewers start here because a candidate who cannot explain what the fund in front of them actually does is unlikely to get further. This deck covers what separates a hedge fund from an ordinary fund, absolute return, each major strategy family with a worked example where it helps, the specific ways each one goes wrong, multi-strategy platforms, leverage and liquidity terms, the 2 and 20 fee model and hurdles, behaviour in a crash, and how to answer which strategy interests you.",
+ "intro": "Hedge funds are not one thing. A long/short equity fund, a global macro fund and a merger arbitrage fund make money in completely different ways, need different skills and blow up for different reasons. Interviewers start here because a candidate who cannot explain what the fund in front of them actually does is unlikely to get further. This deck covers what separates a hedge fund from an ordinary fund and why investors want absolute return, then each major strategy family: how it makes money, a worked example where one helps, and the specific ways it goes wrong. Expect particular attention to the exposures a supposedly market-neutral book still carries, the maths of merger arbitrage, and why leverage turns correct trades into forced losses. It ends with multi-strategy platforms, fees and hurdles, liquidity terms, behaviour in a crash and how to answer which strategy interests you.",
  "track": "hf",
  "level": "beginner",
  "cards": [
   {
    "id": "hfstrategies.01",
    "q": "What is a hedge fund, and how does it differ from an ordinary long-only fund?",
-   "takeaway": "A hedge fund is a lightly restricted private fund that can short, borrow and use derivatives, and is paid largely on performance.",
+   "takeaway": "A hedge fund is a lightly restricted private fund that can short, borrow and use derivatives, and whose manager is paid partly on performance.",
    "a": "A hedge fund is a pooled investment fund, open only to professional and wealthy investors, that is free to use tools an ordinary fund mostly cannot. A long-only fund, the kind sold to the public, buys assets and holds them; it can only make money if what it owns rises. A hedge fund can also short, selling borrowed shares to profit if they fall; use leverage, borrowed money that magnifies gains and losses; trade derivatives, contracts whose value depends on another asset; and hold concentrated positions. Because its investors are pension funds, endowments, family offices and wealthy individuals rather than the public, the fund faces fewer rules on what it holds, although in the UK the manager itself is authorised and supervised by the FCA. The other defining feature is pay: alongside a management fee, the manager takes a share of the profits, so it earns most when it makes its investors money.",
    "diagram": "split('LONG-ONLY FUND', ['Buys and holds', 'Little or no borrowing', 'Judged against an index', 'Flat management fee', 'Sold to the public'], 'HEDGE FUND', ['Long and short', 'Can use leverage', 'Aims for absolute return', 'Management + performance fee', 'Professional investors only'])",
    "points": [
-    "Long-only funds buy and hold, profiting only if assets rise.",
-    "Investors are pension funds, endowments, family offices and the wealthy, so fewer rules apply; UK managers are FCA-supervised.",
+    "A long-only fund can make money only if what it owns rises.",
+    "Open to professional and wealthy investors, so fewer rules apply to the fund; UK managers are FCA-authorised.",
     "Paid a management fee plus a share of profits."
    ]
   },
@@ -58,7 +58,7 @@
    "id": "hfstrategies.05",
    "q": "A fund is long £10m of one retailer and short £10m of another. The market falls 10%; the first retailer falls 5% and the second falls 15%. What is the profit or loss?",
    "takeaway": "On a pair trade the short gains when its stock falls, so a good pair can make money in a falling market.",
-   "a": "Take each leg separately. The long position loses 5% of £10m, which is £0.5m. The short position gains when the stock falls, because the fund sold borrowed shares at the higher price and can buy them back cheaper: 15% of £10m is a £1.5m gain. Net, the pair makes £1.5m minus £0.5m, a profit of £1.0m, even though the market fell 10%. This is a pair trade: a long and a short of similar size in two companies in the same industry, so that most of the market and sector movement cancels out and what is left is the relative performance of the two businesses. The common mistakes are to treat the short as losing money when its price falls, which gives a £2.0m loss, or to forget that the long leg lost anything. The trade's risk is that the view is wrong: if the first retailer had fallen 15% and the second 5%, the pair would have lost £1.0m.",
+   "a": "Take each leg separately. The long loses 5% of £10m, £0.5m. The short gains when its stock falls, because the fund sold borrowed shares at the higher price and can buy them back cheaper: 15% of £10m is a £1.5m gain. Net, the pair makes £1.0m even though the market fell 10%. This is a pair trade: a long and a short of similar size in two companies in the same industry, so that most of the market and sector movement cancels out and what is left is the relative performance of the two businesses. Equal pounds only cancels the market if the two shares are about equally sensitive to it; if the short were much less volatile than the long, the pair would still carry a bet on the market's direction. The common slips are to treat the short as losing when its price falls, giving −£2.0m, or to count the long as a gain because it beat the market, giving +£2.0m: beating the market is not the same as making money. If the view had been wrong, with the first retailer down 15% and the second down 5%, the pair would have lost £1.0m.",
    "diagram": "table(['Leg', 'Position', 'Move', 'Profit/loss'], [['Long retailer A', '£10m', '−5%', '−£0.5m'], ['Short retailer B', '£10m', '−15%', '+£1.5m'], ['Pair', '', '', '+£1.0m']], title='PAIR TRADE IN A FALLING MARKET', widths=[140, 90, 90, 120])",
    "choices": [
     "−£2.0m",
@@ -70,28 +70,29 @@
    "points": [
     "Long loses 5% × £10m = £0.5m; short gains 15% × £10m = £1.5m.",
     "Net +£1.0m though the market fell 10%.",
-    "Traps: short losing as price falls gives −£2.0m; if reversed, the pair loses £1.0m."
+    "Equal pounds is market-neutral only if the two shares have similar betas."
    ]
   },
   {
    "id": "hfstrategies.06",
-   "q": "What can go wrong in long/short equity, even when the fund's stock picks are sensible?",
-   "takeaway": "Crowded positions, short squeezes and hidden factor bets can lose money in a way that has nothing to do with the merits of each stock.",
-   "a": "Three things catch funds out. The first is crowding: when many funds own the same longs and short the same names, one large fund cutting its positions pushes those prices against everyone else, and the selling feeds on itself. The second is the short squeeze: a heavily shorted stock rises sharply, forcing short sellers to buy back, which pushes it higher still; since a share price can rise without limit, losses on a short are open-ended. The third is unintended factor exposure. A factor is a shared trait that drives many stocks together, such as cheapness, size or recent momentum. A fund long cheap, slow-growing shares and short expensive, fast-growing ones is partly making one big bet on cheap stocks beating expensive ones; if that reverses, both sides lose at once even if every company analysis was right. Good funds measure these exposures and size them deliberately rather than discovering them in a bad month.",
+   "q": "A long/short book has equal pounds long and short. How can it still lose money on a day when none of its companies has any news?",
+   "takeaway": "Equal pounds is not neutral: a beta mismatch, factor and sector tilts, crowding and squeezes all move the book, whatever the company news.",
+   "a": "Dollar neutral means the pounds long equal the pounds short; it does not make the book immune to the market. First, beta, a share's sensitivity to market moves: if £100m of longs average a beta of 1.2 and £100m of shorts average 0.9, the book is still £30m net long once each side is beta-adjusted, so a 3% market fall costs about £0.9m. Second, factors, shared traits that drive many shares together, such as value, size, momentum or quality. A book long cheap, slow-growing shares and short expensive, fast-growing ones is partly one big bet on value beating growth; when that reverses, both sides lose at once even if every company analysis was right. Sector tilts work the same way. Third, crowding: if many funds own the same longs and short the same names, one large fund cutting its positions pushes those prices against everyone, and the selling feeds on itself. Finally, a sharp rally in heavily shorted shares, a squeeze, forces short sellers to buy back, and losses on a short are open-ended. Good funds run the book through a risk model, neutralise the exposures they have no view on and size the rest deliberately, rather than discovering them in a bad month.",
    "points": [
-    "Crowding: one big fund cutting positions pushes prices against everyone, and selling feeds on itself.",
-    "Short squeezes: a rising shorted stock forces buybacks; losses are open-ended.",
-    "Hidden factor bets, e.g. long cheap, short expensive, can reverse; measure and size them."
+    "Longs with higher beta than the shorts leave the book net long the market.",
+    "Long cheap, short expensive is one big value bet that can reverse on both legs.",
+    "Crowded names unwind together when another fund is forced to sell.",
+    "Measure exposures with a risk model; neutralise those you have no view on."
    ]
   },
   {
    "id": "hfstrategies.07",
    "q": "How does a global macro fund make money, and what tends to go wrong?",
-   "takeaway": "Macro funds bet on how economies and policy will move, through rates, currencies, commodities and indices; being right too early is as costly as being wrong.",
-   "a": "A global macro fund forms top-down views, starting from the economy rather than individual companies, and expresses them in the most liquid markets: government bonds, interest rate futures, currencies, commodities and stock indices. Say a manager believes inflation will fall faster than the market expects, so the central bank will cut interest rates more than is priced in. The fund buys two-year government bonds or the equivalent futures; if cuts arrive, yields fall and bond prices rise. The edge is seeing a change in policy or growth before prices reflect it, and positions are often expressed through futures and options, which give large exposure for little cash. The risks are timing, since a correct view can lose money for months before it pays; sudden policy surprises, such as an unexpected central bank decision or government intervention; crowded consensus trades that unwind together; and the leverage inherent in futures, which turns a modest price move into a large loss.",
+   "takeaway": "Macro funds bet on how economies and policy will move, through rates, currencies, commodities and indices; being right too early can cost as much as being wrong.",
+   "a": "A global macro fund forms top-down views, starting from the economy and policy rather than individual companies, and expresses them in the most liquid markets: government bonds, interest rate futures, currencies, commodities and stock indices. Say a manager thinks a commodity-exporting economy is slowing faster than its central bank admits, so rates will be cut sooner than priced and the currency will weaken. The fund might buy the country's two-year bonds and sell its currency: two trades on one theme. The edge is seeing a change in growth, inflation or policy before prices reflect it, and good macro managers look for asymmetry, positions where the market prices little chance of the outcome, so being wrong costs little and being right pays a lot. Futures, forwards and options give large exposure for little cash. The risks are timing, since a correct view can lose money for months before it pays; policy surprises, such as an unexpected central bank decision or government intervention; crowded consensus trades that unwind together; and the leverage inherent in futures, which turns a modest price move into a large loss.",
    "points": [
-    "Example: inflation falling faster than priced, so buy two-year bonds or futures before cuts.",
-    "Edge: spotting policy or growth changes early; futures and options give large exposure for little cash.",
+    "Views are expressed in bonds, rate futures, currencies, commodities and indices.",
+    "Edge: spotting a policy or growth shift early; prize trades where being wrong is cheap.",
     "Risks: timing, policy surprises, crowded consensus trades, leverage."
    ]
   },
@@ -99,7 +100,7 @@
    "id": "hfstrategies.08",
    "q": "What is event-driven investing, and what are its main sub-strategies?",
    "takeaway": "Event-driven funds trade the price gap created by a specific corporate event, such as a takeover, spin-off, restructuring or activist campaign.",
-   "a": "Event-driven investing looks for situations where a specific corporate event will change a security's value, and where the market is pricing that event wrongly. Merger arbitrage, the biggest sub-strategy, trades announced takeovers, buying the target's shares below the offer price and collecting the gap if the deal completes. Special situations covers other events: a spin-off, where a company separates a division into a newly listed business that some shareholders sell regardless of price; a share being added to or removed from an index, which forces index funds to trade; a large buyback or asset sale. Distressed investing buys the debt of companies in or near default, betting on what creditors will recover. Activism buys a stake and pushes the board for change, such as selling a division, returning cash or replacing management. What unites them is that the return depends on the event and its timing more than on the stock market.",
+   "a": "Event-driven investing looks for situations where a specific corporate event will change a security's value, and where the market is pricing that event wrongly. Merger arbitrage, the best-known sub-strategy, trades announced takeovers, buying the target's shares below the offer price and collecting the gap if the deal completes. Special situations covers other events: a spin-off, where a company separates a division into a newly listed business that some shareholders sell regardless of price; a share being added to or removed from an index, which forces index funds to trade; a large buyback or asset sale. Distressed investing buys the debt of companies in or near default, betting on what creditors will recover. Activism buys a stake and pushes the board for change, such as selling a division, returning cash or replacing management. What unites them is that the return depends on the event and its timing more than on the stock market.",
    "points": [
     "Merger arbitrage: buy targets below the offer and collect the gap on completion.",
     "Special situations: spin-offs, index changes, buybacks, asset sales; distressed: buy defaulted debt; activism.",
@@ -110,7 +111,7 @@
    "id": "hfstrategies.09",
    "q": "A target agrees a cash takeover at £10.00 a share. Its shares trade at £9.60 and completion is expected in four months. What is the spread, and the rough annualised return?",
    "takeaway": "The merger arbitrage spread is the gap to the offer divided by today's price, then scaled up for how long the deal takes to close.",
-   "a": "The gross spread is the offer price minus the current price: £10.00 minus £9.60, or £0.40. As a return on the money invested, divide by what you pay today, not by the offer: £0.40 ÷ £9.60 is about 4.2%. If the deal closes in four months, that return is earned three times a year on a simple basis, so the annualised return is about 4.2% × 3, roughly 12.5%. That is the number merger arbitrage funds compare across deals, because a 4% spread over one month is far more attractive than 4% over two years. The spread exists because the deal might fail: regulators can block it, the buyer's financing can collapse, or shareholders can vote it down. Dividing by the offer price, which gives 4.0%, is the common slip; forgetting to annualise makes long, slow deals look as good as quick ones.",
+   "a": "The gross spread is the offer price minus the current price: £10.00 minus £9.60, or £0.40. As a return on the money invested, divide by what you pay today, not by the offer: £0.40 ÷ £9.60 is about 4.2%. If the deal closes in four months, that return can be earned three times a year on a simple basis, so the annualised return is about 4.2% × 3, roughly 12.5% (compounding gives about 13%). That is the number merger arbitrage funds compare across deals, because a 4% spread over one month is far more attractive than 4% over two years. The spread exists because the deal might fail: regulators can block it, the buyer's financing can collapse, or shareholders can vote it down, and delays cut the annualised return. Dividing by the offer price gives 4.0%; multiplying by four, as if four months were a quarter, gives 16.7%; forgetting to annualise makes long, slow deals look as good as quick ones.",
    "diagram": "formula([('Offer − price\\n£0.40', 'blue'), '÷', ('Price today\\n£9.60', 'amber')], ('Spread 4.2%\\n≈12.5% a year', 'green'), title='MERGER ARBITRAGE SPREAD')",
    "choices": [
     "4.2%, about 16.7% a year",
@@ -121,15 +122,15 @@
    "answer": 3,
    "points": [
     "Spread: £10.00 − £9.60 = £0.40; £0.40 ÷ £9.60 ≈ 4.2%.",
-    "Four months, three times a year: 4.2% × 3 ≈ 12.5%.",
-    "Traps: dividing by the offer gives 4.0%; not annualising flatters slow deals."
+    "Four months fits three times into a year: 4.2% × 3 ≈ 12.5%.",
+    "Delays to completion cut the annualised return even if the deal closes."
    ]
   },
   {
    "id": "hfstrategies.10",
    "q": "Before the bid the target traded at £7.50. The cash offer is £10.00 and the shares now trade at £9.60. What chance of completion is the market implying?",
    "takeaway": "Today's price is a probability-weighted blend of the offer price and the fallback price if the deal breaks.",
-   "a": "If the deal completes, the shares are worth the offer, £10.00. If it breaks, assume they fall back to roughly where they traded before the bid, £7.50. The current price should sit between the two, weighted by the probability of completion, p. So £9.60 = p × £10.00 + (1 − p) × £7.50, which rearranges to p = (£9.60 − £7.50) ÷ (£10.00 − £7.50) = £2.10 ÷ £2.50 = 84%. This ignores the time value of money and any dividends, so it is a rough guide. It also shows the shape of the trade: the arbitrageur stands to make £0.40 if the deal closes and lose about £2.10 if it breaks, which is why merger arbitrage is described as collecting small, frequent gains against occasional large losses. A fund buys only if it thinks completion is clearly more likely than 84%. The mistake of dividing £9.60 by £10.00 gives 96% and ignores the downside entirely.",
+   "a": "If the deal completes, the shares are worth the offer, £10.00. If it breaks, assume they fall back to roughly where they traded before the bid, £7.50. Today's price should sit between the two, weighted by the probability of completion, p: £9.60 = p × £10.00 + (1 − p) × £7.50, so p = (£9.60 − £7.50) ÷ (£10.00 − £7.50) = £2.10 ÷ £2.50 = 84%. This ignores the time value of money and dividends, and the fallback price is itself a judgement: if the sector has rallied since, or the bid has revealed hidden value, the shares might not fall as far, and a higher fallback lowers the implied probability. The sum shows the shape of the trade: make £0.40 if the deal closes, lose about £2.10 if it breaks, so merger arbitrage collects small, frequent gains against occasional large losses. A fund buys only if it thinks completion is clearly more likely than 84%. Dividing £9.60 by £10.00 gives 96% and ignores the downside; 16% is the implied chance of the deal breaking, not completing; 75% compares the pre-bid price with the offer and ignores where the shares trade now.",
    "diagram": "bars([('Pre-bid\\nprice', 7.5, 'amber'), ('Current\\nprice', 9.6, 'blue'), ('Offer\\nprice', 10.0, 'green')], title='MERGER ARBITRAGE: DOWNSIDE VS UPSIDE, £', unit='£')",
    "choices": [
     "84%",
@@ -139,9 +140,9 @@
    ],
    "answer": 0,
    "points": [
-    "£9.60 = p × £10.00 + (1 − p) × £7.50.",
-    "p = £2.10 ÷ £2.50 = 84%; make £0.40 or lose about £2.10.",
-    "Trap: £9.60 ÷ £10.00 = 96% ignores the downside."
+    "£9.60 = p × £10.00 + (1 − p) × £7.50, so p = £2.10 ÷ £2.50 = 84%.",
+    "Make £0.40 if it completes, lose about £2.10 if it breaks.",
+    "The fallback price is an estimate; a higher one lowers the implied probability."
    ]
   },
   {
@@ -181,24 +182,25 @@
   },
   {
    "id": "hfstrategies.14",
-   "q": "What is relative value investing, and why does it usually involve a lot of leverage?",
-   "takeaway": "Relative value funds bet that small gaps between closely related prices will close; the gaps are so small that leverage is needed to make them worthwhile.",
-   "a": "Relative value funds look for two securities whose prices should be closely linked but have drifted apart, then buy the cheap one and sell the expensive one, betting on convergence, the gap closing. Classic examples are a government bond and the futures contract on it, two bonds of almost identical maturity, or the same company's shares listed in two markets. Because the two legs offset each other, market direction barely matters, but the mispricings are tiny. If a trade is expected to earn 0.3% on the position, that is not worth doing on unborrowed capital, so the fund runs, say, 10 times leverage, turning 0.3% into 3% on its own money before funding costs. The danger runs the other way too: a 1% move against the position at 10 times leverage is a 10% loss of capital. Gaps can also widen before they close, and if lenders raise collateral demands at that moment the fund may be forced to sell at the worst price.",
+   "q": "Why do relative value funds run so much leverage, and how can that leverage turn a correct trade into a loss?",
+   "takeaway": "The price gaps they trade are tiny, so leverage is needed to make them worthwhile; but borrowed money lets lenders force a sale before a correct trade converges.",
+   "a": "Relative value funds look for two securities whose prices should be closely linked but have drifted apart, then buy the cheap one and sell the expensive one, betting on convergence, the gap closing. Classic examples are a government bond and the futures contract on it, two bonds of almost identical maturity, or the same company's shares listed in two markets. Because the legs offset each other, market direction barely matters, but the mispricings are tiny: a trade expected to earn 0.3% is not worth doing on the fund's own money, so it might run 10 times leverage to make 3% on capital before funding costs. That is why leverage tends to be highest where expected price moves are smallest; a long/short equity fund might run gross exposure of one and a half to two and a half times capital, and a distressed fund little. Leverage does not change whether a trade is right; it changes whether the fund survives the path. A 1% move against positions worth 10 times capital is a 10% loss. Lenders ask for more collateral, the fund sells to raise it, and if others hold the same trade their selling widens the gap further. A trade that would have converged months later becomes a realised loss now.",
    "points": [
-    "Examples: a bond versus its future, near-identical bonds, dual-listed shares.",
-    "0.3% expected at 10 times leverage is 3% on capital before funding.",
-    "A 1% adverse move at 10 times is a 10% loss; collateral calls force sales."
-   ]
+    "0.3% expected at 10 times leverage is 3% on capital; a 1% adverse move is a 10% loss.",
+    "Leverage is usually highest where expected price moves are smallest.",
+    "Leverage does not change whether a trade is right, only whether the fund survives the path."
+   ],
+   "diagram": "flow(['Gap widens\\nagainst fund', 'Lender asks for\\ncollateral', 'Fund sells to\\nraise cash', 'Selling widens\\nthe gap'], title='HOW LEVERAGE FORCES A LOSS')"
   },
   {
    "id": "hfstrategies.15",
    "q": "What is convertible arbitrage, and where does its profit come from?",
-   "takeaway": "Buy a convertible bond, short the shares against it, and earn the coupon plus trading gains from rebalancing the hedge, while the bond's floor limits the downside.",
-   "a": "A convertible bond is a bond the holder can swap for a fixed number of the issuer's shares, so it combines a bond with an option on the shares. Convertible arbitrage buys the convertible and shorts the company's shares in proportion to delta, how much the bond's price moves for a small move in the share price. If the shares fall, the bond falls less, cushioned by its value as a plain bond, and the short gains; if they rise, the bond gains and the short loses less than the bond makes. Each time the price moves, the fund rebalances the hedge, effectively selling shares after rises and buying after falls, so a volatile share generates trading profit. Add the bond's coupon and the fund is effectively long volatility, bought cheaply through the option inside the convertible. It goes wrong when the issuer's credit worsens, so the bond floor falls away, when the borrowed shares are recalled, or when many arbitrageurs sell convertibles at once and prices drop sharply.",
+   "takeaway": "Buy a convertible bond, short the shares against it, and earn the coupon plus trading gains from rebalancing the hedge, while the bond floor cushions the downside.",
+   "a": "A convertible bond is a bond the holder can swap for a fixed number of the issuer's shares, so it combines a bond with an option on the shares. Convertible arbitrage buys the convertible and shorts the company's shares in proportion to delta, how much the bond's price moves for a small move in the share price. If the shares fall, the bond falls less, cushioned by its value as a plain bond, and the short gains; if they rise, the bond gains more than the short loses. Each time the price moves, the fund rebalances the hedge, effectively selling shares after rises and buying after falls, so a volatile share generates trading profit. Add the coupon, less the cost of borrowing the shares, and the fund is effectively long volatility; the trade is most attractive when the option inside the convertible is priced below what the share's likely volatility justifies. It goes wrong when the issuer's credit worsens, so the bond floor falls away, when the borrowed shares are recalled, or when many arbitrageurs sell convertibles at once and prices drop sharply.",
    "points": [
     "A convertible combines a bond with an option; short shares in proportion to delta.",
-    "Rebalancing sells after rises, buys after falls, so volatility generates profit: long volatility cheaply.",
-    "Risks: credit worsening removes the floor, recalls, crowded selling."
+    "Rebalancing sells after rises and buys after falls, so volatility generates profit.",
+    "Risks: credit worsening removes the floor, borrow recalls, crowded selling."
    ]
   },
   {
@@ -225,21 +227,10 @@
    ]
   },
   {
-   "id": "hfstrategies.18",
-   "q": "Which hedge fund strategies use the most leverage, and why can leverage turn a sound trade into a forced loss?",
-   "takeaway": "Leverage is highest where expected price moves are smallest, and the danger is being forced to sell before a correct trade pays off.",
-   "a": "Leverage tends to be inversely related to how much each trade is expected to move. Relative value and fixed income arbitrage trades target tiny price gaps, so they may run gross exposure many times capital. Market-neutral platforms and quant funds use moderate leverage on diversified books. Long/short equity funds typically run gross exposure of about one and a half to two and a half times capital, and distressed funds use little, since their positions are already risky and hard to sell. Leverage itself does not change whether a trade is right; it changes whether the fund survives the path. Borrowed money comes with margin, collateral the lender can demand more of when prices move against the fund. Suppose a fund has £100m of capital and £1bn of positions, and the spread it bet on widens so the positions lose 3%, £30m. Lenders ask for more collateral, the fund sells to raise it, and if others hold the same trade, its selling widens the gap further. A trade that would have converged months later becomes a realised loss now.",
-   "points": [
-    "Relative value uses many times capital; long/short about 1.5-2.5 times gross; distressed uses little.",
-    "Example: £100m capital, £1bn positions, a 3% loss is £30m.",
-    "Margin calls force sales, and shared trades widen gaps further."
-   ]
-  },
-  {
    "id": "hfstrategies.19",
    "q": "A fund returns 15% after its management fee and charges 20% of profits above a 6% hurdle. What is the performance fee under a hard hurdle and under a soft hurdle?",
    "takeaway": "A hard hurdle charges the performance fee only on returns above the hurdle; a soft hurdle charges it on the whole gain once the hurdle is cleared.",
-   "a": "Hedge funds charge a management fee, a yearly percentage of assets paid whatever happens, and a performance fee, a share of profits; the traditional level is 2 and 20, 2% and 20%. A hurdle is a minimum return the fund must beat before any performance fee is due, often set at a cash interest rate so the manager is not paid for returns investors could earn on deposit. Under a hard hurdle the fee applies only to the return above it: 15% minus 6% is 9%, and 20% of 9% is 1.8%, so investors keep 13.2%. Under a soft hurdle, once the fund clears 6% the fee applies to the whole gain: 20% of 15% is 3.0%, leaving investors 12.0%. Had the fund returned 5%, neither version would charge a performance fee. The common slips are to treat a soft hurdle like a hard one, giving 1.8% for both, or to ignore the hurdle altogether, giving 3.0% for both. A hard hurdle is the better term for investors, and either kind usually sits alongside a high-water mark, which stops fees being charged twice on the same gains.",
+   "a": "Hedge funds charge a management fee, a yearly percentage of assets paid whatever happens, and a performance fee, a share of profits; the traditional level is 2 and 20, 2% and 20%. A hurdle is a minimum return the fund must beat before any performance fee is due, often set at a cash interest rate so the manager is not paid for returns investors could earn on deposit. Under a hard hurdle the fee applies only to the return above it: 15% minus 6% is 9%, and 20% of 9% is 1.8%, so investors keep 13.2%. Under a soft hurdle, once the fund clears 6% the fee applies to the whole gain: 20% of 15% is 3.0%, leaving investors 12.0%. Had the fund returned 5%, neither version would charge a performance fee. The common slips are to treat a soft hurdle like a hard one, giving 1.8% for both; to ignore the hurdle, giving 3.0% for both; or to swap them, although a soft hurdle can never charge less than a hard one. A hard hurdle is the better term for investors, and either kind usually sits alongside a high-water mark, which stops fees being charged twice on the same gains.",
    "diagram": "table(['Hurdle', 'Fee charged on', 'Performance fee', 'Investor keeps'], [['Hard, 6%', '15% − 6% = 9%', '1.8%', '13.2%'], ['Soft, 6%', 'All 15%', '3.0%', '12.0%']], title='20% FEE ABOVE A 6% HURDLE', widths=[90, 130, 110, 110])",
    "choices": [
     "1.8% under both",
@@ -305,17 +296,22 @@
      "idea": "It owns expected outperformers and shorts expected underperformers.",
      "match": [
       [
-       "short"
-      ],
-      [
+       "short",
        "underperform"
       ],
       [
+       "long",
        "outperform"
       ],
       [
+       "short",
+       "expect",
+       "fall"
+      ],
+      [
        "long",
-       "short"
+       "short",
+       "shares"
       ]
      ]
     },
@@ -381,10 +377,8 @@
        "stock picking"
       ],
       [
-       "skill"
-      ],
-      [
-       "fees"
+       "skill",
+       "manager"
       ]
      ]
     }
@@ -433,16 +427,15 @@
        "annualiz"
       ],
       [
-       "per year"
-      ],
-      [
-       "a year"
+       "per year",
+       "compar"
       ],
       [
        "time to complet"
       ],
       [
-       "timing"
+       "a year",
+       "compar"
       ]
      ]
     },
@@ -456,19 +449,14 @@
        "financing"
       ],
       [
-       "vote"
+       "shareholder vote"
       ],
       [
+       "deal",
        "fail"
       ],
       [
-       "deal break"
-      ],
-      [
        "block"
-      ],
-      [
-       "completion"
       ]
      ]
     },
@@ -504,96 +492,90 @@
    ]
   },
   {
-   "id": "hfstrategies.t3",
-   "q": "Describe a typical hedge fund fee structure and the features that protect investors.",
-   "a": "The traditional model is often called 2 and 20. The management fee, around 2% of assets a year, covers running costs and is charged regardless of results. The performance fee, around 20% of profits, rewards the manager for making money. Investors are protected by a high-water mark, which means no performance fee is paid until previous losses have been recovered, and sometimes by a hurdle, a minimum return the fund must achieve before the performance fee applies; under a hard hurdle the fee is charged only on the return above it. Fee levels vary widely, and many funds now charge less than 2 and 20.",
+   "id": "hfstrategies.tn1",
+   "q": "A long/short fund is dollar-neutral. How can it still be exposed to the market and other common risks, and how would you check?",
+   "a": "Dollar neutral only means the pounds long equal the pounds short. If the longs have a higher beta than the shorts, the book is still net long the market once each side is beta-adjusted, so a market fall costs money. The book can also carry factor exposure: being long cheap shares and short expensive ones is a bet on value beating growth, and a sharp rotation hits both legs at once. Sector tilts work the same way, and crowding means positions shared with other funds can unwind together. I would run the book through a risk model to see its beta, factor and sector exposures, neutralise the ones the fund has no view on, and size the rest deliberately.",
    "key": [
-    "management fee",
-    "performance fee",
-    "high-water mark",
-    "hurdle"
+    "beta",
+    "factor",
+    "crowding",
+    "risk model"
    ],
    "ideas": [
     {
-     "idea": "A management fee, around 2% of assets, is charged regardless of results.",
+     "idea": "Dollar neutral only matches the pounds long and short; it is not the same as market-neutral.",
      "match": [
       [
-       "management fee"
+       "dollar neutral"
       ],
       [
-       "2 and 20"
+       "pounds long"
       ],
       [
-       "two and twenty"
+       "equal",
+       "long",
+       "short"
       ],
       [
-       "fee on assets"
-      ],
-      [
-       "regardless",
-       "result"
-      ],
-      [
-       "annual fee"
+       "market neutral"
       ]
      ]
     },
     {
-     "idea": "A performance fee, around 20% of profits, rewards making money.",
+     "idea": "Longs with a higher beta than the shorts leave the book net long the market.",
      "match": [
       [
-       "performance fee"
+       "beta",
+       "net long"
       ],
       [
-       "incentive fee"
+       "beta adjust"
       ],
       [
-       "20%"
+       "higher beta"
       ],
       [
-       "share of profit"
-      ],
-      [
-       "carry"
+       "beta",
+       "market fall"
       ]
      ]
     },
     {
-     "idea": "A high-water mark means no performance fee until previous losses are recovered.",
+     "idea": "Factor tilts such as value against growth can hit both legs at once.",
      "match": [
       [
-       "high water"
+       "factor"
       ],
       [
-       "high watermark"
+       "value",
+       "growth"
       ],
       [
-       "previous peak"
+       "momentum"
       ],
       [
-       "losses",
-       "recover"
-      ],
-      [
-       "previous high"
+       "both legs"
       ]
      ]
     },
     {
-     "idea": "A hurdle is a minimum return before the performance fee applies; a hard hurdle charges only above it.",
+     "idea": "Crowding and sector tilts matter; measure with a risk model and neutralise unwanted exposures.",
      "match": [
       [
-       "hurdle"
+       "crowd"
       ],
       [
-       "minimum return"
+       "risk model"
       ],
       [
-       "preferred return"
+       "neutralis"
       ],
       [
-       "hard",
-       "soft"
+       "neutraliz"
+      ],
+      [
+       "sector",
+       "tilt"
       ]
      ]
     }
