@@ -1,0 +1,308 @@
+{
+ "deck": "hfperformance",
+ "career": "hf",
+ "summary": "Accurate and well-calculated, but several cards were 'what is X' or list openers (how funds are judged, which benchmark, alternative beta, Calmar, attribution, what allocators look for) and two pairs repeated the same arithmetic (compounding and annualising; two 2-and-20 fee calculations). The opener and the duplicates were merged, the definitional cards were recast as applied questions testing the same knowledge, the Sharpe-weakness card became 'why might a high Sharpe be fragile', and the Sortino example's downside deviation was corrected. Order runs compounding, benchmark and alpha, Sharpe and its limits, other ratios, hit rate and attribution, fees, data biases, skill versus luck, and judging a fund.",
+ "cards": [
+  {
+   "id": "hfperformance.01",
+   "original_q": "How are hedge funds judged, and why is the headline return not enough?",
+   "class": "MERGE",
+   "outcome_id": "hfperformance.20",
+   "revised_q": null,
+   "reason": "A generic 'how are hedge funds judged' opener whose answer was a list; its absolute-return framing moved to the intro and its comparisons (risk, beta, drawdown, fit) into the applied capstone .20.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "hfperformance.02",
+   "original_q": "A fund gains 10% in January and loses 10% in February. What is its return over the two months?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.02",
+   "revised_q": "A fund gains 10% in January and loses 10% in February. What is its return over the two months?",
+   "reason": "Compounding card now also carries geometric annualising from .03 (1.5^(1/4) − 1 ≈ 10.7%, not 12.5%) and the warning about annualising short periods.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.03",
+   "original_q": "A fund grows from £100m to £150m over four years with no money added or withdrawn. What is its annualised return?",
+   "class": "MERGE",
+   "outcome_id": "hfperformance.02",
+   "revised_q": null,
+   "reason": "An arithmetic drill teaching the same lesson as .02 (returns compound, so do not divide or add); merged into .02, and hfcatalysts.02 drills annualising again in context.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.04",
+   "original_q": "What benchmark should a hedge fund be compared with?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.04",
+   "revised_q": "A market-neutral fund returned 6% in a year when the stock market rose 25% and cash paid 4%. Did it do badly?",
+   "reason": "Same objective (choosing a benchmark), recast from 'what benchmark should a hedge fund be compared with?' into an applied verdict on a market-neutral fund in a strong market (6% − 4% = 2 points over cash; 2 points short of cash plus 4%).",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.05",
+   "original_q": "A fund returned 12% in a year when the market returned 10% and cash 2%. Its beta is 0.6. What was its alpha?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.05",
+   "revised_q": null,
+   "reason": "Essential alpha calculation with the bracket spelt out and three real traps. Rechecked: 12% − (2% + 0.6 × 8%) = 5.2%.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.06",
+   "original_q": "What is alternative beta, and why has it put pressure on hedge fund fees?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.06",
+   "revised_q": "A fund earned 9% above cash: 4 points came from market beta and 3 from value and momentum tilts. What are you really paying hedge fund fees for?",
+   "reason": "Same objective (alternative beta and fee pressure) asked through the decomposition it already contained, instead of 'what is alternative beta'; adds how the split is estimated (regression on market and factor returns). 9 − 4 − 3 = 2 rechecked.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.07",
+   "original_q": "Fund A returns 14% with 20% volatility; fund B returns 9% with 6% volatility. Cash yields 4%. Which has the better Sharpe ratio?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.07",
+   "revised_q": null,
+   "reason": "Core Sharpe calculation with the skip-cash trap. Rechecked: 0.50 and 0.83; 0.70 and 1.50 without cash.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.08",
+   "original_q": "Does leverage change a fund's Sharpe ratio?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.08",
+   "revised_q": null,
+   "reason": "Clear demonstration that leverage leaves Sharpe unchanged in principle, with the real-world caveats. 2 × 9% − 4% = 14%; 10 ÷ 20 = 0.5.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.09",
+   "original_q": "What are the main weaknesses of the Sharpe ratio?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.09",
+   "revised_q": "A fund reports a Sharpe ratio of 2.5 over three years. Why might it still be fragile?",
+   "reason": "Same objective (Sharpe's weaknesses) reframed as the HF-focus question 'high Sharpe but fragile'; adds leverage and crowding, and corrects the emphasis: counting upside as risk understates good funds rather than flattering weak ones. Takes a different angle from hfrisk.03 to limit overlap.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "hfperformance.10",
+   "original_q": "What is the Sortino ratio, and why might an investor prefer it to Sharpe?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.10",
+   "revised_q": "What is the Sortino ratio, and why might an investor prefer it to Sharpe?",
+   "reason": "Fixed a stray colon and replaced the loose 'about 6%' downside deviation with the figure for normal returns (mean 10%, volatility 12%, target 4%: about 5.5%, Sortino about 1.1); added that Sortino still cannot see a loss that has not happened.",
+   "accuracy_fix": "Symmetric-case downside deviation was given as about 6% (Sortino 1.0); for normal returns it is about 5.5% (Sortino about 1.1).",
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.11",
+   "original_q": "What does the Calmar ratio measure, and when is it useful?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.11",
+   "revised_q": "A fund returns 12% a year and its worst drawdown over three years was 24%. What is its Calmar ratio, and what does it miss?",
+   "reason": "Same objective (Calmar and its limits) asked as a worked calculation rather than 'what does the Calmar ratio measure'; adds that the ratio tends to worsen as a record lengthens. 12 ÷ 24 = 0.5; 1 ÷ 0.76 − 1 ≈ 32%; 1.12^2.5 ≈ 1.33.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.12",
+   "original_q": "A fund returns 9% against a benchmark return of 6%, with tracking error of 4%. What is its information ratio?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.12",
+   "revised_q": null,
+   "reason": "Information ratio with good distractors (9 ÷ 6, 9 ÷ 4, 4 ÷ 3) and a sensible scale. 3 ÷ 4 = 0.75 rechecked.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.13",
+   "original_q": "How can a portfolio manager be wrong more often than right and still make money?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.13",
+   "revised_q": null,
+   "reason": "Hit rate and payoff with a clean worked example: 45 × £300k − 55 × £150k = £5.25m.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.14",
+   "original_q": "What is performance attribution, and what does it tell a hedge fund?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.14",
+   "revised_q": "A long/short equity fund returned 8%. How would you find out whether that came from stock picking?",
+   "reason": "Same objective (attribution) asked as an applied question ('how would you find out whether 8% came from stock picking?'); adds a contrasting split (7 market, 1 selection) showing the same headline can mean the opposite.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.15",
+   "original_q": "Why do hedge fund fees open such a gap between gross and net returns, and how much of the alpha can they take?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.15",
+   "revised_q": "A fund makes 10% before fees; cash and its market exposure alone would have earned 6%. Under 2 and 20, what share of the alpha do fees take?",
+   "reason": "Now the single fee calculation, as a multiple-choice question on how much of the alpha 2 and 20 takes, with the fee convention stated; absorbs .17's net-return calculation as a check (£15m − £2m − £2.6m = £10.4m). Same objective (fees against alpha), so the id is kept.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.16",
+   "original_q": "What is a high-water mark, and how does it protect investors?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.16",
+   "revised_q": null,
+   "reason": "Technical term a candidate must recall precisely, taught through a year-by-year example; table rechecked.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.17",
+   "original_q": "A £100m fund earns a 15% gross return. It charges a 2% management fee on starting assets and 20% of the gain after that fee. What is the investor's net return?",
+   "class": "MERGE",
+   "outcome_id": "hfperformance.15",
+   "revised_q": null,
+   "reason": "Same 2 and 20 arithmetic as .15 on different numbers; merged into .15, which keeps its traps and its 10.4% result as a worked check.",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.18",
+   "original_q": "Why do average hedge fund returns in industry databases tend to overstate what investors actually earned?",
+   "class": "KEEP",
+   "outcome_id": "hfperformance.18",
+   "revised_q": null,
+   "reason": "Survivorship and backfill bias explained clearly, with a sensible practical lesson.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  },
+  {
+   "id": "hfperformance.19",
+   "original_q": "A manager has a Sharpe ratio of 0.5 over four years. How confident can you be that it reflects skill rather than luck?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.19",
+   "revised_q": "A manager has a Sharpe ratio of 0.5 over four years. How confident can you be that it reflects skill rather than luck?",
+   "reason": "Replaced a vague closing claim ('a fund's best years so often turn out to have been luck') with the multiple-testing point: screening many managers produces lucky records. t ≈ SR × √years rechecked (1.0; 16, 4 and 1 years).",
+   "accuracy_fix": null,
+   "verification": "recomputed"
+  },
+  {
+   "id": "hfperformance.20",
+   "original_q": "Beyond return and risk ratios, what do allocators look for when deciding whether to invest in a hedge fund?",
+   "class": "REWRITE",
+   "outcome_id": "hfperformance.20",
+   "revised_q": "Two hedge funds both returned 10% last year. What would you look at to decide which to invest in?",
+   "reason": "Same objective (judging a fund beyond the ratios), recast from a list recital into an applied comparison of two funds with the same return; absorbs .01's risk, beta, drawdown and diversification points.",
+   "accuracy_fix": null,
+   "verification": "checked"
+  }
+ ],
+ "new_cards": [],
+ "tests": [
+  {
+   "id": "hfperformance.t1",
+   "original_q": "What is the difference between alpha and beta, and why does it matter for what investors are willing to pay?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.t1",
+   "revised_q": null,
+   "reason": "Model answer kept; matches no longer fire on the bare words 'alpha', 'beta', 'fees' or 'cheap'."
+  },
+  {
+   "id": "hfperformance.t2",
+   "original_q": "Compare the Sharpe ratio and the Sortino ratio. When would you prefer each?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.t2",
+   "revised_q": null,
+   "reason": "Model answer kept; removed the match on 'sharpe' alone, which the question itself supplies."
+  },
+  {
+   "id": "hfperformance.t3",
+   "original_q": "Explain what a high-water mark is and walk through why it matters to investors.",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.t3",
+   "revised_q": null,
+   "reason": "Model answer kept; removed generic matches ('above the', 'performance fee', 'recover', 'clos')."
+  },
+  {
+   "id": "hfperformance.t4",
+   "original_q": "Why might a hedge fund with a high Sharpe ratio still be riskier than it looks?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.t4",
+   "revised_q": null,
+   "reason": "Model answer now adds leverage and crowding, in line with the rewritten .09; ideas rebuilt so they need the reasoning, not the word 'volatility'."
+  },
+  {
+   "id": "hfperformance.t5",
+   "original_q": "A manager boasts of a 60% hit rate. What else would you need to know to judge whether they are any good?",
+   "class": "REFINE",
+   "outcome_id": "hfperformance.t5",
+   "revised_q": null,
+   "reason": "Model answer kept; replaced loose matches ('losers', 'long'+'short', 'sample') with phrases from the reasoning."
+  }
+ ],
+ "new_tests": [],
+ "essentials": [
+  "hfperformance.05",
+  "hfperformance.07",
+  "hfperformance.09",
+  "hfperformance.14",
+  "hfperformance.15",
+  "hfperformance.19"
+ ],
+ "glossary": [
+  {
+   "term": "Jensen's alpha",
+   "definition": "A fund's return minus what cash plus beta times the market's excess return would have earned: the return not explained by market exposure."
+  },
+  {
+   "term": "Alternative beta",
+   "definition": "Returns from well-known, rule-based factors such as value, momentum, carry and option selling, now available cheaply through systematic funds."
+  },
+  {
+   "term": "Sortino ratio",
+   "definition": "Return above a target divided by downside deviation, the volatility of returns below that target; it ignores upside swings."
+  },
+  {
+   "term": "Calmar ratio",
+   "definition": "Annualised return divided by maximum drawdown, usually over three years."
+  },
+  {
+   "term": "High-water mark",
+   "definition": "The highest value at which a performance fee was last charged; further performance fees are due only on gains above it."
+  },
+  {
+   "term": "Volatility drag",
+   "definition": "The gap between average and compound returns caused by swings: +20% then −20% leaves 4% less, not the same."
+  }
+ ],
+ "cross_career": [
+  "hfperformance.15 overlaps hfstrategies.19 (2 and 20 with a hurdle); outside my assignment.",
+  "hfperformance.02 overlaps awmperformance.04 and .05 (time- and money-weighted returns, average versus compound); hfperformance.12 overlaps awmperformance.13; hfperformance.19 overlaps awmperformance.19 (skill versus luck); cross-career, framed for a hedge fund here.",
+  "hfperformance.09 and hfrisk.03 both use option selling as an example of hidden tail risk; kept in both with different angles (performance ratio against risk measure).",
+  "hfperformance.13 overlaps stpitch.09 (break-even hit rate); cross-career."
+ ],
+ "examples": [
+  {
+   "before": "What are the main weaknesses of the Sharpe ratio?",
+   "after": "A fund reports a Sharpe ratio of 2.5 over three years. Why might it still be fragile?",
+   "why": "Asks the question named in the HF focus and makes the candidate explain why a strong number can still hide a blow-up."
+  },
+  {
+   "before": "Beyond return and risk ratios, what do allocators look for when deciding whether to invest in a hedge fund?",
+   "after": "Two hedge funds both returned 10% last year. What would you look at to decide which to invest in?",
+   "why": "A list recital became a decision between two funds with the same return, which tests the same knowledge in the way interviewers ask it."
+  },
+  {
+   "before": "A £100m fund earns a 15% gross return. It charges a 2% management fee on starting assets and 20% of the gain after that fee. What is the investor's net return?",
+   "after": "A fund makes 10% before fees; cash and its market exposure alone would have earned 6%. Under 2 and 20, what share of the alpha do fees take?",
+   "why": "Two fee calculations became one that also teaches the more important point: fees are charged on beta as well as alpha."
+  }
+ ]
+}

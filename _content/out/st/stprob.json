@@ -317,6 +317,71 @@
     "General: p − q/b for a bet paying b to 1.",
     "Double Kelly shrinks wealth; traders often bet half Kelly."
    ]
+  },
+  {
+   "id": "stmaths.13",
+   "q": "What is expected value, and how do you use it to price a simple game?",
+   "takeaway": "Expected value is the probability-weighted average outcome; a fair price for a game equals its expected value.",
+   "a": "Expected value, or EV, is what a bet pays on average if played many times: multiply each outcome by its probability and add the results. Say a game pays £1 for each spot on a fair die. Each face from 1 to 6 has a one-in-six chance, so the expected value is the sum of the faces, 21, divided by 6, which is £3.50. A fair price to play is £3.50: pay less and you profit on average, pay more and you lose. A market maker would quote around that, perhaps buying the game at £3.25 and selling at £3.75. For a game paying the square of the roll, the expected value is the sum of squares, 1 plus 4 plus 9 plus 16 plus 25 plus 36, which is 91, divided by 6, about £15.17. Notice that this is not 3.5 squared, 12.25: the average of a square is not the square of the average. Interviewers use dice, coins and cards because the probabilities are simple, so the test is whether you set the problem up correctly.",
+   "points": [
+    "EV = sum of outcome × probability; a die pays £3.50 on average.",
+    "A fair price equals EV; a market maker quotes either side of it.",
+    "Average of squares (£15.17) is not square of the average (12.25)."
+   ]
+  },
+  {
+   "id": "stmaths.14",
+   "q": "What is the probability of rolling at least one six in four rolls of a fair die?",
+   "takeaway": "For 'at least one', work out the chance of none and subtract from 1: 1 − (5/6)⁴ ≈ 51.8%.",
+   "a": "The probability is about 51.8%. Questions asking for 'at least one' are easiest through the complement, the chance that it never happens. On each roll the chance of not getting a six is 5/6, and the rolls are independent, so the chance of no six in four rolls is 5/6 multiplied by itself four times: 625 over 1,296, about 48.2%. The chance of at least one six is 1 minus that, about 51.8%. The tempting mistake is adding the probabilities, 1/6 four times, to get 2/3; that method breaks down quickly, since six rolls would give a certainty, which is clearly wrong. The underlying rules are that the chance of independent events all happening is found by multiplying, the chance of one or other of events that cannot both happen is found by adding, and the chance of something happening is 1 minus the chance of it not happening. Spotting which rule applies is most of the work in probability questions.",
+   "points": [
+    "No six in four rolls: (5/6)⁴ = 625/1,296 ≈ 48.2%.",
+    "At least one six: 1 − 48.2% ≈ 51.8%.",
+    "Multiply for 'and', add for exclusive 'or', use 1 − P(none) for 'at least one'."
+   ]
+  },
+  {
+   "id": "stmaths.15",
+   "q": "Two dice are rolled. What is the probability that they sum to 7, and why is 7 the most likely total?",
+   "takeaway": "There are 36 equally likely outcomes and six of them sum to 7, so the probability is 6/36, one in six; more combinations make 7 than any other total.",
+   "a": "The probability is one in six. Two dice give 6 times 6, 36 equally likely ordered outcomes, counting a 1 on the first die and 6 on the second as different from a 6 then a 1. A total of 7 can be made six ways: 1 and 6, 2 and 5, 3 and 4, 4 and 3, 5 and 2, and 6 and 1. So the probability is 6/36. Totals further from 7 have fewer combinations: 6 and 8 have five ways each, down to 2 and 12 with one way each, a probability of 1/36. This gives a triangle-shaped distribution with an expected value of 7. Questions build on this: the probability of a total of 10 or more is 3 plus 2 plus 1 ways, 6/36, one in six; the probability of a double is also 6/36. The common error is to count unordered pairs, treating 3 and 4 as the same as 4 and 3, which undercounts mixed totals. Writing out the six-by-six grid takes seconds and prevents mistakes.",
+   "diagram": "bars([('2', 1, 'faint'), ('3', 2, 'faint'), ('4', 3, 'faint'), ('5', 4, 'faint'), ('6', 5, 'blue'), ('7', 6, 'amber'), ('8', 5, 'blue'), ('9', 4, 'faint'), ('10', 3, 'faint'), ('11', 2, 'faint'), ('12', 1, 'faint')], title='WAYS TO MAKE EACH TOTAL WITH TWO DICE (OF 36)')",
+   "points": [
+    "36 ordered outcomes; six of them sum to 7.",
+    "Ways rise from 1 (total 2) to 6 (total 7), then fall to 1 (total 12).",
+    "Count ordered pairs: 3 then 4 differs from 4 then 3."
+   ]
+  },
+  {
+   "id": "stmaths.17",
+   "q": "1% of trades are fraudulent. A system flags 90% of fraudulent trades and 10% of genuine ones. If a trade is flagged, what is the chance it is fraudulent?",
+   "takeaway": "Count it out in 1,000 trades: 9 true flags against 99 false ones, so only 9 in 108, about 8.3%, of flagged trades are fraud.",
+   "a": "The chance is about 8.3%. This is a conditional probability question, usually solved by Bayes' rule, but counting a round number of cases is faster and safer. Take 1,000 trades. One per cent, 10 trades, are fraudulent, and the system flags 90% of them, so 9 true flags. The other 990 are genuine, and 10% of those, 99, are flagged by mistake. In total 108 trades are flagged, and only 9 are fraud: 9 divided by 108 is one in 12, about 8.3%. The common mistake is to answer 90%, confusing the chance a fraud is flagged with the chance a flag is a fraud. Another is 10%, the false alarm rate. The result surprises people because fraud is rare, so even a small false alarm rate on the huge number of genuine trades swamps the true cases. The base rate, how common something is before any evidence, matters enormously, which is why traders ask how often a signal has been right before acting on it.",
+   "diagram": "table(['Of 1,000 trades', 'Flagged', 'Not flagged'], [['Fraud: 10', '9', '1'], ['Genuine: 990', '99', '891'], ['Total', '108', '892']], widths=[160, 140, 140], title='COUNTING INSTEAD OF USING THE FORMULA')",
+   "choices": [
+    "90%",
+    "8.3%",
+    "10%",
+    "50%"
+   ],
+   "answer": 1,
+   "points": [
+    "Of 1,000: 10 fraud, 9 flagged; 990 genuine, 99 flagged.",
+    "9 ÷ 108 ≈ 8.3%.",
+    "Rare events plus false alarms: the base rate dominates."
+   ]
+  },
+  {
+   "id": "stmaths.19",
+   "q": "Make me a market on the sum of two dice. How should your quote change if I tell you the first die shows a 5?",
+   "takeaway": "Quote around the expected value, with a width reflecting your uncertainty: 6.5 to 7.5 at first, then 8 to 9 once one die shows 5.",
+   "a": "A market is a bid, the price you will buy at, and an offer, the price you will sell at. Centre it on your estimate of fair value and set the width to reflect uncertainty and the risk that the other side knows more. The expected sum of two dice is 7, so a reasonable first quote is 6.5 bid, 7.5 offered: if you trade at either price often enough, you earn half a point on average per trade. Once you learn the first die is a 5, the expected total becomes 5 plus 3.5, which is 8.5, so you move the quote to about 8 bid, 9 offered. The range of outcomes has also narrowed from 2 to 12 down to 6 to 11, so you could tighten the spread. If the questioner then keeps buying from you, that is information too: they may know something, so raise your quote. Interviewers are testing whether you anchor on expected value, update quickly as information arrives and protect yourself against better-informed counterparties.",
+   "diagram": "table(['Information', 'Fair value', 'Quote'], [['Nothing known', '7', '6.5 – 7.5'], ['First die is 5', '8.5', '8 – 9'], ['Both dice known', 'Exact', 'No market needed']], widths=[160, 120, 160], title='MAKING A MARKET ON TWO DICE')",
+   "points": [
+    "Fair value 7, so quote 6.5–7.5.",
+    "One die shows 5: fair value 5 + 3.5 = 8.5, quote 8–9.",
+    "Tighten as uncertainty falls; move away from one-way flow."
+   ]
   }
  ],
  "test": [
@@ -655,6 +720,133 @@
       ],
       [
        "fraction of kelly"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t1",
+   "q": "Explain how you would quickly work out the expected value of a dice game where you can reroll once.",
+   "a": "Work backwards from the final decision. A reroll must be kept, so it is worth the expected value of one roll, £3.50. After the first roll, keep it only if it beats £3.50, so keep 4, 5 or 6 and reroll 1, 2 or 3. Half the time you reroll, contributing £1.75, and the kept rolls contribute 15 divided by 6, £2.50, so the game is worth £4.25, which is the fair price to pay.",
+   "key": [
+    "work backwards",
+    "expected value",
+    "£4.25",
+    "fair price"
+   ],
+   "ideas": [
+    {
+     "idea": "Work backwards from the final decision.",
+     "match": [
+      [
+       "work backwards"
+      ],
+      [
+       "backward"
+      ],
+      [
+       "last decision"
+      ],
+      [
+       "final decision"
+      ]
+     ]
+    },
+    {
+     "idea": "A reroll is worth the expected value of one roll, £3.50, so keep only rolls above it.",
+     "match": [
+      [
+       "3 50"
+      ],
+      [
+       "expected value"
+      ],
+      [
+       "keep 4"
+      ],
+      [
+       "beats"
+      ]
+     ]
+    },
+    {
+     "idea": "The game is worth £4.25, its fair price.",
+     "match": [
+      [
+       "4 25"
+      ],
+      [
+       "fair price"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stmaths.t4",
+   "q": "Make a market on the sum of two dice and explain how you would update it.",
+   "a": "The expected value of two dice is 7, so I would quote 6.5 bid and 7.5 offer, earning the spread on average. If I learn one die is a 5, fair value becomes 5 plus 3.5, 8.5, so I move to 8 bid, 9 offer, and can tighten because uncertainty has fallen. If someone keeps buying from me, I skew my quote upwards, since one-way flow may mean they know more, which is adverse selection.",
+   "key": [
+    "expected value",
+    "bid",
+    "skew",
+    "adverse selection"
+   ],
+   "ideas": [
+    {
+     "idea": "Centre the quote on the expected value of 7.",
+     "match": [
+      [
+       "expected value"
+      ],
+      [
+       "fair value"
+      ],
+      [
+       "centre"
+      ]
+     ]
+    },
+    {
+     "idea": "Quote a bid and offer either side, e.g. 6.5 to 7.5.",
+     "match": [
+      [
+       "bid"
+      ],
+      [
+       "offer"
+      ],
+      [
+       "6 5"
+      ]
+     ]
+    },
+    {
+     "idea": "Update as information arrives: one die is 5, so fair value 8.5.",
+     "match": [
+      [
+       "8 5"
+      ],
+      [
+       "update"
+      ],
+      [
+       "learn"
+      ]
+     ]
+    },
+    {
+     "idea": "Skew the quote against one-way flow to avoid adverse selection.",
+     "match": [
+      [
+       "skew"
+      ],
+      [
+       "adverse selection"
+      ],
+      [
+       "one way flow"
       ]
      ]
     }

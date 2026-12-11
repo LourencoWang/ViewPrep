@@ -41,3 +41,14 @@
 - pedebt.11 ~ pccovenants.18 equity cure (different career; ok?).
 - pesourcing.20 ~ pefit.15; pesourcing.10 cash conversion pre-tax vs pevaluation.11 after tax - align.
 - pediligence.06 ~ pevaluation.14; pesourcing.14/.15 ~ pevaluation.18/.19.
+- DUP WITHIN PE: pelbo.n1 (sources of equity gain) vs pevalue.01 (returns attribution) - likely same; keep one.
+- DUP: "raise IRR without a higher exit multiple" in pelbo.n2, pevalue new card, iblbo.n1 - PE has two copies; keep one in PE.
+- pelbo.n3 (EBITDA growth may not lift returns) vs pevalue new card (40% EBITDA growth only 1.1x) - check.
+- pedebt.t5 ~ pemonitoring.09; pethesis.15 ~ pelbo.15; pethesis.11 ~ pelbo.18.
+- peexits.n1 locked box/W&I ~ ibdealprocess (cross-career ok).
+- LIKELY DUP: awmportfolio.n1 (active share read with tracking error) vs awmstyles.n1 (active share + tracking error together). Also awmportfolio.08 active share calc status - check which survived.
+- awmportfolio.09-.13 overlap style cards; awmportfolio.20 ~ awmstewardship.08-.10; awmportfolio.01 ~ awmbusiness.04.
+- LDI: awmbusiness.n1 (+tn1) - ensure no second LDI card in awmallocation/awmfixedincome.
+- Performance fees: hfperformance.17 ~ hfstrategies.19. Cost stack: awmclients.17 ~ wmbusiness.09.
+- VERIFY: awmfunds.08 claims "FCA's October 2026 consultation" on LTAF-like terms for retail funds - confirm real.
+- awmstewardship.03 listing reforms July 2024; .15 UK ETS/CBAM 2027; .07 2026 Stewardship Code; awmbusiness.19 AoV 2026 - spot-verify.
