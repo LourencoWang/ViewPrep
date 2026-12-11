@@ -201,9 +201,10 @@ def terms_body():
 
 # ------------------------------------------------------------------------------- faq
 FAQ = [
-    ("Is ViewPrep really free?",
-     "Yes, completely. All 2,000 cards across all 97 topics are free, there is no paid tier, no "
-     "trial, and no card is held back behind an account."),
+    ("Is ViewPrep free?",
+     "Yes, for now. All 2,000 cards across all 97 topics are free at the moment, with no trial and no "
+     "card held back behind an account. A paid tier is likely to be added in the future, and some "
+     "features may move behind it."),
     ("Do I need an account?",
      "No. You can study every card signed out, and your progress is saved in your browser. An "
      "account only adds two things: your progress survives clearing your browser data, and it "
@@ -254,8 +255,7 @@ FAQ = [
      "written and ordered, so there is nothing to build before you can start. If you already have "
      "a deck you like, Anki is excellent."),
     ("Will you add more cards?",
-     "Yes. New decks and cards get added over time. Nothing that is free today will move behind "
-     "a paywall later."),
+     "Yes. New decks and cards get added over time."),
     ("How do I delete my account and data?",
      'Email <a href="mailto:%s">%s</a> and ask. Your account, your synced progress and any usage '
      "events tied to it are removed." % (CONTACT, CONTACT)),
