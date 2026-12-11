@@ -3,7 +3,7 @@
  "tag": "Pitch books/Excel",
  "name": "Pitch books, Excel and PowerPoint",
  "description": "What goes in a pitch book, how banking models are built and checked, and how to make every number tie.",
- "intro": "A first-year analyst spends much of the day building pitch books in PowerPoint and models in Excel, and the work is judged as much on care as on cleverness. A pitch book is the presentation a bank takes to a client, either to win a mandate to sell a company, raise money or float shares, or to update an existing client with fresh analysis such as a valuation or a list of targets; coverage bankers use them to stay in front of clients long before any deal exists. Interviews and modelling tests check whether you know the conventions and why they exist. This deck covers what an M&A pitch book contains, the football field and what makes a good page, then the modelling conventions banks expect: layout, colour coding, avoiding hardcodes, references, shortcuts, error values, lookups, built-in checks, sign and unit conventions and data tables. It finishes with the habits that keep work safe on a live deal: compound growth rates done right, tick and tie, reconciling mismatched numbers, version control and confidentiality, and taking over someone else's model.",
+ "intro": "A first-year analyst spends much of the day building pitch books in PowerPoint and models in Excel, and the work is judged as much on care as on cleverness. A pitch book is the presentation a bank takes to a client, either to win a mandate to sell a company, raise money or float shares, or to update an existing client with fresh analysis such as a valuation or a list of targets; coverage bankers use them to stay in front of clients long before any deal exists. Interviews and modelling tests check whether you know the conventions and why they exist. This deck covers what an M&A pitch book contains, the football field and what makes a good page, then the modelling conventions banks expect: colour coding, avoiding hardcodes, references, shortcuts, error values, lookups, built-in checks, sign and unit conventions and data tables. It finishes with the habits that keep work safe on a live deal: compound growth rates done right, tick and tie, reconciling mismatched numbers, version control and confidentiality, and taking over someone else's model, which starts with how a well-built model should flow.",
  "track": "ib",
  "level": "beginner",
  "cards": [
@@ -41,18 +41,6 @@
     "Simplest honest display: lines for trends, bars for comparisons, tables for exact figures.",
     "Same units, decimals, dates and fonts throughout; a source line and footnotes on every exhibit.",
     "Link numbers from the model rather than retyping, then check totals and bases."
-   ]
-  },
-  {
-   "id": "ibexcel.06",
-   "q": "What is a financial model, and how should it be laid out?",
-   "takeaway": "A model turns a small set of labelled assumptions into forecasts and outputs, laid out so information flows one way: inputs, calculations, outputs.",
-   "a": "A financial model is a spreadsheet that takes a handful of assumptions, such as revenue growth, margins, capex and working capital, and projects the company's financial statements and the outputs a deal team needs, such as a valuation or a debt capacity. Every projected number should be a formula that traces back to an input, so changing one assumption updates everything. The standard layout keeps inputs in one clearly marked place, usually an assumptions tab, then calculation tabs for the three statements and supporting schedules such as debt and fixed assets, then an outputs tab with the summary figures that go into the pitch book. Information should flow in one direction, so calculations never reach forward into the outputs. Time runs across the columns, with each column meaning the same period on every tab. That structure matters because models are passed between people constantly, and anyone opening yours should find the inputs and follow the logic in minutes.",
-   "diagram": "flow(['Inputs\\nassumptions', 'Calculations\\nstatements', 'Schedules\\ndebt, assets', 'Outputs\\nvaluation'], title='HOW A MODEL SHOULD FLOW')",
-   "points": [
-    "Assumptions like growth, margins, capex and working capital drive projected statements and outputs.",
-    "Inputs tab, then calculation tabs and schedules, then outputs; flow one way.",
-    "Time across columns, consistent on every tab, so others follow it in minutes."
    ]
   },
   {
@@ -224,9 +212,9 @@
    "id": "ibexcel.21",
    "q": "You inherit a half-built model the night before it is due. How do you get comfortable with it quickly?",
    "takeaway": "Find the inputs, trace one key output back to them, hunt for hardcodes, check the checks, then flex an input and confirm outputs move sensibly.",
-   "a": "Understand before you edit. Read the tab order to see how the model is meant to flow and find the inputs, usually the blue cells, since they tell you what the builder treated as assumptions. Pick one output that matters, such as value per share or ending cash, and trace it backwards with Ctrl+[ or Trace Precedents until you reach those inputs, which shows quickly whether the logic is live or partly typed in. Use Go To Special, then Constants, to highlight typed numbers on calculation tabs, and Ctrl+` to show formulas so buried hardcodes such as =C5*1.05 stand out. Check that the balance sheet balances, cash ties and the summary checks are clean. Then flex an assumption whose effect you already know, for example raising capex, and confirm the outputs move in the right direction and by a plausible amount. Note anything doubtful and flag it to whoever asked for the model rather than quietly patching it.",
+   "a": "Understand before you edit. A well-built model flows one way: an assumptions tab, then calculation tabs for the statements and schedules such as debt and fixed assets, then an outputs tab, with time running across the columns identically on every tab. Read the tab order to see whether this one does, and find the inputs, usually the blue cells, since they tell you what the builder treated as assumptions. Anything that breaks the one-way flow, such as an output feeding back into a calculation, is where errors hide. Pick one output that matters, such as value per share or ending cash, and trace it backwards with Ctrl+[ or Trace Precedents until you reach those inputs, which shows quickly whether the logic is live or partly typed in. Use Go To Special, then Constants, to highlight typed numbers on calculation tabs, and Ctrl+` to show formulas so buried hardcodes such as =C5*1.05 stand out. Check that the balance sheet balances, cash ties and the summary checks are clean. Then flex an assumption whose effect you already know, for example raising capex, and confirm the outputs move in the right direction and by a plausible amount. Note anything doubtful and flag it to whoever asked for the model rather than quietly patching it.",
    "points": [
-    "Read tab order, find blue inputs, trace a key output back with Ctrl+[.",
+    "Check the one-way flow (inputs, calculations, outputs), find the blue inputs and trace a key output back with Ctrl+[.",
     "Go To Special constants and Ctrl+` expose hardcodes; check balance and cash ties.",
     "Flex a known input to test direction and size; flag doubts rather than quietly patching."
    ]
