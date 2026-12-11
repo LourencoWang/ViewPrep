@@ -70,8 +70,23 @@ for d in decks:
     for i, c in enumerate(d['cards']):
         assert c['id'] not in where, ('duplicate card id', c['id'])
         where[c['id']] = (d['id'], i)
-def locate(cid, ctx):
-    assert cid in where, (ctx, 'card id no longer exists', cid)
+# A retired card is followed to its successor via the audit records (merged into,
+# replaced by, covered by). Anything with no successor is reported, not hidden.
+import glob as _g
+FOLLOW = {}
+for _p in _g.glob(f'{V2}/audit/records/*.json'):
+    _R = json.load(open(_p, encoding='utf-8'))
+    for _r in _R.get('cards', []):
+        if _r.get('outcome_id') and _r['outcome_id'] != _r['id']: FOLLOW[_r['id']] = _r['outcome_id']
+MISSING = []
+def locate(cid, ctx, required=True):
+    seen = set()
+    while cid not in where and cid in FOLLOW and cid not in seen:
+        seen.add(cid); cid = FOLLOW[cid]
+    if cid not in where:
+        MISSING.append((ctx, cid))
+        if required and '--strict' in sys.argv: raise AssertionError((ctx, 'card id no longer exists', cid))
+        return None
     dk, i = where[cid]
     return dk, i, by_id[dk]['cards'][i]['q']
 chains = {}
@@ -83,8 +98,12 @@ for tr in ORDER:
     assert C['track'] == tr, path
     for ch in C['chains']:
         assert 3 <= len(ch['steps']) <= 6, (tr, ch['id'])
+        kept = []
         for st in ch['steps']:
-            st['deck'], st['card'], st['q'] = locate(st['id'], (tr, ch['id']))
+            loc = locate(st['id'], ('drill', tr, ch['id']))
+            if loc: st['deck'], st['card'], st['q'] = loc; kept.append(st)
+        ch['steps'] = kept
+        if len(kept) < 3: MISSING.append((('drill', tr, ch['id']), 'fewer than 3 steps left; drill dropped')); continue
         # A drill lives on the track of its opening question (asset and wealth
         # management share one chains file from before they were split).
         home = by_id[ch['steps'][0]['deck']]['track']
@@ -97,9 +116,12 @@ ES = json.load(open(f'{V2}/essentials.json', encoding='utf-8'))
 ess = {}
 for tr, v in ES.items():
     steps = []
+    seen_e = set()
     for st in v['steps']:
-        dk, i, q = locate(st['id'], ('essentials', tr))
-        steps.append({'deck': dk, 'card': i, 'q': q})
+        loc = locate(st['id'], ('essentials', tr))
+        if not loc or (loc[0], loc[1]) in seen_e: continue
+        seen_e.add((loc[0], loc[1]))
+        steps.append({'deck': loc[0], 'card': loc[1], 'q': loc[2]})
     ess[tr] = {'id': v['id'], 'title': v['title'].replace('{n}', str(len(steps))), 'intro': v['intro'], 'steps': steps}
 json.dump(ess, open(f'{REPO}/essentials.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print(len(ess), 'essential sets,', sum(len(v['steps']) for v in ess.values()), 'cards')
@@ -162,3 +184,6 @@ print(len(decks), 'live decks,', sum(len(d['cards']) for d in decks), 'cards,', 
       sum(len(v) for v in bank.values()), 'test questions;', len(old), 'archived decks')
 print(len(quizzes), 'quick maths sets,', sum(len(q['questions']) for q in quizzes), 'questions')
 print('decks.json', os.path.getsize(f'{REPO}/decks.json') // 1024, 'KB')
+if MISSING:
+    print(len(MISSING), 'references to retired cards with no successor:')
+    for ctx, cid in MISSING: print('  ', ctx, cid)
