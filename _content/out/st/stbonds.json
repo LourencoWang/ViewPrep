@@ -3,7 +3,7 @@
  "tag": "Bond maths",
  "name": "Bond maths",
  "description": "Pricing bonds, yields, clean and dirty prices, duration, DV01 and convexity, with worked numbers.",
- "intro": "Rates and credit interviews nearly always include some bond maths, and the questions are designed to be done with a pen or in your head. This deck builds the toolkit from first principles. It starts with pricing a bond as discounted cash flows and the inverse link between price and yield, then covers yield to maturity and its assumptions, premium and discount bonds, current yield, zero-coupon bonds, accrued interest, and compounding conventions. It then moves to the risk measures traders use every day: Macaulay and modified duration, DV01 and hedging with it, convexity and its sign, floating-rate notes, pricing off a spot curve and the limits of duration.",
+ "intro": "Rates and credit interviews nearly always include some bond maths, and the questions are designed to be done with a pen or in your head. This deck builds the toolkit from first principles. It starts with pricing a bond as discounted cash flows and the inverse link between price and yield, then covers yield to maturity and its assumptions, premium and discount bonds and pull to par, current yield, zero-coupon bonds, accrued interest and compounding conventions. It then moves to the risk measures traders use every day: Macaulay and modified duration, what lengthens duration, DV01 and hedging with it, convexity and its sign, floating-rate notes, pricing off a spot curve and the limits of duration. Curve trades, carry and roll-down are in the rates deck; repo and funding are in the swaps deck.",
  "track": "st",
  "level": "intermediate",
  "cards": [
@@ -17,6 +17,18 @@
     "Coupons plus face value at maturity are the bond's cash flows.",
     "Each is divided by (1 + r) to the power of its year.",
     "At a 5% required yield, a 5% coupon bond is worth exactly £100."
+   ]
+  },
+  {
+   "id": "stbonds.04",
+   "q": "Why do bond prices fall when yields rise?",
+   "takeaway": "A bond's payments are fixed, so if the market demands a higher return, the only way to deliver it is a lower price today.",
+   "a": "A bond's cash flows are fixed when it is issued. If market yields rise, say because the central bank raises rates, new bonds offer higher coupons, and nobody will pay the old price for an existing bond paying less. Its price must fall until its yield to maturity matches the new market yield. Mathematically, the price is a sum of fixed payments divided by (1 + y) raised to powers; increasing y increases every denominator and lowers the price. The effect is strongest for long-dated bonds, because their payments are discounted over more years. A 30-year zero-coupon bond, which pays only £100 at maturity, is worth 41.20 at a 3% yield, 30.83 at 4% and 23.14 at 5%. Notice that the curve is not a straight line: each rise in yield cuts the price by less in pounds than the previous one. That curvature is called convexity. For a trader, this inverse relationship is the foundation of all rates risk: being long bonds means you lose when yields rise.",
+   "diagram": "line([('30-year zero price', [55.21, 41.20, 30.83, 23.14, 17.41, 13.14, 9.94], 'blue')], ['2%', '3%', '4%', '5%', '6%', '7%', '8%'], title='PRICE OF A 30-YEAR ZERO PER £100 BY YIELD', h=190)",
+   "points": [
+    "Fixed payments mean higher required yields can only come from lower prices.",
+    "Long bonds move most: 30-year zero 41.20, 30.83, 23.14 at 3%, 4%, 5%.",
+    "The curve bends: that is convexity."
    ]
   },
   {
@@ -47,18 +59,6 @@
     "The single discount rate that equates cash flows to price.",
     "Lets bonds with different coupons and maturities be compared.",
     "Assumes holding to maturity, no default and reinvestment at the same yield."
-   ]
-  },
-  {
-   "id": "stbonds.04",
-   "q": "Why do bond prices fall when yields rise?",
-   "takeaway": "A bond's payments are fixed, so if the market demands a higher return, the only way to deliver it is a lower price today.",
-   "a": "A bond's cash flows are fixed when it is issued. If market yields rise, say because the central bank raises rates, new bonds offer higher coupons, and nobody will pay the old price for an existing bond paying less. Its price must fall until its yield to maturity matches the new market yield. Mathematically, the price is a sum of fixed payments divided by (1 + y) raised to powers; increasing y increases every denominator and lowers the price. The effect is strongest for long-dated bonds, because their payments are discounted over more years. A 30-year zero-coupon bond, which pays only £100 at maturity, is worth 41.20 at a 3% yield, 30.83 at 4% and 23.14 at 5%. Notice that the curve is not a straight line: each rise in yield cuts the price by less in pounds than the previous one. That curvature is called convexity. For a trader, this inverse relationship is the foundation of all rates risk: being long bonds means you lose when yields rise.",
-   "diagram": "line([('30-year zero price', [55.21, 41.20, 30.83, 23.14, 17.41, 13.14, 9.94], 'blue')], ['2%', '3%', '4%', '5%', '6%', '7%', '8%'], title='PRICE OF A 30-YEAR ZERO PER £100 BY YIELD', h=190)",
-   "points": [
-    "Fixed payments mean higher required yields can only come from lower prices.",
-    "Long bonds move most: 30-year zero 41.20, 30.83, 23.14 at 3%, 4%, 5%.",
-    "The curve bends: that is convexity."
    ]
   },
   {
@@ -172,7 +172,7 @@
    "id": "stbonds.13",
    "q": "What is the DV01 of £10m nominal of a bond priced at 100 with a modified duration of 8?",
    "takeaway": "DV01 is the value change for a one basis point move in yield: £10m × 8 × 0.0001 = £8,000.",
-   "a": "The DV01 is £8,000. DV01, the dollar value of a basis point, also called PV01 in sterling markets, is how much a position's value changes when its yield moves by one basis point, 0.01%. It is the main way traders measure and limit interest rate risk, because it is in money rather than percentages and can be added across positions. The calculation: market value × modified duration × 0.0001. Market value is £10m × 100/100 = £10m; £10m × 8 = £80m; times 0.0001 gives £8,000. So if the yield rises 1bp the holder loses about £8,000, and a 10bp rise costs about £80,000. Using 1% instead of 0.01% gives £800,000, and slipping a decimal place either way gives £80,000 or £800. Use the dirty market value, not the face value, when the price is far from 100: at a price of 90, the DV01 would be £7,200. Desks report DV01 by maturity bucket because yields at different maturities do not move by the same amount.",
+   "a": "The DV01 is £8,000. DV01, the dollar value of a basis point, also called PV01 in sterling markets, is how much a position's value changes when its yield moves by one basis point, 0.01%. It is the main way traders measure and limit interest rate risk, because it is in money rather than percentages and can be added across positions. The calculation: market value × modified duration × 0.0001. Market value is £10m × 100/100 = £10m; £10m × 8 = £80m; times 0.0001 gives £8,000. So if the yield rises 1bp the holder loses about £8,000, and a 10bp rise costs about £80,000. Using 1% instead of 0.01% gives £800,000, and slipping a decimal place either way gives £80,000 or £800. Use the dirty market value, not the face value, when the price is far from 100: at a price of 90, with the same modified duration, the DV01 would be £7,200. Desks report DV01 by maturity bucket because yields at different maturities do not move by the same amount.",
    "choices": [
     "£8,000",
     "£800",
@@ -189,11 +189,11 @@
   {
    "id": "stbonds.14",
    "q": "How would you hedge the interest rate risk on £10m of a corporate bond with a DV01 of £8,000?",
-   "takeaway": "Sell government bonds with the same DV01: if the gilt's DV01 is £640 per £1m, sell £12.5m. The hedge removes rate risk, not credit risk.",
-   "a": "Hedging rate risk means adding a position that gains when the bond loses from a change in yields. The usual hedge is a short position in a liquid government bond or futures contract of similar maturity, sized so that the DV01s match rather than the nominal amounts. Say a ten-year gilt has a DV01 of £640 per £1m nominal, because its price is 100 and modified duration 6.4. To offset £8,000 of DV01 you sell £8,000 ÷ £640 = 12.5 lots of £1m, or £12.5m of the gilt. If gilt and corporate yields both rise 10bp, the bond loses about £80,000 and the short gilt gains about £80,000. Selling £10m to match nominal would leave the position under-hedged. What remains is the credit spread risk: if the company's spread over gilts widens, the bond falls while the gilt does not. That is the risk a credit trader is paid to manage. The hedge also assumes the two yields move together, which is only approximately true, and it needs rebalancing as durations change over time.",
+   "takeaway": "Sell gilts with the same DV01, not the same nominal: against a gilt with DV01 £640 per £1m, sell £12.5m. The hedge removes rate risk, not credit risk.",
+   "a": "Hedging rate risk means adding a position that gains when the bond loses from a change in yields. The usual hedge is a short position in a liquid government bond or futures contract of similar maturity, sized so that the DV01s match rather than the nominal amounts. Say the hedge is a low-coupon gilt of similar maturity trading at 80 with a modified duration of 8. Its DV01 is £1m × 0.80 × 8 × 0.0001 = £640 per £1m nominal, lower than its duration suggests because it trades below par. To offset £8,000 of DV01 you sell £8,000 ÷ £640 = 12.5 lots of £1m, or £12.5m nominal of the gilt. If gilt and corporate yields both rise 10bp, the bond loses about £80,000 and the short gilt gains about £80,000. Selling £10m to match nominal would leave the position under-hedged by a fifth. What remains is the credit spread risk: if the company's spread over gilts widens, the bond falls while the gilt does not. That is the risk a credit trader is paid to manage. The hedge also assumes the two yields move together, which is only approximately true, and it needs rebalancing as durations change over time.",
    "points": [
-    "Match DV01s, not nominals: £8,000 ÷ £640 = £12.5m of gilts.",
-    "A parallel 10bp rise then nets to roughly zero.",
+    "Match DV01s, not nominals: £8,000 ÷ £640 = £12.5m of the gilt.",
+    "A gilt priced below par has a lower DV01 per £1m nominal.",
     "Credit spread risk and basis risk remain."
    ]
   },
@@ -242,11 +242,11 @@
   {
    "id": "stbonds.18",
    "q": "Why does a floating-rate note have almost no interest rate duration?",
-   "takeaway": "Its coupon resets to market rates every few months, so its price returns close to par at each reset; duration is roughly the time to the next reset.",
-   "a": "A floating-rate note, or FRN, pays a coupon that resets periodically to a benchmark short-term rate plus a fixed margin, for example the overnight sterling rate SONIA compounded over each quarter plus 0.5%. If market rates rise, the next coupons rise with them, so the investor is not stuck with a below-market payment the way a fixed-rate bondholder is. At each reset date the note is worth roughly par, provided the issuer's credit quality has not changed, because it will pay exactly the market rate from then on. Between resets only the current coupon is fixed, so the interest rate duration is about the time to the next reset: under 0.25 years for a quarterly note, compared with about 4.5 years for a five-year fixed bond. FRNs still carry credit risk: if the issuer's credit worsens, the fixed margin becomes too low and the price falls, so they have meaningful spread duration. They suit investors, such as banks and money funds, who want income without much rate risk.",
+   "takeaway": "Its coupon resets to market rates, so its price returns close to par at each reset; rate duration is at most the time to the next reset.",
+   "a": "A floating-rate note, or FRN, pays a coupon that resets to a benchmark short-term rate plus a fixed margin, for example SONIA, the sterling overnight rate, compounded over each quarter plus 0.5%. If market rates rise, the coupons rise with them, so the investor is not stuck with a below-market payment the way a fixed-rate bondholder is. At each reset date the note is worth roughly par, provided the issuer's credit quality has not changed, because it will pay the market rate from then on. If the coupon is set at the start of each period, only that coupon is fixed, so the interest rate duration is about the time to the next reset: under 0.25 years for a quarterly note, compared with about 4.5 years for a five-year fixed bond. With SONIA compounded in arrears, even less is locked in, because the rate keeps resetting daily through the period. FRNs still carry credit risk: if the issuer's credit worsens, the fixed margin becomes too low and the price falls, so they have meaningful spread duration. They suit investors, such as banks and money funds, who want income without much rate risk.",
    "points": [
     "Coupons reset to market rates, so the price returns near par.",
-    "Rate duration is about the time to the next reset, under 0.25 years.",
+    "Rate duration is at most the time to the next reset, under 0.25 years quarterly.",
     "Credit risk, and so spread duration, remains."
    ]
   },
@@ -328,66 +328,74 @@
    ]
   },
   {
-   "id": "stbonds.t2",
-   "q": "What is the difference between clean and dirty prices, and why are bonds quoted clean?",
-   "a": "The dirty price, also called the full or invoice price, is what the buyer actually pays: the clean price plus accrued interest, the part of the next coupon earned by the seller since the last coupon date. Bonds are quoted clean because the dirty price drops on each coupon date when the coupon is paid, which would make price movements misleading; the clean price shows market moves only.",
+   "id": "stbonds.tn1",
+   "q": "Rank a ten-year zero-coupon bond, a ten-year 2% coupon bond and a ten-year 8% coupon bond by how much they lose if yields rise, and explain why.",
+   "a": "The zero loses most, then the 2% coupon bond, and the 8% coupon bond loses least. Sensitivity to yields depends on duration, the present-value-weighted average time to a bond's cash flows. The zero pays everything at maturity, so its Macaulay duration equals its ten-year maturity. Coupons return value earlier and shorten duration, so the higher the coupon, the shorter the duration: at a 5% yield the 2% bond's duration is about 9.0 years and the 8% bond's about 7.5. Cash flows that sit further away are discounted over more years, so a longer duration means a bigger price fall when yields rise. The zero also has the most convexity, which softens its loss slightly for large moves.",
    "key": [
-    "accrued interest",
-    "dirty price",
-    "coupon date",
-    "clean price"
+    "zero",
+    "duration",
+    "coupon",
+    "discounted"
    ],
    "ideas": [
     {
-     "idea": "Dirty price is what the buyer pays.",
+     "idea": "The zero loses most and the 8% coupon bond least.",
      "match": [
       [
-       "dirty price"
+       "zero loses most"
       ],
       [
-       "full price"
+       "zero",
+       "most"
       ],
       [
-       "invoice price"
+       "coupon bond loses least"
       ]
      ]
     },
     {
-     "idea": "Dirty equals clean plus accrued interest.",
+     "idea": "Duration is the present-value-weighted average time to the cash flows.",
      "match": [
       [
-       "accrued interest"
+       "weighted average"
       ],
       [
-       "clean price plus"
+       "average time"
+      ],
+      [
+       "duration",
+       "cash flows"
       ]
      ]
     },
     {
-     "idea": "Accrued is the coupon earned by the seller since the last coupon.",
+     "idea": "Higher coupons return value earlier and shorten duration.",
      "match": [
       [
-       "since the last coupon"
+       "coupons return",
+       "earlier"
       ],
       [
-       "earned by the seller"
+       "higher the coupon",
+       "shorter"
       ],
       [
-       "coupon date"
+       "coupon",
+       "shorten"
       ]
      ]
     },
     {
-     "idea": "Clean quotes avoid the drop on coupon dates.",
+     "idea": "Longer duration means a bigger price fall when yields rise.",
      "match": [
       [
-       "drops"
+       "longer duration"
       ],
       [
-       "misleading"
+       "bigger price fall"
       ],
       [
-       "market moves only"
+       "discounted over more years"
       ]
      ]
     }
