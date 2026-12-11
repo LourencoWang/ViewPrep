@@ -3,8 +3,9 @@
 Imported by build_pages.py, which wraps the body in the shared head() and
 footer(). Each calculator is a short form; the arithmetic runs in the browser
 and shows its working line by line, with the numbers substituted, so the page
-teaches the method rather than only giving an answer. Defaults match the
-worked examples on the cards, so the first thing you see agrees with the deck.
+teaches the method rather than only giving an answer. Where a card works the
+same example (terminal value, WACC, covenant headroom), the defaults match it,
+so the first thing you see agrees with the deck.
 """
 
 SLUG = "calculators.html"
@@ -20,7 +21,7 @@ CALCS = [
      [("fcf", "Free cash flow in the final forecast year", 70, "m"),
       ("r", "Discount rate (WACC)", 10, "%"),
       ("g", "Long-term growth rate", 2, "%"),
-      ("n", "Years in the forecast", 5, "yrs")]),
+      ("n", "Years in the forecast", 3, "yrs")]),
     ("wacc", "WACC", "ibdcf", "DCF",
      "The blended return that lenders and shareholders require, weighted by how much of each the business uses.",
      [("e", "Equity value", 800, "m"),
@@ -129,9 +130,11 @@ CSS = """
 
 JS = r"""
 (function(){
-  function f1(x){ return (Math.round(x * 10) / 10).toLocaleString('en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1}); }
-  function f2(x){ return (Math.round(x * 100) / 100).toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
-  function m(x){ return (x < 0 ? '−£' : '£') + f1(Math.abs(x)) + 'm'; }
+  // Round half away from zero, and never show "-0.0" for a tiny negative.
+  function rnd(x, f){ var y = Math.round(Math.abs(x) * f) / f; return x < 0 && y ? -y : y; }
+  function f1(x){ return rnd(x, 10).toLocaleString('en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1}); }
+  function f2(x){ return rnd(x, 100).toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function m(x){ var s = f1(Math.abs(x)); return (x < 0 && s !== '0.0' ? '−£' : '£') + s + 'm'; }
   function pc(x, d){ return (d === 2 ? f2(x) : f1(x)) + '%'; }
   function mx(x){ return f2(x) + 'x'; }
   function v(form, k){ var n = parseFloat(form.elements[k].value); return isFinite(n) ? n : NaN; }
@@ -142,13 +145,15 @@ JS = r"""
       if (i.n < 0 || i.n > 100) { return { err: 'Enter a forecast of between 0 and 100 years.' }; }
       if (i.r <= -100 || i.g <= -100) { return { err: 'Rates must be above −100%.' }; }
       if (g >= r) { return { err: 'The growth rate must be below the discount rate, or the formula gives an infinite (or negative) value.' }; }
+      if (i.fcf <= 0) { return { err: 'Enter a positive free cash flow. The perpetuity method assumes the business produces cash for ever; on zero or negative cash flow the terminal value is not meaningful.' }; }
       var tv = i.fcf * (1 + g) / (r - g), pv = tv / Math.pow(1 + r, i.n);
       var rows = [], gs = [i.g - 1, i.g, i.g + 1], rs = [i.r - 1, i.r, i.r + 1];
       var sens = '<div class="calc-sens-wrap"><table class="calc-sens"><caption>Terminal value at other rates</caption><tr><th scope="col">WACC ↓ / growth →</th>' +
         gs.map(function(x){ return '<th>' + pc(x) + '</th>'; }).join('') + '</tr>' +
         rs.map(function(rr){
           return '<tr><th scope="row">' + pc(rr) + '</th>' + gs.map(function(gg){
-            var val = gg / 100 >= rr / 100 ? 'n/a' : m(i.fcf * (1 + gg / 100) / (rr / 100 - gg / 100));
+            // rr and gg are shifted by ±1, so test the gap with a margin: 1.1 − 1 is not exactly 0.1 in floating point.
+            var val = rr / 100 - gg / 100 < 1e-9 ? 'n/a' : m(i.fcf * (1 + gg / 100) / (rr / 100 - gg / 100));
             return '<td' + (rr === i.r && gg === i.g ? ' class="is-base"' : '') + '>' + val + '</td>';
           }).join('') + '</tr>';
         }).join('') + '</table></div>';
@@ -163,7 +168,7 @@ JS = r"""
         extra: sens,
         note: (r - g > 0.011
           ? 'One extra point of growth takes the terminal value from ' + m(tv) + ' to ' + m(hi) + ' (' + (hi >= tv ? '+' : '') + f1((hi / tv - 1) * 100) + '%). '
-          : '') + 'The gap between the discount rate and growth drives everything, which is why interviewers ask you to sanity-check the growth rate against long-run inflation.'
+          : '') + 'The gap between the discount rate and growth drives the answer, which is why interviewers ask you to sanity-check the growth rate: it has to hold for ever, so it should sit below the economy’s long-run nominal growth (roughly real growth plus inflation).'
       };
     },
     wacc: function(i){
@@ -188,42 +193,53 @@ JS = r"""
       if (i.g <= -100) { return { err: 'Growth must be above −100% a year.' }; }
       var ev = i.ebitda * i.em, debt = i.ebitda * i.lev, eq = ev - debt;
       if (eq <= 0) { return { err: 'Debt is larger than the price paid, so the sponsor puts in no equity. Lower the debt multiple.' }; }
-      if (i.yrs <= 0) { return { err: 'Enter a holding period of at least one year.' }; }
-      var xe = i.ebitda * Math.pow(1 + i.g / 100, i.yrs), xev = xe * i.xm, xd = Math.max(0, debt - i.repay), xeq = xev - xd;
-      var moic = xeq / eq, irr = moic > 0 ? (Math.pow(moic, 1 / i.yrs) - 1) * 100 : NaN;
-      var b1 = (xe - i.ebitda) * i.em, b2 = (i.xm - i.em) * xe, b3 = debt - xd;
+      if (i.yrs < 1 || i.yrs > 100) { return { err: 'Enter a holding period of between 1 and 100 years.' }; }
+      if (i.repay > debt + 1e-9) { return { err: 'Debt repaid cannot be more than the ' + m(debt) + ' borrowed at entry.' }; }
+      var xe = i.ebitda * Math.pow(1 + i.g / 100, i.yrs), xev = xe * i.xm, xd = Math.max(0, debt - i.repay), rawEq = xev - xd;
+      // Limited liability: if the exit value does not cover the debt, the equity is worth nothing, not less than nothing.
+      var wiped = rawEq <= 0, xeq = Math.max(0, rawEq);
+      var moic = xeq / eq, irr = (Math.pow(moic, 1 / i.yrs) - 1) * 100;
+      var b1 = (xe - i.ebitda) * i.em, b2 = (i.xm - i.em) * xe, b3 = debt - xd, tot = b1 + b2 + b3;
+      var work = [
+        'Entry: ' + m(i.ebitda) + ' × ' + mx(i.em) + ' = <b>' + m(ev) + '</b>, funded by ' + m(debt) + ' of debt and <b>' + m(eq) + '</b> of equity',
+        'Exit EBITDA = ' + m(i.ebitda) + ' × (1 + ' + pc(i.g) + ')<sup>' + i.yrs + '</sup> = <b>' + m(xe) + '</b>; exit value × ' + mx(i.xm) + ' = <b>' + m(xev) + '</b>',
+        'Debt left = ' + m(debt) + ' − ' + m(b3) + ' = ' + m(xd) + (wiped
+          ? '. The exit value does not cover it, so the equity is wiped out: equity out = <b>' + m(0) + '</b> (shareholders cannot lose more than they put in)'
+          : ', so equity out = <b>' + m(xeq) + '</b>'),
+        'MOIC = ' + m(xeq) + ' ÷ ' + m(eq) + ' = <b>' + mx(moic) + '</b>; IRR = ' + mx(moic) + '<sup>1/' + i.yrs + '</sup> − 1 = <b>' + pc(irr) + '</b>'
+      ];
+      if (!wiped) {
+        work.push('Where the ' + (tot >= 0 ? 'gain' : 'loss') + ' came from: EBITDA growth ' + m(b1) + ', change in multiple ' + m(b2) + ', debt repaid ' + m(b3) + ' (total ' + m(tot) + ')');
+      }
       return {
-        kpis: [['Money multiple (MOIC)', mx(moic)], ['IRR', isFinite(irr) ? pc(irr) : 'n/a'], ['Equity in → out', m(eq) + ' → ' + m(xeq)]],
-        work: [
-          'Entry: ' + m(i.ebitda) + ' × ' + mx(i.em) + ' = <b>' + m(ev) + '</b>, funded by ' + m(debt) + ' of debt and <b>' + m(eq) + '</b> of equity',
-          'Exit EBITDA = ' + m(i.ebitda) + ' × (1 + ' + pc(i.g) + ')<sup>' + i.yrs + '</sup> = <b>' + m(xe) + '</b>; exit value × ' + mx(i.xm) + ' = <b>' + m(xev) + '</b>',
-          'Debt left = ' + m(debt) + ' − ' + m(Math.min(i.repay, debt)) + ' = ' + m(xd) + ', so equity out = <b>' + m(xeq) + '</b>',
-          'MOIC = ' + m(xeq) + ' ÷ ' + m(eq) + ' = <b>' + mx(moic) + '</b>; IRR = ' + mx(moic) + '<sup>1/' + i.yrs + '</sup> − 1 = <b>' + (isFinite(irr) ? pc(irr) : 'n/a') + '</b>',
-          'Where the gain came from: EBITDA growth ' + m(b1) + ', change in multiple ' + m(b2) + ', debt repaid ' + m(b3) + ' (total ' + m(b1 + b2 + b3) + ')'
-        ],
-        note: 'Shortcuts worth knowing: 2x in 5 years is about 15% a year, 2.5x about 20%, 3x about 25%. Notice how the same profit growth gives a bigger multiple on a smaller equity cheque: that is leverage at work, and it cuts both ways.'
+        kpis: [['Money multiple (MOIC)', mx(moic)], ['IRR', pc(irr)], ['Equity in → out', m(eq) + ' → ' + m(xeq)]],
+        work: work,
+        note: (wiped ? 'At these numbers the sponsor loses its whole equity cheque. ' : '') +
+          'Shortcuts worth knowing: 2x in 5 years is about 15% a year, 2.5x about 20%, 3x about 25%. Notice how the same profit growth gives a bigger multiple on a smaller equity cheque: that is leverage at work, and it cuts both ways.'
       };
     },
     ad: function(i){
       if (i.ash <= 0 || i.px <= 0) { return { err: 'Enter a positive share count and share price.' }; }
-      if (i.ani === 0) { return { err: 'The buyer’s net income cannot be zero: there would be no EPS to compare against.' }; }
-      if (i.price < 0) { return { err: 'The price paid cannot be negative.' }; }
+      if (i.ani <= 0) { return { err: 'Enter a positive net income for the buyer. Accretion and dilution are measured against a positive standalone EPS; with zero or negative earnings the percentage change, and the earnings-yield shortcut, are not meaningful.' }; }
+      if (i.price <= 0) { return { err: 'Enter a positive price for the target’s equity.' }; }
       if (i.stock < 0 || i.stock > 100) { return { err: 'The share of the price paid in new shares must be between 0% and 100%.' }; }
       if (i.t < 0 || i.t > 100) { return { err: 'Enter a tax rate between 0% and 100%.' }; }
       var eps0 = i.ani / i.ash, sv = i.price * i.stock / 100, dv = i.price - sv, ns = sv / i.px;
       var intx = dv * i.kd / 100 * (1 - i.t / 100), syn = i.syn * (1 - i.t / 100);
       var ni = i.ani + i.tni + syn - intx, eps1 = ni / (i.ash + ns), chg = (eps1 / eps0 - 1) * 100;
-      var buyYield = eps0 / i.px * 100, tgtYield = i.price > 0 ? i.tni / i.price * 100 : 0;
+      // The shortcut is exact once after-tax synergies count as part of what the target earns.
+      var buyYield = eps0 / i.px * 100, tgtYield = (i.tni + syn) / i.price * 100;
       var kdat = i.kd * (1 - i.t / 100), costMix = (i.stock / 100) * buyYield + (1 - i.stock / 100) * kdat;
+      var flat = f2(Math.abs(chg)) === '0.00';
       return {
         kpis: [['Pro forma EPS', '£' + f2(eps1)], ['Standalone EPS', '£' + f2(eps0)],
-               [chg >= 0 ? 'Accretive by' : 'Dilutive by', pc(Math.abs(chg), 2)]],
+               [flat ? 'EPS change' : chg > 0 ? 'Accretive by' : 'Dilutive by', pc(Math.abs(chg), 2)]],
         work: [
           'Paid in shares ' + m(sv) + ' ÷ £' + f2(i.px) + ' = <b>' + f2(ns) + 'm new shares</b>; paid with debt ' + m(dv),
           'Interest after tax = ' + m(dv) + ' × ' + pc(i.kd) + ' × (1 − ' + pc(i.t) + ') = <b>' + m(intx) + '</b>' + (i.syn ? '; synergies after tax = <b>' + m(syn) + '</b>' : ''),
           'Combined net income = ' + m(i.ani) + ' + ' + m(i.tni) + (i.syn ? ' + ' + m(syn) : '') + ' − ' + m(intx) + ' = <b>' + m(ni) + '</b>',
           'Pro forma EPS = ' + m(ni) + ' ÷ ' + f2(i.ash + ns) + 'm shares = <b>£' + f2(eps1) + '</b>',
-          'Shortcut: target earnings yield at this price ' + pc(tgtYield, 2) + ' vs blended cost of paying (buyer earnings yield ' + pc(buyYield, 2) + ' on the share part, ' + pc(kdat, 2) + ' after-tax interest on the debt part) = <b>' + pc(costMix, 2) + '</b>'
+          'Shortcut: target earnings yield at this price' + (i.syn ? ' (with after-tax synergies)' : '') + ' ' + pc(tgtYield, 2) + ' vs blended cost of paying (buyer earnings yield ' + pc(buyYield, 2) + ' on the share part, ' + pc(kdat, 2) + ' after-tax interest on the debt part) = <b>' + pc(costMix, 2) + '</b>'
         ],
         note: 'A deal adds to EPS when the target earns more, at the price paid, than the money used to buy it costs. Accretion on its own does not mean the deal creates value: paying with cheap debt can lift EPS on a poor acquisition.'
       };
@@ -232,32 +248,52 @@ JS = r"""
       if (i.ebitda <= 0) { return { err: 'Enter a positive EBITDA.' }; }
       if (i.maxlev <= 0 || i.mincov < 0) { return { err: 'Enter a positive maximum leverage and a minimum interest cover of zero or more.' }; }
       if (i.int < 0) { return { err: 'Interest paid cannot be negative.' }; }
-      var lev = i.nd / i.ebitda, cover = i.int > 0 ? i.ebitda / i.int : Infinity;
-      var floorLev = i.maxlev > 0 ? i.nd / i.maxlev : 0, hLev = (1 - floorLev / i.ebitda) * 100;
+      var E = 1e-9, lev = i.nd / i.ebitda, cover = i.int > 0 ? i.ebitda / i.int : Infinity;
+      // Headroom is how far EBITDA can fall before each test fails; a negative figure means it has already failed.
+      // With no net debt the leverage test cannot fail while EBITDA is positive, and with no interest the cover test cannot.
+      var floorLev = i.nd / i.maxlev, hLev = i.nd > 0 ? (1 - floorLev / i.ebitda) * 100 : 100;
       var floorCov = i.int * i.mincov, hCov = (1 - floorCov / i.ebitda) * 100;
-      var tight = hLev <= hCov ? 'leverage' : 'interest cover', h = Math.min(hLev, hCov);
-      var spare = i.maxlev * i.ebitda - i.nd;
+      var tight = Math.abs(hLev - hCov) < E ? 'leverage and interest cover tests bite at the same point' : (hLev < hCov ? 'leverage' : 'interest cover') + ' test bites first';
+      var h = Math.min(hLev, hCov), spare = i.maxlev * i.ebitda - i.nd;
+      function gap(hd){
+        return hd > E ? 'a fall of ' + pc(hd) : hd < -E ? 'so the test is already failed: EBITDA would need to rise ' + pc(-hd) + ' to pass' : 'so there is no headroom left';
+      }
+      var broken = [];
+      if (hLev < -E) { broken.push('leverage'); }
+      if (hCov < -E) { broken.push('interest cover'); }
       return {
-        kpis: [['EBITDA can fall by', h > 0 ? pc(h) : 'In breach'], ['Leverage', mx(lev) + ' vs ' + mx(i.maxlev)],
+        kpis: [['EBITDA can fall by', h > E ? pc(h) : h < -E ? 'In breach' : 'Nothing: at the limit'], ['Leverage', mx(lev) + ' vs ' + mx(i.maxlev)],
                ['Interest cover', (isFinite(cover) ? mx(cover) : 'n/a') + ' vs ' + mx(i.mincov)]],
         work: [
-          'Leverage = ' + m(i.nd) + ' ÷ ' + m(i.ebitda) + ' = <b>' + mx(lev) + '</b>. It breaches when EBITDA falls to ' + m(i.nd) + ' ÷ ' + mx(i.maxlev) + ' = <b>' + m(floorLev) + '</b>, a fall of ' + pc(hLev),
-          'Interest cover = ' + m(i.ebitda) + ' ÷ ' + m(i.int) + ' = <b>' + (isFinite(cover) ? mx(cover) : 'n/a') + '</b>. It breaches when EBITDA falls to ' + m(i.int) + ' × ' + mx(i.mincov) + ' = <b>' + m(floorCov) + '</b>, a fall of ' + pc(hCov),
-          'Extra debt before the leverage test breaks: ' + mx(i.maxlev) + ' × ' + m(i.ebitda) + ' − ' + m(i.nd) + ' = <b>' + m(spare) + '</b>'
+          'Leverage = ' + m(i.nd) + ' ÷ ' + m(i.ebitda) + ' = <b>' + mx(lev) + '</b>. ' + (i.nd > 0
+            ? 'It breaches when EBITDA falls below ' + m(i.nd) + ' ÷ ' + mx(i.maxlev) + ' = <b>' + m(floorLev) + '</b>, ' + gap(hLev)
+            : 'With ' + (i.nd < 0 ? 'net cash' : 'no net debt') + ', the leverage test cannot be breached while EBITDA is positive'),
+          'Interest cover = ' + m(i.ebitda) + ' ÷ ' + m(i.int) + ' = <b>' + (isFinite(cover) ? mx(cover) : 'n/a') + '</b>. ' + (i.int > 0
+            ? 'It breaches when EBITDA falls below ' + m(i.int) + ' × ' + mx(i.mincov) + ' = <b>' + m(floorCov) + '</b>, ' + gap(hCov)
+            : 'With no interest to pay, the interest cover test cannot be breached'),
+          spare >= 0
+            ? 'Extra debt before the leverage test breaks: ' + mx(i.maxlev) + ' × ' + m(i.ebitda) + ' − ' + m(i.nd) + ' = <b>' + m(spare) + '</b>'
+            : 'Debt to repay before the leverage test is met: ' + m(i.nd) + ' − ' + mx(i.maxlev) + ' × ' + m(i.ebitda) + ' = <b>' + m(-spare) + '</b>'
         ],
-        note: 'The ' + tight + ' test bites first, so that is the number a lender watches. Headroom is quoted as how far EBITDA can fall, because profits move far more than debt does in a downturn.'
+        note: (broken.length
+          ? 'At these numbers the borrower already fails the ' + broken.join(' and ') + (broken.length > 1 ? ' tests. ' : ' test. ')
+          : h >= 100 - E ? 'Neither test can be breached while EBITDA stays positive. '
+          : 'The ' + tight + ', so that is the number a lender watches. ') +
+          'Headroom is quoted as how far EBITDA can fall, because profits move far more than debt does in a downturn.'
       };
     },
     bond: function(i){
       if (i.yrs < 1 || i.yrs > 100 || Math.round(i.yrs) !== i.yrs) { return { err: 'Enter a whole number of years from 1 to 100.' }; }
       if (i.face <= 0) { return { err: 'Enter a positive face value.' }; }
       if (i.y <= -100) { return { err: 'The yield must be above −100%.' }; }
+      if (i.c < 0) { return { err: 'Enter a coupon rate of zero or more.' }; }
       function price(y){ var p = 0, cpn = i.face * i.c / 100; for (var t = 1; t <= i.yrs; t++){ p += (cpn + (t === i.yrs ? i.face : 0)) / Math.pow(1 + y, t); } return p; }
       var y = i.y / 100, p = price(y), cpn = i.face * i.c / 100, wsum = 0;
       for (var t = 1; t <= i.yrs; t++){ wsum += t * (cpn + (t === i.yrs ? i.face : 0)) / Math.pow(1 + y, t); }
       var mac = wsum / p, mod = mac / (1 + y), est = -mod * 0.01 * p, act = price(y + 0.01) - p;
-      var tag = p > i.face + 1e-9 ? 'above face value (a premium), because the coupon is higher than the yield'
-        : p < i.face - 1e-9 ? 'below face value (a discount), because the coupon is lower than the yield' : 'at face value, because the coupon equals the yield';
+      var tol = 1e-9 * i.face;
+      var tag = p > i.face + tol ? 'above face value (a premium), because the coupon is higher than the yield'
+        : p < i.face - tol ? 'below face value (a discount), because the coupon is lower than the yield' : 'at face value, because the coupon equals the yield';
       return {
         kpis: [['Price', '£' + f2(p)], ['Macaulay duration', f2(mac) + ' years'], ['Modified duration', f2(mod)]],
         work: [
@@ -266,7 +302,7 @@ JS = r"""
           'Modified duration = ' + f2(mac) + ' ÷ (1 + ' + pc(i.y) + ') = <b>' + f2(mod) + '</b>',
           'If yields rise by 1 point: estimate ' + f2(mod) + ' × 1% × £' + f2(p) + ' = <b>−£' + f2(-est) + '</b>; actual change <b>' + (act < 0 ? '−' : '+') + '£' + f2(Math.abs(act)) + '</b>'
         ],
-        note: 'The bond trades ' + tag + '. The estimate overstates the fall slightly because the price curve bends (convexity), which works in the holder’s favour in both directions.'
+        note: 'The bond trades ' + tag + '. The duration estimate overstates the fall because the price curve bends (convexity); the gap grows with longer bonds and bigger moves. Convexity works in the holder’s favour in both directions.'
       };
     }
   };
@@ -311,9 +347,9 @@ def body(esc, site):
     out = []
     out.append(f'  <p class="crumb"><a href="{site}/">ViewPrep</a> / Calculators</p>')
     out.append("  <h1>Interview calculators</h1>")
-    out.append('  <p class="lede">The six formulas interviewers most often ask you to work through out loud. '
-               "Change any number and the answer, the working and what to notice all update. The starting "
-               "numbers match the worked examples on the cards, so you can check one against the other.</p>")
+    out.append('  <p class="lede">Six formulas that interviewers often ask you to work through out loud. '
+               "Change any number and the answer, the working and what to notice all update. Where a card "
+               "works through the same example, the starting numbers match it, so you can check one against the other.</p>")
     out.append('  <ul class="calc-index" aria-label="Calculators on this page">' + "".join(
         f'<li><a href="#{cid}"><b>{esc(t)}</b><span>{esc(intro)}</span></a></li>'
         for cid, t, _d, _n, intro, _i in CALCS) + "</ul>")

@@ -3,31 +3,20 @@
  "tag": "LBO modelling",
  "name": "LBO modelling and paper LBOs",
  "description": "How a sponsor builds a buyout model and runs a paper LBO in its head, from entry to exit.",
- "intro": "The LBO model is the private equity firm’s core tool: it turns a purchase price, a financing structure and an operating plan into an equity return, and run backwards it tells the firm how much it can bid. Private equity interviews test it twice, once through questions on how the model is built and again through a paper LBO done by hand under time pressure. This deck covers the assumptions, sources and uses, the path from EBITDA to cash, debt schedules, cash sweeps, revolvers, PIK and circularity, then works through paper LBO arithmetic, leverage, sensitivities and the checks that tell you whether a deal really works.",
+ "intro": "The LBO model is a private equity firm’s core tool: it turns a purchase price, a financing structure and an operating plan into an equity return, and run backwards it tells the firm how much it can bid. Interviews test it twice, once through questions on how the model is built and again through a paper LBO done by hand under time pressure. This deck starts with the model’s structure, sources and uses, fees and the path from EBITDA to cash, then the debt schedule, revolver, PIK and circularity. It moves on to paper LBO method and arithmetic, the bridge from exit value to the sponsor’s proceeds, and where the return actually comes from: EBITDA growth, debt paydown or a higher multiple. It finishes with investment judgement: what leverage can and cannot do, why the entry price matters more than the exit, why growth does not always help, how to raise IRR without relying on the market, and how to test a deal that looks attractive.",
  "track": "pe",
  "level": "advanced",
  "cards": [
   {
    "id": "pelbo.01",
-   "q": "What is an LBO model, and what question is a private equity firm using it to answer?",
-   "takeaway": "An LBO model turns a price, a financing structure and an operating plan into an equity return, and so tells the firm what it can afford to pay.",
-   "a": "A leveraged buyout, or LBO, is the purchase of a company funded largely with borrowed money, and the LBO model is the spreadsheet that tests whether the purchase works for the buyer’s equity. It runs in four blocks. The entry block sets the price and how it is funded. The operating block projects the company’s earnings and cash flow over a holding period, usually three to seven years. The debt schedule tracks how that cash pays interest and repays the borrowing. The exit block applies a sale multiple to the final year’s earnings and works out what the equity is then worth. The outputs are IRR, the annualised return, and MOIC, the multiple of the money invested. Run in reverse, the same model tells the firm the most it can bid while still hitting its target return, which is why it sits at the centre of every bid decision.",
-   "diagram": "flow(['Entry price\\n& funding', 'Operating\\nprojections', 'Debt\\nschedule', 'Exit value\\n& returns'], title='The four blocks of an LBO model')",
+   "q": "Walk me through an LBO model. What goes into it, and what does it tell the firm?",
+   "takeaway": "Price, debt, fees and an operating plan go in; the model turns EBITDA into cash, repays debt and values the exit, giving IRR and MOIC, or, run backwards, the maximum bid.",
+   "a": "A leveraged buyout, or LBO, is the purchase of a company funded largely with borrowed money, and the model tests whether the purchase works for the buyer’s equity. Two sets of assumptions go in. Deal assumptions come from the sale process and lenders’ term sheets: the entry multiple, meaning the price as a multiple of EBITDA (earnings before interest, tax, depreciation and amortisation), the debt tranches and their rates, fees, the holding period and the exit multiple. Operating assumptions describe the business: revenue growth, margin, capital expenditure, working capital and tax, usually starting from management’s plan and trimmed into the sponsor’s own base and downside cases. The model then runs in four blocks. Sources and uses sets the price and how it is funded. The projections turn EBITDA into free cash flow each year. The debt schedule uses that cash to pay interest and repay borrowing. The exit block applies a multiple to final-year EBITDA, deducts the debt still owed and compares equity out with equity in, giving IRR, the annualised return, and MOIC, the multiple of money invested. Run backwards from a target IRR, the same model gives the most the firm can bid. The exit multiple is the assumption most easily abused, so it is normally set at or below entry.",
    "points": [
-    "Four blocks: entry price and funding, operating projections, debt schedule, exit valuation.",
-    "Outputs are IRR, the annualised return, and MOIC, the multiple of money invested.",
-    "Run in reverse, it gives the maximum bid that still hits the target return."
-   ]
-  },
-  {
-   "id": "pelbo.02",
-   "q": "What assumptions do you need before you can build an LBO model?",
-   "takeaway": "Deal assumptions (price, debt, fees, hold period, exit) and operating assumptions (growth, margins, capex, working capital, tax) drive everything.",
-   "a": "They fall into two groups. Deal assumptions describe the transaction: the entry multiple, meaning the price as a multiple of EBITDA, earnings before interest, tax, depreciation and amortisation; how much debt lenders will provide, in which tranches and at what interest rates; the fees for advisers and lenders; the holding period; and the exit multiple. Operating assumptions describe the business: revenue growth, EBITDA margin, capital expenditure (spending on equipment and other long-lived assets), the change in working capital (cash tied up in stock and unpaid customer invoices, less what is owed to suppliers) and the tax rate. The operating case usually starts from the management plan, which the sponsor then trims into its own base case and a harsher downside case. The deal assumptions come from the sale process and from lenders’ term sheets. A good answer adds that the exit multiple is normally set at or below the entry multiple, because it is the assumption most easily abused.",
-   "points": [
-    "Deal: entry multiple, debt tranches and rates, fees, holding period, exit multiple.",
-    "Operating: revenue growth, EBITDA margin, capex, working capital change, tax rate.",
-    "Trim the management plan into base and downside cases; set exit multiple at or below entry."
+    "Deal inputs: entry multiple, debt tranches and rates, fees, holding period, exit multiple.",
+    "Operating inputs: revenue growth, margin, capex, working capital and tax, in base and downside cases.",
+    "Blocks: sources and uses, projections, debt schedule, exit and returns.",
+    "Run backwards from a target IRR, it gives the most the firm can pay."
    ]
   },
   {
@@ -74,26 +63,15 @@
   },
   {
    "id": "pelbo.06",
-   "q": "How is the debt schedule laid out in an LBO model, and in what order is cash applied?",
-   "takeaway": "Each tranche rolls from opening to closing balance; cash goes to mandatory repayments first, then any drawn revolver, then a sweep of senior debt.",
-   "a": "The debt schedule gives every tranche its own block of rows: opening balance, mandatory repayment, prepayment from the cash sweep, any PIK interest added, and closing balance, which becomes next year’s opening balance. Interest is calculated tranche by tranche at each one’s own rate. Above the blocks sits a single line, the cash available for debt repayment: free cash flow after interest plus any cash held above the minimum balance. That cash is applied in a fixed order. Mandatory amortisation comes first, because it is contractual. Any drawn revolver is repaid next. Whatever remains sweeps the most senior prepayable debt. Say the company has a £300m term loan at 7% with 1% annual amortisation, a £200m bond at 8%, and £30m available. The loan takes £3m of scheduled repayment and £27m of sweep, closing at £270m, while the bond, which cannot be repaid early without a penalty, stays at £200m. Interest on the opening balances is £21m and £16m. Laid out like this, the schedule shows where every pound went and when each tranche will be repaid.",
+   "q": "How does the debt schedule in an LBO model work, and how do mandatory repayments and the cash sweep fit together?",
+   "takeaway": "Each tranche rolls from opening to closing balance; cash pays scheduled amortisation first, then any drawn revolver, then a sweep prepays senior debt.",
+   "a": "The debt schedule gives every tranche its own block of rows: opening balance, mandatory repayment, prepayment from the cash sweep, any PIK interest added, and closing balance, which becomes next year’s opening balance. Interest is calculated tranche by tranche at each one’s own rate. Above the blocks sits one line, the cash available for debt repayment: free cash flow after interest plus any cash held above the minimum balance. It is applied in a fixed order. Mandatory amortisation, the repayment schedule written into the loan agreement, comes first because it is contractual. Any drawn revolver is repaid next. What remains is excess cash flow, and the cash sweep requires a set share of it, often 50% and stepping down as leverage falls, to prepay the most senior prepayable debt; bonds usually cannot be repaid early without a penalty. Many sponsor models simply sweep all of it. Say the company has a £300m term loan at 7% with 1% annual amortisation, a £200m bond at 8%, and £30m available. The loan takes £3m of scheduled repayment and, with a full sweep, £27m more, closing at £270m, while the bond stays at £200m. Under a 50% sweep only £13.5m would be prepaid and the company would keep £13.5m. Interest on the opening balances is £21m and £16m.",
    "diagram": "table(['£m, year 1', 'Term loan', 'Bond'], [['Opening balance', '300', '200'], ['Mandatory repayment', '(3)', '0'], ['Cash sweep', '(27)', '0'], ['Closing balance', '270', '200'], ['Interest on opening', '21 (7%)', '16 (8%)']], title='Debt schedule, all spare cash swept', widths=[200, 120, 120])",
    "points": [
-    "Each tranche: opening balance, mandatory repayment, sweep, PIK, closing balance; interest at its own rate.",
-    "Order: mandatory amortisation, then revolver, then sweep of senior prepayable debt.",
-    "£30m: loan takes £3m plus £27m, closing £270m; the bond stays at £200m."
-   ]
-  },
-  {
-   "id": "pelbo.07",
-   "q": "What is a cash sweep, and how does it work alongside mandatory debt repayments?",
-   "takeaway": "Scheduled amortisation is paid first; a set share of the cash left over then sweeps to prepay the most senior debt early.",
-   "a": "A loan agreement usually requires two kinds of repayment. Mandatory amortisation is the schedule fixed in advance, for example 1% of a term loan a year, or larger instalments on an amortising bank loan. A cash sweep then requires the borrower to use a percentage of its excess cash flow, the cash left after interest, tax, capex and mandatory repayments, to prepay debt early. A sweep of 50% is common, often stepping down as leverage falls. Say cash available is £40m and mandatory amortisation is £10m. That leaves £30m of excess cash, so a 50% sweep sends £15m to the lenders and the company keeps £15m, which can fund acquisitions or sit on the balance sheet. Sweep cash goes to the most senior prepayable debt first, because bonds and junior loans often cannot be repaid early without a penalty. Many sponsor models simply assume all spare cash repays debt, which is what makes debt fall faster when trading is strong.",
-   "diagram": "waterfall(('Cash\\navailable', 40), [('Mandatory\\nrepayment', -10, 'amber'), ('50% sweep', -15, 'blue')], ('Kept by\\ncompany', 15), title='Applying a 50% cash sweep, £m')",
-   "points": [
-    "Mandatory amortisation is fixed in advance; the sweep takes a share of excess cash flow.",
-    "£40m available − £10m mandatory = £30m excess; a 50% sweep sends £15m to lenders.",
-    "Sweeps go to senior prepayable debt; often step down as leverage falls."
+    "Each tranche: opening balance, mandatory repayment, sweep, PIK, closing balance.",
+    "Order: contractual amortisation, then the revolver, then a sweep of prepayable senior debt.",
+    "The sweep takes a set share of excess cash, often 50%, stepping down as leverage falls.",
+    "£30m available: the loan takes £3m scheduled plus £27m swept; the bond stays at £200m."
    ]
   },
   {
@@ -105,18 +83,6 @@
     "A corporate overdraft with a limit, usually undrawn at completion, kept for liquidity.",
     "Cash £4m against a £10m minimum draws £6m; repaid first when cash recovers.",
     "Commitment fee on undrawn amounts; exceeding its limit in a downside means the structure needs fixing."
-   ]
-  },
-  {
-   "id": "pelbo.09",
-   "q": "Why does an LBO model often contain a circular reference, and how do you deal with it?",
-   "takeaway": "Interest depends on the debt balance, the balance depends on repayments, and repayments depend on cash after interest: a loop.",
-   "a": "If interest is charged on the average debt balance over the year, the model loops. Interest reduces net income and cash flow, cash flow sets how much debt is repaid, the repayment sets the closing balance, and the closing balance feeds back into the average that interest was charged on. Excel can solve this with iterative calculation, recomputing until the numbers settle, but circular models are fragile: one bad input can spread error values through every sheet. Modellers therefore add a circuit breaker, a switch that temporarily sets interest to zero or to the opening balance so the loop can be broken and rebuilt. The simpler alternative is to charge interest on the opening balance only, which removes the circularity at the cost of slightly overstating interest while debt is being repaid. In a paper LBO in an interview, always use opening balances and say so.",
-   "diagram": "flow(['Interest\\nexpense', 'Cash flow\\nafter interest', 'Debt\\nrepaid', 'Average debt\\nbalance'], title='The loop: average balance drives interest again')",
-   "points": [
-    "Interest on average debt depends on repayment, which depends on cash after interest: a loop.",
-    "Iterative calculation solves it but is fragile, so add a circuit breaker.",
-    "Simpler: charge interest on the opening balance, slightly overstating interest; always do so in paper LBOs."
    ]
   },
   {
@@ -132,14 +98,27 @@
    ]
   },
   {
-   "id": "pelbo.11",
-   "q": "Walk me through the steps of a paper LBO.",
-   "takeaway": "Price and fund the deal, project EBITDA and cash, total the debt repaid, value the exit, then compare equity out with equity in.",
-   "a": "A paper LBO is a simplified buyout done by hand, usually in well under half an hour. Work in six steps and say each one aloud. First, entry: EBITDA times the entry multiple gives enterprise value, debt is given as a multiple of EBITDA, and equity is the difference plus any fees. Second, project EBITDA to the exit year using the growth rate. Third, estimate free cash flow each year: EBITDA less interest, tax, capex and working capital, with interest on the opening debt. Fourth, add up that cash and subtract it from the starting debt to get debt at exit. Fifth, exit: exit EBITDA times the exit multiple, less remaining debt, gives exit equity. Sixth, returns: exit equity over entry equity is MOIC, which you convert to IRR with anchors such as 2.0x over five years being about 15% and 3.0x about 25%. Keep a tidy grid on the page and sense-check the answer before announcing it.",
+   "id": "pelbo.09",
+   "q": "Why does an LBO model often contain a circular reference, and how do you deal with it?",
+   "takeaway": "Interest depends on the debt balance, the balance depends on repayments, and repayments depend on cash after interest: a loop.",
+   "a": "If interest is charged on the average debt balance over the year, the model loops. Interest reduces net income and cash flow, cash flow sets how much debt is repaid, the repayment sets the closing balance, and the closing balance feeds back into the average that interest was charged on. Excel can solve this with iterative calculation, recomputing until the numbers settle, but circular models are fragile: one bad input can spread error values through every sheet. Modellers therefore add a circuit breaker, a switch that temporarily sets interest to zero or to the opening balance so the loop can be broken and rebuilt. The simpler alternative is to charge interest on the opening balance only, which removes the circularity at the cost of slightly overstating interest while debt is being repaid. In a paper LBO in an interview, always use opening balances and say so.",
+   "diagram": "flow(['Interest\\nexpense', 'Cash flow\\nafter interest', 'Debt\\nrepaid', 'Average debt\\nbalance'], title='The loop: average balance drives interest again')",
    "points": [
-    "Entry: EBITDA × multiple gives EV; debt as a multiple; equity is the difference plus fees.",
-    "Project EBITDA, compute free cash flow on opening debt, subtract cumulative cash from debt.",
-    "Exit EBITDA × multiple less debt gives exit equity; MOIC to IRR via anchors."
+    "Interest on average debt depends on repayment, which depends on cash after interest: a loop.",
+    "Iterative calculation solves it but is fragile, so add a circuit breaker.",
+    "Simpler: charge interest on the opening balance, slightly overstating interest; always do so in paper LBOs."
+   ]
+  },
+  {
+   "id": "pelbo.11",
+   "q": "Walk me through a paper LBO. Which shortcuts are safe, and which ones distort the answer?",
+   "takeaway": "Price and fund the deal, project EBITDA and cash, total the debt repaid, value the exit, then compare equity out with in. Simplify timing freely; never drop fees or debt.",
+   "a": "A paper LBO is a simplified buyout done by hand, usually in well under half an hour, so say each step aloud. First, entry: EBITDA times the entry multiple gives enterprise value, debt is given as a multiple of EBITDA, and equity is the gap plus any fees. Second, project EBITDA to the exit year. Third, estimate free cash flow each year: EBITDA less interest, tax, capex and any increase in working capital. Fourth, subtract the cumulative cash from the starting debt. Fifth, exit: exit EBITDA times the exit multiple, less the remaining debt, gives exit equity. Sixth, divide by entry equity for MOIC and convert it to IRR with anchors, such as 2.0x over five years being about 15% and 3.0x about 25%. Some shortcuts barely move the answer: interest on the opening debt, which errs slightly on the conservative side; depreciation equal to capex; one rounded tax line; a full cash sweep; an exit at a year end. Others change it materially. Forgetting fees understates the cheque, forgetting debt at exit inflates the proceeds, ignoring working capital in a growing business overstates cash, and quietly assuming an exit multiple above entry manufactures return. State each simplification and which way it biases the answer.",
+   "points": [
+    "Entry: EV from the multiple, debt as a multiple of EBITDA, equity is the gap plus fees.",
+    "Free cash flow each year with interest on opening debt; subtract the total from starting debt.",
+    "Exit EBITDA × multiple less remaining debt is exit equity; convert MOIC to IRR with anchors.",
+    "Safe: opening-balance interest, depreciation equal to capex. Distorting: dropping fees, exit debt or working capital."
    ]
   },
   {
@@ -159,41 +138,6 @@
     "Entry: £1,000m EV less £600m debt = £400m equity.",
     "Exit: £1,500m less £300m remaining debt = £1,200m; 1,200 ÷ 400 = 3.0x, about 25%.",
     "Business returns 1.5x against 3.0x for equity: that gap is leverage."
-   ]
-  },
-  {
-   "id": "pelbo.13",
-   "q": "Which simplifications are acceptable in a paper LBO, and which ones distort the answer?",
-   "takeaway": "Simplify interest, tax and timing freely; never drop fees, remaining debt or working capital if the question gives them.",
-   "a": "Acceptable shortcuts keep the arithmetic manageable without changing the story. Charging interest on the opening debt every year ignores the fall in interest as debt is repaid, which slightly understates cash and errs on the conservative side. Assuming depreciation equals capex lets you skip a line. Rounding tax, or calculating it on EBITDA less depreciation and interest in one step, is fine. Assuming all spare cash repays debt and that the exit happens at a year end is standard. What distorts the answer is dropping anything that moves equity directly. Forgetting fees understates the equity cheque. Forgetting to deduct remaining debt at exit inflates the proceeds. Ignoring working capital in a growing business overstates cash. Assuming an exit multiple above entry without saying so manufactures return. The rule is to state each simplification out loud, say which way it biases the answer, and lean conservative when in doubt.",
-   "points": [
-    "Acceptable: opening-balance interest, depreciation equal to capex, rounded tax, full cash sweep, year-end exit.",
-    "Distorting: forgetting fees, remaining debt at exit, growth working capital, or an unstated higher exit multiple.",
-    "State each simplification, its bias, and lean conservative."
-   ]
-  },
-  {
-   "id": "pelbo.14",
-   "q": "Why does more leverage raise the expected return of a buyout, and what limits how far you can push it?",
-   "takeaway": "Debt shrinks the equity cheque so the same gain sits on less money, but it also adds interest, risk and the chance of losing everything.",
-   "a": "Say a business is bought for £1,000m and sold for £1,500m, and ignore debt paydown to isolate the effect. With no debt, £1,000m of equity becomes £1,500m: 1.5x. With 50% debt, £500m of equity becomes 1,500 − 500 = £1,000m: 2.0x. With 70% debt, £300m becomes £800m: about 2.7x. The business made the same profit each time; the lenders’ fixed claim concentrated it on a smaller cheque. Three things stop you going further. Interest rises with the debt and eats the cash that was meant to repay it, so the real gain from extra leverage is smaller than this. Lenders cap leverage by multiples of EBITDA and by interest cover, and each extra layer of debt is more expensive. And the downside gets worse: if the business sells for £800m instead, the 70% structure returns £100m, a third of the equity, while the unlevered buyer keeps 80% of its money.",
-   "diagram": "bars([('No debt', 1.5, 'faint'), ('50% debt', 2.0, 'blue'), ('70% debt', 2.7, 'amber')], title='MOIC on the same £500m gain', unit='x')",
-   "points": [
-    "£1,000m bought, £1,500m sold: no debt 1.5x, 50% debt 2.0x, 70% debt about 2.7x.",
-    "Interest eats repayment cash; lenders cap multiples and interest cover; extra layers cost more.",
-    "Downside: a £800m sale leaves the 70% structure with £100m, a third of equity."
-   ]
-  },
-  {
-   "id": "pelbo.15",
-   "q": "How do you read an LBO sensitivity table of entry against exit multiple, and why does a turn at entry hurt more than a turn at exit?",
-   "takeaway": "The entry price sets the size of the equity cheque, so one extra turn paid at entry moves IRR more than one turn lost at exit.",
-   "a": "Take £100m of EBITDA growing to £150m over five years, with £600m of debt of which £300m is repaid, and the debt held at £600m whatever the price. The table shows IRR with entry multiples down the side and exit multiples across the top. At 10.0x in and out the IRR is 24.6%. Paying 11.0x instead lifts the equity cheque from £400m to £500m and cuts IRR to 19.1%, a fall of 5.5 points. Exiting at 9.0x instead cuts exit equity from £1,200m to £1,050m and IRR to 21.3%, a fall of 3.3 points. The entry turn hurts more because extra price is funded entirely with equity, so it enlarges the base the return is measured on today, whereas a lower exit only trims proceeds five years later. Read the diagonal where entry equals exit first, then see how fast returns fall towards the bottom left.",
-   "diagram": "table(['Entry vs exit', '9.0x exit', '10.0x exit', '11.0x exit'], [['9.0x entry', '28.5%', '32.0%', '35.1%'], ['10.0x entry', '21.3%', '24.6%', '27.5%'], ['11.0x entry', '16.0%', '19.1%', '22.0%']], title='Five-year IRR by entry and exit multiple', widths=[140, 100, 100, 100])",
-   "points": [
-    "10.0x in and out gives 24.6%; 11.0x entry cuts IRR to 19.1%, down 5.5 points.",
-    "9.0x exit cuts exit equity to £1,050m and IRR to 21.3%, down 3.3 points.",
-    "Extra entry price is all equity, enlarging today's base; read the diagonal first."
    ]
   },
   {
@@ -228,6 +172,69 @@
    ]
   },
   {
+   "id": "pelbo.n1",
+   "q": "A sponsor buys £100m of EBITDA at 10.0x with £600m of debt and sells £150m of EBITDA at 11.0x with £300m of debt left. Where does the equity gain come from?",
+   "takeaway": "EBITDA growth at the entry multiple gives £500m, the higher multiple £150m and debt paydown £300m. The multiple is the piece to trust least.",
+   "a": "Entry enterprise value is 10.0 × £100m = £1,000m; with £600m of debt the equity is £400m. Exit value is 11.0 × £150m = £1,650m, and with £300m of debt left the equity is £1,350m, a gain of £950m, or about 3.4x. Split it into three pieces that must add back to the total. EBITDA growth: £50m more EBITDA valued at the entry multiple, 10.0 × £50m = £500m. Multiple expansion: one extra turn applied to exit EBITDA, 1.0 × £150m = £150m. Debt paydown: £300m repaid from the company’s own cash, each pound of which passes from the lenders to the owners. £500m + £150m + £300m = £950m. Conventions differ on where the overlap goes, here the extra turn on the £50m of new EBITDA, so state yours. The split is there for judgement. Growth reflects what the owner did to the business and paydown reflects cash generation, while the multiple depends on the market at exit, which the sponsor cannot control. A committee wants the deal to work with the multiple held flat: here it falls to 3.0x and about 25%, still a good deal. Fees, ignored here, reduce the gain pound for pound.",
+   "diagram": "waterfall(('Entry\\nequity', 400), [('EBITDA\\ngrowth', 500, 'blue'), ('Multiple\\n10x to 11x', 150, 'amber'), ('Debt\\nrepaid', 300, 'green')], ('Exit\\nequity', 1350), title='Where the £950m equity gain came from, £m')",
+   "points": [
+    "Equity: £400m in, £1,350m out, a £950m gain and about 3.4x.",
+    "Growth £50m × 10.0x = £500m; multiple 1.0x × £150m = £150m; paydown £300m.",
+    "With the exit held at 10.0x it is still 3.0x, about 25%: the deal does not need the market."
+   ]
+  },
+  {
+   "id": "pelbo.14",
+   "q": "Why does more leverage usually raise a buyout’s equity return, and what limits how far you can push it?",
+   "takeaway": "If the business earns more than the debt costs, debt shrinks the equity cheque so the same gain sits on less money; it also adds interest and the risk of total loss.",
+   "a": "Say a business is bought for £1,000m and sold for £1,500m, and ignore interest and debt repayment to isolate the effect. With no debt, £1,000m of equity becomes £1,500m: 1.5x. With 50% debt, £500m of equity becomes 1,500 − 500 = £1,000m: 2.0x. With 70% debt, £300m becomes £800m: about 2.7x. The business made the same profit each time; the lenders’ fixed claim concentrated it on a smaller cheque. That only works while the business earns more than the debt costs: if its return falls below the interest rate, leverage cuts the equity return instead. Several things stop you going further. Interest rises with the debt and eats the cash that was meant to repay it, so the real gain from extra leverage is smaller than this. Lenders cap leverage by multiples of EBITDA and by interest cover, and each extra layer of debt is more expensive. And the downside gets worse: if the business sells for £800m instead, the 70% structure returns £100m, a third of the equity, while the unlevered buyer keeps 80% of its money.",
+   "diagram": "bars([('No debt', 1.5, 'faint'), ('50% debt', 2.0, 'blue'), ('70% debt', 2.7, 'amber')], title='MOIC on the same £500m gain', unit='x')",
+   "points": [
+    "£1,000m bought, £1,500m sold: no debt 1.5x, 50% debt 2.0x, 70% debt about 2.7x.",
+    "Works only while the business earns more than the debt costs.",
+    "Interest eats repayment cash; lenders cap leverage and interest cover; extra layers cost more.",
+    "A £800m sale leaves the 70% structure with £100m, a third of its equity."
+   ]
+  },
+  {
+   "id": "pelbo.15",
+   "q": "How do you read an LBO sensitivity table of entry against exit multiple, and why does a turn at entry usually hurt more than a turn at exit?",
+   "takeaway": "Extra entry price is all equity when equity is a thin slice of value; by exit, debt has fallen and EBITDA grown, so one turn is a smaller share of the proceeds.",
+   "a": "Take £100m of EBITDA growing to £150m over five years, with £600m of debt of which £300m is repaid, and the debt held at £600m whatever the price. The table shows IRR with entry multiples down the side and exit multiples across the top. At 10.0x in and out the IRR is 24.6%. Paying 11.0x instead lifts the equity cheque from £400m to £500m and cuts IRR to 19.1%, a fall of 5.5 points. Exiting at 9.0x instead cuts exit equity from £1,200m to £1,050m and IRR to 21.3%, a fall of 3.3 points. The difference is about proportions. At entry, equity is only 40% of enterprise value and extra price is funded entirely with equity, so one turn, £100m, adds 25% to the cheque. By exit, EBITDA has grown and half the debt is repaid, so equity is 80% of value and one turn, £150m, removes only 12.5% of the proceeds. That is the normal case, because most deals de-lever; in a deal that neither grows nor repays debt the two effects are roughly equal. Read the diagonal, where entry equals exit, first, then see how fast returns fall towards the bottom left, where the sponsor paid up and sold cheaply.",
+   "diagram": "table(['Entry vs exit', '9.0x exit', '10.0x exit', '11.0x exit'], [['9.0x entry', '28.5%', '32.0%', '35.1%'], ['10.0x entry', '21.3%', '24.6%', '27.5%'], ['11.0x entry', '16.0%', '19.1%', '22.0%']], title='Five-year IRR by entry and exit multiple', widths=[140, 100, 100, 100])",
+   "points": [
+    "10.0x in and out gives 24.6%; 11.0x entry cuts IRR to 19.1%, down 5.5 points.",
+    "9.0x exit cuts exit equity to £1,050m and IRR to 21.3%, down 3.3 points.",
+    "One entry turn adds 25% to a £400m cheque; one exit turn removes 12.5% of £1,200m.",
+    "Holds when the deal de-levers; read the diagonal first."
+   ]
+  },
+  {
+   "id": "pelbo.n3",
+   "q": "Why might faster EBITDA growth fail to improve a buyout’s returns?",
+   "takeaway": "Growth adds value only if it costs less than it is worth at exit: bought growth, cash-hungry growth and lower-quality or late growth can leave returns flat or lower.",
+   "a": "EBITDA growth raises exit value, but returns depend on what the growth cost and how it is valued. Take a base deal in which £400m of equity becomes £1,200m in five years, 3.0x and 24.6%. In year three the company buys a competitor with £20m of EBITDA for 10.0x, £200m, funded with new equity, and the enlarged group still sells at 10.0x. Exit EBITDA rises from £150m to £170m and exit equity to about £1,420m, including £20m of cash the add-on generated, but £600m has now gone in: 2.37x and about 23%. EBITDA grew faster, yet both measures fell, because growth bought at the price it will be sold at creates almost nothing; buy-and-build works only when add-ons cost less than the group’s multiple or improve after purchase. The same logic catches organic growth that is expensive to fund. If expansion ties up working capital or needs heavy capex, it consumes the cash that would have repaid debt, so net debt at exit is higher. Growth can also earn a lower multiple, for example if it comes from low-margin contracts or riskier customers, and growth that arrives late may need a longer hold, which cuts IRR even if the money multiple improves. The test is whether each pound spent on growth creates more than a pound of exit equity.",
+   "diagram": "table(['£m', 'Base deal', 'With add-on'], [['Equity invested', '400', '600'], ['Exit EBITDA', '150', '170'], ['Exit equity', '1,200', 'about 1,420'], ['MOIC', '3.0x', '2.37x'], ['IRR', '24.6%', 'about 23%']], title='MORE EBITDA, LOWER RETURNS', widths=[160, 140, 140])",
+   "points": [
+    "Bought growth: an add-on at the exit multiple, funded with equity, returns little more than its cost.",
+    "Cash-hungry growth: working capital and capex absorb the cash that would have repaid debt.",
+    "Lower-quality growth may earn a lower multiple; late growth lengthens the hold and cuts IRR."
+   ]
+  },
+  {
+   "id": "pelbo.n2",
+   "q": "How could you raise a deal’s IRR without assuming a higher exit multiple?",
+   "takeaway": "Pay less, grow EBITDA more, turn more of it into cash to repay debt, return money sooner, or use more or cheaper debt, accepting the risk that brings.",
+   "a": "Start from what drives the equity return: the cheque paid, exit EBITDA, debt at exit and timing. Take a base deal in which £400m of equity becomes £1,200m over five years, 3.0x and 24.6%, with the exit held at 10.0x. Price: winning at 9.5x rather than 10.0x on £100m of EBITDA cuts the cheque to £350m and lifts IRR to 27.9%, which is why discipline at entry matters so much. Operations: £10m more exit EBITDA, from pricing, volume, cost savings or add-ons bought below the group’s multiple, adds £100m of exit value and takes IRR to 26.6%. Cash: tighter working capital and capex that repay an extra £50m of debt lift it to 25.6%. Timing: the same 3.0x a year earlier gives 31.6%, and a dividend recap or partial sale that returns cash sooner also raises IRR without changing the business. Structure: more or cheaper debt, or lower fees, shrinks the equity cheque, though extra leverage adds interest and risk. A strong answer ranks the levers by how far the sponsor controls them, and points out that timing and leverage can raise IRR without raising the profit in pounds.",
+   "diagram": "hbars([('Base case', 24.6, 'faint', '3.0x in 5 years'), ('Entry at 9.5x', 27.9, 'blue', 'cheque £350m'), ('Exit EBITDA £160m', 26.6, 'blue', '+£100m exit value'), ('£50m more repaid', 25.6, 'blue', 'less exit debt'), ('Same 3.0x in 4 years', 31.6, 'green', 'cash back sooner')], title='IRR by lever, exit multiple held at 10.0x', unit='%')",
+   "points": [
+    "Base 3.0x over five years is 24.6%; entry at 9.5x instead of 10.0x lifts it to 27.9%.",
+    "£10m more exit EBITDA gives 26.6%; £50m more debt repaid, 25.6%.",
+    "The same 3.0x in four years is 31.6%; recaps and earlier exits pull cash forward.",
+    "More leverage lifts IRR but adds interest and downside risk."
+   ]
+  },
+  {
    "id": "pelbo.18",
    "q": "How do you build a downside case for an LBO, and what is it testing?",
    "takeaway": "The downside case asks whether the company survives a bad but plausible stretch without breaching covenants or running out of cash.",
@@ -252,13 +259,14 @@
   },
   {
    "id": "pelbo.20",
-   "q": "What makes an LBO work, and what would you check first on a deal that looks attractive?",
-   "takeaway": "A deal works if it clears the target return in the base case without multiple expansion and survives a realistic downside.",
-   "a": "A buyout works when four things line up. The price is sensible relative to the cash the business generates, so the equity cheque is not too large. The cash flows are steady enough to carry meaningful debt and pay it down. There is a credible plan to grow EBITDA through pricing, volume, margin or acquisitions. And there is a plausible buyer at exit. Funds commonly look for something like a 20% to 25% gross IRR and 2.5x to 3.0x MOIC in the base case, with gross meaning before the fund’s fees and carried interest. On a deal that looks attractive, check where the return comes from first. If it disappears when the exit multiple is set equal to entry, the deal is a bet on markets. Next, check the downside case for covenant breaches and liquidity. Then check that the EBITDA you are paying for is real, because diligence findings feed straight into every number in the model.",
+   "q": "A buyout model shows a 25% IRR. What would you check before believing the deal works?",
+   "takeaway": "Where the return comes from, whether it survives a flat exit multiple and a realistic downside, and whether the EBITDA and cash it rests on are real.",
+   "a": "Start with attribution. Split the gain into EBITDA growth, debt paydown and multiple expansion, then set the exit multiple equal to entry: if the return disappears, the deal is a bet on the market rather than on the business. Next, pair the IRR with the money multiple and hold period. 25% over five years is about 3.0x, but 25% over two years is about 1.6x, which may be little profit in pounds. Then test the inputs the return rests on. Is the entry EBITDA real, or inflated by add-backs that diligence has not supported? Is the growth plan ahead of the company’s own history? Is the cash conversion behind the debt paydown realistic once capex and working capital are included? Funds commonly look for something like a 20% to 25% gross IRR and 2.5x to 3.0x in the base case, gross meaning before the fund’s fees and carried interest. Finally, run the downside: does the company stay inside its covenants with enough liquidity, and does the sponsor at least get its money back? A deal that clears the target with a flat multiple and survives a realistic downside works; one that needs everything to go right does not.",
    "points": [
-    "Sensible price, steady cash flows, a credible EBITDA growth plan and a plausible exit buyer.",
-    "Targets: about 20% to 25% gross IRR and 2.5x to 3.0x MOIC.",
-    "Check returns with exit equal to entry, then downside covenants and liquidity, then real EBITDA."
+    "Attribution: hold the exit multiple at entry; if the return vanishes, it is a market bet.",
+    "Pair IRR with MOIC and hold: 25% over two years is only about 1.6x.",
+    "Test the EBITDA add-backs, the growth plan and the cash conversion behind paydown.",
+    "Downside: covenants, liquidity and whether the money comes back."
    ]
   }
  ],
@@ -745,6 +753,116 @@
       [
        "higher",
        "interest"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelbo.tn1",
+   "q": "Where does the equity return in a leveraged buyout come from, and which source should a sponsor rely on least?",
+   "a": "The equity gain comes from three sources. EBITDA growth raises the value of the business at a given multiple, through pricing, volume, cost savings or acquisitions. Debt paydown moves value from the lenders to the owners, because exit equity is enterprise value less net debt, so every pound repaid from the company’s own cash is a pound more for the sponsor. Multiple expansion, selling at a higher multiple than was paid, adds value without any change in the business. A sponsor should rely least on multiple expansion, because it depends on interest rates and market sentiment at exit, which nobody controls. Committees therefore check that the deal still clears its target return with the exit multiple held at the entry level.",
+   "key": [
+    "EBITDA growth",
+    "debt paydown",
+    "multiple expansion",
+    "net debt"
+   ],
+   "ideas": [
+    {
+     "idea": "EBITDA growth raises the value of the business at a given multiple.",
+     "match": [
+      [
+       "ebitda growth"
+      ],
+      [
+       "grow",
+       "ebitda"
+      ],
+      [
+       "earnings growth"
+      ],
+      [
+       "higher ebitda"
+      ],
+      [
+       "operational",
+       "improve"
+      ]
+     ]
+    },
+    {
+     "idea": "Debt paydown moves value from lenders to owners, since exit equity is EV less net debt.",
+     "match": [
+      [
+       "paydown"
+      ],
+      [
+       "pay down"
+      ],
+      [
+       "deleverag"
+      ],
+      [
+       "net debt"
+      ],
+      [
+       "repay",
+       "debt"
+      ],
+      [
+       "debt",
+       "repaid"
+      ]
+     ]
+    },
+    {
+     "idea": "Multiple expansion adds value without any change in the business.",
+     "match": [
+      [
+       "multiple expansion"
+      ],
+      [
+       "higher multiple"
+      ],
+      [
+       "multiple arbitrage"
+      ],
+      [
+       "rerating"
+      ],
+      [
+       "re rating"
+      ]
+     ]
+    },
+    {
+     "idea": "Rely least on multiple expansion, as the market sets it; test returns with a flat exit multiple.",
+     "match": [
+      [
+       "least",
+       "multiple"
+      ],
+      [
+       "nobody",
+       "control"
+      ],
+      [
+       "cannot control"
+      ],
+      [
+       "sentiment"
+      ],
+      [
+       "held at",
+       "entry"
+      ],
+      [
+       "flat",
+       "multiple"
+      ],
+      [
+       "same multiple"
       ]
      ]
     }

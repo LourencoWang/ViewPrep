@@ -3,7 +3,7 @@
  "tag": "Options and Greeks",
  "name": "Options and the Greeks",
  "description": "Calls and puts, payoffs, put-call parity, the Greeks with numbers, delta hedging and the main strategies.",
- "intro": "Options sit behind much of what a markets division does, from client hedges to volatility trading, and interviewers use them to test whether you can reason clearly under pressure. Expect to draw a payoff diagram, split a price into intrinsic and time value, use put-call parity and explain what each Greek means with a number attached. This deck starts with calls, puts and their payoffs, then covers what drives option prices, delta, gamma, theta, vega and rho, delta hedging and the trade-off between long and short gamma. It ends with straddles, strangles, spreads and risk reversals, and how to choose between them for a given view.",
+ "intro": "Options sit behind much of what a markets division does, from client hedges to volatility trading, and interviewers use them to test whether you can reason clearly under pressure. Expect to draw a payoff diagram, split a price into intrinsic and time value, use put-call parity and explain what each Greek means with a number attached. This deck starts with calls, puts and their payoffs, then covers parity and early exercise, what drives option prices, delta, gamma, theta, vega and rho, delta hedging, long and short gamma, and how to explain an option's P&L by adding up the Greeks. It ends with straddles, strangles, spreads and risk reversals, and how to choose between them for a given view. The volatility trading deck takes the same ideas further, including the gamma-versus-theta arithmetic of a hedged option book.",
  "track": "st",
  "level": "intermediate",
  "cards": [
@@ -84,16 +84,27 @@
    ]
   },
   {
+   "id": "stoptions.n1",
+   "q": "Why should you not exercise an American call on a share that pays no dividends before expiry?",
+   "takeaway": "Exercising early captures only intrinsic value, gives up time value and pays the strike sooner; selling the call is worth more. Dividends can change this.",
+   "a": "An American option can be exercised at any time up to expiry; a European one only at expiry. Take a call with a strike of 100 on a share at 120 that pays no dividends, with six months left and the call priced at 23. Exercising now gives 120 − 100 = 20, its intrinsic value, and throws away 3 of time value. It also means paying the 100 strike now rather than in six months, losing the interest on it, and giving up the protection the call provides if the share falls back below 100. Put-call parity shows that a call is worth at least the share price minus the present value of the strike, which is more than the share price minus the strike whenever rates are positive, so the call is always worth more alive than exercised. A holder who wants out should sell the call, or keep it and sell shares against it. Dividends change this: the share price drops by the dividend on the ex-dividend date and the call holder does not receive it, so exercising just before can pay if the dividend is larger than the time value given up. Puts work differently: exercising a deep in-the-money American put early brings in the strike sooner to earn interest, which is why American puts can be worth more than European ones.",
+   "points": [
+    "Exercise captures only intrinsic value; selling the call also captures time value.",
+    "A call is worth at least share price minus the present value of the strike.",
+    "Exceptions: a call just before a large dividend; a deep in-the-money put."
+   ]
+  },
+  {
    "id": "stoptions.07",
    "q": "What determines an option's price, and which way does each factor push a call and a put?",
-   "takeaway": "Six inputs: share price, strike, time, volatility, interest rates and dividends. Only volatility cannot be observed, so options are effectively traded on it.",
-   "a": "An option's price depends on the share price, the strike, the time to expiry, the expected volatility of the share, interest rates and dividends. A higher share price makes a call more valuable and a put less. More time and higher volatility both normally raise the value of calls and puts, because they widen the range of possible outcomes and the holder benefits from the good ones while the loss is capped at the premium; a deep in-the-money European put is a rare exception to the time rule. Higher interest rates raise call values and lower put values, because buying through a call delays paying the strike, and that saving is worth more when rates are high. Expected dividends lower call values and raise put values, because the share price drops when a dividend is paid and the option holder does not receive it. All of these are observable except volatility, so traders quote options by implied volatility, the volatility that makes a pricing model return the market price. An expensive option is one with high implied volatility.",
-   "diagram": "table(['If this rises', 'Call', 'Put'], [['Share price', 'Up', 'Down'], ['Strike', 'Down', 'Up'], ['Time to expiry', 'Up', 'Usually up'], ['Volatility', 'Up', 'Up'], ['Interest rates', 'Up', 'Down'], ['Expected dividends', 'Down', 'Up']], title='WHAT MOVES AN OPTION PRICE', widths=[180, 130, 130])",
+   "takeaway": "Six inputs: share price, strike, time, volatility, interest rates and dividends. Volatility is the one that cannot be looked up, so options are effectively traded on it.",
+   "a": "An option's price depends on the share price, the strike, the time to expiry, the expected volatility of the share, interest rates and dividends. A higher share price makes a call more valuable and a put less. More time and higher volatility both normally raise the value of calls and puts, because they widen the range of possible outcomes and the holder benefits from the good ones while the loss is capped at the premium; a deep in-the-money European put is a rare exception to the time rule. Higher interest rates raise call values and lower put values, because buying through a call delays paying the strike, and that saving is worth more when rates are high. Expected dividends lower call values and raise put values, because the share price drops when a dividend is paid and the option holder does not receive it. Everything except volatility can be observed or, for dividends, reasonably estimated, so traders quote options by implied volatility, the volatility that makes a pricing model return the market price. An expensive option is one with high implied volatility.",
    "points": [
     "Time and volatility usually raise both calls and puts.",
     "Higher rates help calls and hurt puts; dividends do the opposite.",
-    "Volatility is the unobservable input, so options are quoted in implied volatility."
-   ]
+    "Volatility is the main unobservable input, so options are quoted in implied volatility."
+   ],
+   "diagram": "table(['If this rises', 'Call', 'Put'], [['Share price', 'Up', 'Down'], ['Strike', 'Down', 'Up'], ['Time to expiry', 'Up', 'Usually up'], ['Volatility', 'Up', 'Up'], ['Interest rates', 'Up', 'Down'], ['Expected dividends', 'Down', 'Up']], title='WHAT MOVES AN OPTION PRICE', widths=[180, 130, 130])"
   },
   {
    "id": "stoptions.08",
@@ -149,17 +160,6 @@
    ]
   },
   {
-   "id": "stoptions.12",
-   "q": "What does it mean to be long or short gamma, and how does each feel to trade?",
-   "takeaway": "Long gamma hedgers buy low and sell high, profiting from movement but paying theta; short gamma hedgers earn theta but buy high and sell low when markets move.",
-   "a": "A trader who owns options and delta hedges them is long gamma. When the share rises, delta increases, so the hedge requires selling shares, at the higher price; when it falls, delta falls and the trader buys shares back, at the lower price. Rebalancing therefore buys low and sells high, locking in a profit from every swing, and the bigger the moves the better. The cost is time decay: the options typically lose value every day, so the share must move enough to pay for it. A trader who has sold options is short gamma and faces the reverse. As the share rises, the short calls' delta grows and the hedge means buying more shares at higher prices; as it falls, selling at lower prices. Rebalancing buys high and sells low, which hurts in big or choppy markets, but the trader collects time decay every quiet day. When dealers as a group are short gamma, their hedging can exaggerate market moves; when they are long gamma, it tends to dampen them.",
-   "points": [
-    "Long gamma: sell into rises, buy into falls; wants big moves.",
-    "Short gamma: buy into rises, sell into falls; wants quiet markets.",
-    "Dealers short gamma can amplify market moves."
-   ]
-  },
-  {
    "id": "stoptions.13",
    "q": "What is theta, and why does time decay speed up near expiry?",
    "takeaway": "Theta is the change in option value as a day passes, usually a loss for the holder; at the money it accelerates near expiry, as value shrinks with √time.",
@@ -172,21 +172,15 @@
    ]
   },
   {
-   "id": "stoptions.14",
-   "q": "A delta-hedged book has a gamma of 500 shares per £1. The share moves £4. Roughly what does the book make from gamma?",
-   "takeaway": "Gamma P&L ≈ ½ × gamma × move², if gamma stays roughly constant: ½ × 500 × 4² = £4,000, before theta, vega and other changes in the book's value.",
-   "a": "About £4,000. A gamma of 500 means the book's delta rises by 500 shares for every £1 the share rises. Over a £4 move the delta grows steadily from 0 to 2,000 shares, so on average the book held 1,000 shares' worth of exposure, earning 1,000 × £4 = £4,000. That is the formula ½ × gamma × move²: ½ × 500 × 16 = £4,000. It assumes gamma stays roughly constant over the move and ignores other changes in the book's value, such as theta and vega. Forgetting the half gives £8,000. Multiplying gamma by the move gives £2,000, and half of that gives £1,000; both miss that the gain grows with the square of the move. Direction does not matter: a £4 fall earns the same. The formula also gives the breakeven move: if the book's theta is −£4,000 a day, the share must move about £4 a day for gamma gains to cover time decay.",
-   "choices": [
-    "£8,000",
-    "£2,000",
-    "£4,000",
-    "£1,000"
-   ],
-   "answer": 2,
+   "id": "stoptions.12",
+   "q": "What does it mean to be long or short gamma, and what is gamma scalping?",
+   "takeaway": "Long gamma hedgers buy low and sell high, profiting from movement but paying theta; short gamma hedgers earn theta but buy high and sell low when markets move.",
+   "a": "A trader who owns options and delta hedges them is long gamma. When the share rises, delta increases, so the hedge requires selling shares, at the higher price; when it falls, delta falls and the trader buys shares back, at the lower price. Doing this deliberately to harvest price swings is called gamma scalping. Say a book of long calls has a gamma of 1,000 shares per £1 and starts delta-neutral. The share rises £1, so the book is now long about 1,000 shares' worth and the trader sells 1,000 shares; the share then falls back £1 and the trader buys them back. The options end where they started, but the hedge has locked in about £1,000. The cost is time decay: the options lose value every day, so the share must move enough to pay for it, which means realised volatility must beat the implied volatility paid. A trader who has sold options is short gamma and faces the reverse: as the share rises the hedge means buying more at higher prices, and as it falls selling at lower ones, which hurts in big or choppy markets, but the trader collects time decay every quiet day. When dealers as a group are short gamma, their hedging can exaggerate market moves; when they are long gamma, it tends to dampen them.",
    "points": [
-    "Average delta over the move is 1,000 shares × £4 = £4,000.",
-    "½ × 500 × 4² = £4,000, assuming roughly constant gamma; £8,000 forgets the half.",
-    "Gains grow with the square of the move, in either direction."
+    "Long gamma: sell into rises, buy into falls; wants big moves.",
+    "Gamma scalping: £1 up and back with gamma 1,000 locks in about £1,000 before theta.",
+    "Short gamma: buy into rises, sell into falls; wants quiet markets.",
+    "Dealers short gamma can amplify market moves."
    ]
   },
   {
@@ -204,13 +198,32 @@
    "id": "stoptions.16",
    "q": "What is rho, and how do the signs of the Greeks compare for long calls and long puts?",
    "takeaway": "Rho is sensitivity to interest rates, usually the smallest Greek. Long calls and puts share long gamma and vega and usually negative theta; delta and rho differ.",
-   "a": "Rho measures how much an option's value changes for a one percentage point change in interest rates. Calls have positive rho: higher rates make it more valuable to delay paying the strike, so calls gain. Puts have negative rho, since the strike they will receive is worth less in today's money. For short-dated equity options rho is small, but it matters for long-dated options and in rates and FX, where interest rates are central. Putting the Greeks together for a buyer: a long call has positive delta and a long put negative delta, since they profit from opposite moves. Both have positive gamma, because their deltas move in the holder's favour; both have positive vega, because both gain from higher volatility; and both usually have negative theta, losing value as time passes, with rare exceptions such as some deep in-the-money European puts. Those are typical signs for vanilla options under standard pricing, and the shared profile explains why buying any option is a bet on movement and volatility as much as on direction, and why sellers have the opposite sign on every line.",
-   "diagram": "table(['Greek', 'Measures', 'Long call', 'Long put'], [['Delta', 'Share price', '+', '−'], ['Gamma', 'Change in delta', '+', '+'], ['Vega', 'Implied volatility', '+', '+'], ['Theta', 'Passage of time', '−', '−'], ['Rho', 'Interest rates', '+', '−']], title='TYPICAL GREEKS FOR AN OPTION BUYER', widths=[90, 150, 100, 100])",
+   "a": "Rho measures how much an option's value changes for a one percentage point change in interest rates. Calls have positive rho: higher rates make it more valuable to delay paying the strike, so calls gain. Puts have negative rho, since a higher rate lowers the present value of the strike they will receive. For short-dated equity options rho is small, but it matters for long-dated options and in rates and FX, where interest rates are central. Putting the Greeks together for a buyer: a long call has positive delta and a long put negative delta, since they profit from opposite moves. Both have positive gamma, because their deltas move in the holder's favour; both have positive vega, because both gain from higher volatility; and both usually have negative theta, losing value as time passes, with rare exceptions such as some deep in-the-money European puts. Those are typical signs for vanilla options under standard pricing, and the shared profile explains why buying any option is a bet on movement and volatility as much as on direction, and why sellers have the opposite sign on every line.",
    "points": [
     "Calls have positive rho, puts negative; small for short-dated options.",
     "Delta differs: positive for calls, negative for puts.",
     "Both are long gamma and vega, with usually negative theta."
-   ]
+   ],
+   "diagram": "table(['Greek', 'Measures', 'Long call', 'Long put'], [['Delta', 'Share price', '+', '−'], ['Gamma', 'Change in delta', '+', '+'], ['Vega', 'Implied volatility', '+', '+'], ['Theta', 'Passage of time', '−', '−'], ['Rho', 'Interest rates', '+', '−']], title='TYPICAL GREEKS FOR AN OPTION BUYER', widths=[90, 150, 100, 100])"
+  },
+  {
+   "id": "stoptions.n2",
+   "q": "A call has delta 0.50, gamma 0.04, vega £0.10 and theta −£0.02 a day. Overnight the share rises £2 and implied volatility falls 3 points. Roughly how much does the call gain?",
+   "takeaway": "Add up each Greek: delta +£1.00, gamma +£0.08, vega −£0.30 and theta −£0.02 give about +£0.76. Falling implied volatility cut a correct directional bet.",
+   "a": "About 76p. Traders explain an option's P&L by adding up what each Greek predicts, an approximation that works well for moderate moves. Delta: 0.50 × £2 = £1.00. Gamma adds the curvature: delta rises as the share climbs, so the gain is a little more than delta alone suggests, ½ × gamma × move² = ½ × 0.04 × 2² = £0.08. Vega: implied volatility fell 3 points and vega is £0.10 per point, so the option loses £0.30. Theta: one day's decay costs £0.02. Total: 1.00 + 0.08 − 0.30 − 0.02 = £0.76. Stopping at delta and gamma gives £1.08, giving vega the wrong sign gives £1.36, and forgetting the half on gamma gives £0.84. The scenario is realistic: in equity markets implied volatility often falls when shares rise, so a call buyer who is right on direction can make noticeably less than expected, and after an event such as results the drop in implied volatility can wipe out a gain entirely. The same arithmetic, run across a whole book every day, is how a desk explains its P&L; whatever the Greeks fail to explain points to a very large move, a model problem or a booking error.",
+   "points": [
+    "Delta 0.50 × £2 = +£1.00; gamma ½ × 0.04 × 2² = +£0.08.",
+    "Vega £0.10 × −3 points = −£0.30; theta −£0.02.",
+    "Implied volatility often falls as shares rise, so calls gain less than delta suggests."
+   ],
+   "choices": [
+    "+£1.08",
+    "+£1.36",
+    "+£0.84",
+    "+£0.76"
+   ],
+   "answer": 3,
+   "diagram": "waterfall(('Delta', 100), [('Gamma', 8, 'green'), ('Vega', -30, 'amber'), ('Theta', -2, 'amber')], ('Total', 76), title='EXPLAINING THE CALL\\'S MOVE, PENCE')"
   },
   {
    "id": "stoptions.17",
@@ -346,74 +359,80 @@
   },
   {
    "id": "stoptions.t2",
-   "q": "What is delta hedging, and what determines whether a delta-hedged long option position makes money?",
-   "a": "Delta hedging means trading the underlying so that the position's overall delta is zero, removing exposure to small price moves. A trader long a call with delta 0.5 on 100 shares sells 50 shares. Because delta changes with the price, the hedge is rebalanced: as the share rises the trader sells more, and as it falls buys back, which earns money from movement because the position is long gamma. Against that, the option usually loses value every day through theta. The position profits if the share's realised volatility exceeds the implied volatility paid for the option, and loses if the share moves less.",
+   "q": "A dealer sells call options to a client and delta hedges them. How does the hedge work, and what happens to the dealer if the share then swings sharply?",
+   "a": "The dealer is short the calls, so it loses if the share rises: its delta is negative, and it buys shares equal to the calls' delta to bring the total to zero. Because delta changes with the price, the hedge must be rebalanced: as the share rises the calls' delta grows and the dealer buys more shares, and as it falls it sells them. Being short gamma, it buys high and sells low, so a sharp, choppy move costs it money through rebalancing. Against that it earns theta, the time decay of the options it sold. Overall the dealer profits if the share's realised volatility comes in below the implied volatility it charged, and loses if the share moves more.",
    "key": [
     "delta",
     "rebalanced",
-    "theta",
-    "realised volatility"
+    "short gamma",
+    "implied volatility"
    ],
    "ideas": [
     {
-     "idea": "Trade the underlying so overall delta is zero.",
+     "idea": "The dealer buys shares equal to the calls' delta to offset its short position.",
      "match": [
       [
+       "buys shares"
+      ],
+      [
+       "delta",
        "zero"
       ],
       [
-       "neutral"
+       "delta neutral"
       ],
       [
-       "offset"
-      ],
-      [
-       "sells 50"
+       "offset",
+       "delta"
       ]
      ]
     },
     {
-     "idea": "Rebalancing as delta changes buys low and sells high for a long-gamma position.",
+     "idea": "The hedge is rebalanced as delta changes, buying into rises and selling into falls.",
      "match": [
       [
        "rebalanc"
       ],
       [
-       "buy low"
+       "buys more"
       ],
       [
-       "sells more"
+       "buy high"
       ],
       [
-       "buys back"
+       "buys high"
       ]
      ]
     },
     {
-     "idea": "Gamma gains are set against theta, the daily time decay.",
+     "idea": "Short gamma loses on large moves but earns theta from time decay.",
      "match": [
       [
-       "gamma"
+       "short gamma"
       ],
       [
        "theta"
       ],
       [
        "time decay"
+      ],
+      [
+       "choppy"
       ]
      ]
     },
     {
-     "idea": "It profits if realised volatility exceeds the implied volatility paid.",
+     "idea": "It profits if realised volatility comes in below the implied volatility charged.",
      "match": [
       [
        "realised vol"
       ],
       [
-       "implied vol"
+       "realized vol"
       ],
       [
-       "moves less"
+       "implied vol",
+       "below"
       ],
       [
        "moves more"
