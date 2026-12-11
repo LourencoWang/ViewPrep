@@ -3,21 +3,10 @@
  "tag": "Volatility trading",
  "name": "Volatility trading",
  "description": "Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping.",
- "intro": "Volatility trading treats the size of future price moves as something to buy and sell in its own right. Interviews for derivatives and volatility desks test whether you can move beyond option definitions to the reasoning traders use every day: why implied volatility usually sits above realised, how a delta-hedged option makes or loses money, and what the shape of the volatility surface says about fear and demand. This deck covers implied and realised volatility, the rule of 16, the smile and equity skew, risk reversals and butterflies, the term structure, gamma scalping and its P&L, selling volatility and its tail risk, vega by expiry, variance swaps, volatility indices and futures, dispersion, and how to express a view.",
+ "intro": "Volatility, usually quoted as the annualised standard deviation of returns, sets much of an option's price. Buy an option and hedge away its exposure to direction by trading the underlying, and what is left is mostly a position in volatility: it makes money if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. That is why volatility desks treat the size of future moves as something to buy and sell in its own right, with its own supply, demand and risk premium, serving clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. Interviews for derivatives desks test whether you can move beyond option definitions to that reasoning. This deck covers implied and realised volatility, scaling volatility with time, the risk premium, event moves, the smile and equity skew, risk reversals and butterflies, the term structure, the gamma-versus-theta P&L of a hedged option, selling volatility and its tail risk, vega by expiry, volatility indices and futures, variance swaps, dispersion and how to express a view. It assumes the options deck, including the Greeks and gamma scalping.",
  "track": "st",
  "level": "advanced",
  "cards": [
-  {
-   "id": "stvol.01",
-   "q": "What does it mean to trade volatility, and why do markets desks treat it as an asset in its own right?",
-   "takeaway": "Option prices depend on how much the market expects prices to move, so buying or selling options with the direction hedged away is a bet on volatility itself.",
-   "a": "Volatility measures how much a price moves, usually quoted as the annualised standard deviation of daily returns, a statistical measure of how widely returns are spread. An option's price depends heavily on it: the more a share or currency is expected to move, the more likely the option is to end up valuable, so the more it costs. That makes volatility tradable. If a trader buys an option and then hedges its sensitivity to the direction of the price, by buying or selling the underlying asset, what is left is mostly a position in volatility. The trader profits if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. Volatility desks run large books of such positions for clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. They also trade products such as variance swaps that pay out on volatility directly. Interviewers want to see that you understand volatility as a price with its own supply, demand and risk premium.",
-   "points": [
-    "Volatility is the annualised standard deviation of returns, and it sets much of an option's price.",
-    "Hedge out direction and an option position becomes a bet on how much the price moves.",
-    "Volatility has its own supply, demand and risk premium."
-   ]
-  },
   {
    "id": "stvol.02",
    "q": "What is the difference between implied volatility and realised volatility?",
@@ -32,43 +21,43 @@
   },
   {
    "id": "stvol.03",
-   "q": "A share has an annualised volatility of 32%. Roughly how big is a typical daily move?",
-   "takeaway": "Divide annual volatility by 16, the square root of about 256 trading days, to get the typical daily move: 32% becomes about 2%.",
-   "a": "About 2%. Volatility scales with the square root of time, not with time itself, because daily moves are close to independent and their variances add up while standard deviations do not. A year has about 252 trading days, and the square root of 252 is about 15.9, so traders round it to 16 and call this the rule of 16. Dividing 32% by 16 gives a typical daily move, one standard deviation, of about 2%. On a £50 share that is about £1 a day, and roughly two days in three should see a move smaller than that. The rule works in reverse too: a market that is moving about 1% a day is realising about 16% annualised volatility. Dividing by 252 instead, which gives about 0.13%, is the classic mistake, because it treats volatility as if it grew in a straight line with time. The same square-root logic gives a monthly move of about 32% divided by the square root of 12, roughly 9%.",
-   "diagram": "formula([('Annual vol\\n32%', 'blue'), '÷', ('√252, about\\n16', 'amber')], ('Daily move\\nabout 2%', 'green'), title='The rule of 16')",
+   "q": "A share has annualised volatility of 32%. What is a typical one-week move, and when does scaling volatility by the square root of time mislead?",
+   "takeaway": "Variances add over time, so volatility scales with √time: 32% ÷ 16 = 2% a day, × √5 ≈ 4.5% a week. It misleads when returns trend, mean-revert, cluster or jump.",
+   "a": "About 4.5%. If each day's return is roughly independent of the last, variances add up over time, so standard deviations, the square root of variance, grow with the square root of time. A year has about 252 trading days and √252 is close to 16, so a one-day move is about 32% ÷ 16 = 2%, the rule of 16. A week of five trading days is 2% × √5, or 32% × √(5/252), about 4.5%; a month is roughly 32% ÷ √12, about 9%. The classic mistakes are dividing by 52, giving 0.6%, which treats volatility as if it grew in a straight line with time, and multiplying the daily 2% by five, giving 10%, which adds standard deviations instead of variances. The scaling is a convention, and it misleads when its assumption fails. If returns trend, so that up days tend to follow up days, moves over longer horizons are bigger than the scaled number; if they mean-revert, smaller. Volatility also clusters, so turbulent weeks and calm weeks alternate rather than each carrying the average. And single events such as results or a central bank decision put a large share of a period's variance into one day, which is why option traders build up volatility day by day, giving event days extra weight, rather than spreading it evenly.",
+   "points": [
+    "Variances add, so volatility scales with √time: 2% a day × √5 ≈ 4.5% a week.",
+    "Dividing by 52 gives 0.6%; 2% × 5 = 10% adds standard deviations.",
+    "Breaks down with trends, mean reversion, volatility clustering and event days."
+   ],
    "choices": [
-    "About 0.13%",
-    "About 9.2%",
+    "About 0.6%",
     "About 2%",
-    "About 8%"
+    "About 4.5%",
+    "About 10%"
    ],
    "answer": 2,
-   "points": [
-    "Volatility scales with the square root of time; √252 is about 15.9, rounded to 16.",
-    "One standard deviation daily move: 32% ÷ 16 = 2%.",
-    "Dividing by 252 is the classic mistake."
-   ]
+   "diagram": "formula([('Daily move\\n32% ÷ 16 = 2%', 'blue'), '×', ('√5 trading days\\n≈ 2.24', 'amber')], ('Weekly move\\nabout 4.5%', 'green'), title='SCALING VOLATILITY WITH √TIME')"
   },
   {
    "id": "stvol.04",
    "q": "Why is implied volatility usually higher than the volatility that is later realised?",
    "takeaway": "Option sellers demand a premium for bearing crash risk, so implied volatility on average exceeds realised, which is the variance risk premium.",
-   "a": "Over long periods, implied volatility on major equity indices has more often than not been above the volatility that then occurred. The gap is called the volatility, or variance, risk premium, and it exists for the same reason insurance premiums exceed average claims. Investors with large portfolios want protection against crashes and are willing to overpay for put options, which pay out when prices fall. Sellers of those options take on the risk of rare but very large losses, so they demand compensation, and dealers who end up short options need paying for the capital and hedging costs. The premium is not free money. It is earned in small amounts most of the time and given back, often with interest, when markets fall sharply and realised volatility jumps far above what was implied. That is why systematic volatility selling looks excellent in calm years and can lose several years of gains in a few days. A trader quoting the premium should therefore always talk about it alongside the tail risk that pays for it.",
+   "a": "Over long periods, implied volatility on major equity indices has more often than not been above the volatility that then occurred. The gap is called the volatility, or variance, risk premium, and it exists for the same reason insurance premiums exceed average claims. Investors with large portfolios want protection against crashes and are willing to overpay for put options, which pay out when prices fall. Sellers of those options take on the risk of rare but very large losses, which tend to arrive just when the rest of their portfolio is also falling, so they demand compensation, and dealers who end up short options need paying for the capital and hedging costs. The premium is largest in index options, the protection investors most want, and much smaller in single-stock options, a gap that dispersion traders try to capture. It is not free money: it is earned in small amounts most of the time and given back, sometimes all at once, when markets fall sharply and realised volatility jumps far above what was implied.",
    "points": [
     "Like insurance, implied usually exceeds realised because protection buyers overpay.",
-    "Sellers earn small gains most of the time and give them back in sell-offs.",
-    "Always discuss the premium alongside the tail risk."
+    "Sellers bear losses that arrive when everything else is falling.",
+    "Largest in index options; earned slowly and given back in sell-offs."
    ]
   },
   {
    "id": "stvol.05",
    "q": "How can you read the size of move the options market expects from an upcoming event, such as an earnings announcement?",
    "takeaway": "An at-the-money straddle's price is roughly the expected size of the move, so a £6 straddle on a £100 share implies a move of about 6% either way.",
-   "a": "A straddle is a call and a put with the same strike and expiry, usually struck at the money, meaning at the current price. It pays out the distance the price ends up from the strike in either direction, so its cost is roughly the market's estimate of the average size of the move, whichever way it goes. If a share trades at £100 and the straddle expiring just after results costs £6, the market is pricing a move of about 6% either way. A trader who expects a 10% move would buy the straddle; one who expects a non-event would sell it. Implied volatility on options covering an event typically climbs as it approaches, because one day carries an unusually large move, and then collapses once the news is out, which is often called volatility crush. So the buyer of a straddle needs the move to beat what was priced, not simply for a move to happen. Many buyers lose money on correct directional calls for exactly this reason.",
+   "a": "A straddle is a call and a put with the same strike and expiry, usually struck at the money, meaning at the current price. It pays the distance the price ends from the strike in either direction, so its cost is roughly the market's estimate of the average size of the move. If a share trades at £100 and the straddle expiring just after results costs £6, the market is pricing an average move of about 6% either way. Strictly, the straddle prices the average absolute move, which for a normal distribution is about 0.8 times the standard deviation, so £6 is consistent with a one-standard-deviation move of about 7.5%. If the straddle also covers ordinary trading days, part of its price pays for those, so the event's own implied move is a little smaller. A trader who expects a 10% move would buy the straddle; one who expects a non-event would sell it. Implied volatility on options covering an event typically climbs as it approaches and collapses once the news is out, often called volatility crush. So the buyer needs the move to beat what was priced, not simply for a move to happen, which is why many buyers lose money on correct directional calls.",
    "points": [
     "A straddle pays the move in either direction, so its price is the expected move.",
-    "Implied volatility rises into an event and collapses after it.",
-    "The buyer needs the move to beat what was priced."
+    "£6 on £100: about a 6% average move, or 7.5% one standard deviation.",
+    "Implied volatility rises into an event and collapses after it."
    ]
   },
   {
@@ -127,23 +116,15 @@
    ]
   },
   {
-   "id": "stvol.10",
-   "q": "What is gamma scalping, and how does a trader long an option make money from it?",
-   "takeaway": "A delta-hedged long option forces you to buy after falls and sell after rises, locking in small profits each time the price swings.",
-   "a": "Gamma is how fast an option's delta, its sensitivity to the underlying price, changes as the price moves. A trader who owns options, say an at-the-money straddle, is long gamma. Suppose they start delta-neutral, with the option's directional exposure offset by a short position in the underlying. If the price falls, the position's delta turns negative, so to get back to neutral the trader buys some of the underlying at the lower price. If the price then rises, delta turns positive and the trader sells at the higher price. Each round trip buys low and sells high, and these small hedging profits are the scalp. The more the price swings back and forth, the more the trader earns. The catch is theta, the time decay of the options: the straddle loses value every day whether or not the price moves. Gamma scalping therefore makes money only if the price moves enough to pay for the decay, which is another way of saying realised volatility must beat the implied volatility paid.",
-   "diagram": "flow(['Price falls,\\ndelta drops', 'Buy to\\nre-hedge', 'Price rises,\\ndelta climbs', 'Sell at a\\nprofit'], title='One round of gamma scalping')",
-   "points": [
-    "Long gamma: re-hedging means buying after falls and selling after rises.",
-    "More back-and-forth movement means more hedging profit.",
-    "Daily theta must be paid, so realised vol must beat implied."
-   ]
-  },
-  {
    "id": "stvol.11",
    "q": "A delta-hedged position has gamma of 2,000 shares per £1 move and theta of −£4,000 a day. The share moves £3 today. What is the day's P&L?",
    "takeaway": "Hedged P&L is about half times gamma times the move squared, minus the day's time decay: ½ × 2,000 × 3² − £4,000 = £5,000.",
-   "a": "About £5,000 profit. For a delta-hedged option position, the day's P&L is approximately half times gamma times the price move squared, plus theta, which is usually negative for a long option position. This assumes gamma stays roughly constant over the move and ignores other changes in value, such as from a shift in implied volatility. Gamma of 2,000 means the position's delta changes by 2,000 shares for each £1 the price moves. Half of 2,000 times £3 squared, which is 9, gives £9,000 from the move. Time decay costs £4,000, leaving £5,000. The move is squared, so a £3 fall earns the same as a £3 rise. Leaving out the half gives £14,000, ignoring theta gives £9,000 and forgetting to square the move gives a £1,000 loss. The breakeven move is where the gamma gain equals the decay: half of 2,000 times the move squared equals £4,000, so the move must be £2. On a £100 share that is 2% a day, which by the rule of 16 is about 32% annualised, roughly the implied volatility the trader paid. Moves bigger than £2 make money; smaller ones lose it.",
-   "diagram": "waterfall(('Gamma\\ngain', 9000), [('Theta\\ndecay', -4000, 'amber')], ('Net\\nP&L', 5000), title='One day of a hedged long option, £')",
+   "a": "About £5,000 profit. For a delta-hedged option position, the day's P&L is approximately half times gamma times the price move squared, plus theta, which is usually negative for a long option position. Gamma of 2,000 means the position's delta grows by 2,000 shares for each £1 the price moves, so over a £3 move it builds steadily from zero to 6,000 shares. On average the position held 3,000 shares' worth of exposure, earning 3,000 × £3 = £9,000, which is the formula: ½ × 2,000 × 3² = £9,000. Time decay costs £4,000, leaving £5,000. This assumes gamma stays roughly constant over the move and ignores other changes in value, such as a shift in implied volatility. The move is squared, so a £3 fall earns the same as a £3 rise. Leaving out the half gives £14,000, ignoring theta gives £9,000 and forgetting to square the move gives a £1,000 loss. The breakeven move is where the gamma gain equals the decay: ½ × 2,000 × move² = £4,000, so the move must be £2. On a £100 share that is 2% a day, which by the rule of 16 is about 32% annualised, roughly the implied volatility the trader paid. Bigger moves make money; smaller ones lose it.",
+   "points": [
+    "Average delta 3,000 shares × £3 = £9,000, which is ½ × 2,000 × 3².",
+    "Less £4,000 of theta: £5,000, if gamma holds roughly steady.",
+    "Breakeven move £2, or 2% a day on £100: about 32% annualised."
+   ],
    "choices": [
     "£5,000 profit",
     "£14,000 profit",
@@ -151,11 +132,7 @@
     "£1,000 loss"
    ],
    "answer": 0,
-   "points": [
-    "Gamma gain ½ × 2,000 × 3² = £9,000, if gamma holds steady; less £4,000 theta = £5,000.",
-    "Breakeven move is £2, or 2% daily, about 32% annualised: the implied vol paid.",
-    "The move is squared, so direction does not matter."
-   ]
+   "diagram": "waterfall(('Gamma\\ngain', 9000), [('Theta\\ndecay', -4000, 'amber')], ('Net\\nP&L', 5000), title='One day of a hedged long option, £')"
   },
   {
    "id": "stvol.12",
@@ -224,9 +201,13 @@
   {
    "id": "stvol.17",
    "q": "A variance swap has a vega notional of £100,000 and a strike of 20. Realised volatility comes in at 25%. What does the buyer receive?",
-   "takeaway": "A variance swap pays on volatility squared, so the buyer gains more on a rise than they lose on an equal fall: here £562,500 against £500,000 for a volatility swap.",
+   "takeaway": "A variance swap pays on volatility squared: £2,500 per variance point × (25² − 20²) = £562,500, more than the £500,000 a volatility swap would pay.",
    "a": "£562,500. A variance swap pays the difference between realised variance and the strike variance, where variance is volatility squared, quoted in volatility points. Size is usually agreed as a vega notional, the approximate gain per volatility point near the strike, and converted into a variance notional by dividing by twice the strike: £100,000 divided by 40 is £2,500 per variance point. Realised variance is 25 squared, 625, and the strike variance is 20 squared, 400, so the payoff is £2,500 times 225, or £562,500. A volatility swap with the same vega notional pays linearly: £100,000 times 5 points, £500,000. The table shows the difference: a variance swap gains more than a volatility swap when realised volatility is high and loses less when it is low, because squaring makes the payoff convex. Forgetting the factor of two gives £1,125,000, quoting the volatility swap gives £500,000 and squaring the 5-point difference instead of each volatility gives £62,500. That convexity is why variance swap strikes sit above volatility swap strikes.",
-   "diagram": "table(['Realised vol', 'Variance swap', 'Volatility swap'], [['15%', '−£437,500', '−£500,000'], ['20%', '£0', '£0'], ['25%', '+£562,500', '+£500,000'], ['30%', '+£1,250,000', '+£1,000,000']], title='£100k vega notional, strike 20', widths=[120, 160, 160])",
+   "points": [
+    "Variance notional = £100,000 ÷ (2 × 20) = £2,500 per variance point.",
+    "Payoff = £2,500 × (25² − 20²) = £562,500.",
+    "Squaring makes the payoff convex, so it beats a vol swap at both extremes."
+   ],
    "choices": [
     "£500,000",
     "£562,500",
@@ -234,11 +215,7 @@
     "£62,500"
    ],
    "answer": 1,
-   "points": [
-    "Variance notional = £100,000 ÷ (2 × 20) = £2,500 per variance point.",
-    "Payoff = £2,500 × (25² − 20²) = £562,500.",
-    "Squaring makes the payoff convex, so it beats a vol swap at both extremes."
-   ]
+   "diagram": "table(['Realised vol', 'Variance swap', 'Volatility swap'], [['15%', '−£437,500', '−£500,000'], ['20%', '£0', '£0'], ['25%', '+£562,500', '+£500,000'], ['30%', '+£1,250,000', '+£1,000,000']], title='£100k vega notional, strike 20', widths=[120, 160, 160])"
   },
   {
    "id": "stvol.18",
