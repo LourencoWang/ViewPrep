@@ -272,6 +272,28 @@ def sync_app_css(path="index.html"):
         open(path, "w", encoding="utf-8").write(new)
 
 
+def sync_counts(paths, n_cards, n_topics, n_written):
+    """Stamp the real content counts into every page that quotes them, so no page
+    can keep advertising a number the data no longer has. Only numbers followed by
+    the words that name them are touched (never a figure inside card text)."""
+    cards = f"{n_cards:,}"
+    pats = [
+        (re.compile(r"(?<![£$€\d,.])\d{1,2},\d{3}(?=(?: free)?(?: finance)?(?: interview)? (?:cards|flashcards|questions)\b)"), cards),
+        (re.compile(r"(?<=all )\d+(?= topics\b)"), str(n_topics)),
+        (re.compile(r"(?<=across )\d+(?= topics\b)"), str(n_topics)),
+        (re.compile(r"\d+(?= topics in all\b)"), str(n_topics)),
+        (re.compile(r'(?<=data-count="cards">)[\d,]+'), cards),
+        (re.compile(r'(?<=data-count="topics">)[\d,]+'), str(n_topics)),
+        (re.compile(r'(?<=data-count="written">)[\d,]+'), f"{n_written:,}"),
+    ]
+    for path in paths:
+        if not os.path.exists(path) or not path.endswith(".html"): continue
+        s = open(path, encoding="utf-8").read()
+        new = s
+        for rx, val in pats: new = rx.sub(val, new)
+        if new != s: open(path, "w", encoding="utf-8").write(new)
+
+
 def scope_diagram(svg, uid):
     """Confine a diagram's own <style> rules to that diagram.
 
@@ -946,6 +968,8 @@ def main():
 
     sync_app_css()
     bandify_all()
+    n_written = sum(len(v) for v in testbank.values())
+    sync_counts(written + ["index.html", "404.html"], sum(len(d["cards"]) for d in decks), len(decks), n_written)
 
     total_cards = sum(len(d["cards"]) for d in decks)
     total_kb = sum(os.path.getsize(p) for p in written) / 1024

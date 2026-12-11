@@ -2285,6 +2285,71 @@ html,body{overflow-x:clip;}
 
   var progress = loadProgress();
 
+  // --- Content versions and the card map -------------------------------------------
+  // Saved history is keyed by deck and card position. When the curriculum is edited,
+  // cards can be retired, merged, reordered or moved, so cardmap.json lists, for every
+  // deck whose layout changed, where each old position now lives: a new position, a
+  // "deck:position" in another deck, or null when the question was retired or replaced
+  // by one with a different learning objective (that history deliberately does not
+  // carry over). Local data is translated once; synced rows carry their own version
+  // (see encodeIdx), so they are translated on every read and never rewritten in bulk.
+  var CONTENT_V_KEY = 'vp-content-v';
+  var CARDMAP = { version: 1, maps: {} };
+  var IDX_BAND = 100000;
+  function encodeIdx(i){ return (CARDMAP.version - 1) * IDX_BAND + i; }
+  function decodeIdx(n){ return { v: Math.floor(n / IDX_BAND) + 1, i: n % IDX_BAND }; }
+  // Follow one saved position from content version v to the current one.
+  function mapRef(kind, deckId, idx, v){
+    for (var k = v + 1; k <= CARDMAP.version; k++) {
+      var step = CARDMAP.maps[String(k)];
+      var m = step && step[kind] && step[kind][deckId];
+      if (!m) { continue; }
+      if (idx >= m.length) { return null; }
+      var r = m[idx];
+      if (r === null || r === undefined) { return null; }
+      if (typeof r === 'string') { var cut = r.lastIndexOf(':'); deckId = r.slice(0, cut); idx = parseInt(r.slice(cut + 1), 10); }
+      else { idx = r; }
+    }
+    return { d: deckId, i: idx };
+  }
+  // Translate a {deck: {position: value}} store. When two old entries land on the same
+  // card, the one reviewed most recently wins.
+  function remapStore(store, kind, v){
+    var out = {};
+    Object.keys(store || {}).forEach(function(deckId){
+      Object.keys(store[deckId] || {}).forEach(function(k){
+        var to = mapRef(kind, deckId, parseInt(k, 10), v);
+        if (!to) { return; }
+        var val = store[deckId][k];
+        out[to.d] = out[to.d] || {};
+        var had = out[to.d][to.i];
+        if (had && had.last && val && val.last && had.last > val.last) { return; }
+        out[to.d][to.i] = val;
+      });
+    });
+    return out;
+  }
+  function hasAnySaved(){
+    try { return !!(localStorage.getItem(PROGRESS_KEY) || localStorage.getItem('vp-starred-v1') || localStorage.getItem('flashprep_testanswers_v1')); }
+    catch(e){ return false; }
+  }
+  // Runs once per browser per content version, before anything reads the stores.
+  function migrateLocal(){
+    var from = 1;
+    try { from = parseInt(localStorage.getItem(CONTENT_V_KEY) || (hasAnySaved() ? '1' : String(CARDMAP.version)), 10) || 1; } catch(e){ return; }
+    if (from < CARDMAP.version) {
+      progress = remapStore(progress, 'cards', from); saveProgress(progress);
+      starred = remapStore(starred, 'cards', from);
+      try { localStorage.setItem(STAR_KEY, JSON.stringify(starred)); } catch(e){}
+      answers = remapStore(answers, 'tests', from); saveAnswers(answers);
+    }
+    try { localStorage.setItem(CONTENT_V_KEY, String(CARDMAP.version)); } catch(e){}
+  }
+  var cardmapReady = fetch('cardmap.json')
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(m){ if (m && m.version) { CARDMAP = m; } })
+    .catch(function(){ /* no map: treat content as unchanged */ });
+
   // --- remote (Supabase) progress sync, active only while signed in ---
   function loadRemoteProgress(userId){
     if (!sb) return Promise.resolve(null);
@@ -2297,14 +2362,20 @@ html,body{overflow-x:clip;}
         res.data.forEach(function(row){
           // Skip rows written by the old v1 schema, which have no scheduling data.
           if (row.due_at === null || row.due_at === undefined) { return; }
-          p[row.deck_id] = p[row.deck_id] || {};
-          p[row.deck_id][row.card_index] = {
+          var at = decodeIdx(row.card_index);
+          var to = mapRef('cards', row.deck_id, at.i, at.v);
+          if (!to) { return; } // retired card: the row stays, it just is not shown
+          var val = {
             reps: row.reps || 0,
             ef: row.ef || 2.5,
             interval: row.interval_days || 0,
             due: row.due_at,
             last: row.last_reviewed_at || null
           };
+          p[to.d] = p[to.d] || {};
+          var had = p[to.d][to.i];
+          if (had && had.last && val.last && had.last > val.last) { return; }
+          p[to.d][to.i] = val;
         });
         return p;
       })
@@ -2323,7 +2394,7 @@ html,body{overflow-x:clip;}
   function upsertRemoteProgress(userId, deckId, cardIndex, cardState){
     if (!sb) return Promise.resolve();
     return sb.from('progress').upsert({
-      user_id: userId, deck_id: deckId, card_index: cardIndex,
+      user_id: userId, deck_id: deckId, card_index: encodeIdx(cardIndex),
       reps: cardState.reps, ef: cardState.ef, interval_days: cardState.interval,
       due_at: cardState.due, last_reviewed_at: cardState.last,
       updated_at: new Date().toISOString()
@@ -2848,7 +2919,7 @@ html,body{overflow-x:clip;}
     // A session can also arrive without the form being submitted (e.g. a restored
     // session on load), so make sure the modal isn't left sitting open.
     if (!els.authOverlay.hidden) { closeAuthModal(); }
-    loadRemoteProgress(user.id).then(function(remote){
+    cardmapReady.then(function(){ return loadRemoteProgress(user.id); }).then(function(remote){
       if (remote === null) { return; } // load failed; keep local progress as-is rather than risk wiping it
       var remoteHasData = Object.keys(remote).length > 0;
       var localHasData = Object.keys(progress).length > 0;
@@ -5500,7 +5571,8 @@ html,body{overflow-x:clip;}
   function fillCounts(){
     var cards = 0;
     decks.forEach(function(d){ cards += d.cards.length; });
-    var n = { cards: cards, topics: decks.length, written: decks.length * 5, careers: TRACKS.length };
+    // The written-question count is stamped into the page by the build (from testbank.json).
+    var n = { cards: cards, topics: decks.length, careers: TRACKS.length };
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(e){
       var v = n[e.getAttribute('data-count')];
       if (v != null) { e.textContent = v.toLocaleString('en-GB'); }
@@ -5607,12 +5679,14 @@ html,body{overflow-x:clip;}
 
   function init(){
     els.deckGrid.innerHTML = '<p style="color:var(--ink-soft);padding:.5rem 0;">Loading topics&hellip;</p>';
-    fetch('decks.json')
-      .then(function(res){
+    Promise.all([fetch('decks.json'), cardmapReady])
+      .then(function(rs){
+        var res = rs[0];
         if(!res.ok){ throw new Error('HTTP ' + res.status); }
         return res.json();
       })
       .then(function(data){
+        migrateLocal();
         decks = data;
         var saved = null;
         try { saved = localStorage.getItem(TRACK_KEY); } catch(e){}

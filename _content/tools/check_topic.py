@@ -41,53 +41,59 @@ if not QUIZ and T.get('level') not in LEVELS: E(f'level must be one of {sorted(L
 if len(T.get('tag', '')) > 20: W('tag longer than 20 chars')
 if len(T.get('description', '')) > 130: W(f'description is {len(T.get("description",""))} chars (aim <= 110)')
 iw = len(T.get('intro', '').split())
-if not 60 <= iw <= 160: W(f'intro is {iw} words (aim 80-130)')
+if not 50 <= iw <= 240: W(f'intro is {iw} words (aim 70-200)')
 cards = T.get('cards', [])
 if QUIZ:
-    if not 12 <= len(cards) <= 16: E(f'{len(cards)} questions (quick maths sets have 12-16)')
+    if not 8 <= len(cards) <= 18: E(f'{len(cards)} questions (quick maths sets have 8-18)')
     for i, c in enumerate(cards, 1):
         if 'choices' not in c: E(f'card {i}: every quick maths question must be multiple choice')
-elif not 15 <= len(cards) <= 24: E(f'{len(cards)} cards (must be 15-24, aim ~20)')
+elif not 6 <= len(cards) <= 50: E(f'{len(cards)} cards (a topic has 6-50; size it to what the topic deserves, no quota)')
 
 def text_checks(where, s):
     if re.search(FIRMS, s): E(f'{where}: names a real or old invented company: {re.search(FIRMS, s).group(0)!r}')
     for m in re.finditer(r'\b([A-Z][a-z]+(?: [A-Z][a-z]+)?) (Ltd|plc|PLC|Inc|Holdings|Group|LLP|Partners)\b', s):
         if m.group(0) not in ROLE_OK: E(f'{where}: looks like a company name: {m.group(0)!r}')
     if '!' in s: W(f'{where}: exclamation mark')
-    if re.search(r'\b(modeling|amortization|organization|favor|color)\b', s): W(f'{where}: American spelling')
+    if re.search(r'\b(modeling|amortization|organization|favor|color|analyze|recognize|capitalize)\b', s): W(f'{where}: American spelling')
+    m = re.search(r"\b(crucial(ly)?|plays? a (vital|key|crucial) role|it is (important|worth) (to note|noting)|in summary|ultimately,|in today's|delve|navigat(e|ing) the|landscape|robust|seamless(ly)?|leverag(e|es|ing) (its|their) )", s, re.I)
+    if m: W(f'{where}: filler phrasing {m.group(0)!r}')
 
-seen = set(); n_diag = 0; n_mcq = 0
+seen = set(); n_diag = 0; n_mcq = 0; ids_seen = set()
 svgs = []
 for i, c in enumerate(cards, 1):
     w = f'card {i}'
     for k in ('q', 'takeaway', 'a'):
         if not isinstance(c.get(k), str) or not c[k].strip(): E(f'{w}: missing {k}')
-    extra = set(c) - {'q', 'takeaway', 'a', 'diagram', 'choices', 'answer', 'points'}
+    extra = set(c) - {'id', 'q', 'takeaway', 'a', 'diagram', 'choices', 'answer', 'points', 'image'}
+    cid = c.get('id', '')
+    if not re.fullmatch(r'[a-z0-9]+\.(\d{2}|n\d+)', str(cid)): E(f'{w}: id {cid!r} must be an original id like deck.07 or a new one like deck.n3')
+    elif cid in ids_seen: E(f'{w}: duplicate id {cid}')
+    ids_seen.add(cid)
     if extra: E(f'{w}: unknown fields {sorted(extra)}')
     q, t, a = c.get('q', ''), c.get('takeaway', ''), c.get('a', '')
     if len(q) > 240: E(f'{w}: question is {len(q)} chars (max ~200)')
     elif len(q) > 200: W(f'{w}: question is {len(q)} chars (aim <= 200)')
     if len(t) > 190: E(f'{w}: takeaway is {len(t)} chars (max ~170)')
     aw = len(a.split())
-    if aw < 60: E(f'{w}: answer only {aw} words (aim 90-190)')
-    elif aw > 230: E(f'{w}: answer is {aw} words (max ~190)')
-    elif not 80 <= aw <= 200: W(f'{w}: answer is {aw} words (aim 90-190)')
+    if aw < 20: E(f'{w}: full explanation only {aw} words (min 20)')
+    elif aw > 280: E(f'{w}: full explanation is {aw} words (max ~250)')
+    elif aw > 250: W(f'{w}: full explanation is {aw} words (aim to stay under 250)')
     if re.match(r'^(Your (MD|VP|associate|boss)|In a meeting|On a call|Before a)', q): E(f'{w}: scene-setting in the question')
     key = re.sub(r'\W+', ' ', q.lower()).strip()
     if key in seen: E(f'{w}: duplicate question')
     seen.add(key)
     for k in ('q', 'takeaway', 'a'): text_checks(f'{w} {k}', c.get(k, ''))
     pts = c.get('points')
-    if pts is None:
-        (E if '--points' in sys.argv else W)(f'{w}: no short points yet')
-    elif not (isinstance(pts, list) and 2 <= len(pts) <= 3 and all(isinstance(x, str) and x.strip() for x in pts)):
-        E(f'{w}: points must be 2-3 non-empty strings')
+    if pts is None or pts == []:
+        pass   # optional: only where distinct, sayable points add something
+    elif not (isinstance(pts, list) and 1 <= len(pts) <= 4 and all(isinstance(x, str) and x.strip() for x in pts)):
+        E(f'{w}: points must be 1-4 non-empty strings (or omitted)')
     else:
         for x in pts:
             text_checks(f'{w} point', x)
             if len(x.split()) > 22: E(f'{w}: a point is {len(x.split())} words (max 20)')
         tw = sum(len(x.split()) for x in pts)
-        if tw > 50: E(f'{w}: points total {tw} words (max 45)')
+        if tw > 65: E(f'{w}: points total {tw} words (max 60)')
         if any(x.strip() == t.strip() for x in pts): E(f'{w}: a point repeats the takeaway')
     if 'choices' in c or 'answer' in c:
         n_mcq += 1
@@ -106,13 +112,21 @@ for i, c in enumerate(cards, 1):
             E(f'{w}: diagram does not render: {type(ex).__name__}: {ex}')
 if cards:
     share = n_diag / len(cards)
-    if share < .3 and not QUIZ: W(f'only {n_diag}/{len(cards)} cards have a diagram (aim 40-60%)')
+    if share < .2 and not QUIZ: W(f'only {n_diag}/{len(cards)} cards have a diagram (use them where a picture genuinely helps)')
     if share > .75 and not QUIZ: W(f'{n_diag}/{len(cards)} cards have a diagram; keep them to where they help')
 
 ans = [c['answer'] for c in cards if isinstance(c.get('answer'), int)]
 if len(ans) >= 3 and len(set(ans)) == 1: E(f'every multiple-choice answer is option {ans[0]}: vary the position of the right answer')
 tests = T.get('test', [])
-if not QUIZ and len(tests) != 5: E(f'test must have exactly 5 questions (has {len(tests)})')
+if not QUIZ and not 3 <= len(tests) <= 7: E(f'test must have 3-7 written questions (has {len(tests)})')
+tids = set()
+for j, tq in enumerate(tests, 1):
+    tid = tq.get('id', '')
+    if not re.fullmatch(r'[a-z0-9]+\.(t\d+|tn\d+)', str(tid)): E(f'test {j}: id {tid!r} must be like deck.t2 (original) or deck.tn1 (new)')
+    elif tid in tids: E(f'test {j}: duplicate id')
+    tids.add(tid)
+    extra = set(tq) - {'id', 'q', 'a', 'key', 'ideas'}
+    if extra: E(f'test {j}: unknown fields {sorted(extra)}')
 for j, tq in enumerate(tests, 1):
     w = f'test {j}'
     if not tq.get('q') or not tq.get('a'): E(f'{w}: needs q and a')
