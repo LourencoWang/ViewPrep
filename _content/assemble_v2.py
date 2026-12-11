@@ -136,33 +136,68 @@ ess['competency'] = {'id': CP['id'], 'title': CP['title'], 'label': CP['label'],
 json.dump(ess, open(f'{REPO}/essentials.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print(len(ess) - 1, 'essential sets,', sum(len(v['steps']) for k, v in ess.items() if k != 'competency'), 'cards;', len(cp_steps), 'shared competency questions')
 
-# Card map: where each card and written question of the original content now
-# lives, so saved progress follows the question rather than its position. Only
-# decks whose layout changed are listed; null means retired or replaced by a
-# question with a different learning objective (its history is not carried over).
+# Card map: saved progress is stored by position, so every published layout of the
+# content is frozen (audit/layouts/v<N>.json: card, written and quick-maths ids in
+# order) and cardmap.json lists, for each step from version k-1 to k, where every
+# position of the older layout now lives: a new position, "deck:position" in another
+# deck, or null when the question was retired or replaced by one with a different
+# learning objective (its history is deliberately not carried over). The app follows
+# the steps in turn, so a browser or synced row from any earlier version lands on the
+# right card. Version 1 is the original content (audit/original.json).
+#
+# A new version is created only when the layout changes. Until that version is live
+# (the cardmap.json on origin/main still names an older one), rebuilding overwrites
+# it rather than stacking unpublished versions.
+import subprocess
+LAYOUTS = f'{V2}/audit/layouts'
+os.makedirs(LAYOUTS, exist_ok=True)
 SNAP = json.load(open(f'{V2}/audit/original.json', encoding='utf-8'))
-twhere = {}
-for did, tq in bank.items():
-    for i, q in enumerate(tq): twhere[q['id']] = (did, i)
-qwhere = {}
-for q in quizzes:
-    for i, x in enumerate(q['questions']): qwhere[x['id']] = (q['id'], i)
-def ref(loc, home):
-    if loc is None: return None
-    return loc[1] if loc[0] == home else loc[0] + ':' + str(loc[1])
-cm_cards, cm_tests = {}, {}
-for did, D in SNAP['decks'].items():
-    m = [ref(where.get(c['id']), did) for c in D['cards']]
-    if m != list(range(len(D['cards']))) or len(by_id.get(did, {'cards': []})['cards']) != len(m): cm_cards[did] = m
-    t = [ref(twhere.get(q['id']), did) for q in D['test']]
-    if t != list(range(len(D['test']))): cm_tests[did] = t
-for qid, Q in SNAP['quizzes'].items():
-    t = [ref(qwhere.get(q['id']), qid) for q in Q['questions']]
-    if t != list(range(len(Q['questions']))): cm_tests[qid] = t
-CONTENT_VERSION = 2 if (cm_cards or cm_tests) else 1
-cardmap = {'version': CONTENT_VERSION, 'maps': {'2': {'cards': cm_cards, 'tests': cm_tests}} if CONTENT_VERSION == 2 else {}}
+def layout_of(deck_list, bank_map, quiz_list):
+    tests = {did: [q['id'] for q in tq] for did, tq in bank_map.items()}
+    tests.update({q['id']: [x['id'] for x in q['questions']] for q in quiz_list})
+    return {'cards': {d['id']: [c['id'] for c in d['cards']] for d in deck_list}, 'tests': tests}
+v1 = {'cards': {did: [c['id'] for c in D['cards']] for did, D in SNAP['decks'].items()},
+      'tests': {**{did: [q['id'] for q in D['test']] for did, D in SNAP['decks'].items()},
+                **{qid: [q['id'] for q in Q['questions']] for qid, Q in SNAP['quizzes'].items()}}}
+layouts = {1: v1}
+for fn in os.listdir(LAYOUTS):
+    if fn.startswith('v') and fn.endswith('.json'):
+        layouts[int(fn[1:-5])] = json.load(open(f'{LAYOUTS}/{fn}', encoding='utf-8'))
+assert sorted(layouts) == list(range(1, len(layouts) + 1)), ('gap in frozen layouts', sorted(layouts))
+current = layout_of(decks, bank, quizzes)
+newest = max(layouts)
+def published_version():
+    try:
+        out = subprocess.run(['git', '-C', REPO, 'show', 'origin/main:cardmap.json'], capture_output=True, text=True, timeout=20)
+        return json.loads(out.stdout).get('version', 1) if out.returncode == 0 else None
+    except Exception:
+        return None
+if current != layouts[newest]:
+    live = published_version()
+    # Overwrite the newest version only when it is provably unpublished; otherwise add one.
+    version = newest if (newest > 1 and live is not None and live < newest) else newest + 1
+    layouts[version] = current
+    json.dump(current, open(f'{LAYOUTS}/v{version}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+else:
+    version = newest
+def step_map(old, new):
+    cwhere = {cid: (did, i) for did, ids in new['cards'].items() for i, cid in enumerate(ids)}
+    twhere = {qid: (did, i) for did, ids in new['tests'].items() for i, qid in enumerate(ids)}
+    def ref(loc, home):
+        if loc is None: return None
+        return loc[1] if loc[0] == home else loc[0] + ':' + str(loc[1])
+    cm_cards, cm_tests = {}, {}
+    for did, ids in old['cards'].items():
+        m = [ref(cwhere.get(c), did) for c in ids]
+        if m != list(range(len(ids))) or len(new['cards'].get(did, [])) != len(m): cm_cards[did] = m
+    for did, ids in old['tests'].items():
+        t = [ref(twhere.get(q), did) for q in ids]
+        if t != list(range(len(ids))): cm_tests[did] = t
+    return {'cards': cm_cards, 'tests': cm_tests}
+maps = {str(k): step_map(layouts[k - 1], layouts[k]) for k in range(2, version + 1)}
+cardmap = {'version': version, 'maps': maps}
 json.dump(cardmap, open(f'{REPO}/cardmap.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('card map: version', CONTENT_VERSION, len(cm_cards), 'decks remapped,', len(cm_tests), 'written/quick-maths sets remapped')
+print('card map: version', version, '; '.join(f'step {k}: {len(m["cards"])} decks, {len(m["tests"])} written/quick-maths sets remapped' for k, m in maps.items()))
 print(sum(len(v) for v in chains.values()), 'interview drills,', sum(len(c['steps']) for v in chains.values() for c in v), 'steps')
 
 # Case studies: one per track, rendered as static pages by build_pages.py.

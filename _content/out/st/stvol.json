@@ -3,7 +3,7 @@
  "tag": "Volatility trading",
  "name": "Volatility trading",
  "description": "Implied and realised volatility, smile and skew, term structure, variance swaps and gamma scalping.",
- "intro": "Volatility, usually quoted as the annualised standard deviation of returns, sets much of an option's price. Buy an option and hedge away its exposure to direction by trading the underlying, and what is left is mostly a position in volatility: it makes money if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. That is why volatility desks treat the size of future moves as something to buy and sell in its own right, with its own supply, demand and risk premium, serving clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. Interviews for derivatives desks test whether you can move beyond option definitions to that reasoning. This deck covers implied and realised volatility, scaling volatility with time, the risk premium, event moves, the smile and equity skew, risk reversals and butterflies, the term structure, the gamma-versus-theta P&L of a hedged option, selling volatility and its tail risk, vega by expiry, volatility indices and futures, variance swaps, dispersion and how to express a view. It assumes the options deck, including the Greeks and gamma scalping.",
+ "intro": "Volatility, usually quoted as the annualised standard deviation of returns, sets much of an option's price. Buy an option and hedge away its exposure to direction by trading the underlying, and what is left is mostly a position in volatility: it makes money if the asset moves more than the option price implied and loses if it moves less, whichever way it goes. That is why volatility desks treat the size of future moves as something to buy and sell in its own right, with its own supply, demand and risk premium, serving clients who want to protect portfolios, earn income from selling options or bet on calm or turbulent markets. Interviews for derivatives desks test whether you can move beyond option definitions to that reasoning. This deck covers implied and realised volatility, the risk premium, event moves, the smile and equity skew, risk reversals and butterflies, the term structure, the gamma-versus-theta P&L of a hedged option, selling volatility and its tail risk, vega by expiry, volatility indices and futures, variance swaps, dispersion and how to express a view. It assumes the options deck, including the Greeks and gamma scalping, and the square-root-of-time rule from the mental maths deck.",
  "track": "st",
  "level": "advanced",
  "cards": [
@@ -18,25 +18,6 @@
     "Implied is a forecast plus a risk premium, so it usually differs from realised.",
     "Buy options when implied looks cheap to expected realised, sell when rich."
    ]
-  },
-  {
-   "id": "stvol.03",
-   "q": "A share has annualised volatility of 32%. What is a typical one-week move, and when does scaling volatility by the square root of time mislead?",
-   "takeaway": "Variances add over time, so volatility scales with √time: 32% ÷ 16 = 2% a day, × √5 ≈ 4.5% a week. It misleads when returns trend, mean-revert, cluster or jump.",
-   "a": "About 4.5%. If each day's return is roughly independent of the last, variances add up over time, so standard deviations, the square root of variance, grow with the square root of time. A year has about 252 trading days and √252 is close to 16, so a one-day move is about 32% ÷ 16 = 2%, the rule of 16. A week of five trading days is 2% × √5, or 32% × √(5/252), about 4.5%; a month is roughly 32% ÷ √12, about 9%. The classic mistakes are dividing by 52, giving 0.6%, which treats volatility as if it grew in a straight line with time, and multiplying the daily 2% by five, giving 10%, which adds standard deviations instead of variances. The scaling is a convention, and it misleads when its assumption fails. If returns trend, so that up days tend to follow up days, moves over longer horizons are bigger than the scaled number; if they mean-revert, smaller. Volatility also clusters, so turbulent weeks and calm weeks alternate rather than each carrying the average. And single events such as results or a central bank decision put a large share of a period's variance into one day, which is why option traders build up volatility day by day, giving event days extra weight, rather than spreading it evenly.",
-   "points": [
-    "Variances add, so volatility scales with √time: 2% a day × √5 ≈ 4.5% a week.",
-    "Dividing by 52 gives 0.6%; 2% × 5 = 10% adds standard deviations.",
-    "Breaks down with trends, mean reversion, volatility clustering and event days."
-   ],
-   "choices": [
-    "About 0.6%",
-    "About 2%",
-    "About 4.5%",
-    "About 10%"
-   ],
-   "answer": 2,
-   "diagram": "formula([('Daily move\\n32% ÷ 16 = 2%', 'blue'), '×', ('√5 trading days\\n≈ 2.24', 'amber')], ('Weekly move\\nabout 4.5%', 'green'), title='SCALING VOLATILITY WITH √TIME')"
   },
   {
    "id": "stvol.04",

@@ -188,16 +188,16 @@
   },
   {
    "id": "stmaths.12",
-   "q": "A share has annual volatility of 24%. Roughly what is a typical daily move, and a typical one-month move?",
+   "q": "A share has annual volatility of 24%. Roughly what is a typical daily and one-month move, and when does scaling by the square root of time mislead?",
    "takeaway": "Scale volatility by the square root of time: divide by 16 for a day (√256) and by about 3.5 for a month (√12), so 24% is about 1.5% a day and 7% a month.",
-   "a": "Volatility, the standard deviation of returns, grows with the square root of time rather than in proportion to it: if daily returns are independent, their variances add, so the standard deviation grows only with the square root of the number of days. That assumes volatility stays roughly stable and each day's return is unrelated to the day before. There are about 252 trading days in a year, which traders round to 256 because its square root is exactly 16. So 24% a year divided by 16 is 1.5% a day. For a month, divide by the square root of 12, about 3.46: 24% becomes about 6.9%, call it 7%. For a week, √52 is about 7.2, giving about 3.3%. The rule runs the other way too: a market moving about 1% a day is realising about 16% a year, and a ten-day risk figure is roughly the one-day figure times √10, about 3.16. To estimate an awkward square root, start from the nearest perfect square and adjust: √x ≈ a + (x − a²) ÷ 2a, so √12 ≈ 3 + 3 ÷ 6 = 3.5, close to the true 3.46. The classic mistake is scaling in proportion, dividing 24% by 252 to get about 0.1% a day. Real returns have fat tails and volatility clusters, so treat these as typical sizes, not limits.",
-   "diagram": "table(['Horizon', 'Divide annual by', '24% a year becomes'], [['Day', '√256 = 16', '1.5%'], ['Week', '√52 ≈ 7.2', '3.3%'], ['Month', '√12 ≈ 3.46', '6.9%'], ['Year', '1', '24%']], widths=[120, 160, 160], title='SCALING VOLATILITY BY THE SQUARE ROOT OF TIME')",
    "points": [
     "Daily: 24% ÷ 16 = 1.5%, using about 256 trading days.",
     "Monthly: 24% ÷ √12 ≈ 24 ÷ 3.46 ≈ 6.9%.",
     "Know √2 ≈ 1.41, √3 ≈ 1.73, √5 ≈ 2.24, √10 ≈ 3.16.",
-    "Assumes stable volatility and independent daily returns."
-   ]
+    "Misleads when returns trend or mean-revert, volatility clusters or events crowd into one day."
+   ],
+   "a": "Volatility, the standard deviation of returns, grows with the square root of time: if daily returns are independent, their variances add, so the standard deviation grows only with the square root of the number of days. There are about 252 trading days in a year, which traders round to 256 because its square root is exactly 16. So 24% a year divided by 16 is 1.5% a day. For a month, divide by the square root of 12, about 3.46: 24% becomes about 6.9%. For a week, √52 is about 7.2, giving about 3.3%, roughly the daily move times √5. The rule runs the other way too: a market moving about 1% a day is realising about 16% a year. To estimate an awkward square root, start from the nearest perfect square and adjust: √x ≈ a + (x − a²) ÷ 2a, so √12 ≈ 3 + 3 ÷ 6 = 3.5, close to the true 3.46. The classic mistakes are scaling in proportion, dividing 24% by 252 to get about 0.1% a day, and multiplying the daily move by the number of days, which adds standard deviations instead of variances. The rule assumes stable volatility and independent days. If returns trend, moves over longer horizons are bigger than the scaled figure; if they mean-revert, smaller. Volatility also clusters, and results or central bank days carry far more than an average day's variance, so option traders weight event days separately. Treat these as typical sizes, not limits.",
+   "diagram": "table(['Horizon', 'Divide annual by', '24% a year becomes'], [['Day', '√256 = 16', '1.5%'], ['Week', '√52 ≈ 7.2', '3.3%'], ['Month', '√12 ≈ 3.46', '6.9%'], ['Year', '1', '24%']], widths=[120, 160, 160], title='SCALING VOLATILITY BY THE SQUARE ROOT OF TIME')"
   },
   {
    "id": "stmaths.21",

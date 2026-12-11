@@ -39,19 +39,19 @@ Supporting files, all in `_content/audit/`:
 
 | Career | Topics | Flashcards | of which multiple choice | Written questions | Quick maths | Interview drills | Essential questions | Case |
 |---|---|---|---|---|---|---|---|---|
-| Investment banking | 19 → 19 | 404 → 375 | 70 → 69 | 95 → 101 | 16 → 16 | 4 → 4 | 100 → 100 | 1 → 1 |
-| Sales and trading | 16 → 16 | 331 → 304 | 58 → 57 | 80 → 86 | 14 → 14 | 0 → 3 | 0 → 81 | 1 → 1 |
-| Private equity | 11 → 11 | 218 → 183 | 27 → 26 | 55 → 58 | 14 → 14 | 4 → 4 | 0 → 55 | 1 → 1 |
-| Private credit | 11 → 11 | 225 → 191 | 34 → 34 | 55 → 59 | 13 → 13 | 4 → 4 | 0 → 53 | 1 → 1 |
-| Hedge funds | 11 → 11 | 222 → 189 | 40 → 39 | 55 → 59 | 14 → 14 | 4 → 4 | 0 → 56 | 1 → 1 |
-| Equity research | 11 → 11 | 221 → 195 | 33 → 34 | 55 → 60 | 14 → 14 | 4 → 4 | 0 → 54 | 1 → 1 |
+| Investment banking | 19 → 19 | 404 → 372 | 70 → 66 | 95 → 101 | 16 → 16 | 4 → 4 | 100 → 100 | 1 → 1 |
+| Sales and trading | 16 → 16 | 331 → 302 | 58 → 55 | 80 → 86 | 14 → 14 | 0 → 3 | 0 → 81 | 1 → 1 |
+| Private equity | 11 → 11 | 218 → 179 | 27 → 26 | 55 → 58 | 14 → 14 | 4 → 4 | 0 → 55 | 1 → 1 |
+| Private credit | 11 → 11 | 225 → 188 | 34 → 32 | 55 → 59 | 13 → 13 | 4 → 4 | 0 → 53 | 1 → 1 |
+| Hedge funds | 11 → 11 | 222 → 188 | 40 → 39 | 55 → 59 | 14 → 14 | 4 → 4 | 0 → 56 | 1 → 1 |
+| Equity research | 11 → 11 | 221 → 193 | 33 → 34 | 55 → 60 | 14 → 14 | 4 → 4 | 0 → 54 | 1 → 1 |
 | Asset management | 10 → 10 | 207 → 181 | 29 → 26 | 50 → 52 | 13 → 13 | 2 → 2 | 0 → 51 | 1 → 1 |
-| Wealth management | 8 → 8 | 172 → 149 | 22 → 20 | 40 → 43 | 13 → 13 | 2 → 2 | 0 → 43 | 1 → 1 |
-| **Total** | **97 → 97** | **2,000 → 1,767** | **313 → 305** | **485 → 518** | **111 → 111** | **24 → 27** | **100 → 493** | **8 → 8** |
+| Wealth management | 8 → 8 | 172 → 147 | 22 → 19 | 40 → 43 | 13 → 13 | 2 → 2 | 0 → 43 | 1 → 1 |
+| **Total** | **97 → 97** | **2,000 → 1,750** | **313 → 297** | **485 → 518** | **111 → 111** | **24 → 27** | **100 → 493** | **8 → 8** |
 
 Other counts:
 - **Drill steps:** 139 → 154.
-- **Cards with diagrams:** 1,062 → 1,047.
+- **Cards with diagrams:** 1,062 → 1,036.
 - **Glossary:** 320 auto-extracted terms → 830 hand-written terms. Of the 319 old anchors, 294 still land on a term; 25 junk fragments were dropped, for example "There", "Profit" and "Oil"..
 - **Shared competency set (new):** 9 questions, shown in the seven non-IB careers.
 - **Topic pages and URLs:** none removed, so no redirects were needed.
@@ -63,30 +63,31 @@ Every count on the site (homepage, about, FAQ, careers pages) is now stamped fro
 
 | Class | Cards | Meaning |
 |---|---|---|
-| KEEP | 1,148 | Unchanged |
-| REFINE | 324 | Same question, tightened wording, answer or numbers |
-| REWRITE | 206 | Same learning objective, new question or answer. 205 kept their id, 1 took a new id. |
-| MERGE | 124 | Folded into another card that now covers both |
+| KEEP | 1,126 | Unchanged |
+| REFINE | 331 | Same question, tightened wording, answer or numbers |
+| REWRITE | 204 | Same learning objective, new question or answer. 203 kept their id, 1 took a new id. |
+| MERGE | 141 | Folded into another card that now covers both |
 | MOVE | 111 | 94 to a topic introduction, 6 to the glossary, 11 to a better-fitting topic |
 | REMOVE | 76 | Duplicates, off-brief or low-value, with nothing lost |
 | REPLACE | 11 | Swapped for a new card on a stronger question |
 | **Total** | **2,000** | One row per original card in `card_audit.csv` |
 
 How the totals reconcile:
-- **Surviving original cards:** 1,148 + 324 + 205 + 11 = 1,688. That is KEEP, REFINE, REWRITE keeping its id, and MOVE to another topic.
+- **Surviving original cards:** 1,126 + 331 + 203 + 11 = 1,671. That is KEEP, REFINE, REWRITE keeping its id, and MOVE to another topic.
 - **New cards:** 79. The audit wrote 84, and 5 were later removed as cross-career duplicates.
-- **Live total:** 1,688 + 79 = 1,767.
+- **Live total:** 1,671 + 79 = 1,750.
+- **Final trim:** after the build reached 1,767, 17 further near-duplicate pairs within a career were merged to bring the total to a round 1,750. Each survivor took over any unique point, number or example from the card it replaced. No essential question, drill or shared competency card was lost.
 
 | Career | KEEP | REFINE | REWRITE | MERGE | MOVE | REMOVE | REPLACE | Total |
 |---|---|---|---|---|---|---|---|---|
-| Investment banking | 274 | 58 | 28 | 20 | 18 | 5 | 1 | 404 |
-| Sales and trading | 202 | 46 | 32 | 19 | 21 | 10 | 1 | 331 |
-| Private equity | 119 | 31 | 22 | 22 | 11 | 9 | 4 | 218 |
-| Private credit | 130 | 28 | 26 | 16 | 13 | 11 | 1 | 225 |
-| Hedge funds | 112 | 41 | 32 | 14 | 10 | 12 | 1 | 222 |
-| Equity research | 134 | 32 | 20 | 8 | 14 | 12 | 1 | 221 |
+| Investment banking | 269 | 60 | 28 | 23 | 18 | 5 | 1 | 404 |
+| Sales and trading | 200 | 47 | 31 | 21 | 21 | 10 | 1 | 331 |
+| Private equity | 113 | 33 | 22 | 26 | 11 | 9 | 4 | 218 |
+| Private credit | 126 | 29 | 26 | 19 | 13 | 11 | 1 | 225 |
+| Hedge funds | 110 | 42 | 32 | 15 | 10 | 12 | 1 | 222 |
+| Equity research | 132 | 32 | 20 | 10 | 14 | 12 | 1 | 221 |
 | Asset management | 109 | 40 | 20 | 9 | 13 | 14 | 2 | 207 |
-| Wealth management | 68 | 48 | 26 | 16 | 11 | 3 | 0 | 172 |
+| Wealth management | 67 | 48 | 25 | 18 | 11 | 3 | 0 | 172 |
 
 **Written questions (485 original):**
 - KEEP 338, REFINE 95, REWRITE 15, MERGE 1, MOVE 4, REMOVE 3, REPLACE 29.
@@ -241,11 +242,12 @@ All are fixed and covered by new tests.
 
 - **Stable ids.** Every card, written question and quick-maths question has a permanent id (`ibdcf.09`; new cards `ibdcf.n1`), and drills and essentials refer to cards by id.
 - **Card map.**
-  - `cardmap.json` records where each original card and question now sits.
-  - The first time a returning browser loads the new content, its study schedule, stars and written answers are moved to the same question's new position, once.
-  - A version key stops this from repeating.
+  - Every published layout is frozen in `audit/layouts/` (version 1 is the original content; version 2 was the 1,767-card release; version 3 is the 1,750-card release after the final trim).
+  - `cardmap.json` holds one step per version, listing where each position of the older layout now sits. A browser or synced row from any earlier version follows the steps in turn, so it lands on the same question.
+  - The first time a returning browser loads new content, its study schedule, stars and written answers are moved once; a version key stops this from repeating.
+  - `assemble_v2.py` creates a new version only when the layout changes. Until that version is live it overwrites it rather than stacking unpublished versions.
 - **Signed-in users.**
-  - Supabase rows encode the content version in `card_index`: version 2 rows are stored as 100,000 + position. Old rows are translated on read and never rewritten in bulk.
+  - Supabase rows encode the content version in `card_index`: version 2 rows are stored as 100,000 + position and version 3 rows as 200,000 + position. Old rows are translated on read and never rewritten in bulk.
   - Testing found and fixed a race: a signed-in user's progress could be translated twice if it loaded before the local migration. The migration now always runs first.
 - **Changed objectives.**
   - **Retired, merged or replaced cards:** their history is not carried to another card. A merged card tested a narrower point, so marking the surviving card as known would overstate what was learned.
@@ -262,7 +264,7 @@ All are fixed and covered by new tests.
 | `check_records.py --all` | 97/97 topics and 8/8 quick-maths sets have records; 0 errors |
 | `check_glossary.py` | 830 terms; 0 errors, 0 warnings |
 | `assemble_v2.py --strict` | No reference to a retired card from any drill, essentials set or competency set |
-| `build_pages.py` | 196 files, 1,767 cards; site counts stamped from data |
+| `build_pages.py` | 196 files, 1,750 cards; site counts stamped from data |
 | Smoke test (home, learn, practice, written test, reviews, deep links, back button) | Pass, no page errors |
 | Study flow (flip, points, rating, session end, resume, essentials, drill) | Pass, no page errors |
 | Written test flow and marking feedback | Pass |
@@ -273,10 +275,11 @@ All are fixed and covered by new tests.
 | Essentials in every career (row opens the right set; interview plan starts with an essential) | 8 / 8 careers |
 | Shared competency set (shown in non-IB careers, opens, counted in the interview plan) | Pass |
 | Migration, unit (remap, stars, answers, idempotent, fresh browser) | Pass |
-| Migration against the real card map (every original card and question seeded) | 1,688 / 1,688 surviving cards and 561 / 561 answers on the right question; 0 misplaced; idempotent |
+| Migration against the real card map (every original card and question seeded) | 1,671 / 1,671 surviving cards and 561 / 561 answers on the right question; 0 misplaced; idempotent |
+| Migration from the 1,767-card release (every card on that layout seeded, in the browser and as synced rows) | 1,750 / 1,750 cards and 629 / 629 answers on the right question; the 17 trimmed cards drop out; new writes in the version 3 band |
 | Migration, signed-in user (remote rows decoded and mapped, newer row wins, writes in the new band) | Pass, 3 repeat runs |
 | Migration, guest's first sign-in upload | Pass: migrated positions uploaded in the new band |
-| Horizontal overflow, 14 pages at 360, 390, 768 and 1280px | 56 / 56 clean |
+| Horizontal overflow, 14 pages at 360, 390, 768 and 1280px | 56 / 56 clean (rerun after the trim at 320, 390, 1024 and 1440px: 56 / 56) |
 | Accessibility (axe), 6 pages light, 3 dark | All clean |
 
 ## 9. Verification limits and flags
