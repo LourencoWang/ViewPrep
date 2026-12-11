@@ -52,7 +52,7 @@ Supporting files, all in `_content/audit/`:
 Other counts:
 - **Drill steps:** 139 → 154.
 - **Cards with diagrams:** 1,062 → 1,047.
-- **Glossary:** 320 auto-extracted terms → GLOSSARY_COUNT hand-written terms.
+- **Glossary:** 320 auto-extracted terms → 830 hand-written terms. Of the 319 old anchors, 294 still land on a term; 25 junk fragments were dropped, for example "There", "Profit" and "Oil"..
 - **Shared competency set (new):** 9 questions, shown in the seven non-IB careers.
 - **Topic pages and URLs:** none removed, so no redirects were needed.
 - **Archived decks:** unchanged (38).
@@ -255,7 +255,29 @@ All are fixed and covered by new tests.
 
 ## 8. Test results (run on the final build)
 
-RESULTS_TABLE
+| Check | Result |
+|---|---|
+| `check_topic.py` on all 97 topic files | 97 pass. 6 warnings remain, all deliberate: Excel `Sheet!A1` references and a literal "in today's" |
+| `check_topic.py --quiz` on 8 quick-maths sets | 8 pass |
+| `check_records.py --all` | 97/97 topics and 8/8 quick-maths sets have records; 0 errors |
+| `check_glossary.py` | 830 terms; 0 errors, 0 warnings |
+| `assemble_v2.py --strict` | No reference to a retired card from any drill, essentials set or competency set |
+| `build_pages.py` | 196 files, 1,767 cards; site counts stamped from data |
+| Smoke test (home, learn, practice, written test, reviews, deep links, back button) | Pass, no page errors |
+| Study flow (flip, points, rating, session end, resume, essentials, drill) | Pass, no page errors |
+| Written test flow and marking feedback | Pass |
+| Calculators (original suite) | Pass, no errors |
+| Calculators (new suite, including 3,600-input fuzz) | 121 / 121 |
+| Mental maths and market-making suite | 341 / 341 |
+| Mental maths and market-making (new checks) | 16 / 16 |
+| Essentials in every career (row opens the right set; interview plan starts with an essential) | 8 / 8 careers |
+| Shared competency set (shown in non-IB careers, opens, counted in the interview plan) | Pass |
+| Migration, unit (remap, stars, answers, idempotent, fresh browser) | Pass |
+| Migration against the real card map (every original card and question seeded) | 1,688 / 1,688 surviving cards and 561 / 561 answers on the right question; 0 misplaced; idempotent |
+| Migration, signed-in user (remote rows decoded and mapped, newer row wins, writes in the new band) | Pass, 3 repeat runs |
+| Migration, guest's first sign-in upload | Pass: migrated positions uploaded in the new band |
+| Horizontal overflow, 14 pages at 360, 390, 768 and 1280px | 56 / 56 clean |
+| Accessibility (axe), 6 pages light, 3 dark | All clean |
 
 ## 9. Verification limits and flags
 
