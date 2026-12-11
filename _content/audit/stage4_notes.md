@@ -55,3 +55,8 @@
 - hfstrategies.13 fulcrum ~ ibrx.18, pcrecovery.08 (cross-career ok if framed).
 - hfvaluation.11 SOTP ~ erratings.06; hfvaluation.17 bank P/B ~ ibfig, ermultiples.16; hfmacro.09 ~ ermultiples.19.
 - hfstrategies.06 ~ hfrisk.07/.19; hfstrategies.20 ~ hfrisk.18; hfshort.12 ~ hfsizing.13; hfvaluation.10 & hfmodelling.14 ~ hfcatalysts.07-08.
+- VERIFY: ibecm.05 claims "FCA PS26/16 removed the IPO research waiting period and unconnected-analyst requirement from 5 August 2026" - confirm or remove the specific reference.
+- ibdealprocess.12 ~ ibspecial.12-18; ibdcm.22 ~ ibmarkets.09/.11, iblbo.07; ibecm.23 ~ ibevbridge.10.
+- ibdcm.n1/.n2 ~ pedebt.16/.17, pcstructure.10/.11 (cross-career). ibdealprocess.n1/.n3 ~ pesourcing.12, peexits.06.
+- hfsizing.06 = stprob.24 (same 60% even-money Kelly) - change numbers in one.
+- hfperformance.15 ~ hfstrategies.19; hfpitch.n1 ~ hfstrategies.18; hfcatalysts.13/.16 ~ ibspecial.12/.14/.22; hfcatalysts.05 ~ erearnings.03; hfpitch.15 ~ erpitch.13.
