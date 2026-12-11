@@ -18,6 +18,7 @@ import json
 import re
 import legal_pages
 import calculators
+import careers
 import drills
 import market_making
 import cases
@@ -251,7 +252,7 @@ def bandify(page):
 def bandify_all(root="."):
     import glob
     for path in glob.glob(os.path.join(root, "*.html")) + glob.glob(os.path.join(root, "decks", "*.html")) \
-            + glob.glob(os.path.join(root, "cases", "*.html")):
+            + glob.glob(os.path.join(root, "cases", "*.html")) + glob.glob(os.path.join(root, "careers", "*.html")):
         if path in (os.path.join(root, "index.html"),):
             continue
         s = open(path, encoding="utf-8").read()
@@ -494,11 +495,13 @@ def deck_page(deck, all_decks, archived=False):
                 track=None if archived else deck.get("track"), noindex=archived)]
     if archived:
         out.append('  <a class="archive-banner" href="' + SITE + '/#catalog">'
-                   '<span>ViewPrep now focuses on finance careers: investment banking, private equity, '
+                   '<span>ViewPrep now focuses on finance careers: investment banking, sales and trading, private equity, '
                    'private credit, hedge funds, equity research and asset &amp; wealth management.</span>'
                    '<span class="archive-banner-go">Explore career paths &#8594;</span></a>')
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / '
-               f'<a href="{SITE}/{OUT_DIR}/">Topics</a> / {esc(TRACK_NAME[deck["track"]])}</p>')
+               f'<a href="{SITE}/{OUT_DIR}/">Topics</a> / '
+               + (f'<a href="{careers.url(SITE, deck["track"])}">{esc(TRACK_NAME[deck["track"]])}</a></p>'
+                  if deck["track"] in careers.SLUG and not archived else f'{esc(TRACK_NAME[deck["track"]])}</p>'))
     out.append(f"  <h1>{esc(deck['name'])}</h1>")
     out.append(f'  <p class="lede">{esc(deck["intro"])}</p>')
     out.append('  <div class="meta-row">'
@@ -579,8 +582,8 @@ def hub_page(decks):
     total = sum(len(d["cards"]) for d in decks)
     title = "All flashcard decks | ViewPrep"
     desc = (f"All {total} ViewPrep flashcards across {len(decks)} topics covering investment banking, "
-            "private equity, private credit, hedge fund, equity research and wealth management interviews. "
-            "Free, with full answers.")
+            "sales and trading, private equity, private credit, hedge fund, equity research, asset management "
+            "and wealth management interviews. Free, with full answers.")
     canonical = f"{SITE}/{OUT_DIR}/"
 
     out = [head(title, desc, canonical)]
@@ -596,7 +599,7 @@ def hub_page(decks):
 
     for track in TRACK_ORDER:
         ds = [d for d in decks if d["track"] == track]
-        out.append(f'  <h2 class="track" id="{track}">{esc(TRACK_NAME[track])} &middot; {len(ds)} topics</h2>')
+        out.append(f'  <h2 class="track" id="{track}"><a href="{careers.url(SITE, track)}">{esc(TRACK_NAME[track])}</a> &middot; {len(ds)} topics</h2>')
         out.append('  <div class="deck-list">')
         for d in ds:
             out.append(
@@ -641,6 +644,15 @@ def simple_page(slug, title, desc, body, jsonld=None):
     return "\n".join(out)
 
 
+def tool_ld(mod):
+    """Structured data for an interactive tool page: a free web application."""
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": mod.TITLE.split(" | ")[0],
+          "description": mod.DESC, "url": f"{SITE}/{mod.SLUG}", "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any", "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+
+
 def sitemap(decks):
     today = datetime.date.today().isoformat()
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/{OUT_DIR}/", "0.9"),
@@ -650,6 +662,7 @@ def sitemap(decks):
     if case_list:
         urls.append((f"{SITE}/{cases.HUB}", "0.8"))
         urls += [(f"{SITE}/{cases.HUB}{c['id']}.html", "0.7") for c in case_list]
+    urls += [(careers.url(SITE, t), "0.9") for t in TRACK_ORDER]
     urls += [(f"{SITE}/{OUT_DIR}/{d['id']}.html", "0.8") for d in decks]
     # A 404 page carries priority None so it is generated but kept out of the sitemap.
     urls += [(f"{SITE}/{slug}", pri)
@@ -841,6 +854,11 @@ def glossary_page(decks):
     });
   })();
   </script>""")
+    ld = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "ViewPrep finance glossary",
+          "url": canonical, "hasDefinedTerm": [
+              {"@type": "DefinedTerm", "name": terms[k]["term"], "description": terms[k]["definition"],
+               "url": f"{canonical}#{_slug(terms[k]['term'])}"} for k in keys]}
+    out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
     out.append(footer())
     return "\n".join(out)
 
@@ -873,18 +891,28 @@ def main():
         open(slug, "w", encoding="utf-8").write(html)
         written.append(slug)
 
+    os.makedirs(careers.HUB, exist_ok=True)
+    quiz_n = {q.get("track"): len(q.get("questions", [])) for q in json.load(open("quizzes.json", encoding="utf-8"))}
+    case_by_track = {c["track"]: c for c in cases.load()}
+    testbank = json.load(open("testbank.json", encoding="utf-8"))
+    for t in TRACK_ORDER:
+        path = f"{careers.HUB}{careers.SLUG[t]}.html"
+        open(path, "w", encoding="utf-8").write(careers.page(t, decks, case_by_track.get(t), quiz_n.get(t), {
+            "esc": esc, "SITE": SITE, "head": head, "footer": footer, "level_tag": level_tag, "name": TRACK_NAME[t], "testbank": testbank}))
+        written.append(path)
+
     open("glossary.html", "w", encoding="utf-8").write(glossary_page(decks))
     written.append("glossary.html")
 
     calc = [head(calculators.TITLE, calculators.DESC, f"{SITE}/{calculators.SLUG}",
                  section="calculators", extra_css=calculators.CSS),
-            calculators.body(esc, SITE), footer()]
+            calculators.body(esc, SITE), tool_ld(calculators), footer()]
     open(calculators.SLUG, "w", encoding="utf-8").write("\n".join(calc))
     written.append(calculators.SLUG)
 
     for mod, section in ((drills, "mental-maths"), (market_making, "market-making")):
         page = [head(mod.TITLE, mod.DESC, f"{SITE}/{mod.SLUG}", section=section, extra_css=mod.CSS),
-                mod.body(esc, SITE), footer()]
+                mod.body(esc, SITE), tool_ld(mod), footer()]
         open(mod.SLUG, "w", encoding="utf-8").write("\n".join(page))
         written.append(mod.SLUG)
 
