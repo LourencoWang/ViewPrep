@@ -562,38 +562,46 @@ html,body{overflow-x:clip;}
   .reviews .page-head.band{margin-top:0;}
   @media (max-width:640px){ .page-head.band{padding:var(--s-8) 0 var(--s-7);} .home-hero.band{padding-top:var(--s-8);} }
 
-  /* five real cards, fanned, rising from the bottom of the band */
-  .fan{position:relative;height:15rem;margin:var(--s-8) calc(50% - 50vw) 0;overflow:hidden;}
+  /* eight real cards on a slow wheel, turning counter-clockwise: the band shows the top
+     of the wheel. Each card turns about a point --fan-r below its top edge; the
+     staggered delays space the cards 6deg apart, so one sits in the centre at rest and
+     each card leaves past the left edge and re-enters from the right out of view. The
+     radius keeps neighbouring cards from overlapping at any width. */
+  .fan-wrap{position:relative;margin:var(--s-8) calc(50% - 50vw) 0;}
+  .fan{position:relative;height:15rem;overflow:hidden;--fan-r:max(191vw,165rem);--fan-step:3s;}
   .hero-sub{text-wrap:balance;}
-  .fan-card{position:absolute;top:1.5rem;width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
+  .fan-card{position:absolute;top:1.5rem;left:calc(50% - 7.5rem);width:15rem;height:17rem;box-sizing:border-box;padding:var(--s-5);
     display:flex;flex-direction:column;gap:var(--s-3);text-align:left;text-decoration:none;
     border-radius:18px;border:1px solid #262626;background:#161616;color:#FAFAFA;
-    transition:transform .35s cubic-bezier(.3,.7,.2,1);}
+    transform-origin:50% var(--fan-r);
+    animation:fan-turn calc(var(--fan-step) * 8) linear infinite;
+    animation-delay:calc(var(--i) * var(--fan-step) * -1);
+    transition:translate .35s cubic-bezier(.3,.7,.2,1);}
+  @keyframes fan-turn{from{rotate:24deg;}to{rotate:-24deg;}}
   .fc-k{font-size:var(--fs-xs);color:#A3A3A3;line-height:1.35;}
   .fc-q{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.01em;}
   .fc-f{margin-top:auto;font-family:var(--serif);font-style:italic;font-size:1.125rem;color:#A3A3A3;}
-  .fc-1,.fc-3{background:#FFFFFF;color:#0A0A0A;border-color:var(--line);}
-  .fc-1 .fc-k,.fc-3 .fc-k,.fc-1 .fc-f,.fc-3 .fc-f{color:#525252;}
-  .fc-2{background:var(--navy);border-color:var(--navy);}
-  .fc-2 .fc-k,.fc-2 .fc-f{color:#C9D5F0;}
-  .fc-0{left:calc(10% - 7.5rem);transform:translateY(4rem) rotate(-12deg);}
-  .fc-1{left:calc(30% - 7.5rem);transform:translateY(1.25rem) rotate(-6deg);}
-  .fc-2{left:calc(50% - 7.5rem);transform:translateY(0) rotate(0);}
-  .fc-3{left:calc(70% - 7.5rem);transform:translateY(1.25rem) rotate(6deg);}
-  .fc-4{left:calc(90% - 7.5rem);transform:translateY(4rem) rotate(12deg);}
-  @media (hover:hover){
-    .fc-0:hover{transform:translateY(3rem) rotate(-12deg);} .fc-1:hover{transform:translateY(.25rem) rotate(-6deg);}
-    .fc-2:hover{transform:translateY(-1rem);} .fc-3:hover{transform:translateY(.25rem) rotate(6deg);}
-    .fc-4:hover{transform:translateY(3rem) rotate(12deg);}
-  }
+  .fc-light{background:#FFFFFF;color:#0A0A0A;border-color:var(--line);}
+  .fc-light .fc-k,.fc-light .fc-f{color:#525252;}
+  .fc-navy{background:var(--navy);border-color:var(--navy);}
+  .fc-navy .fc-k,.fc-navy .fc-f{color:#C9D5F0;}
+  .fan.is-paused .fan-card,.fan:has(.fan-card:hover) .fan-card{animation-play-state:paused;}
+  @media (hover:hover){ .fan-card:hover{translate:0 -.75rem;} }
+  .fan-toggle{position:absolute;right:var(--s-5);bottom:var(--s-4);z-index:2;width:2.25rem;height:2.25rem;
+    display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;
+    border:1px solid #404040;background:rgba(10,10,10,.8);color:#FAFAFA;}
+  .fan-toggle:hover{background:#262626;}
+  .fan-toggle svg{width:.875rem;height:.875rem;fill:currentColor;}
+  .fan-toggle .ic-play,.fan-toggle[aria-pressed="true"] .ic-pause{display:none;}
+  .fan-toggle[aria-pressed="true"] .ic-play{display:block;}
   @media (max-width:720px){
-    .fan{height:12rem;}
-    .fan-card{width:11.5rem;height:14rem;padding:var(--s-4);}
+    .fan{height:12rem;--fan-r:125rem;}
+    .fan-card{width:11.5rem;height:14rem;padding:var(--s-4);left:calc(50% - 5.75rem);}
     .fc-q{font-size:.9375rem;}
-    .fc-0,.fc-4{display:none;}
-    .fc-1{left:calc(16% - 5.75rem);} .fc-2{left:calc(50% - 5.75rem);} .fc-3{left:calc(84% - 5.75rem);}
+    .fan-toggle{right:var(--s-4);bottom:var(--s-3);}
   }
-  @media (prefers-reduced-motion:reduce){ .fan-card{transition:none;} }
+  /* reduced motion: the wheel stays still as the original fan, with no control */
+  @media (prefers-reduced-motion:reduce){ .fan-card{animation:none;rotate:calc(24deg - var(--i) * 6deg);transition:none;} .fan-toggle{display:none;} }
 
   .resume{
     display:flex;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-5);flex-wrap:wrap;
@@ -1433,7 +1441,7 @@ html,body{overflow-x:clip;}
         <a class="btn-text" href="#careers">Explore career paths</a>
       </div>
       <p class="hero-note">Completely free. No account required.</p>
-      <div class="fan" aria-hidden="true"><a class="fan-card fc-0" href="/?deck=ibevbridge" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · Enterprise and equity value</span><span class="fc-q">What is the difference between enterprise value and equity value?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-1" href="/?deck=pelbo" tabindex="-1" aria-hidden="true"><span class="fc-k">Private equity · LBO modelling and paper LBOs</span><span class="fc-q">What is an LBO model, and what question is a private equity firm using it to answer?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-2" href="/?deck=ibdcf" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · DCF</span><span class="fc-q">What is a DCF, and why do bankers build one when comparable companies are quicker?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-3" href="/?deck=hfrisk" tabindex="-1" aria-hidden="true"><span class="fc-k">Hedge funds · Risk management</span><span class="fc-q">What does risk management mean at a hedge fund, and why do funds take it so seriously?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-4" href="/?deck=ibmna" tabindex="-1" aria-hidden="true"><span class="fc-k">Investment banking · M&amp;A, accretion and dilution</span><span class="fc-q">Why do companies buy other companies, and which motives should make you sceptical?</span><span class="fc-f">Flip the card</span></a></div>
+      <div class="fan-wrap"><div class="fan" aria-hidden="true"><a class="fan-card" style="--i:0" href="/?deck=pcanalysis" tabindex="-1"><span class="fc-k">Private credit · Credit analysis</span><span class="fc-q">How does a lender look at a company differently from an equity investor?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-light" style="--i:1" href="/?deck=stdesk" tabindex="-1"><span class="fc-k">Sales and trading · How a markets division works</span><span class="fc-q">What is the difference between market making and proprietary risk-taking?</span><span class="fc-f">Flip the card</span></a><a class="fan-card" style="--i:2" href="/?deck=ibmna" tabindex="-1"><span class="fc-k">Investment banking · M&amp;A, accretion and dilution</span><span class="fc-q">What are synergies, and why do boards trust cost synergies more than revenue synergies?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-light" style="--i:3" href="/?deck=hfrisk" tabindex="-1"><span class="fc-k">Hedge funds · Risk management</span><span class="fc-q">Why is volatility an incomplete measure of risk?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-navy" style="--i:4" href="/?deck=ibdcf" tabindex="-1"><span class="fc-k">Investment banking · DCF</span><span class="fc-q">Walk me through a DCF.</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-light" style="--i:5" href="/?deck=pelbo" tabindex="-1"><span class="fc-k">Private equity · LBO modelling and paper LBOs</span><span class="fc-q">Walk me through an LBO model. What goes into it, and what does it tell the firm?</span><span class="fc-f">Flip the card</span></a><a class="fan-card" style="--i:6" href="/?deck=ibevbridge" tabindex="-1"><span class="fc-k">Investment banking · Enterprise and equity value</span><span class="fc-q">What is the difference between enterprise value and equity value?</span><span class="fc-f">Flip the card</span></a><a class="fan-card fc-light" style="--i:7" href="/?deck=wmbusiness" tabindex="-1"><span class="fc-k">Wealth management · The wealth management business</span><span class="fc-q">Why is wealth management seen as an attractive business, and what are its weaknesses?</span><span class="fc-f">Flip the card</span></a></div><button class="fan-toggle" type="button" aria-pressed="false" aria-label="Pause the moving cards"><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg></button></div>
     </section>
     <section class="home-stats-wrap" aria-label="ViewPrep in numbers">
         <dl class="home-stats" id="home-stats">
@@ -5747,6 +5755,18 @@ html,body{overflow-x:clip;}
     if (els.study && !els.study.hidden) { endSession('closed'); }
   });
 })();
+
+  // Hero wheel: a pause control for the moving cards (hidden under reduced motion).
+  (function(){
+    var t = document.querySelector('.fan-toggle'), f = document.querySelector('.fan');
+    if (!t || !f) { return; }
+    t.addEventListener('click', function(){
+      var on = t.getAttribute('aria-pressed') !== 'true';
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      t.setAttribute('aria-label', on ? 'Play the moving cards' : 'Pause the moving cards');
+      f.classList.toggle('is-paused', on);
+    });
+  })();
 </script>
 
 </body>
