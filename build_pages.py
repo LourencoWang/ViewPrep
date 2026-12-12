@@ -424,19 +424,19 @@ def head(title, desc, canonical, deck_id=None, section="cards", track=None, noin
 <script>(function(){{try{{var s=localStorage.getItem('vp-theme');
 var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
 if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{}}}})();</script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/appletouchicon.png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/appletouchicon.png?v=2">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ViewPrep">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/ogimage.png">
+<meta property="og:image" content="{SITE}/ogimage.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/ogimage.png">
+<meta name="twitter:image" content="{SITE}/ogimage.png?v=2">
 {FONTS}
 <style>{VP_CSS}{STYLE}{extra_css}</style>
 </head>
