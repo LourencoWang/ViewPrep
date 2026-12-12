@@ -311,9 +311,10 @@ a{color:inherit;}
 .theme-btn:hover,.icon-btn:hover,.menu-btn:hover{color:var(--ink-strong);background:var(--hover);}
 .theme-btn:focus-visible,.icon-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
 .theme-btn svg,.icon-btn svg,.menu-btn svg{width:1.125rem;height:1.125rem;display:block;}
-.theme-btn .ic-moon{display:none;}
-:root[data-theme="dark"] .theme-btn .ic-sun{display:none;}
-:root[data-theme="dark"] .theme-btn .ic-moon{display:block;}
+/* sun and moon share one cell and swap with a quick scale, turn and blur */
+.theme-btn svg{grid-area:1/1;transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.2,1),filter .32s ease;}
+.theme-btn .ic-moon,:root[data-theme="dark"] .theme-btn .ic-sun{opacity:0;transform:scale(.5) rotate(-60deg);filter:blur(4px);}
+:root[data-theme="dark"] .theme-btn .ic-moon{opacity:1;transform:none;filter:none;}
 .menu-btn{display:none;}
 
 /* the phone menu: the same four destinations, stacked */
@@ -592,8 +593,9 @@ html,body{overflow-x:clip;}
     border:1px solid #404040;background:rgba(10,10,10,.8);color:#FAFAFA;}
   .fan-toggle:hover{background:#262626;}
   .fan-toggle svg{width:.875rem;height:.875rem;fill:currentColor;}
-  .fan-toggle .ic-play,.fan-toggle[aria-pressed="true"] .ic-pause{display:none;}
-  .fan-toggle[aria-pressed="true"] .ic-play{display:block;}
+  .fan-toggle svg{grid-area:1/1;transition:opacity .18s ease,transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease;}
+  .fan-toggle .ic-play,.fan-toggle[aria-pressed="true"] .ic-pause{opacity:0;transform:scale(.4);filter:blur(3px);}
+  .fan-toggle[aria-pressed="true"] .ic-play{opacity:1;transform:none;filter:none;}
   @media (max-width:720px){
     .fan{height:12rem;--fan-r:125rem;}
     .fan-card{width:11.5rem;height:14rem;padding:var(--s-4);left:calc(50% - 5.75rem);}
@@ -1360,6 +1362,55 @@ html,body{overflow-x:clip;}
     .test-deck:nth-child(2){border-top:0;}
     .auth-modal{padding:var(--s-5);}
   }
+  /* ---------- small motion ----------
+     A handful of quiet transitions, each tied to something the user did or is
+     about to do. Everything here is off under reduced motion (the global rule
+     zeroes durations; the delayed ones are switched off explicitly). */
+  /* the headline's second line trails the first */
+  .hero-title .hl{display:inline-block;animation:hl-in .8s cubic-bezier(.2,.8,.2,1) both;}
+  .hero-title .hl:last-of-type{animation-delay:.14s;}
+  @keyframes hl-in{from{opacity:0;transform:translateY(.16em);filter:blur(10px);}to{opacity:1;transform:none;filter:none;}}
+  .hero-played .hero-title .hl{animation:none;}
+  /* homepage figures: digits pop in one after another when the row scrolls into view */
+  .home-stats .num .dg{display:inline-block;}
+  .home-stats.is-waiting .num .dg{opacity:0;}
+  .home-stats.is-in .num .dg{animation:dg-in .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 45ms);}
+  @keyframes dg-in{from{opacity:0;transform:translateY(.35em);filter:blur(6px);}to{opacity:1;transform:none;filter:none;}}
+  /* an arrow that opens from a chevron: the head slides on and the shaft draws in behind it */
+  .go-arr{position:relative;display:inline-block;flex:0 0 auto;width:.9em;height:.9em;}
+  .go-arr::before,.go-arr::after{content:'';position:absolute;top:50%;}
+  .go-arr::before{left:.06em;right:.1em;height:1.6px;margin-top:-.8px;background:currentColor;border-radius:1px;
+    transform:scaleX(0);transform-origin:right center;transition:transform .26s cubic-bezier(.2,.8,.2,1);}
+  .go-arr::after{right:.12em;width:.4em;height:.4em;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;
+    transform:translate(-.16em,-50%) rotate(45deg);transition:transform .26s cubic-bezier(.2,.8,.2,1);}
+  a:hover > .go-arr::before,a:focus-visible > .go-arr::before,
+  .test-deck:hover .go-arr::before,.test-deck:focus-visible .go-arr::before{transform:scaleX(1);}
+  a:hover > .go-arr::after,a:focus-visible > .go-arr::after,
+  .test-deck:hover .go-arr::after,.test-deck:focus-visible .go-arr::after{transform:translate(0,-50%) rotate(45deg);}
+  .test-deck::after{content:none;}
+  .test-deck .go-arr{justify-self:end;align-self:center;color:var(--ink-faint);font-size:var(--fs-md);transition:color var(--t-fast);}
+  .test-deck:hover .go-arr{color:var(--ink);}
+  /* menus grow out of the button that opened them */
+  @keyframes menu-in{from{opacity:0;transform:translateY(-4px) scale(.97);}to{opacity:1;transform:none;}}
+  .nav-panel:not([hidden]),.account-menu:not([hidden]){animation:menu-in .18s cubic-bezier(.2,.8,.2,1);transform-origin:top left;}
+  .ovf-panel:not([hidden]),.account-menu:not([hidden]){transform-origin:top right;}
+  /* marking-point ticks: the box fills, then the tick draws itself */
+  .chk{position:relative;flex:0 0 auto;width:1.05rem;height:1.05rem;margin:.12rem 0 0;}
+  .idea-row .chk input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;
+    border:1.5px solid var(--ink-soft);border-radius:4px;background:var(--bg);cursor:pointer;
+    transition:background-color .15s ease,border-color .15s ease;}
+  .idea-row .chk input:checked{background:var(--ink-strong);border-color:var(--ink-strong);}
+  .chk svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .chk path{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .1s ease;}
+  .chk input:checked + svg path{stroke-dashoffset:0;transition:stroke-dashoffset .28s cubic-bezier(.65,0,.35,1) .06s;}
+  /* a failed sign-in: the message gives a short shake that dies away */
+  @keyframes err-shake{0%,100%{transform:none;}15%{transform:translateX(-6px);}35%{transform:translateX(5px);}55%{transform:translateX(-3px);}75%{transform:translateX(1.5px);}}
+  .auth-error:not([hidden]){animation:err-shake .42s cubic-bezier(.36,.07,.19,.97);}
+  @media (prefers-reduced-motion:reduce){
+    .hero-title .hl,.home-stats.is-in .num .dg{animation:none;}
+    .home-stats.is-waiting .num .dg{opacity:1;}
+  }
 </style>
 </head>
 <body>
@@ -1434,10 +1485,10 @@ html,body{overflow-x:clip;}
 
   <main id="home-view">
     <section class="home-hero band" id="top">
-      <h1 class="hero-title">Flip the <em class="acc">card.</em><br>Know the <em class="acc">numbers.</em></h1>
+      <h1 class="hero-title"><span class="hl">Flip the <em class="acc">card.</em></span><br><span class="hl">Know the <em class="acc">numbers.</em></span></h1>
       <p class="hero-sub">Master the technicals behind a career in finance. Free flashcards, worked examples and interview practice across eight career paths.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="/#learn" data-go="learn">Start learning</a>
+        <a class="btn-primary" href="/#learn" data-go="learn">Start learning<span class="go-arr" aria-hidden="true"></span></a>
         <a class="btn-text" href="#careers">Explore career paths</a>
       </div>
       <p class="hero-note">Completely free. No account required.</p>
@@ -2633,6 +2684,7 @@ html,body{overflow-x:clip;}
         btn.className = 'test-deck' + (!bits.length ? ' is-done' : '');
         btn.innerHTML = '<span class="test-deck-nm">' + esc(r.deck.name) + '</span>' +
           '<span class="test-deck-meta"><span>Status</span><span>' + esc(meta) + '</span></span>' +
+          '<span class="go-arr" aria-hidden="true"></span>' +
           '<span class="test-bar"><span class="test-bar-fill" style="width:' + pct + '%"></span></span>';
         btn.addEventListener('click', function(){
           var caughtUp = (ds.due + ds.brandNew) === 0;
@@ -4528,6 +4580,7 @@ html,body{overflow-x:clip;}
     btn.innerHTML =
       '<span class="test-deck-nm">' + escHtml(name) + '</span>' +
       '<span class="test-deck-meta"><span>Answered</span><span>' + done + ' of ' + total + '</span></span>' +
+      '<span class="go-arr" aria-hidden="true"></span>' +
       '<span class="test-bar"><span class="test-bar-fill" style="width:' + Math.round(done / total * 100) + '%"></span></span>';
     btn.addEventListener('click', onClick);
     return btn;
@@ -4812,7 +4865,11 @@ html,body{overflow-x:clip;}
         qt.innerHTML = '<b>Model answer</b>' + escHtml(said);
         body.appendChild(qt);
       }
-      lab.appendChild(box); lab.appendChild(body);
+      var chk = document.createElement('span');
+      chk.className = 'chk';
+      chk.appendChild(box);
+      chk.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.4"/></svg>');
+      lab.appendChild(chk); lab.appendChild(body);
       li.appendChild(lab); ul.appendChild(li);
     });
     label();
@@ -5619,7 +5676,9 @@ html,body{overflow-x:clip;}
     var n = { cards: cards, topics: decks.length, careers: TRACKS.length };
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(e){
       var v = n[e.getAttribute('data-count')];
-      if (v != null) { e.textContent = v.toLocaleString('en-GB'); }
+      if (v == null) { return; }
+      var str = v.toLocaleString('en-GB');
+      if (e.getAttribute('data-shown') !== str) { e.setAttribute('data-shown', str); e.textContent = str; }
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-meta]'), function(e){
       var list = pathDecks(e.getAttribute('data-meta')), c = 0;
@@ -5766,6 +5825,35 @@ html,body{overflow-x:clip;}
       t.setAttribute('aria-label', on ? 'Play the moving cards' : 'Pause the moving cards');
       f.classList.toggle('is-paused', on);
     });
+  })();
+
+  // Small motion that should happen once per visit: the headline reveal (it would
+  // replay every time the home view is shown again) and the figures' pop-in.
+  (function(){
+    var root = document.documentElement;
+    setTimeout(function(){ root.classList.add('hero-played'); }, 1200);
+    var row = document.getElementById('home-stats');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!row || still || !('IntersectionObserver' in window)) { return; }
+    var nums = row.querySelectorAll('.num'), d = 0;
+    Array.prototype.forEach.call(nums, function(e, k){
+      var str = e.getAttribute('data-shown') || e.textContent.trim();
+      e.setAttribute('data-shown', str);
+      var html = '<span class="sr-only">' + str + '</span><span aria-hidden="true">';
+      d = k * 2;   // each figure starts a beat after the one before
+      for (var i = 0; i < str.length; i++) { html += '<span class="dg" style="--d:' + (d + i) + '">' + str.charAt(i) + '</span>'; }
+      e.innerHTML = html + '</span>';
+    });
+    row.classList.add('is-waiting');
+    var io = new IntersectionObserver(function(entries){
+      if (!entries[0].isIntersecting) { return; }
+      io.disconnect();
+      row.classList.remove('is-waiting');
+      row.classList.add('is-in');
+      // once drawn, drop the animation so showing the home view again does not replay it
+      setTimeout(function(){ row.classList.remove('is-in'); }, 1600);
+    }, { threshold: 0.4 });
+    io.observe(row);
   })();
 </script>
 
