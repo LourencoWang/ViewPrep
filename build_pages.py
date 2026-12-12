@@ -33,6 +33,88 @@ TRACK_NAME = {"ib": "Investment banking", "st": "Sales and trading", "pe": "Priv
               "hf": "Hedge funds", "er": "Equity research", "awm": "Asset management", "wm": "Wealth management",
               "consulting": "Consulting"}
 TRACK_ORDER = ["ib", "st", "pe", "pc", "hf", "er", "awm", "wm"]
+
+# ------------------------------------------------------------------ search ---
+# How people actually search for each topic. A deck page's title, heading and
+# description are built from this, so the words in the search result match the
+# words typed into the search box ("DCF interview questions", not "DCF
+# flashcards"). Where a topic name is generic ("Fit and motivation", "Due
+# diligence", "Valuation") the career goes in front, so no two pages share a
+# title and each one says which interview it is for.
+SEARCH_PHRASE = {
+    "ibaccounting": "IB accounting", "ibthreestatement": "three-statement model",
+    "ibevbridge": "enterprise value", "ibcomps": "trading comps", "ibprecedents": "precedent transactions",
+    "ibdcf": "DCF", "iblbo": "LBO", "ibmna": "M&A and accretion/dilution", "ibdealprocess": "IB deal process",
+    "ibexcel": "pitch book and Excel", "ibecm": "ECM", "ibdcm": "DCM and leveraged finance",
+    "ibrx": "restructuring", "ibadvacc": "advanced accounting", "ibfig": "FIG",
+    "ibsectors": "sector valuation", "ibspecial": "sum-of-the-parts and carve-out",
+    "ibmarkets": "IB markets and economy", "ibfit": "investment banking fit",
+    "stdesk": "sales and trading desk", "stmacro": "sales and trading macro", "stbonds": "bond maths",
+    "strates": "rates and yield curve", "stfx": "FX", "stequities": "equity derivatives",
+    "stoptions": "options and Greeks", "stcredit": "credit trading", "stcommod": "commodities trading",
+    "stpitch": "pitch-a-trade", "stmaths": "trading mental maths", "stfit": "sales and trading fit",
+    "stvol": "volatility trading", "stswaps": "swaps and repo", "stprob": "trading probability",
+    "stsales": "institutional sales",
+    "pelbo": "paper LBO", "peirr": "IRR and MOIC", "pevaluation": "private equity valuation",
+    "pedebt": "LBO debt financing", "pediligence": "private equity due diligence",
+    "pethesis": "private equity investment thesis", "pesourcing": "private equity deal sourcing",
+    "pevalue": "private equity value creation", "pemonitoring": "private equity portfolio monitoring",
+    "peexits": "private equity exits", "pefit": "private equity fit",
+    "pcanalysis": "credit analysis", "pccashflow": "debt capacity", "pcratios": "leverage and coverage ratio",
+    "pcstructure": "capital structure", "pccovenants": "covenant", "pcterms": "loan terms and documentation",
+    "pcdirect": "direct lending", "pcrecovery": "recovery analysis", "pcdiligence": "private credit due diligence",
+    "pcmemos": "credit memo", "pcfit": "private credit fit",
+    "hfstrategies": "hedge fund strategies", "hfmodelling": "hedge fund modelling",
+    "hfvaluation": "hedge fund valuation", "hfpitch": "hedge fund stock pitch",
+    "hfcatalysts": "hedge fund catalyst", "hfshort": "short selling", "hfmacro": "hedge fund macro",
+    "hfrisk": "hedge fund risk management", "hfsizing": "position sizing",
+    "hfperformance": "hedge fund performance", "hffit": "hedge fund fit",
+    "erindustry": "equity research industry", "ermodelling": "equity research modelling",
+    "erforecast": "equity research forecasting", "erearnings": "earnings analysis",
+    "ermultiples": "valuation multiples", "ercalls": "channel check and management call",
+    "erquality": "quality of earnings", "erwriting": "equity research report writing",
+    "erratings": "ratings and price target", "erpitch": "equity research stock pitch",
+    "erfit": "equity research fit",
+    "awmassets": "asset class", "awmallocation": "asset allocation", "awmportfolio": "portfolio management",
+    "awmperformance": "portfolio performance and risk", "awmfixedincome": "fixed income",
+    "awmfunds": "fund and product", "awmstyles": "investment style and factor",
+    "awmstewardship": "ESG and stewardship", "awmbusiness": "asset management industry",
+    "awmfit": "asset management fit",
+    "awmplanning": "financial planning and tax", "awmretirement": "retirement and estate planning",
+    "awmclients": "client suitability", "awmregulation": "UK wealth regulation",
+    "wmbusiness": "wealth management industry", "wmprotection": "protection and insurance",
+    "wmhnw": "high-net-worth client", "wmfit": "wealth management fit",
+}
+TITLE_MAX = 62  # about as much as a desktop search result shows before cutting it off
+DESC_MAX = 158
+
+
+def _cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def _lower_first(s):
+    # "Unlevered free cash flow" -> "unlevered ...", but "DCF, WACC" and "M&A" keep their capitals.
+    return s if len(s) > 1 and not s[1].islower() else s[:1].lower() + s[1:]
+
+
+def deck_search(deck):
+    """Title, heading and description for a deck page, in the words people search with."""
+    phrase = SEARCH_PHRASE.get(deck["id"], deck["name"].lower())
+    n = len(deck["cards"])
+    core = f"{n} {phrase} interview questions"
+    title = next(t for t in (f"{core} with answers | ViewPrep", f"{core} with answers",
+                             f"{core} | ViewPrep", core) if len(t) <= TITLE_MAX or t == core)
+    h1 = f"{_cap(phrase)} interview questions"
+    body = deck["description"].rstrip(".")
+    lead = [] if ":" in body else [  # never two colons in one sentence
+        f"Practise {n} {phrase} interview questions with model answers: {_lower_first(body)}.",
+        f"{n} {phrase} interview questions with model answers: {_lower_first(body)}."]
+    desc = next(d for d in lead + [
+        f"{body}. {n} interview questions with model answers, free.",
+        f"{body}. {n} questions with model answers, free.",
+        f"{body}."] if len(d) <= DESC_MAX or d == f"{body}.")
+    return title, h1, desc
 # The eight tracks as they appear across the header bar (short, to fit one line).
 # Live deck ids, so a static page can count the cards due in this browser for
 # the Reviews button without counting progress left on retired decks.
@@ -510,8 +592,12 @@ CALC_LINKS = {
 
 def deck_page(deck, all_decks, archived=False):
     cards = deck["cards"]
-    title = f"{deck['name']} flashcards | ViewPrep"
-    desc = f"{deck['description']} {len(cards)} free flashcards with answers, written for people with no finance background."
+    if archived:
+        title = f"{deck['name']} flashcards | ViewPrep"
+        desc = f"{deck['description']} {len(cards)} free flashcards with answers, written for people with no finance background."
+        h1 = deck["name"]
+    else:
+        title, h1, desc = deck_search(deck)
     canonical = f"{SITE}/{OUT_DIR}/{deck['id']}.html"
 
     out = [head(title, desc, canonical, None if archived else deck["id"],
@@ -525,7 +611,7 @@ def deck_page(deck, all_decks, archived=False):
                f'<a href="{SITE}/{OUT_DIR}/">Topics</a> / '
                + (f'<a href="{careers.url(SITE, deck["track"])}">{esc(TRACK_NAME[deck["track"]])}</a></p>'
                   if deck["track"] in careers.SLUG and not archived else f'{esc(TRACK_NAME[deck["track"]])}</p>'))
-    out.append(f"  <h1>{esc(deck['name'])}</h1>")
+    out.append(f"  <h1>{esc(h1)}</h1>")
     out.append(f'  <p class="lede">{esc(deck["intro"])}</p>')
     out.append('  <div class="meta-row">'
                f'{level_tag(deck)}'
@@ -585,28 +671,46 @@ def deck_page(deck, all_decks, archived=False):
                 f'<span class="deck-count">{len(s["cards"])} cards</span></a>')
         out.append('  </div>')
 
-    faq = {
+    # Each card is a flashcard, so the page is marked up as one: a Quiz whose
+    # questions are flashcards (search engines' education Q&A format). Every
+    # question and answer here is also printed in full on the page above.
+    track_name = TRACK_NAME[deck["track"]]
+    ld = [{
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": c["q"],
+        "@type": "Quiz",
+        "name": h1,
+        "about": {"@type": "Thing", "name": deck["name"]},
+        "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalSubject",
+                                  "targetName": f"{track_name} interviews"}],
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": True,
+        "hasPart": [
+            {"@type": "Question", "eduQuestionType": "Flashcard", "text": c["q"],
              "acceptedAnswer": {"@type": "Answer",
                                 "text": (c.get("takeaway", "") + " " + c["a"]).strip()}}
             for c in cards
         ],
-    }
-    out.append('  <script type="application/ld+json">'
-               + json.dumps(faq, ensure_ascii=False) + '</script>')
+    }]
+    if not archived and deck["track"] in careers.SLUG:
+        ld.append({
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "ViewPrep", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": track_name, "item": careers.url(SITE, deck["track"])},
+                {"@type": "ListItem", "position": 3, "name": deck["name"], "item": canonical},
+            ]})
+    for block in ld:
+        out.append('  <script type="application/ld+json">'
+                   + json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     out.append(footer(deck["id"]))
     return "\n".join(out)
 
 
 def hub_page(decks):
     total = sum(len(d["cards"]) for d in decks)
-    title = "All flashcard decks | ViewPrep"
-    desc = (f"All {total} ViewPrep flashcards across {len(decks)} topics covering investment banking, "
-            "sales and trading, private equity, private credit, hedge fund, equity research, asset management "
-            "and wealth management interviews. Free, with full answers.")
+    title = "Finance interview questions by topic, with answers | ViewPrep"
+    desc = (f"All {total} finance interview questions across {len(decks)} topics, from accounting and DCF to "
+            "options, credit and wealth planning. Every answer in full, free.")
     canonical = f"{SITE}/{OUT_DIR}/"
 
     out = [head(title, desc, canonical)]
@@ -648,7 +752,7 @@ def simple_page(slug, title, desc, body, jsonld=None):
     footer() as every deck page so these cannot drift out of style."""
     canonical = f"{SITE}/{slug}"
     section = {"commercial-awareness.html": "guide", "about.html": "about"}.get(slug, "page")
-    out = [head(title, desc, canonical, section=section)]
+    out = [head(title, desc, canonical, section=section, noindex=slug == "404.html")]
     if section == "guide":
         # An editorial page: a reading time from the text itself, and the first
         # paragraph set as the standfirst.
@@ -676,8 +780,33 @@ def tool_ld(mod):
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
 
 
+LASTMOD_FILE = os.path.join("_content", "sitemap_lastmod.json")
+
+
+def _page_fingerprint(path):
+    """What a reader or a search engine would count as the page's content: the
+    text, title, description and structured data, not the shared stylesheet or
+    scripts, so a site-wide style change does not mark every page as updated."""
+    import hashlib
+    s = open(path, encoding="utf-8").read()
+    s = re.sub(r"<style>.*?</style>|<script>.*?</script>|<script src=[^>]*></script>", "", s, flags=re.S)
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+
+
+def _url_path(u):
+    rel = u[len(SITE) + 1:]
+    return (rel + "index.html") if rel == "" or rel.endswith("/") else rel
+
+
 def sitemap(decks):
+    """lastmod is the day a page's content last changed, kept in LASTMOD_FILE,
+    not the build date: a sitemap that says every page changed today is one
+    search engines learn to ignore."""
     today = datetime.date.today().isoformat()
+    try:
+        seen = json.load(open(LASTMOD_FILE, encoding="utf-8"))
+    except (OSError, ValueError):
+        seen = {}
     urls = [(f"{SITE}/", "1.0"), (f"{SITE}/{OUT_DIR}/", "0.9"),
             (f"{SITE}/glossary.html", "0.8"), (f"{SITE}/{calculators.SLUG}", "0.8"),
             (f"{SITE}/{drills.SLUG}", "0.8"), (f"{SITE}/{market_making.SLUG}", "0.8")]
@@ -690,9 +819,20 @@ def sitemap(decks):
     # A 404 page carries priority None so it is generated but kept out of the sitemap.
     urls += [(f"{SITE}/{slug}", pri)
              for slug, _t, _d, _b, _j, pri in legal_pages.PAGES if pri]
+    record, dated = {}, []
+    for u, p in urls:
+        path = _url_path(u)
+        fp = _page_fingerprint(path) if os.path.exists(path) else ""
+        old_fp, old_day = seen.get(u, ["", ""])
+        day = old_day if fp and fp == old_fp and old_day else today
+        record[u] = [fp, day]
+        dated.append((u, p, day))
+    os.makedirs(os.path.dirname(LASTMOD_FILE), exist_ok=True)
+    with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
+        json.dump(record, f, indent=0, sort_keys=True)
     body = "\n".join(
-        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n"
-        f"    <priority>{p}</priority>\n  </url>" for u, p in urls)
+        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{day}</lastmod>\n"
+        f"    <priority>{p}</priority>\n  </url>" for u, p, day in dated)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"{body}\n</urlset>\n")
@@ -838,9 +978,9 @@ def glossary_page(decks):
     keys = sorted(terms, key=lambda k: terms[k]["term"].lower())
     letters = sorted({terms[k]["term"][0].upper() for k in keys})
 
-    title = "Finance glossary | ViewPrep"
-    desc = (f"{len(terms)} finance terms explained in one line each, "
-            "from accounting basics to portfolio risk. Free, no account.")
+    title = f"Finance glossary: {len(terms)} terms explained simply | ViewPrep"
+    desc = (f"{len(terms)} finance terms for interviews, each explained in a sentence or two, "
+            "from EBITDA and the cost of capital to duration and the Greeks. Free, no account.")
     canonical = f"{SITE}/glossary.html"
 
     out = [head(title, desc, canonical, section="glossary")]
@@ -984,8 +1124,6 @@ def main():
             cases.hub_page(case_list, TRACK_ORDER, TRACK_NAME, esc, SITE, head, footer))
         written.append(path)
 
-    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))  # archived pages are noindex
-    written.append("sitemap.xml")
     open("robots.txt", "w", encoding="utf-8").write(ROBOTS)
     written.append("robots.txt")
 
@@ -1002,6 +1140,9 @@ def main():
     bandify_all()
     n_written = sum(len(v) for v in testbank.values())
     sync_counts(written + ["index.html", "404.html"], sum(len(d["cards"]) for d in decks), len(decks), n_written)
+    # Last, so each page's fingerprint is taken from its finished text.
+    open("sitemap.xml", "w", encoding="utf-8").write(sitemap(decks))  # archived pages are noindex
+    written.append("sitemap.xml")
 
     total_cards = sum(len(d["cards"]) for d in decks)
     total_kb = sum(os.path.getsize(p) for p in written) / 1024

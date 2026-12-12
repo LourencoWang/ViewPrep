@@ -165,8 +165,23 @@ def _solution(esc, text):
     return "".join(out)
 
 
+# The search-result title for each case: the career and "case study" first,
+# because that is what people type, then what the case is about. The page's
+# own heading keeps the full case title.
+SEARCH_TITLE = {
+    "ibcase": "Investment banking case study: value a private company",
+    "stcase": "Sales and trading case study: pitch a rates trade | ViewPrep",
+    "pecase": "Private equity case study: paper LBO and IC view | ViewPrep",
+    "pccase": "Private credit case study: size a unitranche loan | ViewPrep",
+    "hfcase": "Hedge fund case study: long, short or pass | ViewPrep",
+    "ercase": "Equity research case study: results day first take | ViewPrep",
+    "amcase": "Asset management case study: endowment review | ViewPrep",
+    "wmcase": "Wealth management case study: suitability report | ViewPrep",
+}
+
+
 def case_page(c, decks_by_id, track_name, esc, site, head, footer):
-    title = f"{c['title']} | ViewPrep case study"
+    title = SEARCH_TITLE.get(c["id"], f"{c['title']} | ViewPrep case study")
     desc = c["summary"]
     canonical = f"{site}/{HUB}{c['id']}.html"
     out = [head(title, desc, canonical, section="cases", track=c["track"], extra_css=CSS)
@@ -245,8 +260,8 @@ def case_page(c, decks_by_id, track_name, esc, site, head, footer):
 
 def hub_page(cases, track_order, track_name, esc, site, head, footer):
     title = "Finance interview case studies | ViewPrep"
-    desc = ("Free 30-minute case studies for banking, private equity, credit, hedge fund, research, "
-            "asset management and wealth interviews, with exhibits, steps and worked answers.")
+    desc = ("Free 30-minute finance interview case studies for banking, private equity, credit, hedge funds, "
+            "research and wealth, with exhibits and worked answers.")
     out = [head(title, desc, f"{site}/{HUB}", section="cases", extra_css=CSS)]
     out.append(f'  <p class="crumb"><a href="{site}/">ViewPrep</a> / Case studies</p>')
     out.append("  <h1>Case studies</h1>")

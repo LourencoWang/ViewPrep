@@ -20,8 +20,8 @@ their controls.
 
 SLUG = "mental-maths.html"
 TITLE = "Mental maths trainer for finance interviews | ViewPrep"
-DESC = ("Free mental maths practice for finance interviews: timed arithmetic and finance drills "
-        "(basis points, pips, FX crosses, DV01, expected value) with worked methods and an 80-question practice format.")
+DESC = ("Free mental maths practice for finance and trading interviews: timed drills on basis points, "
+        "FX crosses, DV01 and expected value, with worked methods.")
 HISTORY_KEY = "vp-mm-history-v1"
 
 # Shared by both practice pages: panels, option buttons, figures, tables.

@@ -66,15 +66,16 @@ def page(track, decks, case, quiz_n, ctx):
     ds = [d for d in decks if d["track"] == track]
     n_cards = sum(len(d["cards"]) for d in ds)
     n_written = sum(len(ctx["testbank"].get(d["id"], [])) for d in ds)
-    title = f"{name} interview questions and answers | ViewPrep"
-    desc = (f"Free {name.lower()} interview preparation: {n_cards} flashcards with full answers across "
-            f"{len(ds)} topics, written questions, a timed case study and quick maths. No account needed.")
+    qname = name.replace("Hedge funds", "Hedge fund")  # "hedge fund interview questions", as people search
+    title = f"{qname} interview questions and answers | ViewPrep"
+    desc = (f"{n_cards} {qname.lower()} interview questions with full answers in {len(ds)} topics, "
+            "plus written practice, a timed case study and maths drills. Free, no account.")
     canonical = url(SITE, track)
 
     out = [head(title, desc, canonical, section="careers", track=track, extra_css=CSS)]
     out.append(f'  <p class="crumb"><a href="{SITE}/">ViewPrep</a> / '
                f'<a href="{SITE}/decks/">Topics</a> / {esc(name)}</p>')
-    out.append(f"  <h1>{esc(name)} interview questions</h1>")
+    out.append(f"  <h1>{esc(qname)} interview questions</h1>")
     out.append(f'  <p class="lede">{INTRO[track]}</p>')
     out.append('  <div class="meta-row">'
                f'<span>{n_cards} cards</span><span>{len(ds)} topics</span>'

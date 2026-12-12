@@ -9,9 +9,9 @@ so the first thing you see agrees with the deck.
 """
 
 SLUG = "calculators.html"
-TITLE = "Finance interview calculators: DCF, WACC, LBO and more | ViewPrep"
-DESC = ("Six free calculators for finance interviews: terminal value, WACC, a paper LBO, "
-        "accretion and dilution, covenant headroom, and bond price and duration. Each shows its working.")
+TITLE = "Finance interview calculators: DCF, WACC, LBO | ViewPrep"
+DESC = ("Free finance interview calculators for terminal value, WACC, a paper LBO, accretion/dilution, "
+        "covenant headroom and bond duration. Each shows its working.")
 
 # (id, title, deck to practise, deck name, one-line intro, inputs)
 # inputs: (key, label, default, unit) where unit is "m" (pounds millions), "%", "x", "yrs", "p" (pounds per share), "n" (plain)

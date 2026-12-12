@@ -602,8 +602,8 @@ PAGES = [
      "That page does not exist. Browse the topics or start studying 2,000 free finance "
      "interview flashcards.", notfound_body, None, None),
     ("commercial-awareness.html", "Commercial awareness for finance interviews | ViewPrep",
-     "How to build commercial awareness for a banking, private equity or investment interview: the "
-     "weekly habit, how to talk about a deal, and how rates feed through to valuations.",
+     "How to build commercial awareness for a finance interview: the weekly habit, how to talk "
+     "about a deal, and how interest rates feed through to valuations.",
      commercial_body, None, "0.7"),
     ("about.html", "About ViewPrep and its editorial standards | ViewPrep",
      "Who ViewPrep is for, how the flashcards are written and checked, the editorial standards they "

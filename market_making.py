@@ -18,8 +18,8 @@ from drills import BASE_CSS
 
 SLUG = "market-making.html"
 TITLE = "Market-making practice: quote a dice market | ViewPrep"
-DESC = ("A free, fictional market-making simulator for trading interviews: quote a bid and offer on a dice contract, "
-        "update on new information, trade with informed and uninformed counterparties, and get feedback on your quotes.")
+DESC = ("A free, fictional market-making game for trading interviews: quote a bid and offer on dice, "
+        "update on new information and get feedback on every quote.")
 
 CSS = BASE_CSS + """
   .mk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-1) var(--s-4);margin:0 0 var(--s-4);}
