@@ -3,20 +3,30 @@
 Imported by build_pages.py so these share head(), footer() and STYLE with the
 deck pages rather than being hand-written lookalikes that drift apart.
 
-Every factual claim in the privacy page was checked against index.html:
-  localStorage keys   flashprep_visitor_id_v1, flashprep_progress_v2
-                      (flashprep_progress_v1 is read once to migrate, then ignored)
-  Supabase auth       email + password, hashed by Supabase
+Every factual claim in the privacy page was checked against index.html,
+assets/vplog.js and the standalone pages:
+  localStorage keys   features: flashprep_progress_v2 (v1 read once to migrate),
+                      flashprep_testanswers_v1, vp-starred-v1, vp-track-v1, vp-last-v1,
+                      vp-interview-v1, vp-newtoday-v1, vp-content-v, vp-mm-history-v1,
+                      vp-theme, vp-no-measure, Supabase session (sb-*-auth-token)
+                      measurement: flashprep_visitor_id_v1, vp-first-touch-v1
+  opt-out             vp-no-measure = '1' or navigator.globalPrivacyControl stops
+                      measurement in index.html (measureOff) and assets/vplog.js
+  Supabase auth       email + password (hashed) or Google sign-in
   progress table      user_id, deck_id, card_index, reps, ef, interval_days,
                       due_at, last_reviewed_at, updated_at
   visits table        visitor_id, timestamp
-  events table        visitor_id, user_id (only when signed in), name, props, created_at
-  third parties       Supabase, GitHub Pages, Cloudflare, Google Fonts, jsDelivr
+  events table        visitor_id, user_id (only when signed in), name, props
+                      (including the landing source: utm tags, referring domain, path)
+  feedback table      client_id, score, text, page, visitor_id, user_id, ua
+  third parties       Supabase, GitHub Pages, Cloudflare, Google (sign-in),
+                      Google Fonts, jsDelivr
 """
 
 import json
 
-LAST_UPDATED = "1 September 2026"
+LAST_UPDATED = "12 December 2026"
+TERMS_UPDATED = "1 September 2026"
 CONTACT = "support@viewprep.net"
 
 
@@ -33,90 +43,203 @@ def _ul(items):
 
 
 # --------------------------------------------------------------------------- privacy
+MEASURE_CONTROL = """  <div class="measure-box" id="measure-box">
+    <p class="measure-status" id="measure-status" role="status" aria-live="polite">Measurement is on in this browser.</p>
+    <button type="button" class="btn-ghost" id="measure-toggle">Switch off measurement</button>
+    <p class="measure-id" id="measure-id" hidden></p>
+  </div>
+  <noscript><p>Measurement only runs with JavaScript, so with JavaScript off nothing is recorded.</p></noscript>
+  <style>
+  .measure-box{margin:var(--s-4) 0 var(--s-6);padding:var(--s-4) var(--s-5);border:1px solid var(--line);border-radius:var(--r-2);}
+  .prose .measure-box p{margin:0 0 var(--s-3);}
+  .prose .measure-box p.measure-id{margin:var(--s-3) 0 0;font-size:var(--fs-sm);overflow-wrap:anywhere;}
+  .measure-status{font-weight:600;}
+  </style>
+  <script>
+  (function(){
+    var OFF = 'vp-no-measure', ID = 'flashprep_visitor_id_v1', FIRST = 'vp-first-touch-v1';
+    var st = document.getElementById('measure-status'), btn = document.getElementById('measure-toggle'),
+        idLine = document.getElementById('measure-id');
+    var gpc = navigator.globalPrivacyControl === true;
+    var BLOCKED = 'Your browser is blocking storage for this site, so nothing is measured.';
+    function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function render(){
+      var off = gpc || get(OFF) === '1';
+      if (gpc) {
+        st.textContent = 'Measurement is off: your browser sends a Global Privacy Control signal.';
+        btn.hidden = true;
+      } else {
+        st.textContent = off ? 'Measurement is off in this browser.' : 'Measurement is on in this browser.';
+        btn.textContent = off ? 'Switch measurement back on' : 'Switch off measurement';
+      }
+      var id = off ? null : get(ID);
+      idLine.hidden = !id;
+      if (id) idLine.textContent = 'Measurement identifier in this browser: ' + id + '. If you want the '
+        + 'records made with it deleted, quote it when you email us, before switching off, because '
+        + 'switching off deletes it from this browser.';
+    }
+    try { localStorage.setItem('vp-probe', '1'); localStorage.removeItem('vp-probe'); }
+    catch (e) { st.textContent = BLOCKED; btn.hidden = true; return; }
+    if (gpc) { try { localStorage.removeItem(ID); localStorage.removeItem(FIRST); } catch (e) {} }
+    btn.addEventListener('click', function(){
+      try {
+        if (get(OFF) === '1') { localStorage.removeItem(OFF); }
+        else { localStorage.setItem(OFF, '1'); localStorage.removeItem(ID); localStorage.removeItem(FIRST); }
+      } catch (e) { st.textContent = BLOCKED; btn.hidden = true; return; }
+      render();
+    });
+    render();
+  })();
+  </script>"""
+
+
 def privacy_body():
     o = []
     o.append('  <p class="crumb"><a href="/">ViewPrep</a> / Privacy</p>')
     o.append("  <h1>Privacy policy</h1>")
     o.append(f'  <p class="meta-line">Last updated {LAST_UPDATED}</p>')
 
-    o.append(_p("ViewPrep is a free flashcard site run by a single independent operator. "
-                "This page describes exactly what the site stores, where it goes, and how to "
-                "get rid of it. It describes the site as actually built, not a generic template."))
+    o.append(_p("ViewPrep is a free flashcard site run by a single independent operator, who is "
+                "responsible for the data described here. This page lists exactly what the site "
+                "stores, where it goes, and how to switch it off or have it deleted. It describes "
+                "the site as actually built, not a generic template."))
 
     o.append(_h("The short version"))
     o.append(_p("You can use the entire site without an account and without giving us anything "
                 "identifying. If you create an account, we store your email address so you can "
-                "sign back in, and your study progress so it follows you between devices. We do "
-                "not run ads, we do not sell data, and there are no advertising or social media "
-                "trackers on the site."))
+                "sign back in, and your study progress so it follows you between devices. We count "
+                "visits with a random browser identifier so we can see which parts of the site "
+                "work, and you can <a href=\"#measurement\">switch that off</a> in one click. We do "
+                "not run ads, we do not sell data, we do not use cookies, and there are no "
+                "advertising or social media trackers on the site."))
 
     o.append(_h("What is stored in your browser"))
-    o.append(_p("Two items are kept in your browser's local storage. They stay on your device "
-                "and are not cookies:"))
+    o.append(_p("Everything below is kept in your browser's local storage. It stays on your device, "
+                "is not a cookie, and is removed if you clear this site's data in your browser."))
+    o.append(_p("<b>Needed for the features you use.</b> These hold your own settings and work, and "
+                "nothing in them is sent to us unless you sign in:"))
     o.append(_ul([
-        "<b>flashprep_visitor_id_v1</b> &ndash; a random identifier generated in your browser. "
-        "It is not linked to your name or email unless you create an account, and it lets us "
-        "count how many separate people use the site rather than how many page loads there were.",
-        "<b>flashprep_progress_v2</b> &ndash; which cards you have reviewed and when each is next "
-        "due. This is what makes the review scheduling work when you are signed out.",
+        "<b>flashprep_progress_v2</b> &ndash; which cards you have reviewed and when each is next due. "
+        "If you are signed out, this is the only copy of your progress.",
+        "<b>flashprep_testanswers_v1</b> &ndash; your written practice answers and the marking points "
+        "you ticked.",
+        "<b>vp-starred-v1</b> &ndash; cards you starred.",
+        "<b>vp-track-v1</b> and <b>vp-last-v1</b> &ndash; the career you chose and the topic you last "
+        "studied, so the site can take you back to it.",
+        "<b>vp-interview-v1</b> and <b>vp-newtoday-v1</b> &ndash; an interview date, if you set one, "
+        "and how many new cards you have started today, which together pace your reviews.",
+        "<b>vp-content-v</b> &ndash; which version of the card set your progress was saved against, "
+        "so that an update to the cards never scrambles it.",
+        "<b>vp-mm-history-v1</b> &ndash; your recent mental maths scores.",
+        "<b>vp-theme</b> &ndash; light or dark mode.",
+        "<b>vp-no-measure</b> &ndash; set only if you switch measurement off below.",
+        "If you sign in, the login library also keeps your session here, under a key starting "
+        "<b>sb-</b>, so you stay signed in.",
     ]))
-    o.append(_p("Clearing your browser data for this site removes both. If you are signed out, "
-                "that erases your progress permanently, because there is no other copy."))
+    o.append(_p("<b>Used for measurement.</b> Optional, and removed by the control below:"))
+    o.append(_ul([
+        "<b>flashprep_visitor_id_v1</b> &ndash; a random identifier generated in your browser. It is "
+        "not linked to your name or email unless you create an account, and it lets us count how "
+        "many separate people use the site rather than how many page loads there were.",
+        "<b>vp-first-touch-v1</b> &ndash; how this browser first arrived at the site: the campaign tag "
+        "in the link, if there was one, the domain of the website that sent you, the page you "
+        "landed on and the date.",
+    ]))
 
     o.append(_h("What is stored on our server"))
     o.append(_p("The site uses <a href=\"https://supabase.com\" rel=\"noopener\">Supabase</a> as "
-                "its database and login provider. Three tables hold data:"))
+                "its database and login provider. These tables hold data:"))
     o.append(_ul([
-        "<b>Accounts</b> &ndash; your email address and a password. Passwords are hashed by "
-        "Supabase before storage, which means they are stored as an irreversible scramble. "
-        "Nobody, including the site owner, can read your password.",
+        "<b>Accounts</b> &ndash; your email address and a password. The password is hashed by "
+        "Supabase before storage, which means it is kept as an irreversible scramble that nobody, "
+        "including the site owner, can read. If you choose <b>Continue with Google</b> instead, there "
+        "is no password: Google confirms who you are and shares your email address and basic profile "
+        "details, such as your name, which are stored with the account.",
         "<b>Progress</b> &ndash; for signed-in users only: which deck and card, how many times you "
-        "have reviewed it, its current interval, and when it is next due. It is linked to your "
+        "have reviewed it, its current interval and when it is next due. It is linked to your "
         "account so it can sync across devices.",
-        "<b>Usage events</b> &ndash; a small number of anonymous records such as opening a deck, "
-        "reviewing your first card of a session, finishing a session, and being shown the account "
-        "prompt. Each carries the random browser identifier above, and your account id only if "
-        "you are signed in. We record what happened, not what you answered.",
+        "<b>Visits</b> &ndash; one row per page load: the random browser identifier above and the time.",
+        "<b>Usage events</b> &ndash; a small number of records such as opening a deck, reviewing your "
+        "first card of a session, finishing a session, being shown the account prompt, and the page "
+        "you arrived on with the campaign tag and referring domain described above. Each carries the "
+        "random browser identifier, and your account id only if you are signed in. We record what "
+        "happened, not what you answered.",
+        "<b>Feedback and card reports</b> &ndash; only when you send one: your score, anything you "
+        "type, the page you were on, the random browser identifier, your account id if signed in, "
+        "and your browser's user agent (the browser and operating system version it reports), which "
+        "helps us reproduce problems.",
     ]))
-    o.append(_p("We do not store your IP address in any of these tables, and we do not store "
-                "your name, your university, or anything you did not type into the signup form."))
+    o.append(_p("We do not store your IP address in any of these tables, and we do not store your "
+                "university or anything you did not type in or choose to share. Like any web "
+                "service, our hosting and database providers keep short-lived technical logs of "
+                "requests, which include IP addresses, to run the service and keep it secure."))
 
     o.append(_h("Why we collect it"))
-    o.append(_p("The account data exists to give you a login and to sync progress, which is the "
-                "service you asked for by signing up. The usage events exist so we can tell which "
-                "parts of the site people abandon and fix them; a site nobody can measure is a "
-                "site nobody can improve. Under UK and EU data protection law, the first rests on "
-                "performing the service you requested and the second on our legitimate interest "
-                "in operating and improving the site. If you would rather not be counted at all, "
-                "browser storage can be blocked for this site and the tracking silently stops "
-                "working, without breaking anything else."))
+    o.append(_ul([
+        "<b>Your account and synced progress</b> exist to give you the service you signed up for, so "
+        "they rest on providing that service to you.",
+        "<b>The browser storage needed for features</b> is strictly necessary to provide what you "
+        "asked for, such as remembering your progress and settings.",
+        "<b>Measurement</b> (the browser identifier, visits, usage events and how you arrived) is used "
+        "only to produce statistics that show which parts of the site people use or abandon, so we "
+        "can improve it. It is never used for advertising, never sold or shared, and never used to "
+        "build a profile of you. UK law allows this kind of statistical measurement without asking "
+        "first, provided we tell you about it clearly, which this page does, and give you a simple, "
+        "free way to object, which the control below does. Using these records rests on our "
+        "legitimate interest in running and improving the site.",
+        "<b>Feedback and card reports</b> rest on our legitimate interest in fixing the problems you "
+        "report.",
+    ]))
+
+    o.append('  <h2 id="measurement">Switch off measurement</h2>')
+    o.append(_p("This stops the visit counter, usage events and landing record on this browser from "
+                "the moment you press it, and deletes the measurement identifier and landing record "
+                "stored here. Your progress, settings and account are not affected, and every part "
+                "of the site keeps working. The choice is saved in this browser, so set it on each "
+                "browser you use. If your browser sends a Global Privacy Control signal, measurement "
+                "is already off and stays off."))
+    o.append(MEASURE_CONTROL)
 
     o.append(_h("Third parties that see something"))
-    o.append(_p("Being honest about this, because these are requests your browser makes when it "
-                "loads the page, and each one reveals your IP address to the company involved:"))
+    o.append(_p("Being open about this, because these are requests your browser makes when it "
+                "loads or uses the site, and each one reveals your IP address to the company involved:"))
     o.append(_ul([
         "<b>GitHub Pages</b> hosts the site's files.",
         "<b>Cloudflare</b> handles the domain and routes traffic.",
-        "<b>Supabase</b> stores accounts, progress and events.",
+        "<b>Supabase</b> stores accounts, progress, measurement records and feedback, and sends the "
+        "account emails you ask for, such as a password reset.",
+        "<b>Google</b> handles the sign-in, only if you choose <b>Continue with Google</b>.",
         "<b>Google Fonts</b> serves the typeface the site uses.",
         "<b>jsDelivr</b> serves the Supabase JavaScript library.",
     ]))
-    o.append(_p("None of these are advertising networks and none receive your study data. The "
-                "last two are ordinary content delivery networks, but they are third parties, so "
-                "they are named here rather than left out."))
+    o.append(_p("None of these are advertising networks, and none receive your study data apart from "
+                "Supabase, which stores it for us. Some of these providers operate outside the UK; "
+                "their own terms set out the safeguards they use when data leaves the UK."))
+
+    o.append(_h("Emails and messages"))
+    o.append(_p("The only emails the site sends are the ones you trigger: confirming your address "
+                "when you sign up and resetting your password. There is no newsletter or mailing "
+                "list, we never send marketing emails or text messages, and your email address is "
+                "never shared or sold."))
 
     o.append(_h("How long it is kept"))
-    o.append(_p("Account and progress data is kept until you ask for it to be deleted. Usage "
-                "events are kept while they are useful for understanding how the site is used. "
-                "Browser storage stays until you clear it."))
+    o.append(_p("Account and progress data is kept until you delete it or ask us to. Measurement "
+                "records and feedback are kept only while they are useful for understanding how the "
+                "site is used and fixing what you report. Browser storage stays until you clear it."))
 
     o.append(_h("Your rights"))
     o.append(_p("If you are in the UK or the EU you have the right to see what we hold about you, "
-                "correct it, have it deleted, or object to how it is used. In practice, for this "
-                "site, the fastest route to all of the above is to email us and ask."))
+                "correct it, have it deleted, or object to how it is used. The control above handles "
+                "objecting to measurement straight away. For anything else, the fastest route is to "
+                "email us and ask."))
     o.append(_p(f'Email <a href="mailto:{CONTACT}">{CONTACT}</a> and say what you want done. '
-                "Deletion requests remove your account, your synced progress, and any events tied "
-                "to your account id."))
+                "Deletion requests remove your account, your synced progress, and any events and "
+                "feedback tied to your account id, plus records made with a measurement identifier "
+                "if you quote it."))
+    o.append(_p("If you are unhappy with how we have handled your data, you can complain to the "
+                "Information Commissioner's Office at <a href=\"https://ico.org.uk/make-a-complaint/\" "
+                "rel=\"noopener\">ico.org.uk</a>, though we would appreciate the chance to put it "
+                "right first."))
 
     o.append(_h("Children"))
     o.append(_p("The site is intended for university students and adults preparing for job "
@@ -130,13 +253,11 @@ def privacy_body():
     o.append(_p(f'<a href="mailto:{CONTACT}">{CONTACT}</a>'))
     return "\n".join(o)
 
-
-# ----------------------------------------------------------------------------- terms
 def terms_body():
     o = []
     o.append('  <p class="crumb"><a href="/">ViewPrep</a> / Terms</p>')
     o.append("  <h1>Terms of use</h1>")
-    o.append(f'  <p class="meta-line">Last updated {LAST_UPDATED}</p>')
+    o.append(f'  <p class="meta-line">Last updated {TERMS_UPDATED}</p>')
 
     o.append(_p("By using ViewPrep you agree to these terms. They are deliberately short."))
 

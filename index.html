@@ -205,6 +205,8 @@ button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
 ::selection{background:var(--ink-strong);color:var(--contrast);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+/* A date field keeps its ring when focus moves onto its own calendar button. */
+input[type=date]:focus-within{outline:2px solid var(--focus);outline-offset:3px;}
 [hidden]{display:none !important;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
@@ -2019,8 +2021,19 @@ html,body{overflow-x:clip;}
     }catch(e){}
     return false;
   })();
+  // Measurement can be switched off on the privacy page (vp-no-measure), and a browser
+  // that sends Global Privacy Control is treated as having switched it off. Either way the
+  // visitor id and first-touch record are removed and nothing is counted from then on.
+  var NO_MEASURE_KEY = 'vp-no-measure';
+  function measureOff(){
+    try{ return navigator.globalPrivacyControl === true || localStorage.getItem(NO_MEASURE_KEY) === '1'; }
+    catch(e){ return true; }
+  }
+  if (measureOff()) {
+    try{ localStorage.removeItem(VISITOR_ID_KEY); localStorage.removeItem('vp-first-touch-v1'); }catch(e){}
+  }
   function getVisitorId(){
-    if (NOT_A_PERSON) return null;
+    if (NOT_A_PERSON || measureOff()) return null;
     try{
       var id = localStorage.getItem(VISITOR_ID_KEY);
       if (!id){
@@ -2102,6 +2115,7 @@ html,body{overflow-x:clip;}
       content: q.utm_content || '', referrer: ref, path: location.pathname + location.hash.split('?')[0]
     };
     var first = null;
+    if (measureOff()) return src; // nothing is kept, and track() sends nothing either
     try{
       first = JSON.parse(localStorage.getItem(ATTR_KEY) || 'null');
       if (!first){ first = Object.assign({ at: new Date().toISOString() }, src); localStorage.setItem(ATTR_KEY, JSON.stringify(first)); }

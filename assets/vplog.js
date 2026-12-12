@@ -1,5 +1,6 @@
 /* Minimal usage logging for the standalone practice pages (mental maths, market-making).
    Same anonymous browser id and tables as the main app; no cookies, no personal data.
+   Honours the privacy page's measurement switch and Global Privacy Control.
    Records nothing for crawlers, automated browsers or local test runs. */
 (function(){
   var URL_ = 'https://lnbbwfzjerkjmijteuxt.supabase.co/rest/v1/';
@@ -13,8 +14,14 @@
       return h === 'localhost' || h === '127.0.0.1' || h === '' || location.protocol === 'file:';
     }catch(e){ return true; }
   }
+  // Switched off on the privacy page (vp-no-measure) or by a Global Privacy Control signal.
+  function measureOff(){
+    try{ return navigator.globalPrivacyControl === true || localStorage.getItem('vp-no-measure') === '1'; }
+    catch(e){ return true; }
+  }
+  if (measureOff()) { try{ localStorage.removeItem(ID_KEY); localStorage.removeItem(ATTR_KEY); }catch(e){} }
   function vid(){
-    if (notPerson()) return null;
+    if (notPerson() || measureOff()) return null;
     try{
       var id = localStorage.getItem(ID_KEY);
       if (!id){ id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2); localStorage.setItem(ID_KEY, id); }
