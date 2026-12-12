@@ -19,11 +19,11 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
 <meta property="og:url" content="https://viewprep.net/decks/bizmodels.html">
 <meta property="og:title" content="Business Models &amp; Unit Economics flashcards | ViewPrep">
 <meta property="og:description" content="How different kinds of company actually make money, and the numbers that decide whether they do. 15 free flashcards with answers, written for people with no finance background.">
-<meta property="og:image" content="https://viewprep.net/ogimage.png?v=2">
+<meta property="og:image" content="https://viewprep.net/ogimage.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Business Models &amp; Unit Economics flashcards | ViewPrep">
 <meta name="twitter:description" content="How different kinds of company actually make money, and the numbers that decide whether they do. 15 free flashcards with answers, written for people with no finance background.">
-<meta name="twitter:image" content="https://viewprep.net/ogimage.png?v=2">
+<meta name="twitter:image" content="https://viewprep.net/ogimage.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..600&display=swap">
@@ -47,7 +47,9 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
      is wrong, not that the component is special.
    - Radii: 6px for controls, 8px for inputs and menus, 12px for the few
      objects you handle, like the flashcard. Structure has no radius.
-   - Colour carries meaning only: green right, red wrong, brown a warning.
+   - Colour carries meaning: green right, red wrong, brown a warning.
+     ViewPrep blue (a deep spirulina blue) is the one brand colour, kept to what you act on or track:
+     main buttons, links, progress, focus, the active tab and accent words.
      Everything else is ink, grey and white.
    - Motion is for state changes (hover, focus, reveal), never decoration. */
 
@@ -71,9 +73,9 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --contrast:#FFFFFF;     /* text on an ink fill */
   --ink-hover:#262626;
   --shadow:rgba(10,10,10,.06);
-  --focus:#0A0A0A;
-  --accent:var(--ink-strong);
-  --link:var(--ink-strong);
+  --focus:#0A58CA;
+  --accent:var(--acc);
+  --link:var(--acc);
   /* the old brand names, kept so older markup still paints in neutral tones */
   --blue:#404040;
   --amber:#404040; --amber-ink:#404040;
@@ -109,9 +111,12 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --r-2:12px;
   --r-input:8px;
   --rule:1px solid var(--line-soft);
-  --navy:#1E3A8A;          /* ViewPrep navy */
+  --navy:#0A58CA;          /* ViewPrep blue, a deep spirulina blue: fills that carry white text (6.4:1) */
+  --navy-hover:#0848A8;
+  --on-navy:#FFFFFF;
+  --link-line:rgba(10,88,202,.35);
   --again:#D93B3B; --good:#D99A0B; --easy:#23994B;   /* rating colours */
-  --acc:var(--navy);       /* the italic accent words and the V */
+  --acc:var(--navy);       /* blue as text, lines and bars: accent words, links, progress, focus */
   --serif:'Instrument Serif','Times New Roman',Times,serif;
   --headline:'Inter Tight','Geist',ui-sans-serif,system-ui,sans-serif;
   --rule-strong:1px solid var(--line);
@@ -144,10 +149,13 @@ if(d){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})(
   --red:#F87171;
   --warn:#FBBF24;
   --contrast:#0A0A0A;
-  --acc:#3457C4;          /* navy, lifted just enough to read on black */
+  --acc:#3A86FF;          /* the same blue, brighter to read on black (5.7:1) */
+  --navy:#1466E6;          /* fills: white text on it is 5.2:1 */
+  --navy-hover:#1A6CF0;
+  --link-line:rgba(58,134,255,.5);
   --ink-hover:#D4D4D4;
   --shadow:rgba(0,0,0,.6);
-  --focus:#FAFAFA;
+  --focus:#3A86FF;
   --blue:#D4D4D4;
   --amber:#D4D4D4; --amber-ink:#D4D4D4;
   --shadow-pop:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
@@ -173,7 +181,7 @@ h1,h2,h3,p{margin:0;}
 h1,h2,h3{color:var(--ink-strong);font-weight:700;letter-spacing:var(--tr-heading);}
 button,input,textarea,select{font:inherit;color:inherit;}
 a{color:inherit;}
-::selection{background:var(--ink-strong);color:var(--contrast);}
+::selection{background:var(--navy);color:var(--on-navy);}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
 /* A date field keeps its ring when focus moves onto its own calendar button. */
 input[type=date]:focus-within{outline:2px solid var(--focus);outline-offset:3px;}
@@ -245,12 +253,12 @@ input[type=date]:focus-within{outline:2px solid var(--focus);outline-offset:3px;
 }
 .nav-item:hover{color:var(--ink-strong);background:var(--hover);}
 .nav-item.is-active,.nav-drop.is-open > .nav-trigger{color:var(--ink-strong);}
-.nav-item.is-active{font-weight:600;}
+.nav-item.is-active{font-weight:600;color:var(--acc);}
 .nav-item:focus-visible{outline:2px solid var(--focus);outline-offset:0;}
 .nav-chev{width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.6;}
 .reviews-n{
   display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:999px;
-  background:var(--ink-strong);color:var(--contrast);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
+  background:var(--navy);color:var(--on-navy);font-size:.6875rem;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;
 }
 .reviews-n[hidden]{display:none;}
 
@@ -326,16 +334,16 @@ input[type=date]:focus-within{outline:2px solid var(--focus);outline-offset:3px;
   text-decoration:none;
   transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast);
 }
-.btn,.btn-primary,.btn-solid{background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
-.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--ink-hover);border-color:var(--ink-hover);}
+.btn,.btn-primary,.btn-solid{background:var(--navy);color:var(--on-navy);border:1px solid var(--navy);}
+.btn:hover,.btn-primary:hover,.btn-solid:hover{background:var(--navy-hover);border-color:var(--navy-hover);}
 .btn-ghost,.btn-secondary,.flip-btn,.prev-btn,.am-out,.header-cta{
   background:var(--bg);color:var(--ink-strong);border:1px solid var(--line);
 }
 .btn-ghost:hover,.btn-secondary:hover,.flip-btn:hover,.prev-btn:hover:not([disabled]),.am-out:hover,
 .header-cta:hover{border-color:var(--ink-soft);background:var(--hover);}
 .prev-btn[disabled]{opacity:.4;cursor:default;}
-.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--ink-strong);color:var(--contrast);border:1px solid var(--ink-strong);}
-.account-btn:hover{background:var(--ink-hover);}
+.account-btn{gap:0;min-height:2.5rem;padding:0 var(--s-4);background:var(--navy);color:var(--on-navy);border:1px solid var(--navy);}
+.account-btn:hover{background:var(--navy-hover);border-color:var(--navy-hover);}
 .btn-text{
   all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s-2);
   min-height:2.25rem;font-size:.9375rem;font-weight:600;color:var(--ink-strong);
@@ -366,9 +374,9 @@ input[type=date]:focus-within{outline:2px solid var(--focus);outline-offset:3px;
 .link-back:hover{color:var(--ink-strong);}
 .link-back:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px;}
 
-/* links inside running text: ink, underlined, never blue */
-.prose a,.text-link{color:var(--ink-strong);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;}
-.prose a:hover,.text-link:hover{text-decoration-color:var(--ink-strong);}
+/* links inside running text: blue, underlined in a lighter blue that firms up on hover */
+.prose a,.text-link{color:var(--link);text-decoration:underline;text-decoration-color:var(--link-line);text-underline-offset:3px;text-decoration-thickness:1px;}
+.prose a:hover,.text-link:hover{text-decoration-color:currentColor;}
 
 /* ---------- section heading ----------
    Sentence case and weight, no ornament. */
@@ -559,7 +567,8 @@ html,body{overflow-x:clip;}
   .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
   .prose li{margin:0 0 var(--s-2);line-height:1.7;}
   .prose a{color:var(--link);text-underline-offset:3px;}
-  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  .prose a.btn{color:var(--on-navy);}
+  .prose .crumb a{color:var(--ink-strong);}   /* breadcrumbs stay ink, set apart from the grey trail */   /* .prose a would otherwise tint the button label */
   /* the editorial guide: a standfirst, larger section heads, a measured column */
   .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
   .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}

@@ -189,7 +189,8 @@ STYLE = """
   .prose ul{margin:0 0 var(--s-5);padding-left:1.15rem;max-width:66ch;}
   .prose li{margin:0 0 var(--s-2);line-height:1.7;}
   .prose a{color:var(--link);text-underline-offset:3px;}
-  .prose a.btn{color:var(--contrast);}   /* .prose a would otherwise tint the button label */
+  .prose a.btn{color:var(--on-navy);}
+  .prose .crumb a{color:var(--ink-strong);}   /* breadcrumbs stay ink, set apart from the grey trail */   /* .prose a would otherwise tint the button label */
   /* the editorial guide: a standfirst, larger section heads, a measured column */
   .prose .lede{font-size:var(--fs-lg);line-height:1.65;color:var(--ink-soft);max-width:62ch;margin:0 0 var(--s-6);}
   .ed-meta{font-size:var(--fs-sm);color:var(--ink-faint);margin:calc(-1 * var(--s-2)) 0 var(--s-5) !important;}
@@ -432,11 +433,11 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/ogimage.png?v=2">
+<meta property="og:image" content="{SITE}/ogimage.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/ogimage.png?v=2">
+<meta name="twitter:image" content="{SITE}/ogimage.png?v=3">
 {FONTS}
 <style>{VP_CSS}{STYLE}{extra_css}</style>
 </head>
