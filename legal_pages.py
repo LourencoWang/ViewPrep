@@ -21,6 +21,14 @@ assets/vplog.js and the standalone pages:
   feedback table      client_id, score, text, page, visitor_id, user_id, ua
   third parties       Supabase, GitHub Pages, Cloudflare, Google (sign-in),
                       Google Fonts, jsDelivr
+  retention           26 months for visits, events and feedback: three pg_cron jobs
+                      (viewprep-delete-visits / -events / -feedback, daily 03:23 UTC)
+                      delete rows older than that by visited_at / created_at
+  database access     row-level security on all four tables; progress limited to
+                      auth.uid() = user_id for select/insert/update/delete; visits,
+                      events and feedback are insert-only with no read policy;
+                      feedback_recent view set security_invoker = true
+                      (all checked in the Supabase dashboard, 12 December 2026)
 """
 
 import json
