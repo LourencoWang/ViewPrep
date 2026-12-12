@@ -348,7 +348,7 @@ def site_header(section="cards", deck_id=None):
     cta = (f'<a class="account-btn" href="{SITE}/?deck={deck_id}">Study<span class="cta-long">&nbsp;these cards</span></a>'
            if deck_id else f'<a class="account-btn" href="{SITE}/#learn">Start<span class="cta-mid">&nbsp;learning</span></a>')
     return f"""  <header class="site-header">
-    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><svg class="wordmark-mark" viewBox="0 0 47.22 64" aria-hidden="true" focusable="false"><path class="wm-v" d="M23.65 64Q23.3 64 22.87 63.74Q22.43 63.47 22.25 62.6L8.4 7.01Q7.79 4.56 7.04 3.59Q6.3 2.63 4.54 2.28L3.23 2.02Q2 1.75 2 0.88Q2 0 3.32 0H18.31Q19.53 0 19.53 0.96Q19.53 1.93 18.04 2.02L16.38 2.19Q14.89 2.28 14.49 3.11Q14.1 3.95 14.54 5.87L24.71 48.04Q24.88 48.57 25.28 48.57Q25.67 48.57 25.76 48.04L35.84 7.72Q37.07 2.72 33.21 2.19L31.9 2.02Q30.41 1.75 30.41 0.96Q30.41 0 31.63 0H43.91Q45.22 0 45.22 0.88Q45.22 1.75 43.99 2.02L42.68 2.28Q41.01 2.63 40.09 3.99Q39.17 5.35 38.56 7.8L24.97 62.6Q24.79 63.47 24.4 63.74Q24.01 64 23.65 64Z"/></svg><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
+    <a class="wordmark" href="{SITE}/" aria-label="ViewPrep home"><span class="wordmark-text"><span class="wordmark-primary">View</span><span class="wordmark-secondary">Prep</span></span></a>
     <nav class="main-nav" aria-label="Main">
       <a class="nav-item{cur(section == 'cards')}" href="{SITE}/#learn">Learn</a>
       <a class="nav-item" href="{SITE}/#practice">Practice</a>
