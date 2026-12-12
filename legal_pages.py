@@ -224,8 +224,9 @@ def privacy_body():
 
     o.append(_h("How long it is kept"))
     o.append(_p("Account and progress data is kept until you delete it or ask us to. Measurement "
-                "records and feedback are kept only while they are useful for understanding how the "
-                "site is used and fixing what you report. Browser storage stays until you clear it."))
+                "records (visits, usage events and how you arrived) and feedback, including card "
+                "reports, are deleted 26 months after they are made. Browser storage stays until "
+                "you clear it."))
 
     o.append(_h("Your rights"))
     o.append(_p("If you are in the UK or the EU you have the right to see what we hold about you, "
