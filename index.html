@@ -1364,21 +1364,6 @@ html,body{overflow-x:clip;}
     .test-deck:nth-child(2){border-top:0;}
     .auth-modal{padding:var(--s-5);}
   }
-  /* ---------- your cards, one dot each ----------
-     A unit chart under the four counts: every card is a dot, learned first, then
-     reviewing, learning and not started, so the grid fills from the top left as
-     you go. It pops in row by row the first time it scrolls into view. */
-  :root{--dot-new:#E5E5E5;--dot-learning:#A9B8E6;--dot-reviewing:#1E3A8A;--dot-learned:#0A0A0A;}
-  :root[data-theme="dark"]{--dot-new:#2A2A2A;--dot-learning:#34487F;--dot-reviewing:#5B7BE0;--dot-learned:#FAFAFA;}
-  .rv-sw{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.4rem;vertical-align:.04em;}
-  .rv-sw-new{background:var(--dot-new);box-shadow:inset 0 0 0 1px var(--line);}
-  .rv-sw-learning{background:var(--dot-learning);}
-  .rv-sw-reviewing{background:var(--dot-reviewing);}
-  .rv-sw-learned{background:var(--dot-learned);}
-  .rv-dots{margin-top:var(--s-5);}
-  #rv-dots{display:block;width:100%;}
-  .rv-dots-cap{font-size:var(--fs-xs);line-height:1.5;color:var(--ink-faint);margin:var(--s-2) 0 0;}
-
   /* ---------- small motion ----------
      A handful of quiet transitions, each tied to something the user did or is
      about to do. Everything here is off under reduced motion (the global rule
@@ -1795,7 +1780,6 @@ html,body{overflow-x:clip;}
         <div class="rv-fc" id="rv-forecast" role="table" aria-label="Cards ready to review by day"></div>
         <h3 class="rv-h3">Your cards</h3>
         <div class="rv-tiles rv-tiles-4" id="rv-states"></div>
-        <div class="rv-dots"><canvas id="rv-dots" aria-hidden="true"></canvas><p class="rv-dots-cap" id="rv-dots-cap"></p></div>
         <p class="rv-note">Learning: missed last time, back today. Reviewing: coming back within a week.
           Learned: known well enough to wait a week or more.</p>
       </section>
@@ -2548,68 +2532,6 @@ html,body{overflow-x:clip;}
     return out;
   }
 
-  // ---- your cards as dots ---------------------------------------------------------
-  var dotsSeen = false, dotsLast = null, dotsIO = null, dotsGen = 0;
-  function drawCardDots(st, animate){
-    var cv = document.getElementById('rv-dots'), cap = document.getElementById('rv-dots-cap');
-    if (!cv || !st || !st.total) { return; }
-    dotsLast = st;
-    var gen = ++dotsGen;   // a newer draw stops any animation still running
-    cap.textContent = 'Each dot is one of the ' + st.total.toLocaleString('en-GB') + ' cards: learned first, then reviewing, learning and not yet started.';
-    var w = cv.clientWidth; if (!w) { return; }
-    var small = w < 560, d = small ? 5 : 6, g = small ? 2 : 3, pitch = d + g;
-    var cols = Math.max(1, Math.floor((w + g) / pitch)), rows = Math.ceil(st.total / cols);
-    var h = rows * pitch - g, dpr = window.devicePixelRatio || 1;
-    cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    var cs = getComputedStyle(document.documentElement);
-    var bands = [[st.learned, cs.getPropertyValue('--dot-learned')], [st.young, cs.getPropertyValue('--dot-reviewing')],
-                 [st.learning, cs.getPropertyValue('--dot-learning')], [st.brandNew, cs.getPropertyValue('--dot-new')]];
-    var colour = [];
-    bands.forEach(function(b){ for (var k = 0; k < b[0]; k++) { colour.push(b[1].trim()); } });
-    var ctx = cv.getContext('2d'), left = Math.floor((w - (cols * pitch - g)) / 2);
-    function frame(t){
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < colour.length; i++){
-        var r = Math.floor(i / cols), c = i % cols;
-        var p = t == null ? 1 : Math.min(1, Math.max(0, (t - r * 14) / 260));
-        if (p <= 0) { continue; }
-        var e = 1 - Math.pow(1 - p, 3);   // ease out
-        ctx.globalAlpha = e;
-        ctx.fillStyle = colour[i];
-        ctx.beginPath(); ctx.arc(left + c * pitch + d / 2, r * pitch + d / 2, d / 2 * (0.4 + 0.6 * e), 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (dotsSeen || still || !('IntersectionObserver' in window) || animate === false) {
-      if (dotsIO) { dotsIO.disconnect(); dotsIO = null; }
-      dotsSeen = true; frame(null); return;
-    }
-    frame(0);   // hidden until it scrolls into view
-    if (dotsIO) { dotsIO.disconnect(); }
-    dotsIO = new IntersectionObserver(function(en){
-      if (!en[0].isIntersecting) { return; }
-      dotsIO.disconnect(); dotsIO = null; dotsSeen = true;
-      var t0 = null, end = rows * 14 + 280;
-      (function tick(now){
-        if (gen !== dotsGen) { return; }
-        if (t0 === null) { t0 = now; }
-        var t = now - t0; frame(t);
-        if (t < end) { requestAnimationFrame(tick); } else { frame(null); }
-      })(performance.now());
-    }, { threshold: 0.25 });
-    dotsIO.observe(cv);
-  }
-  (function(){
-    var rt = null;
-    window.addEventListener('resize', function(){
-      clearTimeout(rt);
-      rt = setTimeout(function(){ if (dotsLast && !els.reviewsView.hidden) { drawCardDots(dotsLast, false); } }, 120);
-    });
-    new MutationObserver(function(){ if (dotsLast && !els.reviewsView.hidden) { drawCardDots(dotsLast, false); } })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  })();
-
   // The count on the header button: cards due now, as Anki shows on its deck screen.
   function updateReviewsBadge(){
     var n = document.getElementById('reviews-n');
@@ -2741,14 +2663,9 @@ html,body{overflow-x:clip;}
         '<span class="rv-row-n" role="cell">' + r[1] + '</span></div>';
     }).join('');
 
-    function stTile(n, label, key){
-      return '<div class="rv-tile"><div class="rv-n">' + n.toLocaleString('en-GB') + '</div><div class="rv-l">' +
-        '<span class="rv-sw rv-sw-' + key + '" aria-hidden="true"></span>' + esc(label) + '</div></div>';
-    }
     document.getElementById('rv-states').innerHTML =
-      stTile(st.brandNew, 'New', 'new') + stTile(st.learning, 'Learning', 'learning') +
-      stTile(st.young, 'Reviewing', 'reviewing') + stTile(st.learned, 'Learned', 'learned');
-    drawCardDots(st);
+      tile(st.brandNew, 'New') + tile(st.learning, 'Learning') +
+      tile(st.young, 'Reviewing') + tile(st.learned, 'Learned');
 
     // Started topics only, grouped by track: the part of Anki's deck list that
     // says where the work is. Each row opens that topic's due and new cards.
