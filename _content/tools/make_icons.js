@@ -19,7 +19,7 @@ body{width:1200px;height:630px;background:${INK};color:#FAFAFA;font-family:Geist
 .brand{display:flex;align-items:center;gap:14px;font-weight:750;font-size:30px;letter-spacing:-.035em}
 .brand svg{width:40px;height:40px;display:block}
 h1{margin-top:auto;font-weight:700;font-size:104px;line-height:.98;letter-spacing:-.045em}
-h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.01em;color:#3A86FF}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.01em;color:#4B7BF0}
 .sub{margin-top:26px;font-size:30px;color:#A3A3A3;letter-spacing:-.015em}
 .foot{margin-top:44px;padding-top:22px;border-top:1px solid #2A2A2A;display:flex;justify-content:space-between;font-size:20px;color:#A3A3A3;letter-spacing:-.005em}
 .foot b{color:#FAFAFA;font-weight:500}

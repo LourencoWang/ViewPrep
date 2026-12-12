@@ -433,11 +433,11 @@ if(d){{document.documentElement.setAttribute('data-theme','dark');}}}}catch(e){{
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}/ogimage.png?v=3">
+<meta property="og:image" content="{SITE}/ogimage.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/ogimage.png?v=3">
+<meta name="twitter:image" content="{SITE}/ogimage.png?v=4">
 {FONTS}
 <style>{VP_CSS}{STYLE}{extra_css}</style>
 </head>
